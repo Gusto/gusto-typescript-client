@@ -1,0 +1,20 @@
+# EmployerContributions
+
+## Example Usage
+
+```typescript
+import { EmployerContributions } from "@gusto/embedded-api-v-2026-12-01/models/components/earningsstatement.js";
+
+let value: EmployerContributions = {};
+```
+
+## Fields
+
+| Field                                                                                                                | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                               | *string*                                                                                                             | :heavy_minus_sign:                                                                                                   | The name of the contribution.                                                                                        |
+| `type`                                                                                                               | *string*                                                                                                             | :heavy_minus_sign:                                                                                                   | The type of the contribution.                                                                                        |
+| `currentAmount`                                                                                                      | *string*                                                                                                             | :heavy_minus_sign:                                                                                                   | The amount contributed in this payroll as a display string. This is `null` when there is no amount for this payroll. |
+| `ytdAmount`                                                                                                          | *string*                                                                                                             | :heavy_minus_sign:                                                                                                   | The amount contributed year to date as a display string.                                                             |
+| `hasCorrection`                                                                                                      | *boolean*                                                                                                            | :heavy_minus_sign:                                                                                                   | Whether the contribution includes a correction.                                                                      |
+| `correction`                                                                                                         | [components.EarningsStatementCorrection](../../models/components/earningsstatementcorrection.md)                     | :heavy_minus_sign:                                                                                                   | A correction applied to a benefit deduction or employer contribution. Empty when there is no correction.             |

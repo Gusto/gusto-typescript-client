@@ -1,0 +1,17 @@
+# PostV1CompaniesCompanyIdEarningTypesRequestBody
+
+## Example Usage
+
+```typescript
+import { PostV1CompaniesCompanyIdEarningTypesRequestBody } from "@gusto/embedded-api-v-2026-12-01/models/operations/postv1companiescompanyidearningtypes.js";
+
+let value: PostV1CompaniesCompanyIdEarningTypesRequestBody = {};
+```
+
+## Fields
+
+| Field                                                                                                                                                          | Type                                                                                                                                                           | Required                                                                                                                                                       | Description                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                                                                         | *string*                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                             | The name of the custom earning type.                                                                                                                           |
+| `category`                                                                                                                                                     | [operations.Category](../../models/operations/category.md)                                                                                                     | :heavy_minus_sign:                                                                                                                                             | The earning type category. Only settable when the company has access to categorized custom bonus earning types.                                                |
+| `includedInOvertimePay`                                                                                                                                        | *boolean*                                                                                                                                                      | :heavy_minus_sign:                                                                                                                                             | Whether earnings of this type are included when calculating an employee's regular rate of pay for overtime purposes. Only settable when `category` is `Other`. |

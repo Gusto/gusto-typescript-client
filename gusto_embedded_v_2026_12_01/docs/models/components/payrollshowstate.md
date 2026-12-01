@@ -1,0 +1,18 @@
+# PayrollShowState
+
+## Example Usage
+
+```typescript
+import { PayrollShowState } from "@gusto/embedded-api-v-2026-12-01/models/components/unprocessedpayroll.js";
+
+let value: PayrollShowState = {};
+```
+
+## Fields
+
+| Field                                                                                                                              | Type                                                                                                                               | Required                                                                                                                           | Description                                                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `employeeStateFieldUuid`                                                                                                           | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | The UUID of the EmployeeStateField this withholding applies to.                                                                    |
+| `overrideType`                                                                                                                     | [components.PayrollShowEmployeeCompensationsOverrideType](../../models/components/payrollshowemployeecompensationsoverridetype.md) | :heavy_minus_sign:                                                                                                                 | Override mode. Only `one_time` is currently exposed.                                                                               |
+| `amount`                                                                                                                           | *string*                                                                                                                           | :heavy_minus_sign:                                                                                                                 | The amount that was withheld for this payroll.                                                                                     |
+| `amountType`                                                                                                                       | [components.PayrollShowEmployeeCompensationsAmountType](../../models/components/payrollshowemployeecompensationsamounttype.md)     | :heavy_minus_sign:                                                                                                                 | How to interpret the amount.                                                                                                       |
