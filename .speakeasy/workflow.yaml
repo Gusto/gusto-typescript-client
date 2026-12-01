@@ -46,6 +46,18 @@ sources:
             - location: gusto_embedded_v_2026_06_15/.speakeasy/payroll-blocker-open-enum.overlay.yaml
         registry:
             location: registry.speakeasyapi.dev/gusto/ruby-sdk/gusto-embedded-oas-v2026-06-15
+    GustoEmbedded-OAS-v2026-12-01:
+        inputs:
+            - location: https://raw.githubusercontent.com/Gusto/Gusto-Partner-API/refs/heads/main/generated/embedded/api.v2026-12-01.embedded.yaml
+              authHeader: Authorization
+              authSecret: $openapi_doc_auth_token
+        overlays:
+            - location: https://raw.githubusercontent.com/Gusto/Gusto-Partner-API/refs/heads/main/.speakeasy/speakeasy-modifications-overlay.yaml
+              authHeader: Authorization
+              authSecret: $openapi_doc_auth_token
+            - location: gusto_embedded_v_2026_12_01/.speakeasy/payroll-blocker-open-enum.overlay.yaml
+        registry:
+            location: registry.speakeasyapi.dev/gusto/ruby-sdk/gusto-embedded-oas-v2026-12-01
 targets:
     gusto-embedded:
         target: typescript
@@ -93,5 +105,17 @@ targets:
         codeSamples:
             registry:
                 location: registry.speakeasyapi.dev/gusto/ruby-sdk/gusto-embedded-oas-typescript-code-samples-v2026-06-15
+            labelOverride:
+                fixedValue: Typescript (SDK)
+    gusto-embedded-v2026-12-01:
+        target: typescript
+        source: GustoEmbedded-OAS-v2026-12-01
+        output: ./gusto_embedded_v_2026_12_01
+        publish:
+            npm:
+                token: $npm_token
+        codeSamples:
+            registry:
+                location: registry.speakeasyapi.dev/gusto/ruby-sdk/gusto-embedded-oas-typescript-code-samples-v2026-12-01
             labelOverride:
                 fixedValue: Typescript (SDK)
