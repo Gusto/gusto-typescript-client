@@ -1,0 +1,20 @@
+# EmployeeDeductions
+
+## Example Usage
+
+```typescript
+import { EmployeeDeductions } from "@gusto/embedded-api-v-2026-12-01/models/components/earningsstatement.js";
+
+let value: EmployeeDeductions = {};
+```
+
+## Fields
+
+| Field                                                                                                             | Type                                                                                                              | Required                                                                                                          | Description                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                            | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | The name of the deduction.                                                                                        |
+| `type`                                                                                                            | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | The type of the deduction.                                                                                        |
+| `currentAmount`                                                                                                   | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | The amount deducted in this payroll as a display string. This is `null` when there is no amount for this payroll. |
+| `ytdAmount`                                                                                                       | *string*                                                                                                          | :heavy_minus_sign:                                                                                                | The amount deducted year to date as a display string.                                                             |
+| `hasCorrection`                                                                                                   | *boolean*                                                                                                         | :heavy_minus_sign:                                                                                                | Whether the deduction includes a correction.                                                                      |
+| `correction`                                                                                                      | [components.EarningsStatementCorrection](../../models/components/earningsstatementcorrection.md)                  | :heavy_minus_sign:                                                                                                | A correction applied to a benefit deduction or employer contribution. Empty when there is no correction.          |

@@ -1,0 +1,25 @@
+# PayrollEligibleFundingMethodType
+
+## Example Usage
+
+```typescript
+import { PayrollEligibleFundingMethodType } from "@gusto/embedded-api-v-2026-12-01/models/components/payrolleligiblefundingmethodtype.js";
+
+let value: PayrollEligibleFundingMethodType = {
+  uuid: "9f3c2b1a-7e4d-4c8b-9a2f-1d6e5b4c3a2b",
+  type: "ach",
+  bankAccountUuid: "7b1d0df1-6403-4a06-8768-c1dd7d24d27a",
+  isDefault: true,
+  isSelected: false,
+};
+```
+
+## Fields
+
+| Field                                                                                                                               | Type                                                                                                                                | Required                                                                                                                            | Description                                                                                                                         | Example                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `uuid`                                                                                                                              | *string*                                                                                                                            | :heavy_check_mark:                                                                                                                  | Unique identifier of the funding method.                                                                                            | 9f3c2b1a-7e4d-4c8b-9a2f-1d6e5b4c3a2b                                                                                                |
+| `type`                                                                                                                              | [components.PayrollEligibleFundingMethodTypeType](../../models/components/payrolleligiblefundingmethodtypetype.md)                  | :heavy_check_mark:                                                                                                                  | The type of funding method.<br/>- `ach`: ACH bank transfer.<br/>                                                                    |                                                                                                                                     |
+| `bankAccountUuid`                                                                                                                   | *string*                                                                                                                            | :heavy_check_mark:                                                                                                                  | UUID of the bank account backing this funding method. Always present; null when the funding method is not backed by a bank account. | 7b1d0df1-6403-4a06-8768-c1dd7d24d27a                                                                                                |
+| `isDefault`                                                                                                                         | *boolean*                                                                                                                           | :heavy_check_mark:                                                                                                                  | Whether this is the default funding method for the company.                                                                         |                                                                                                                                     |
+| `isSelected`                                                                                                                        | *boolean*                                                                                                                           | :heavy_check_mark:                                                                                                                  | Whether this funding method is currently selected for this payroll.                                                                 |                                                                                                                                     |

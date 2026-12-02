@@ -1,0 +1,19 @@
+# Summary
+
+## Example Usage
+
+```typescript
+import { Summary } from "@gusto/embedded-api-v-2026-12-01/models/components/earningsstatement.js";
+
+let value: Summary = {};
+```
+
+## Fields
+
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `name`                                                                                                                         | *string*                                                                                                                       | :heavy_minus_sign:                                                                                                             | The name of the summary row.                                                                                                   |
+| `currentAmount`                                                                                                                | *components.CurrentAmount*                                                                                                     | :heavy_minus_sign:                                                                                                             | The value for this payroll. This is a display string for currency rows, and the hours worked for the `Total Hours Worked` row. |
+| `ytdAmount`                                                                                                                    | *components.YtdAmount*                                                                                                         | :heavy_minus_sign:                                                                                                             | The year-to-date value. This is a display string for currency rows, and a number of hours for the `Total Hours Worked` row.    |
+| `tooltip`                                                                                                                      | *string*                                                                                                                       | :heavy_minus_sign:                                                                                                             | Help text that explains the row.                                                                                               |
+| `reimbursementList`                                                                                                            | [components.ReimbursementList](../../models/components/reimbursementlist.md)[]                                                 | :heavy_minus_sign:                                                                                                             | The reimbursements in the row. This is an array for the `Total Reimbursements` row, and `null` for all other rows.             |

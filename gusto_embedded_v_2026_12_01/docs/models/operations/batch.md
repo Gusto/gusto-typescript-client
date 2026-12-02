@@ -1,0 +1,21 @@
+# Batch
+
+## Example Usage
+
+```typescript
+import { Batch } from "@gusto/embedded-api-v-2026-12-01/models/operations/postv1payrollbatches.js";
+
+let value: Batch = {
+  entityType: "payroll",
+  uuid: "ccba1d0d-d466-4138-8ebf-56776fe65c9d",
+  companyUuid: "43a05b1a-3fe1-401c-8a9e-6994981ece34",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                   | Type                                                                                                                                                    | Required                                                                                                                                                | Description                                                                                                                                             | Example                                                                                                                                                 |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `entityType`                                                                                                                                            | [operations.EntityType](../../models/operations/entitytype.md)                                                                                          | :heavy_check_mark:                                                                                                                                      | The type of entity to act on.                                                                                                                           | payroll                                                                                                                                                 |
+| `uuid`                                                                                                                                                  | *string*                                                                                                                                                | :heavy_check_mark:                                                                                                                                      | The UUID of the payroll to cancel. Payrolls the partner is not authorized to access, or that do not exist, appear in the response's `exclusions` array. |                                                                                                                                                         |
+| `companyUuid`                                                                                                                                           | *string*                                                                                                                                                | :heavy_check_mark:                                                                                                                                      | The UUID of the company that owns the payroll. The partner must be mapped to this company.                                                              |                                                                                                                                                         |

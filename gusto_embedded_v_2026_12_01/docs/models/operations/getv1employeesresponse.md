@@ -1,0 +1,16 @@
+# GetV1EmployeesResponse
+
+## Example Usage
+
+```typescript
+import { GetV1EmployeesResponse } from "@gusto/embedded-api-v-2026-12-01/models/operations/getv1employees.js";
+
+let value: GetV1EmployeesResponse = {};
+```
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `httpMeta`                                                         | [components.HTTPMetadata](../../models/components/httpmetadata.md) | :heavy_check_mark:                                                 | N/A                                                                |
+| `employeeShow`                                                     | [components.EmployeeShow](../../models/components/employeeshow.md) | :heavy_minus_sign:                                                 | successful                                                         |
