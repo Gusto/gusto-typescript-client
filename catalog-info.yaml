@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: gusto-typescript-client
+  description: TypeScript SDK for the Gusto Embedded API, generated with Speakeasy.
+  annotations:
+    github.com/project-slug: Gusto/gusto-typescript-client
+spec:
+  type: library
+  owner: team-embedded-devex
+  lifecycle: stable
