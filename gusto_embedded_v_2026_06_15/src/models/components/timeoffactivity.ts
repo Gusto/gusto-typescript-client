@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -60,34 +60,36 @@ export type TimeOffActivity = {
 };
 
 /** @internal */
-export const TimeOffType$inboundSchema: z.ZodNativeEnum<typeof TimeOffType> = z
-  .nativeEnum(TimeOffType);
+export const TimeOffType$inboundSchema: z.ZodNativeEnum<typeof TimeOffType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TimeOffType));
 
 /** @internal */
 export const TimeOffActivity$inboundSchema: z.ZodType<
   TimeOffActivity,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  policy_uuid: z.nullable(z.string()).optional(),
-  time_off_type: TimeOffType$inboundSchema.optional(),
-  policy_name: z.nullable(z.string()).optional(),
-  event_type: z.string().optional(),
-  event_description: z.nullable(z.string()).optional(),
-  effective_time: z.nullable(z.string()).optional(),
-  balance: z.nullable(z.string()).optional(),
-  balance_change: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "policy_uuid": "policyUuid",
-    "time_off_type": "timeOffType",
-    "policy_name": "policyName",
-    "event_type": "eventType",
-    "event_description": "eventDescription",
-    "effective_time": "effectiveTime",
-    "balance_change": "balanceChange",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    policy_uuid: z.nullable(z.string()).optional(),
+    time_off_type: TimeOffType$inboundSchema.optional(),
+    policy_name: z.nullable(z.string()).optional(),
+    event_type: z.string().optional(),
+    event_description: z.nullable(z.string()).optional(),
+    effective_time: z.nullable(z.string()).optional(),
+    balance: z.nullable(z.string()).optional(),
+    balance_change: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "policy_uuid": "policyUuid",
+      "time_off_type": "timeOffType",
+      "policy_name": "policyName",
+      "event_type": "eventType",
+      "event_description": "eventDescription",
+      "effective_time": "effectiveTime",
+      "balance_change": "balanceChange",
+    });
+  })
+);
 
 export function timeOffActivityFromJSON(
   jsonString: string,

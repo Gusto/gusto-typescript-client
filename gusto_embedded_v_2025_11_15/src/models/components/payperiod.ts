@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -70,30 +70,32 @@ export type PayPeriod = {
 };
 
 /** @internal */
-export const PayrollType$inboundSchema: z.ZodNativeEnum<typeof PayrollType> = z
-  .nativeEnum(PayrollType);
+export const PayrollType$inboundSchema: z.ZodNativeEnum<typeof PayrollType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollType));
 
 /** @internal */
 export const PayPeriodPayroll$inboundSchema: z.ZodType<
   PayPeriodPayroll,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string().optional(),
-  check_date: z.string().optional(),
-  processed: z.boolean().optional(),
-  payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  payroll_type: PayrollType$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "check_date": "checkDate",
-    "payroll_deadline": "payrollDeadline",
-    "payroll_type": "payrollType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string().optional(),
+    check_date: z.string().optional(),
+    processed: z.boolean().optional(),
+    payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    payroll_type: PayrollType$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "check_date": "checkDate",
+      "payroll_deadline": "payrollDeadline",
+      "payroll_type": "payrollType",
+    });
+  })
+);
 
 export function payPeriodPayrollFromJSON(
   jsonString: string,
@@ -110,18 +112,20 @@ export const PayPeriod$inboundSchema: z.ZodType<
   PayPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.string().optional(),
-  end_date: z.string().optional(),
-  pay_schedule_uuid: z.string().optional(),
-  payroll: z.lazy(() => PayPeriodPayroll$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-    "pay_schedule_uuid": "payScheduleUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().optional(),
+    end_date: z.string().optional(),
+    pay_schedule_uuid: z.string().optional(),
+    payroll: z.lazy(() => PayPeriodPayroll$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+      "pay_schedule_uuid": "payScheduleUuid",
+    });
+  })
+);
 
 export function payPeriodFromJSON(
   jsonString: string,

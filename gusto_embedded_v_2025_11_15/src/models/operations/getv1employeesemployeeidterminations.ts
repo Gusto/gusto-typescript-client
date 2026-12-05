@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetV1EmployeesEmployeeIdTerminationsResponse = {
 export const GetV1EmployeesEmployeeIdTerminationsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeIdTerminationsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1EmployeesEmployeeIdTerminationsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1EmployeesEmployeeIdTerminationsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1EmployeesEmployeeIdTerminationsRequest$Outbound = {
@@ -68,17 +70,19 @@ export const GetV1EmployeesEmployeeIdTerminationsRequest$outboundSchema:
     GetV1EmployeesEmployeeIdTerminationsRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeIdTerminationsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeIdTerminationsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeIdTerminationsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdTerminationsRequestToJSON(
   getV1EmployeesEmployeeIdTerminationsRequest:
@@ -97,15 +101,17 @@ export const GetV1EmployeesEmployeeIdTerminationsResponse$inboundSchema:
     GetV1EmployeesEmployeeIdTerminationsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    Terminations: z.array(Termination$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Terminations": "terminations",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      Terminations: z.array(Termination$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Terminations": "terminations",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdTerminationsResponseFromJSON(
   jsonString: string,

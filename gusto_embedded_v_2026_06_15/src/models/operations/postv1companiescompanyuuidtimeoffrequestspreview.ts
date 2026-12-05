@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -85,8 +85,10 @@ export type PostV1CompaniesCompanyUuidTimeOffRequestsPreviewResponse = {
 export const PostV1CompaniesCompanyUuidTimeOffRequestsPreviewHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyUuidTimeOffRequestsPreviewHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyUuidTimeOffRequestsPreviewHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyUuidTimeOffRequestsPreviewHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -106,22 +108,24 @@ export const PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBody$outboun
     PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBody
-  > = z.object({
-    requestUuid: z.string().optional(),
-    employeeUuid: z.string(),
-    policyUuid: z.string(),
-    startDate: z.string(),
-    endDate: z.string(),
-    days: z.record(z.string()),
-  }).transform((v) => {
-    return remap$(v, {
-      requestUuid: "request_uuid",
-      employeeUuid: "employee_uuid",
-      policyUuid: "policy_uuid",
-      startDate: "start_date",
-      endDate: "end_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      requestUuid: z.string().optional(),
+      employeeUuid: z.string(),
+      policyUuid: z.string(),
+      startDate: z.string(),
+      endDate: z.string(),
+      days: z.record(z.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        requestUuid: "request_uuid",
+        employeeUuid: "employee_uuid",
+        policyUuid: "policy_uuid",
+        startDate: "start_date",
+        endDate: "end_date",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBodyToJSON(
   postV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBody:
@@ -147,21 +151,23 @@ export const PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequest$outboundSch
     PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyUuidTimeOffRequestsPreviewHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyUuidTimeOffRequestsPreviewHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffRequestsPreviewRequestToJSON(
   postV1CompaniesCompanyUuidTimeOffRequestsPreviewRequest:
@@ -179,16 +185,18 @@ export const PostV1CompaniesCompanyUuidTimeOffRequestsPreviewResponse$inboundSch
     PostV1CompaniesCompanyUuidTimeOffRequestsPreviewResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Embedded-Time-Off-Request-Preview":
-      EmbeddedTimeOffRequestPreview$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Embedded-Time-Off-Request-Preview": "embeddedTimeOffRequestPreview",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Embedded-Time-Off-Request-Preview":
+        EmbeddedTimeOffRequestPreview$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Embedded-Time-Off-Request-Preview": "embeddedTimeOffRequestPreview",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffRequestsPreviewResponseFromJSON(
   jsonString: string,

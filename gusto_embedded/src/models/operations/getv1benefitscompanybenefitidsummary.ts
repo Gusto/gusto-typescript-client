@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -66,7 +66,9 @@ export type GetV1BenefitsCompanyBenefitIdSummaryResponse = {
 export const GetV1BenefitsCompanyBenefitIdSummaryHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1BenefitsCompanyBenefitIdSummaryHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1BenefitsCompanyBenefitIdSummaryHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1BenefitsCompanyBenefitIdSummaryHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1BenefitsCompanyBenefitIdSummaryRequest$Outbound = {
@@ -83,22 +85,24 @@ export const GetV1BenefitsCompanyBenefitIdSummaryRequest$outboundSchema:
     GetV1BenefitsCompanyBenefitIdSummaryRequest$Outbound,
     z.ZodTypeDef,
     GetV1BenefitsCompanyBenefitIdSummaryRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1BenefitsCompanyBenefitIdSummaryHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyBenefitId: z.string(),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-    detailed: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyBenefitId: "company_benefit_id",
-      startDate: "start_date",
-      endDate: "end_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1BenefitsCompanyBenefitIdSummaryHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyBenefitId: z.string(),
+      startDate: z.string().optional(),
+      endDate: z.string().optional(),
+      detailed: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyBenefitId: "company_benefit_id",
+        startDate: "start_date",
+        endDate: "end_date",
+      });
+    })
+  );
 
 export function getV1BenefitsCompanyBenefitIdSummaryRequestToJSON(
   getV1BenefitsCompanyBenefitIdSummaryRequest:
@@ -117,15 +121,17 @@ export const GetV1BenefitsCompanyBenefitIdSummaryResponse$inboundSchema:
     GetV1BenefitsCompanyBenefitIdSummaryResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Benefit-Summary": BenefitSummary$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Benefit-Summary": "benefitSummary",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Benefit-Summary": BenefitSummary$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Benefit-Summary": "benefitSummary",
+      });
+    })
+  );
 
 export function getV1BenefitsCompanyBenefitIdSummaryResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -47,8 +47,10 @@ export type DeleteV1ExternalPayrollResponse = {
 
 /** @internal */
 export const DeleteV1ExternalPayrollHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof DeleteV1ExternalPayrollHeaderXGustoAPIVersion> = z
-    .nativeEnum(DeleteV1ExternalPayrollHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof DeleteV1ExternalPayrollHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(DeleteV1ExternalPayrollHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type DeleteV1ExternalPayrollRequest$Outbound = {
@@ -62,18 +64,22 @@ export const DeleteV1ExternalPayrollRequest$outboundSchema: z.ZodType<
   DeleteV1ExternalPayrollRequest$Outbound,
   z.ZodTypeDef,
   DeleteV1ExternalPayrollRequest
-> = z.object({
-  xGustoAPIVersion: DeleteV1ExternalPayrollHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  companyUuid: z.string(),
-  externalPayrollId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    externalPayrollId: "external_payroll_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      DeleteV1ExternalPayrollHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    companyUuid: z.string(),
+    externalPayrollId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      externalPayrollId: "external_payroll_id",
+    });
+  })
+);
 
 export function deleteV1ExternalPayrollRequestToJSON(
   deleteV1ExternalPayrollRequest: DeleteV1ExternalPayrollRequest,
@@ -90,13 +96,15 @@ export const DeleteV1ExternalPayrollResponse$inboundSchema: z.ZodType<
   DeleteV1ExternalPayrollResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function deleteV1ExternalPayrollResponseFromJSON(
   jsonString: string,

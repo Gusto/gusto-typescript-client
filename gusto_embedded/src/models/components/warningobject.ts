@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -28,15 +28,17 @@ export const WarningObject$inboundSchema: z.ZodType<
   WarningObject,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: z.string().optional(),
-  message: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: z.string().optional(),
+    message: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function warningObjectFromJSON(
   jsonString: string,

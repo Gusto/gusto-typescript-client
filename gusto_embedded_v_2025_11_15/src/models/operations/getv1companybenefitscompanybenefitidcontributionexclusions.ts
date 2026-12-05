@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,8 +59,10 @@ export type GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponse =
 export const GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -76,17 +78,19 @@ export const GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest$o
     GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyBenefitId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyBenefitId: "company_benefit_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyBenefitId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyBenefitId: "company_benefit_id",
+      });
+    })
+  );
 
 export function getV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequestToJSON(
   getV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest:
@@ -104,16 +108,18 @@ export const GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponse$
     GetV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contribution-Exclusions": z.array(ContributionExclusion$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contribution-Exclusions": "contributionExclusions",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contribution-Exclusions": z.array(ContributionExclusion$inboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contribution-Exclusions": "contributionExclusions",
+      });
+    })
+  );
 
 export function getV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,14 +24,16 @@ export const DocumentPdf$inboundSchema: z.ZodType<
   DocumentPdf,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  document_url: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "document_url": "documentUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    document_url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "document_url": "documentUrl",
+    });
+  })
+);
 
 export function documentPdfFromJSON(
   jsonString: string,

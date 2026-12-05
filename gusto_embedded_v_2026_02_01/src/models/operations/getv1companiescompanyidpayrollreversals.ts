@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -64,8 +64,8 @@ export type GetV1CompaniesCompanyIdPayrollReversalsResponse = {
 export const GetV1CompaniesCompanyIdPayrollReversalsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPayrollReversalsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdPayrollReversalsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdPayrollReversalsHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -82,19 +82,21 @@ export const GetV1CompaniesCompanyIdPayrollReversalsRequest$outboundSchema:
     GetV1CompaniesCompanyIdPayrollReversalsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdPayrollReversalsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdPayrollReversalsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdPayrollReversalsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPayrollReversalsRequestToJSON(
   getV1CompaniesCompanyIdPayrollReversalsRequest:
@@ -113,15 +115,18 @@ export const GetV1CompaniesCompanyIdPayrollReversalsResponse$inboundSchema:
     GetV1CompaniesCompanyIdPayrollReversalsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Reversal-List": z.array(PayrollReversal$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Reversal-List": "payrollReversalList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Reversal-List": z.array(PayrollReversal$inboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Reversal-List": "payrollReversalList",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPayrollReversalsResponseFromJSON(
   jsonString: string,

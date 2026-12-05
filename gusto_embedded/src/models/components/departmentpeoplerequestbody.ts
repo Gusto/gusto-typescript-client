@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type DepartmentPeopleRequestBodyEmployees = {
   uuid?: string | undefined;
@@ -37,9 +38,11 @@ export const DepartmentPeopleRequestBodyEmployees$outboundSchema: z.ZodType<
   DepartmentPeopleRequestBodyEmployees$Outbound,
   z.ZodTypeDef,
   DepartmentPeopleRequestBodyEmployees
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function departmentPeopleRequestBodyEmployeesToJSON(
   departmentPeopleRequestBodyEmployees: DepartmentPeopleRequestBodyEmployees,
@@ -61,9 +64,11 @@ export const DepartmentPeopleRequestBodyContractors$outboundSchema: z.ZodType<
   DepartmentPeopleRequestBodyContractors$Outbound,
   z.ZodTypeDef,
   DepartmentPeopleRequestBodyContractors
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function departmentPeopleRequestBodyContractorsToJSON(
   departmentPeopleRequestBodyContractors:
@@ -90,15 +95,17 @@ export const DepartmentPeopleRequestBody$outboundSchema: z.ZodType<
   DepartmentPeopleRequestBody$Outbound,
   z.ZodTypeDef,
   DepartmentPeopleRequestBody
-> = z.object({
-  version: z.string(),
-  employees: z.array(
-    z.lazy(() => DepartmentPeopleRequestBodyEmployees$outboundSchema),
-  ).optional(),
-  contractors: z.array(
-    z.lazy(() => DepartmentPeopleRequestBodyContractors$outboundSchema),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    employees: z.array(
+      z.lazy(() => DepartmentPeopleRequestBodyEmployees$outboundSchema),
+    ).optional(),
+    contractors: z.array(
+      z.lazy(() => DepartmentPeopleRequestBodyContractors$outboundSchema),
+    ).optional(),
+  })
+);
 
 export function departmentPeopleRequestBodyToJSON(
   departmentPeopleRequestBody: DepartmentPeopleRequestBody,

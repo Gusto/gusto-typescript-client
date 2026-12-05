@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -94,23 +94,25 @@ export type Compensation = {
 };
 
 /** @internal */
-export const PaymentUnit$inboundSchema: z.ZodNativeEnum<typeof PaymentUnit> = z
-  .nativeEnum(PaymentUnit);
+export const PaymentUnit$inboundSchema: z.ZodNativeEnum<typeof PaymentUnit> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentUnit));
 
 /** @internal */
 export const MinimumWages$inboundSchema: z.ZodType<
   MinimumWages,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  wage: z.string().optional(),
-  effective_date: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "effective_date": "effectiveDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    wage: z.string().optional(),
+    effective_date: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "effective_date": "effectiveDate",
+    });
+  })
+);
 
 export function minimumWagesFromJSON(
   jsonString: string,
@@ -127,29 +129,31 @@ export const Compensation$inboundSchema: z.ZodType<
   Compensation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  version: z.string().optional(),
-  job_uuid: z.string().optional(),
-  employee_uuid: z.string().optional(),
-  rate: z.string().optional(),
-  payment_unit: PaymentUnit$inboundSchema.optional(),
-  flsa_status: FlsaStatusType$inboundSchema.optional(),
-  title: z.string().optional(),
-  effective_date: z.string().optional(),
-  adjust_for_minimum_wage: z.boolean().optional(),
-  minimum_wages: z.array(z.lazy(() => MinimumWages$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "job_uuid": "jobUuid",
-    "employee_uuid": "employeeUuid",
-    "payment_unit": "paymentUnit",
-    "flsa_status": "flsaStatus",
-    "effective_date": "effectiveDate",
-    "adjust_for_minimum_wage": "adjustForMinimumWage",
-    "minimum_wages": "minimumWages",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    version: z.string().optional(),
+    job_uuid: z.string().optional(),
+    employee_uuid: z.string().optional(),
+    rate: z.string().optional(),
+    payment_unit: PaymentUnit$inboundSchema.optional(),
+    flsa_status: FlsaStatusType$inboundSchema.optional(),
+    title: z.string().optional(),
+    effective_date: z.string().optional(),
+    adjust_for_minimum_wage: z.boolean().optional(),
+    minimum_wages: z.array(z.lazy(() => MinimumWages$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "job_uuid": "jobUuid",
+      "employee_uuid": "employeeUuid",
+      "payment_unit": "paymentUnit",
+      "flsa_status": "flsaStatus",
+      "effective_date": "effectiveDate",
+      "adjust_for_minimum_wage": "adjustForMinimumWage",
+      "minimum_wages": "minimumWages",
+    });
+  })
+);
 
 export function compensationFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1CompaniesAttachmentUrlResponse = {
 
 /** @internal */
 export const GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompaniesAttachmentUrlRequest$Outbound = {
@@ -72,20 +74,22 @@ export const GetV1CompaniesAttachmentUrlRequest$outboundSchema: z.ZodType<
   GetV1CompaniesAttachmentUrlRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompaniesAttachmentUrlRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-06-15",
-    ),
-  companyId: z.string(),
-  companyAttachmentUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    companyAttachmentUuid: "company_attachment_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompaniesAttachmentUrlHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    companyId: z.string(),
+    companyAttachmentUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      companyAttachmentUuid: "company_attachment_uuid",
+    });
+  })
+);
 
 export function getV1CompaniesAttachmentUrlRequestToJSON(
   getV1CompaniesAttachmentUrlRequest: GetV1CompaniesAttachmentUrlRequest,
@@ -102,16 +106,18 @@ export const GetV1CompaniesAttachmentUrlResponse$inboundSchema: z.ZodType<
   GetV1CompaniesAttachmentUrlResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Company-Attachment-Download-Url": CompanyAttachmentDownloadUrl$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Company-Attachment-Download-Url": "companyAttachmentDownloadUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Company-Attachment-Download-Url":
+      CompanyAttachmentDownloadUrl$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Company-Attachment-Download-Url": "companyAttachmentDownloadUrl",
+    });
+  })
+);
 
 export function getV1CompaniesAttachmentUrlResponseFromJSON(
   jsonString: string,

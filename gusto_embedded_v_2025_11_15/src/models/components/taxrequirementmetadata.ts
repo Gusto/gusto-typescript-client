@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -192,16 +192,15 @@ export type TaxRequirementMetadata = {
 };
 
 /** @internal */
-export const Type$inboundSchema: z.ZodNativeEnum<typeof Type> = z.nativeEnum(
-  Type,
-);
+export const Type$inboundSchema: z.ZodNativeEnum<typeof Type> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Type));
 
 /** @internal */
 export const TaxRequirementMetadataValue$inboundSchema: z.ZodType<
   TaxRequirementMetadataValue,
   z.ZodTypeDef,
   unknown
-> = z.union([z.string(), z.boolean()]);
+> = /* @__PURE__ */ lazySchema$(() => z.union([z.string(), z.boolean()]));
 
 export function taxRequirementMetadataValueFromJSON(
   jsonString: string,
@@ -215,15 +214,17 @@ export function taxRequirementMetadataValueFromJSON(
 
 /** @internal */
 export const Options$inboundSchema: z.ZodType<Options, z.ZodTypeDef, unknown> =
-  z.object({
-    label: z.string(),
-    value: z.union([z.string(), z.boolean()]),
-    short_label: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "short_label": "shortLabel",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      label: z.string(),
+      value: z.union([z.string(), z.boolean()]),
+      short_label: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "short_label": "shortLabel",
+      });
+    })
+  );
 
 export function optionsFromJSON(
   jsonString: string,
@@ -236,25 +237,27 @@ export function optionsFromJSON(
 }
 
 /** @internal */
-export const RateType$inboundSchema: z.ZodNativeEnum<typeof RateType> = z
-  .nativeEnum(RateType);
+export const RateType$inboundSchema: z.ZodNativeEnum<typeof RateType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RateType));
 
 /** @internal */
 export const TaxRequirementMetadataType$inboundSchema: z.ZodNativeEnum<
   typeof TaxRequirementMetadataType
-> = z.nativeEnum(TaxRequirementMetadataType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TaxRequirementMetadataType));
 
 /** @internal */
 export const Validation$inboundSchema: z.ZodType<
   Validation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: TaxRequirementMetadataType$inboundSchema,
-  min: z.string().optional(),
-  max: z.string().optional(),
-  rates: z.array(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: TaxRequirementMetadataType$inboundSchema,
+    min: z.string().optional(),
+    max: z.string().optional(),
+    rates: z.array(z.string()).optional(),
+  })
+);
 
 export function validationFromJSON(
   jsonString: string,
@@ -271,22 +274,24 @@ export const TaxRequirementMetadata$inboundSchema: z.ZodType<
   TaxRequirementMetadata,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: Type$inboundSchema,
-  options: z.array(z.lazy(() => Options$inboundSchema)).optional(),
-  risk_class_code: z.string().optional(),
-  risk_class_description: z.string().optional(),
-  rate_type: RateType$inboundSchema.optional(),
-  mask: z.nullable(z.string()).optional(),
-  prefix: z.nullable(z.string()).optional(),
-  validation: z.lazy(() => Validation$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "risk_class_code": "riskClassCode",
-    "risk_class_description": "riskClassDescription",
-    "rate_type": "rateType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: Type$inboundSchema,
+    options: z.array(z.lazy(() => Options$inboundSchema)).optional(),
+    risk_class_code: z.string().optional(),
+    risk_class_description: z.string().optional(),
+    rate_type: RateType$inboundSchema.optional(),
+    mask: z.nullable(z.string()).optional(),
+    prefix: z.nullable(z.string()).optional(),
+    validation: z.lazy(() => Validation$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "risk_class_code": "riskClassCode",
+      "risk_class_description": "riskClassDescription",
+      "rate_type": "rateType",
+    });
+  })
+);
 
 export function taxRequirementMetadataFromJSON(
   jsonString: string,

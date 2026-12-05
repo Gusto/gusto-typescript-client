@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Document, Document$inboundSchema } from "../components/document.js";
@@ -48,8 +48,10 @@ export type GetV1ContractorDocumentResponse = {
 
 /** @internal */
 export const GetV1ContractorDocumentHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1ContractorDocumentHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1ContractorDocumentHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1ContractorDocumentHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1ContractorDocumentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1ContractorDocumentRequest$Outbound = {
@@ -62,16 +64,20 @@ export const GetV1ContractorDocumentRequest$outboundSchema: z.ZodType<
   GetV1ContractorDocumentRequest$Outbound,
   z.ZodTypeDef,
   GetV1ContractorDocumentRequest
-> = z.object({
-  xGustoAPIVersion: GetV1ContractorDocumentHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  documentUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    documentUuid: "document_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1ContractorDocumentHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    documentUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      documentUuid: "document_uuid",
+    });
+  })
+);
 
 export function getV1ContractorDocumentRequestToJSON(
   getV1ContractorDocumentRequest: GetV1ContractorDocumentRequest,
@@ -88,15 +94,17 @@ export const GetV1ContractorDocumentResponse$inboundSchema: z.ZodType<
   GetV1ContractorDocumentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Document: Document$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Document": "document",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Document: Document$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Document": "document",
+    });
+  })
+);
 
 export function getV1ContractorDocumentResponseFromJSON(
   jsonString: string,

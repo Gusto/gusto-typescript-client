@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -266,31 +266,33 @@ export type Contractor = {
 /** @internal */
 export const ContractorWageType$inboundSchema: z.ZodNativeEnum<
   typeof ContractorWageType
-> = z.nativeEnum(ContractorWageType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContractorWageType));
 
 /** @internal */
 export const ContractorType$inboundSchema: z.ZodNativeEnum<
   typeof ContractorType
-> = z.nativeEnum(ContractorType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContractorType));
 
 /** @internal */
 export const ContractorAddress1$inboundSchema: z.ZodType<
   ContractorAddress1,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  street_1: z.string().optional(),
-  street_2: z.nullable(z.string()).optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "street_1": "street1",
-    "street_2": "street2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street_1: z.string().optional(),
+    street_2: z.nullable(z.string()).optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "street_1": "street1",
+      "street_2": "street2",
+    });
+  })
+);
 
 export function contractorAddress1FromJSON(
   jsonString: string,
@@ -305,27 +307,31 @@ export function contractorAddress1FromJSON(
 /** @internal */
 export const ContractorOnboardingStatus1$inboundSchema: z.ZodNativeEnum<
   typeof ContractorOnboardingStatus1
-> = z.nativeEnum(ContractorOnboardingStatus1);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorOnboardingStatus1)
+);
 
 /** @internal */
 export const ContractorPaymentMethod1$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentMethod1
-> = z.nativeEnum(ContractorPaymentMethod1);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContractorPaymentMethod1));
 
 /** @internal */
 export const ContractorUpcomingEmployment$inboundSchema: z.ZodType<
   ContractorUpcomingEmployment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.string().optional(),
-  setup_status: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "setup_status": "setupStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().optional(),
+    setup_status: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "setup_status": "setupStatus",
+    });
+  })
+);
 
 export function contractorUpcomingEmploymentFromJSON(
   jsonString: string,
@@ -340,29 +346,31 @@ export function contractorUpcomingEmploymentFromJSON(
 /** @internal */
 export const ContractorStatus$inboundSchema: z.ZodNativeEnum<
   typeof ContractorStatus
-> = z.nativeEnum(ContractorStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContractorStatus));
 
 /** @internal */
 export const ContractorMemberPortalInvitationStatus$inboundSchema: z.ZodType<
   ContractorMemberPortalInvitationStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  status: ContractorStatus$inboundSchema.optional(),
-  token_expired: z.nullable(z.boolean()).optional(),
-  welcome_email_sent_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  last_password_resent_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "token_expired": "tokenExpired",
-    "welcome_email_sent_at": "welcomeEmailSentAt",
-    "last_password_resent_at": "lastPasswordResentAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: ContractorStatus$inboundSchema.optional(),
+    token_expired: z.nullable(z.boolean()).optional(),
+    welcome_email_sent_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    last_password_resent_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "token_expired": "tokenExpired",
+      "welcome_email_sent_at": "welcomeEmailSentAt",
+      "last_password_resent_at": "lastPasswordResentAt",
+    });
+  })
+);
 
 export function contractorMemberPortalInvitationStatusFromJSON(
   jsonString: string,
@@ -380,72 +388,75 @@ export const Contractor$inboundSchema: z.ZodType<
   Contractor,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string().optional(),
-  wage_type: ContractorWageType$inboundSchema.optional(),
-  is_active: z.boolean().default(true),
-  version: z.string().optional(),
-  type: ContractorType$inboundSchema.optional(),
-  first_name: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  middle_initial: z.nullable(z.string()).optional(),
-  business_name: z.nullable(z.string()).optional(),
-  ein: z.nullable(z.string()).optional(),
-  has_ein: z.nullable(z.boolean()).optional(),
-  email: z.nullable(z.string()).optional(),
-  work_email: z.nullable(z.string()).optional(),
-  start_date: z.string().optional(),
-  address: z.nullable(z.lazy(() => ContractorAddress1$inboundSchema))
-    .optional(),
-  hourly_rate: z.string().optional(),
-  file_new_hire_report: z.nullable(z.boolean()).optional(),
-  work_state: z.nullable(z.string()).optional(),
-  onboarded: z.boolean().optional(),
-  onboarding_status: ContractorOnboardingStatus1$inboundSchema.optional(),
-  payment_method: z.nullable(ContractorPaymentMethod1$inboundSchema).optional(),
-  has_ssn: z.boolean().optional(),
-  department_uuid: z.nullable(z.string()).optional(),
-  department: z.nullable(z.string()).optional(),
-  department_title: z.nullable(z.string()).optional(),
-  dismissal_date: z.nullable(z.string()).optional(),
-  upcoming_employment: z.nullable(
-    z.lazy(() => ContractorUpcomingEmployment$inboundSchema),
-  ).optional(),
-  dismissal_cancellation_eligible: z.boolean().optional(),
-  rehire_cancellation_eligible: z.boolean().optional(),
-  member_portal_invitation_status: z.nullable(
-    z.lazy(() => ContractorMemberPortalInvitationStatus$inboundSchema),
-  ).optional(),
-  partner_portal_invitation_sent: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "wage_type": "wageType",
-    "is_active": "isActive",
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "middle_initial": "middleInitial",
-    "business_name": "businessName",
-    "has_ein": "hasEin",
-    "work_email": "workEmail",
-    "start_date": "startDate",
-    "hourly_rate": "hourlyRate",
-    "file_new_hire_report": "fileNewHireReport",
-    "work_state": "workState",
-    "onboarding_status": "onboardingStatus",
-    "payment_method": "paymentMethod",
-    "has_ssn": "hasSsn",
-    "department_uuid": "departmentUuid",
-    "department_title": "departmentTitle",
-    "dismissal_date": "dismissalDate",
-    "upcoming_employment": "upcomingEmployment",
-    "dismissal_cancellation_eligible": "dismissalCancellationEligible",
-    "rehire_cancellation_eligible": "rehireCancellationEligible",
-    "member_portal_invitation_status": "memberPortalInvitationStatus",
-    "partner_portal_invitation_sent": "partnerPortalInvitationSent",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string().optional(),
+    wage_type: ContractorWageType$inboundSchema.optional(),
+    is_active: z.boolean().default(true),
+    version: z.string().optional(),
+    type: ContractorType$inboundSchema.optional(),
+    first_name: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    middle_initial: z.nullable(z.string()).optional(),
+    business_name: z.nullable(z.string()).optional(),
+    ein: z.nullable(z.string()).optional(),
+    has_ein: z.nullable(z.boolean()).optional(),
+    email: z.nullable(z.string()).optional(),
+    work_email: z.nullable(z.string()).optional(),
+    start_date: z.string().optional(),
+    address: z.nullable(z.lazy(() => ContractorAddress1$inboundSchema))
+      .optional(),
+    hourly_rate: z.string().optional(),
+    file_new_hire_report: z.nullable(z.boolean()).optional(),
+    work_state: z.nullable(z.string()).optional(),
+    onboarded: z.boolean().optional(),
+    onboarding_status: ContractorOnboardingStatus1$inboundSchema.optional(),
+    payment_method: z.nullable(ContractorPaymentMethod1$inboundSchema)
+      .optional(),
+    has_ssn: z.boolean().optional(),
+    department_uuid: z.nullable(z.string()).optional(),
+    department: z.nullable(z.string()).optional(),
+    department_title: z.nullable(z.string()).optional(),
+    dismissal_date: z.nullable(z.string()).optional(),
+    upcoming_employment: z.nullable(
+      z.lazy(() => ContractorUpcomingEmployment$inboundSchema),
+    ).optional(),
+    dismissal_cancellation_eligible: z.boolean().optional(),
+    rehire_cancellation_eligible: z.boolean().optional(),
+    member_portal_invitation_status: z.nullable(
+      z.lazy(() => ContractorMemberPortalInvitationStatus$inboundSchema),
+    ).optional(),
+    partner_portal_invitation_sent: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "wage_type": "wageType",
+      "is_active": "isActive",
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "middle_initial": "middleInitial",
+      "business_name": "businessName",
+      "has_ein": "hasEin",
+      "work_email": "workEmail",
+      "start_date": "startDate",
+      "hourly_rate": "hourlyRate",
+      "file_new_hire_report": "fileNewHireReport",
+      "work_state": "workState",
+      "onboarding_status": "onboardingStatus",
+      "payment_method": "paymentMethod",
+      "has_ssn": "hasSsn",
+      "department_uuid": "departmentUuid",
+      "department_title": "departmentTitle",
+      "dismissal_date": "dismissalDate",
+      "upcoming_employment": "upcomingEmployment",
+      "dismissal_cancellation_eligible": "dismissalCancellationEligible",
+      "rehire_cancellation_eligible": "rehireCancellationEligible",
+      "member_portal_invitation_status": "memberPortalInvitationStatus",
+      "partner_portal_invitation_sent": "partnerPortalInvitationSent",
+    });
+  })
+);
 
 export function contractorFromJSON(
   jsonString: string,

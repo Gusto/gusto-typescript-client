@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -39,20 +39,22 @@ export const PayrollPaymentSpeedChangedType$inboundSchema: z.ZodType<
   PayrollPaymentSpeedChangedType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  original_check_date: z.string().optional(),
-  current_check_date: z.string().optional(),
-  original_debit_date: z.string().optional(),
-  current_debit_date: z.string().optional(),
-  reason: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "original_check_date": "originalCheckDate",
-    "current_check_date": "currentCheckDate",
-    "original_debit_date": "originalDebitDate",
-    "current_debit_date": "currentDebitDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    original_check_date: z.string().optional(),
+    current_check_date: z.string().optional(),
+    original_debit_date: z.string().optional(),
+    current_debit_date: z.string().optional(),
+    reason: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "original_check_date": "originalCheckDate",
+      "current_check_date": "currentCheckDate",
+      "original_debit_date": "originalDebitDate",
+      "current_debit_date": "currentDebitDate",
+    });
+  })
+);
 
 export function payrollPaymentSpeedChangedTypeFromJSON(
   jsonString: string,

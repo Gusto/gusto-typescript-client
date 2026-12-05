@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1ContractorsContractorUuidMemberPortalInvitationsResponse = {
 export const GetV1ContractorsContractorUuidMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorsContractorUuidMemberPortalInvitationsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorsContractorUuidMemberPortalInvitationsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1ContractorsContractorUuidMemberPortalInvitationsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -74,17 +76,19 @@ export const GetV1ContractorsContractorUuidMemberPortalInvitationsRequest$outbou
     GetV1ContractorsContractorUuidMemberPortalInvitationsRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorsContractorUuidMemberPortalInvitationsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorsContractorUuidMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    contractorUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorsContractorUuidMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      contractorUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidMemberPortalInvitationsRequestToJSON(
   getV1ContractorsContractorUuidMemberPortalInvitationsRequest:
@@ -102,15 +106,18 @@ export const GetV1ContractorsContractorUuidMemberPortalInvitationsResponse$inbou
     GetV1ContractorsContractorUuidMemberPortalInvitationsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Member-Portal-Invitation": MemberPortalInvitation$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Member-Portal-Invitation": "memberPortalInvitation",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Member-Portal-Invitation": MemberPortalInvitation$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Member-Portal-Invitation": "memberPortalInvitation",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidMemberPortalInvitationsResponseFromJSON(
   jsonString: string,

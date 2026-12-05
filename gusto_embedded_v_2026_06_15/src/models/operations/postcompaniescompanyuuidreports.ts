@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -61,7 +61,9 @@ export type PostCompaniesCompanyUuidReportsResponse = {
 export const PostCompaniesCompanyUuidReportsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostCompaniesCompanyUuidReportsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostCompaniesCompanyUuidReportsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostCompaniesCompanyUuidReportsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostCompaniesCompanyUuidReportsRequest$Outbound = {
@@ -75,19 +77,21 @@ export const PostCompaniesCompanyUuidReportsRequest$outboundSchema: z.ZodType<
   PostCompaniesCompanyUuidReportsRequest$Outbound,
   z.ZodTypeDef,
   PostCompaniesCompanyUuidReportsRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostCompaniesCompanyUuidReportsHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-06-15"),
-  companyUuid: z.string(),
-  createReportBody: CreateReportBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    createReportBody: "Create-Report-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostCompaniesCompanyUuidReportsHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-06-15"),
+    companyUuid: z.string(),
+    createReportBody: CreateReportBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      createReportBody: "Create-Report-Body",
+    });
+  })
+);
 
 export function postCompaniesCompanyUuidReportsRequestToJSON(
   postCompaniesCompanyUuidReportsRequest:
@@ -105,15 +109,17 @@ export const PostCompaniesCompanyUuidReportsResponse$inboundSchema: z.ZodType<
   PostCompaniesCompanyUuidReportsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Create-Report": CreateReport$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Create-Report": "createReport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Create-Report": CreateReport$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Create-Report": "createReport",
+    });
+  })
+);
 
 export function postCompaniesCompanyUuidReportsResponseFromJSON(
   jsonString: string,

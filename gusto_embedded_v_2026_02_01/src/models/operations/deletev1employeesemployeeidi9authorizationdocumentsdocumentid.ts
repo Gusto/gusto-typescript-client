@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -55,8 +55,10 @@ export type DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdRespons
 export const DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -73,19 +75,21 @@ export const DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdReques
     DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    employeeId: z.string(),
-    documentId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      documentId: "document_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      employeeId: z.string(),
+      documentId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        documentId: "document_id",
+      });
+    })
+  );
 
 export function deleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdRequestToJSON(
   deleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdRequest:
@@ -105,13 +109,15 @@ export const DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdRespon
     DeleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1EmployeesEmployeeIdI9AuthorizationDocumentsDocumentIdResponseFromJSON(
   jsonString: string,

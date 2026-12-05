@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -52,25 +52,27 @@ export type Form = {
 };
 
 /** @internal */
-export const Form$inboundSchema: z.ZodType<Form, z.ZodTypeDef, unknown> = z
-  .object({
-    uuid: z.string(),
-    employee_uuid: z.string().optional(),
-    name: z.string().optional(),
-    title: z.string().optional(),
-    description: z.string().optional(),
-    draft: z.boolean().optional(),
-    year: z.nullable(z.number().int()).optional(),
-    quarter: z.nullable(z.number().int()).optional(),
-    requires_signing: z.boolean().optional(),
-    document_content_type: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "employee_uuid": "employeeUuid",
-      "requires_signing": "requiresSigning",
-      "document_content_type": "documentContentType",
-    });
-  });
+export const Form$inboundSchema: z.ZodType<Form, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string(),
+      employee_uuid: z.string().optional(),
+      name: z.string().optional(),
+      title: z.string().optional(),
+      description: z.string().optional(),
+      draft: z.boolean().optional(),
+      year: z.nullable(z.number().int()).optional(),
+      quarter: z.nullable(z.number().int()).optional(),
+      requires_signing: z.boolean().optional(),
+      document_content_type: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "employee_uuid": "employeeUuid",
+        "requires_signing": "requiresSigning",
+        "document_content_type": "documentContentType",
+      });
+    })
+  );
 
 export function formFromJSON(
   jsonString: string,

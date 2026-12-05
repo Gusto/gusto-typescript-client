@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -37,9 +38,10 @@ export type CompanyBankAccountRequest = {
 
 /** @internal */
 export const CompanyBankAccountRequestAccountType$outboundSchema:
-  z.ZodNativeEnum<typeof CompanyBankAccountRequestAccountType> = z.nativeEnum(
-    CompanyBankAccountRequestAccountType,
-  );
+  z.ZodNativeEnum<typeof CompanyBankAccountRequestAccountType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompanyBankAccountRequestAccountType)
+    );
 
 /** @internal */
 export type CompanyBankAccountRequest$Outbound = {
@@ -53,17 +55,19 @@ export const CompanyBankAccountRequest$outboundSchema: z.ZodType<
   CompanyBankAccountRequest$Outbound,
   z.ZodTypeDef,
   CompanyBankAccountRequest
-> = z.object({
-  routingNumber: z.string(),
-  accountNumber: z.string(),
-  accountType: CompanyBankAccountRequestAccountType$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    routingNumber: "routing_number",
-    accountNumber: "account_number",
-    accountType: "account_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    routingNumber: z.string(),
+    accountNumber: z.string(),
+    accountType: CompanyBankAccountRequestAccountType$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      routingNumber: "routing_number",
+      accountNumber: "account_number",
+      accountType: "account_type",
+    });
+  })
+);
 
 export function companyBankAccountRequestToJSON(
   companyBankAccountRequest: CompanyBankAccountRequest,

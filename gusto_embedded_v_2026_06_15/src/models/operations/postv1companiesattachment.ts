@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,8 +59,10 @@ export type PostV1CompaniesAttachmentResponse = {
 
 /** @internal */
 export const PostV1CompaniesAttachmentHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1CompaniesAttachmentHeaderXGustoAPIVersion> = z
-    .nativeEnum(PostV1CompaniesAttachmentHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PostV1CompaniesAttachmentHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1CompaniesAttachmentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostV1CompaniesAttachmentRequest$Outbound = {
@@ -75,22 +77,24 @@ export const PostV1CompaniesAttachmentRequest$outboundSchema: z.ZodType<
   PostV1CompaniesAttachmentRequest$Outbound,
   z.ZodTypeDef,
   PostV1CompaniesAttachmentRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1CompaniesAttachmentHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  companyId: z.string(),
-  companyAttachmentCreateRequestBody:
-    CompanyAttachmentCreateRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1CompaniesAttachmentHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    companyId: z.string(),
     companyAttachmentCreateRequestBody:
-      "Company-Attachment-Create-Request-Body",
-  });
-});
+      CompanyAttachmentCreateRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      companyAttachmentCreateRequestBody:
+        "Company-Attachment-Create-Request-Body",
+    });
+  })
+);
 
 export function postV1CompaniesAttachmentRequestToJSON(
   postV1CompaniesAttachmentRequest: PostV1CompaniesAttachmentRequest,
@@ -107,15 +111,17 @@ export const PostV1CompaniesAttachmentResponse$inboundSchema: z.ZodType<
   PostV1CompaniesAttachmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Company-Attachment": CompanyAttachment$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Company-Attachment": "companyAttachment",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Company-Attachment": CompanyAttachment$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Company-Attachment": "companyAttachment",
+    });
+  })
+);
 
 export function postV1CompaniesAttachmentResponseFromJSON(
   jsonString: string,

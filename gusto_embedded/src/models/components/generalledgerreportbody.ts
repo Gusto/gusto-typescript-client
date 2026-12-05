@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -45,12 +46,14 @@ export type GeneralLedgerReportBody = {
 /** @internal */
 export const GeneralLedgerReportBodyAggregation$outboundSchema: z.ZodNativeEnum<
   typeof GeneralLedgerReportBodyAggregation
-> = z.nativeEnum(GeneralLedgerReportBodyAggregation);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GeneralLedgerReportBodyAggregation)
+);
 
 /** @internal */
 export const IntegrationType$outboundSchema: z.ZodNativeEnum<
   typeof IntegrationType
-> = z.nativeEnum(IntegrationType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(IntegrationType));
 
 /** @internal */
 export type GeneralLedgerReportBody$Outbound = {
@@ -63,14 +66,16 @@ export const GeneralLedgerReportBody$outboundSchema: z.ZodType<
   GeneralLedgerReportBody$Outbound,
   z.ZodTypeDef,
   GeneralLedgerReportBody
-> = z.object({
-  aggregation: GeneralLedgerReportBodyAggregation$outboundSchema,
-  integrationType: z.nullable(IntegrationType$outboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    integrationType: "integration_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    aggregation: GeneralLedgerReportBodyAggregation$outboundSchema,
+    integrationType: z.nullable(IntegrationType$outboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      integrationType: "integration_type",
+    });
+  })
+);
 
 export function generalLedgerReportBodyToJSON(
   generalLedgerReportBody: GeneralLedgerReportBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -24,15 +24,17 @@ export const PayScheduleAssignmentEmployee$inboundSchema: z.ZodType<
   PayScheduleAssignmentEmployee,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  pay_schedule_uuid: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "pay_schedule_uuid": "payScheduleUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    pay_schedule_uuid: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "pay_schedule_uuid": "payScheduleUuid",
+    });
+  })
+);
 
 export function payScheduleAssignmentEmployeeFromJSON(
   jsonString: string,

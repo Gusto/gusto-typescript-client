@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -50,7 +50,9 @@ export type GetV1GarnishmentsChildSupportResponse = {
 /** @internal */
 export const GetV1GarnishmentsChildSupportHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof GetV1GarnishmentsChildSupportHeaderXGustoAPIVersion> =
-    z.nativeEnum(GetV1GarnishmentsChildSupportHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1GarnishmentsChildSupportHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1GarnishmentsChildSupportRequest$Outbound = {
@@ -62,16 +64,17 @@ export const GetV1GarnishmentsChildSupportRequest$outboundSchema: z.ZodType<
   GetV1GarnishmentsChildSupportRequest$Outbound,
   z.ZodTypeDef,
   GetV1GarnishmentsChildSupportRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1GarnishmentsChildSupportHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1GarnishmentsChildSupportHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-02-01"),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+    });
+  })
+);
 
 export function getV1GarnishmentsChildSupportRequestToJSON(
   getV1GarnishmentsChildSupportRequest: GetV1GarnishmentsChildSupportRequest,
@@ -88,15 +91,17 @@ export const GetV1GarnishmentsChildSupportResponse$inboundSchema: z.ZodType<
   GetV1GarnishmentsChildSupportResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Child-Support-Data": ChildSupportData$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Child-Support-Data": "childSupportData",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Child-Support-Data": ChildSupportData$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Child-Support-Data": "childSupportData",
+    });
+  })
+);
 
 export function getV1GarnishmentsChildSupportResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -80,14 +80,15 @@ export type PutV1ContractorsContractorIdPaymentMethodResponse = {
 export const PutV1ContractorsContractorIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1ContractorsContractorIdPaymentMethodHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1ContractorsContractorIdPaymentMethodHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1ContractorsContractorIdPaymentMethodHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
-export const Type$outboundSchema: z.ZodNativeEnum<typeof Type> = z.nativeEnum(
-  Type,
-);
+export const Type$outboundSchema: z.ZodNativeEnum<typeof Type> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Type));
 
 /** @internal */
 export type PutV1ContractorsContractorIdPaymentMethodRequestBody$Outbound = {
@@ -101,10 +102,12 @@ export const PutV1ContractorsContractorIdPaymentMethodRequestBody$outboundSchema
     PutV1ContractorsContractorIdPaymentMethodRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1ContractorsContractorIdPaymentMethodRequestBody
-  > = z.object({
-    version: z.string(),
-    type: Type$outboundSchema,
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string(),
+      type: Type$outboundSchema,
+    })
+  );
 
 export function putV1ContractorsContractorIdPaymentMethodRequestBodyToJSON(
   putV1ContractorsContractorIdPaymentMethodRequestBody:
@@ -130,21 +133,23 @@ export const PutV1ContractorsContractorIdPaymentMethodRequest$outboundSchema:
     PutV1ContractorsContractorIdPaymentMethodRequest$Outbound,
     z.ZodTypeDef,
     PutV1ContractorsContractorIdPaymentMethodRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1ContractorsContractorIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    contractorUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1ContractorsContractorIdPaymentMethodRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1ContractorsContractorIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      contractorUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1ContractorsContractorIdPaymentMethodRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1ContractorsContractorIdPaymentMethodRequestToJSON(
   putV1ContractorsContractorIdPaymentMethodRequest:
@@ -163,16 +168,18 @@ export const PutV1ContractorsContractorIdPaymentMethodResponse$inboundSchema:
     PutV1ContractorsContractorIdPaymentMethodResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Payment-Method": ContractorPaymentMethod$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Payment-Method": "contractorPaymentMethod",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Payment-Method": ContractorPaymentMethod$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Payment-Method": "contractorPaymentMethod",
+      });
+    })
+  );
 
 export function putV1ContractorsContractorIdPaymentMethodResponseFromJSON(
   jsonString: string,

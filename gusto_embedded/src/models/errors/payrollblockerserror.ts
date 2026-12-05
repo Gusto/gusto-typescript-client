@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { GustoEmbeddedError } from "./gustoembeddederror.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
@@ -76,9 +76,11 @@ export const PayrollBlockersErrorMetadata$inboundSchema: z.ZodType<
   PayrollBlockersErrorMetadata,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string().optional(),
+  })
+);
 
 export function payrollBlockersErrorMetadataFromJSON(
   jsonString: string,
@@ -95,16 +97,19 @@ export const PayrollBlockersErrorErrors$inboundSchema: z.ZodType<
   PayrollBlockersErrorErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: z.string().optional(),
-  message: z.string().optional(),
-  metadata: z.lazy(() => PayrollBlockersErrorMetadata$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: z.string().optional(),
+    message: z.string().optional(),
+    metadata: z.lazy(() => PayrollBlockersErrorMetadata$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function payrollBlockersErrorErrorsFromJSON(
   jsonString: string,
@@ -121,17 +126,21 @@ export const PayrollBlockersError$inboundSchema: z.ZodType<
   PayrollBlockersError,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  errors: z.array(z.lazy(() => PayrollBlockersErrorErrors$inboundSchema))
-    .optional(),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new PayrollBlockersError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    errors: z.array(z.lazy(() => PayrollBlockersErrorErrors$inboundSchema))
+      .optional(),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new PayrollBlockersError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

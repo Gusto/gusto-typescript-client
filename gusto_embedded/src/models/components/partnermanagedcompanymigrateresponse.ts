@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -34,22 +34,24 @@ export type PartnerManagedCompanyMigrateResponse = {
 /** @internal */
 export const MigrationStatus$inboundSchema: z.ZodNativeEnum<
   typeof MigrationStatus
-> = z.nativeEnum(MigrationStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MigrationStatus));
 
 /** @internal */
 export const PartnerManagedCompanyMigrateResponse$inboundSchema: z.ZodType<
   PartnerManagedCompanyMigrateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string().optional(),
-  migration_status: MigrationStatus$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "migration_status": "migrationStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string().optional(),
+    migration_status: MigrationStatus$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "migration_status": "migrationStatus",
+    });
+  })
+);
 
 export function partnerManagedCompanyMigrateResponseFromJSON(
   jsonString: string,

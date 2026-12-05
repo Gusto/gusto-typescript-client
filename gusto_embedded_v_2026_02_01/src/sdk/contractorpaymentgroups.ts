@@ -9,6 +9,9 @@ import { contractorPaymentGroupsGet } from "../funcs/contractorPaymentGroupsGet.
 import { contractorPaymentGroupsGetList } from "../funcs/contractorPaymentGroupsGetList.js";
 import { contractorPaymentGroupsGetV1ContractorPaymentGroupsIdPartnerDisbursements } from "../funcs/contractorPaymentGroupsGetV1ContractorPaymentGroupsIdPartnerDisbursements.js";
 import { contractorPaymentGroupsPatchV1ContractorPaymentGroupsIdPartnerDisbursements } from "../funcs/contractorPaymentGroupsPatchV1ContractorPaymentGroupsIdPartnerDisbursements.js";
+import {
+  contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks,
+} from "../funcs/contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks.js";
 import { contractorPaymentGroupsPreview } from "../funcs/contractorPaymentGroupsPreview.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import {
@@ -39,6 +42,10 @@ import {
   PostV1CompaniesCompanyIdContractorPaymentGroupsPreviewRequest,
   PostV1CompaniesCompanyIdContractorPaymentGroupsPreviewResponse,
 } from "../models/operations/postv1companiescompanyidcontractorpaymentgroupspreview.js";
+import {
+  PostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksRequest,
+  PostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksResponse,
+} from "../models/operations/postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecks.js";
 import {
   PutV1ContractorPaymentGroupsContractorPaymentGroupIdFundRequest,
   PutV1ContractorPaymentGroupsContractorPaymentGroupIdFundResponse,
@@ -200,6 +207,30 @@ export class ContractorPaymentGroups extends ClientSDK {
   ): Promise<PatchV1ContractorPaymentGroupsIdPartnerDisbursementsResponse> {
     return unwrapAsync(
       contractorPaymentGroupsPatchV1ContractorPaymentGroupsIdPartnerDisbursements(
+        this,
+        request,
+        options,
+      ),
+    );
+  }
+
+  /**
+   * Generate printable contractor payment checks (pdf)
+   *
+   * @remarks
+   * This endpoint initiates the generation of contractor checks for the contractor payment group specified by contractor_payment_group_uuid. A generation status and corresponding request_uuid will be returned. Use the generated document GET endpoint with document_type: `printable_contractor_payment_checks` and request_uuid to poll the check generation process and retrieve the generated check URL upon completion.
+   *
+   * scope: `generated_documents:write`
+   */
+  async postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks(
+    request:
+      PostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksResponse
+  > {
+    return unwrapAsync(
+      contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks(
         this,
         request,
         options,

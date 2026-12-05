@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,19 +35,21 @@ export const PartnerManagedCompany$inboundSchema: z.ZodType<
   PartnerManagedCompany,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  access_token: z.string().optional(),
-  refresh_token: z.string().optional(),
-  company_uuid: z.string().optional(),
-  expires_in: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "access_token": "accessToken",
-    "refresh_token": "refreshToken",
-    "company_uuid": "companyUuid",
-    "expires_in": "expiresIn",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    access_token: z.string().optional(),
+    refresh_token: z.string().optional(),
+    company_uuid: z.string().optional(),
+    expires_in: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "access_token": "accessToken",
+      "refresh_token": "refreshToken",
+      "company_uuid": "companyUuid",
+      "expires_in": "expiresIn",
+    });
+  })
+);
 
 export function partnerManagedCompanyFromJSON(
   jsonString: string,

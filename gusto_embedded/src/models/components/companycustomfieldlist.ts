@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -21,13 +21,15 @@ export const CompanyCustomFieldList$inboundSchema: z.ZodType<
   CompanyCustomFieldList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  custom_fields: z.array(CompanyCustomField$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "custom_fields": "customFields",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    custom_fields: z.array(CompanyCustomField$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "custom_fields": "customFields",
+    });
+  })
+);
 
 export function companyCustomFieldListFromJSON(
   jsonString: string,

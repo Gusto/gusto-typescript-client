@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -87,9 +87,10 @@ export type OauthAccessTokenResponse = {
 
 /** @internal */
 export const OauthAccessTokenHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof OauthAccessTokenHeaderXGustoAPIVersion> = z.nativeEnum(
-    OauthAccessTokenHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof OauthAccessTokenHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(OauthAccessTokenHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type SystemAccessTokenRequest$Outbound = {
@@ -103,17 +104,19 @@ export const SystemAccessTokenRequest$outboundSchema: z.ZodType<
   SystemAccessTokenRequest$Outbound,
   z.ZodTypeDef,
   SystemAccessTokenRequest
-> = z.object({
-  clientId: z.string(),
-  clientSecret: z.string(),
-  grantType: z.literal("system_access"),
-}).transform((v) => {
-  return remap$(v, {
-    clientId: "client_id",
-    clientSecret: "client_secret",
-    grantType: "grant_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientId: z.string(),
+    clientSecret: z.string(),
+    grantType: z.literal("system_access"),
+  }).transform((v) => {
+    return remap$(v, {
+      clientId: "client_id",
+      clientSecret: "client_secret",
+      grantType: "grant_type",
+    });
+  })
+);
 
 export function systemAccessTokenRequestToJSON(
   systemAccessTokenRequest: SystemAccessTokenRequest,
@@ -137,21 +140,23 @@ export const RefreshTokenRequest$outboundSchema: z.ZodType<
   RefreshTokenRequest$Outbound,
   z.ZodTypeDef,
   RefreshTokenRequest
-> = z.object({
-  clientId: z.string(),
-  clientSecret: z.string(),
-  grantType: z.literal("refresh_token"),
-  refreshToken: z.string(),
-  redirectUri: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    clientId: "client_id",
-    clientSecret: "client_secret",
-    grantType: "grant_type",
-    refreshToken: "refresh_token",
-    redirectUri: "redirect_uri",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    clientId: z.string(),
+    clientSecret: z.string(),
+    grantType: z.literal("refresh_token"),
+    refreshToken: z.string(),
+    redirectUri: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      clientId: "client_id",
+      clientSecret: "client_secret",
+      grantType: "grant_type",
+      refreshToken: "refresh_token",
+      redirectUri: "redirect_uri",
+    });
+  })
+);
 
 export function refreshTokenRequestToJSON(
   refreshTokenRequest: RefreshTokenRequest,
@@ -171,10 +176,12 @@ export const OauthAccessTokenRequestBody$outboundSchema: z.ZodType<
   OauthAccessTokenRequestBody$Outbound,
   z.ZodTypeDef,
   OauthAccessTokenRequestBody
-> = z.union([
-  z.lazy(() => RefreshTokenRequest$outboundSchema),
-  z.lazy(() => SystemAccessTokenRequest$outboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => RefreshTokenRequest$outboundSchema),
+    z.lazy(() => SystemAccessTokenRequest$outboundSchema),
+  ])
+);
 
 export function oauthAccessTokenRequestBodyToJSON(
   oauthAccessTokenRequestBody: OauthAccessTokenRequestBody,
@@ -197,19 +204,21 @@ export const OauthAccessTokenRequest$outboundSchema: z.ZodType<
   OauthAccessTokenRequest$Outbound,
   z.ZodTypeDef,
   OauthAccessTokenRequest
-> = z.object({
-  xGustoAPIVersion: OauthAccessTokenHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  requestBody: z.union([
-    z.lazy(() => RefreshTokenRequest$outboundSchema),
-    z.lazy(() => SystemAccessTokenRequest$outboundSchema),
-  ]),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: OauthAccessTokenHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    requestBody: z.union([
+      z.lazy(() => RefreshTokenRequest$outboundSchema),
+      z.lazy(() => SystemAccessTokenRequest$outboundSchema),
+    ]),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function oauthAccessTokenRequestToJSON(
   oauthAccessTokenRequest: OauthAccessTokenRequest,
@@ -224,15 +233,17 @@ export const OauthAccessTokenResponse$inboundSchema: z.ZodType<
   OauthAccessTokenResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Authentication: Authentication$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Authentication": "authentication",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Authentication: Authentication$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Authentication": "authentication",
+    });
+  })
+);
 
 export function oauthAccessTokenResponseFromJSON(
   jsonString: string,

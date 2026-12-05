@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type ContractorAddressUpdateBody = {
   /**
@@ -32,19 +33,21 @@ export const ContractorAddressUpdateBody$outboundSchema: z.ZodType<
   ContractorAddressUpdateBody$Outbound,
   z.ZodTypeDef,
   ContractorAddressUpdateBody
-> = z.object({
-  version: z.string(),
-  street1: z.string().optional(),
-  street2: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    street1: "street_1",
-    street2: "street_2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    street1: z.string().optional(),
+    street2: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      street1: "street_1",
+      street2: "street_2",
+    });
+  })
+);
 
 export function contractorAddressUpdateBodyToJSON(
   contractorAddressUpdateBody: ContractorAddressUpdateBody,

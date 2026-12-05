@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for employer signing an employee's Form I-9.
@@ -50,22 +51,24 @@ export const I9AuthorizationEmployerSignRequestBody$outboundSchema: z.ZodType<
   I9AuthorizationEmployerSignRequestBody$Outbound,
   z.ZodTypeDef,
   I9AuthorizationEmployerSignRequestBody
-> = z.object({
-  signatureText: z.string(),
-  signerTitle: z.string(),
-  signedByIpAddress: z.string().optional(),
-  agree: z.boolean(),
-  additionalInfo: z.string().optional(),
-  altProcedure: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    signatureText: "signature_text",
-    signerTitle: "signer_title",
-    signedByIpAddress: "signed_by_ip_address",
-    additionalInfo: "additional_info",
-    altProcedure: "alt_procedure",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    signatureText: z.string(),
+    signerTitle: z.string(),
+    signedByIpAddress: z.string().optional(),
+    agree: z.boolean(),
+    additionalInfo: z.string().optional(),
+    altProcedure: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      signatureText: "signature_text",
+      signerTitle: "signer_title",
+      signedByIpAddress: "signed_by_ip_address",
+      additionalInfo: "additional_info",
+      altProcedure: "alt_procedure",
+    });
+  })
+);
 
 export function i9AuthorizationEmployerSignRequestBodyToJSON(
   i9AuthorizationEmployerSignRequestBody:

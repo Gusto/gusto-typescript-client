@@ -5,18 +5,6 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
-import { RFCDate } from "../../types/rfcdate.js";
-
-export type JobsCreateRequestBodyTreasuryTippedOccupationCodes = {
-  /**
-   * One of the 71 valid codes returned by GET /v1/companies/{company_id}/treasury_tipped_occupation_codes. Pass null to clear the code on the effective date.
-   */
-  code: string | null;
-  /**
-   * The ISO 8601 date on which the entry takes effect. Dates before 2026-01-01 are stored as 2026-01-01, and each stored date must be unique in the list. Required when the list has more than one entry. With a single entry, it is optional — if omitted or null, the server uses today when the job already has a TTOC, and otherwise the current job title's start date (no earlier than 2026-01-01).
-   */
-  effectiveDate?: RFCDate | null | undefined;
-};
 
 /**
  * Request body for creating a job.
@@ -42,49 +30,7 @@ export type JobsCreateRequestBody = {
    * The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more.
    */
   stateWcClassCode?: string | null | undefined;
-  /**
-   * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Only applied on PUT; ignored on POST.
-   */
-  treasuryTippedOccupationCodes?:
-    | Array<JobsCreateRequestBodyTreasuryTippedOccupationCodes>
-    | undefined;
 };
-
-/** @internal */
-export type JobsCreateRequestBodyTreasuryTippedOccupationCodes$Outbound = {
-  code: string | null;
-  effective_date?: string | null | undefined;
-};
-
-/** @internal */
-export const JobsCreateRequestBodyTreasuryTippedOccupationCodes$outboundSchema:
-  z.ZodType<
-    JobsCreateRequestBodyTreasuryTippedOccupationCodes$Outbound,
-    z.ZodTypeDef,
-    JobsCreateRequestBodyTreasuryTippedOccupationCodes
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      code: z.nullable(z.string()),
-      effectiveDate: z.nullable(
-        z.instanceof(RFCDate).transform(v => v.toString()),
-      ).optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        effectiveDate: "effective_date",
-      });
-    })
-  );
-
-export function jobsCreateRequestBodyTreasuryTippedOccupationCodesToJSON(
-  jobsCreateRequestBodyTreasuryTippedOccupationCodes:
-    JobsCreateRequestBodyTreasuryTippedOccupationCodes,
-): string {
-  return JSON.stringify(
-    JobsCreateRequestBodyTreasuryTippedOccupationCodes$outboundSchema.parse(
-      jobsCreateRequestBodyTreasuryTippedOccupationCodes,
-    ),
-  );
-}
 
 /** @internal */
 export type JobsCreateRequestBody$Outbound = {
@@ -93,9 +39,6 @@ export type JobsCreateRequestBody$Outbound = {
   two_percent_shareholder?: boolean | undefined;
   state_wc_covered?: boolean | null | undefined;
   state_wc_class_code?: string | null | undefined;
-  treasury_tipped_occupation_codes?:
-    | Array<JobsCreateRequestBodyTreasuryTippedOccupationCodes$Outbound>
-    | undefined;
 };
 
 /** @internal */
@@ -110,16 +53,12 @@ export const JobsCreateRequestBody$outboundSchema: z.ZodType<
     twoPercentShareholder: z.boolean().optional(),
     stateWcCovered: z.nullable(z.boolean()).optional(),
     stateWcClassCode: z.nullable(z.string()).optional(),
-    treasuryTippedOccupationCodes: z.array(z.lazy(() =>
-      JobsCreateRequestBodyTreasuryTippedOccupationCodes$outboundSchema
-    )).optional(),
   }).transform((v) => {
     return remap$(v, {
       hireDate: "hire_date",
       twoPercentShareholder: "two_percent_shareholder",
       stateWcCovered: "state_wc_covered",
       stateWcClassCode: "state_wc_class_code",
-      treasuryTippedOccupationCodes: "treasury_tipped_occupation_codes",
     });
   })
 );

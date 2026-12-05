@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -53,28 +53,32 @@ export type EmployeeBankAccount = {
 /** @internal */
 export const EmployeeBankAccountAccountType$inboundSchema: z.ZodNativeEnum<
   typeof EmployeeBankAccountAccountType
-> = z.nativeEnum(EmployeeBankAccountAccountType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(EmployeeBankAccountAccountType)
+);
 
 /** @internal */
 export const EmployeeBankAccount$inboundSchema: z.ZodType<
   EmployeeBankAccount,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  employee_uuid: z.string().optional(),
-  account_type: EmployeeBankAccountAccountType$inboundSchema.optional(),
-  name: z.string().optional(),
-  routing_number: z.string().optional(),
-  hidden_account_number: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "account_type": "accountType",
-    "routing_number": "routingNumber",
-    "hidden_account_number": "hiddenAccountNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    employee_uuid: z.string().optional(),
+    account_type: EmployeeBankAccountAccountType$inboundSchema.optional(),
+    name: z.string().optional(),
+    routing_number: z.string().optional(),
+    hidden_account_number: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "account_type": "accountType",
+      "routing_number": "routingNumber",
+      "hidden_account_number": "hiddenAccountNumber",
+    });
+  })
+);
 
 export function employeeBankAccountFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,8 @@ export type GetV1TimeOffRequestsTimeOffRequestUuidResponse = {
 export const GetV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -72,17 +72,19 @@ export const GetV1TimeOffRequestsTimeOffRequestUuidRequest$outboundSchema:
     GetV1TimeOffRequestsTimeOffRequestUuidRequest$Outbound,
     z.ZodTypeDef,
     GetV1TimeOffRequestsTimeOffRequestUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    timeOffRequestUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      timeOffRequestUuid: "time_off_request_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      timeOffRequestUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        timeOffRequestUuid: "time_off_request_uuid",
+      });
+    })
+  );
 
 export function getV1TimeOffRequestsTimeOffRequestUuidRequestToJSON(
   getV1TimeOffRequestsTimeOffRequestUuidRequest:
@@ -101,16 +103,18 @@ export const GetV1TimeOffRequestsTimeOffRequestUuidResponse$inboundSchema:
     GetV1TimeOffRequestsTimeOffRequestUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
+      });
+    })
+  );
 
 export function getV1TimeOffRequestsTimeOffRequestUuidResponseFromJSON(
   jsonString: string,

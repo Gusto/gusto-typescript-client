@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const CompanyBenefitUpdateRequestCatchUpType = {
@@ -43,9 +44,10 @@ export type CompanyBenefitUpdateRequest = {
 
 /** @internal */
 export const CompanyBenefitUpdateRequestCatchUpType$outboundSchema:
-  z.ZodNativeEnum<typeof CompanyBenefitUpdateRequestCatchUpType> = z.nativeEnum(
-    CompanyBenefitUpdateRequestCatchUpType,
-  );
+  z.ZodNativeEnum<typeof CompanyBenefitUpdateRequestCatchUpType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompanyBenefitUpdateRequestCatchUpType)
+    );
 
 /** @internal */
 export type CompanyBenefitUpdateRequest$Outbound = {
@@ -62,21 +64,24 @@ export const CompanyBenefitUpdateRequest$outboundSchema: z.ZodType<
   CompanyBenefitUpdateRequest$Outbound,
   z.ZodTypeDef,
   CompanyBenefitUpdateRequest
-> = z.object({
-  version: z.string(),
-  active: z.boolean().optional(),
-  description: z.string().optional(),
-  responsibleForEmployerTaxes: z.boolean().optional(),
-  responsibleForEmployeeW2: z.boolean().optional(),
-  catchUpType: z.nullable(CompanyBenefitUpdateRequestCatchUpType$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    responsibleForEmployerTaxes: "responsible_for_employer_taxes",
-    responsibleForEmployeeW2: "responsible_for_employee_w2",
-    catchUpType: "catch_up_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    active: z.boolean().optional(),
+    description: z.string().optional(),
+    responsibleForEmployerTaxes: z.boolean().optional(),
+    responsibleForEmployeeW2: z.boolean().optional(),
+    catchUpType: z.nullable(
+      CompanyBenefitUpdateRequestCatchUpType$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      responsibleForEmployerTaxes: "responsible_for_employer_taxes",
+      responsibleForEmployeeW2: "responsible_for_employee_w2",
+      catchUpType: "catch_up_type",
+    });
+  })
+);
 
 export function companyBenefitUpdateRequestToJSON(
   companyBenefitUpdateRequest: CompanyBenefitUpdateRequest,

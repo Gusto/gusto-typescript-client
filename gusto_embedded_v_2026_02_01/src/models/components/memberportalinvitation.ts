@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -57,7 +57,7 @@ export type MemberPortalInvitation = {
    */
   status: MemberPortalInvitationStatus1;
   /**
-   * Whether the invitation can no longer be acted on by the member. Returns `true` when the invitation token has expired or when the invitation has been `cancelled`. To reissue an expired invitation, call `POST` on this endpoint again — a new token will be generated and will override the prior one.
+   * Whether the invitation can no longer be acted on by the member. Returns `true` when the invitation token has expired or when the invitation has been `cancelled`. To reissue an invitation, call `POST` on this endpoint again. Every call generates a new token, and the link from the earlier invitation stops working.
    *
    * @remarks
    */
@@ -67,17 +67,21 @@ export type MemberPortalInvitation = {
 /** @internal */
 export const MemberPortalInvitationStatus1$inboundSchema: z.ZodNativeEnum<
   typeof MemberPortalInvitationStatus1
-> = z.nativeEnum(MemberPortalInvitationStatus1);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(MemberPortalInvitationStatus1)
+);
 
 /** @internal */
 export const MemberPortalInvitation$inboundSchema: z.ZodType<
   MemberPortalInvitation,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  status: MemberPortalInvitationStatus1$inboundSchema,
-  expired: z.boolean(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: MemberPortalInvitationStatus1$inboundSchema,
+    expired: z.boolean(),
+  })
+);
 
 export function memberPortalInvitationFromJSON(
   jsonString: string,

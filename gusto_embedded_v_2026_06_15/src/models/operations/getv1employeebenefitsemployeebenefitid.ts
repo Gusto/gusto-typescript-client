@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,8 @@ export type GetV1EmployeeBenefitsEmployeeBenefitIdResponse = {
 export const GetV1EmployeeBenefitsEmployeeBenefitIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeeBenefitsEmployeeBenefitIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1EmployeeBenefitsEmployeeBenefitIdHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1EmployeeBenefitsEmployeeBenefitIdHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -72,17 +72,19 @@ export const GetV1EmployeeBenefitsEmployeeBenefitIdRequest$outboundSchema:
     GetV1EmployeeBenefitsEmployeeBenefitIdRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeeBenefitsEmployeeBenefitIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeeBenefitsEmployeeBenefitIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeBenefitId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeBenefitId: "employee_benefit_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeeBenefitsEmployeeBenefitIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeBenefitId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeBenefitId: "employee_benefit_id",
+      });
+    })
+  );
 
 export function getV1EmployeeBenefitsEmployeeBenefitIdRequestToJSON(
   getV1EmployeeBenefitsEmployeeBenefitIdRequest:
@@ -101,15 +103,17 @@ export const GetV1EmployeeBenefitsEmployeeBenefitIdResponse$inboundSchema:
     GetV1EmployeeBenefitsEmployeeBenefitIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Benefit": EmployeeBenefit$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Benefit": "employeeBenefit",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Benefit": EmployeeBenefit$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Benefit": "employeeBenefit",
+      });
+    })
+  );
 
 export function getV1EmployeeBenefitsEmployeeBenefitIdResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,19 +44,21 @@ export const PayrollCreditBlockerUnblockOptionSubmitWireMetadata$inboundSchema:
     PayrollCreditBlockerUnblockOptionSubmitWireMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    wire_in_amount: z.string(),
-    wire_in_deadline: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ),
-    wire_in_request_uuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      "wire_in_amount": "wireInAmount",
-      "wire_in_deadline": "wireInDeadline",
-      "wire_in_request_uuid": "wireInRequestUuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      wire_in_amount: z.string(),
+      wire_in_deadline: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ),
+      wire_in_request_uuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        "wire_in_amount": "wireInAmount",
+        "wire_in_deadline": "wireInDeadline",
+        "wire_in_request_uuid": "wireInRequestUuid",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionSubmitWireMetadataFromJSON(
   jsonString: string,
@@ -80,18 +82,20 @@ export const PayrollCreditBlockerUnblockOptionSubmitWire$inboundSchema:
     PayrollCreditBlockerUnblockOptionSubmitWire,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    unblock_type: z.literal("submit_wire"),
-    check_date: z.string(),
-    metadata: z.lazy(() =>
-      PayrollCreditBlockerUnblockOptionSubmitWireMetadata$inboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "unblock_type": "unblockType",
-      "check_date": "checkDate",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      unblock_type: z.literal("submit_wire"),
+      check_date: z.string(),
+      metadata: z.lazy(() =>
+        PayrollCreditBlockerUnblockOptionSubmitWireMetadata$inboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "unblock_type": "unblockType",
+        "check_date": "checkDate",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionSubmitWireFromJSON(
   jsonString: string,

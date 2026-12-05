@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -56,8 +57,10 @@ export type RehireUpdateRequestBody = {
 
 /** @internal */
 export const RehireUpdateRequestBodyEmploymentStatus$outboundSchema:
-  z.ZodNativeEnum<typeof RehireUpdateRequestBodyEmploymentStatus> = z
-    .nativeEnum(RehireUpdateRequestBodyEmploymentStatus);
+  z.ZodNativeEnum<typeof RehireUpdateRequestBodyEmploymentStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(RehireUpdateRequestBodyEmploymentStatus)
+    );
 
 /** @internal */
 export type RehireUpdateRequestBody$Outbound = {
@@ -74,23 +77,25 @@ export const RehireUpdateRequestBody$outboundSchema: z.ZodType<
   RehireUpdateRequestBody$Outbound,
   z.ZodTypeDef,
   RehireUpdateRequestBody
-> = z.object({
-  version: z.string(),
-  effectiveDate: z.string(),
-  fileNewHireReport: z.boolean(),
-  workLocationUuid: z.string(),
-  employmentStatus: RehireUpdateRequestBodyEmploymentStatus$outboundSchema
-    .optional(),
-  twoPercentShareholder: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    effectiveDate: "effective_date",
-    fileNewHireReport: "file_new_hire_report",
-    workLocationUuid: "work_location_uuid",
-    employmentStatus: "employment_status",
-    twoPercentShareholder: "two_percent_shareholder",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    effectiveDate: z.string(),
+    fileNewHireReport: z.boolean(),
+    workLocationUuid: z.string(),
+    employmentStatus: RehireUpdateRequestBodyEmploymentStatus$outboundSchema
+      .optional(),
+    twoPercentShareholder: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      effectiveDate: "effective_date",
+      fileNewHireReport: "file_new_hire_report",
+      workLocationUuid: "work_location_uuid",
+      employmentStatus: "employment_status",
+      twoPercentShareholder: "two_percent_shareholder",
+    });
+  })
+);
 
 export function rehireUpdateRequestBodyToJSON(
   rehireUpdateRequestBody: RehireUpdateRequestBody,

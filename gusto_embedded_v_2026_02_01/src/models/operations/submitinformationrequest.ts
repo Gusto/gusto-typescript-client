@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -74,7 +74,7 @@ export type SubmitInformationRequestResponse = {
 
 /** @internal */
 export const ResponseType$outboundSchema: z.ZodNativeEnum<typeof ResponseType> =
-  z.nativeEnum(ResponseType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseType));
 
 /** @internal */
 export type RequiredQuestions$Outbound = {
@@ -90,21 +90,23 @@ export const RequiredQuestions$outboundSchema: z.ZodType<
   RequiredQuestions$Outbound,
   z.ZodTypeDef,
   RequiredQuestions
-> = z.object({
-  questionUuid: z.string(),
-  responseType: ResponseType$outboundSchema,
-  textResponse: z.string().optional(),
-  fileResponse: z.string().optional(),
-  fileName: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    questionUuid: "question_uuid",
-    responseType: "response_type",
-    textResponse: "text_response",
-    fileResponse: "file_response",
-    fileName: "file_name",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    questionUuid: z.string(),
+    responseType: ResponseType$outboundSchema,
+    textResponse: z.string().optional(),
+    fileResponse: z.string().optional(),
+    fileName: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      questionUuid: "question_uuid",
+      responseType: "response_type",
+      textResponse: "text_response",
+      fileResponse: "file_response",
+      fileName: "file_name",
+    });
+  })
+);
 
 export function requiredQuestionsToJSON(
   requiredQuestions: RequiredQuestions,
@@ -124,14 +126,16 @@ export const SubmitInformationRequestRequestBody$outboundSchema: z.ZodType<
   SubmitInformationRequestRequestBody$Outbound,
   z.ZodTypeDef,
   SubmitInformationRequestRequestBody
-> = z.object({
-  requiredQuestions: z.array(z.lazy(() => RequiredQuestions$outboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    requiredQuestions: "required_questions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    requiredQuestions: z.array(z.lazy(() => RequiredQuestions$outboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      requiredQuestions: "required_questions",
+    });
+  })
+);
 
 export function submitInformationRequestRequestBodyToJSON(
   submitInformationRequestRequestBody: SubmitInformationRequestRequestBody,
@@ -154,15 +158,19 @@ export const SubmitInformationRequestRequest$outboundSchema: z.ZodType<
   SubmitInformationRequestRequest$Outbound,
   z.ZodTypeDef,
   SubmitInformationRequestRequest
-> = z.object({
-  informationRequestUuid: z.string(),
-  requestBody: z.lazy(() => SubmitInformationRequestRequestBody$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    informationRequestUuid: "information_request_uuid",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    informationRequestUuid: z.string(),
+    requestBody: z.lazy(() =>
+      SubmitInformationRequestRequestBody$outboundSchema
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      informationRequestUuid: "information_request_uuid",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function submitInformationRequestRequestToJSON(
   submitInformationRequestRequest: SubmitInformationRequestRequest,
@@ -179,15 +187,17 @@ export const SubmitInformationRequestResponse$inboundSchema: z.ZodType<
   SubmitInformationRequestResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Information-Request": InformationRequest$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Information-Request": "informationRequest",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Information-Request": InformationRequest$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Information-Request": "informationRequest",
+    });
+  })
+);
 
 export function submitInformationRequestResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -58,7 +58,9 @@ export type GetVersionEmployeesTimeOffActivitiesResponse = {
 export const GetVersionEmployeesTimeOffActivitiesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetVersionEmployeesTimeOffActivitiesHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetVersionEmployeesTimeOffActivitiesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetVersionEmployeesTimeOffActivitiesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetVersionEmployeesTimeOffActivitiesRequest$Outbound = {
@@ -73,19 +75,21 @@ export const GetVersionEmployeesTimeOffActivitiesRequest$outboundSchema:
     GetVersionEmployeesTimeOffActivitiesRequest$Outbound,
     z.ZodTypeDef,
     GetVersionEmployeesTimeOffActivitiesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetVersionEmployeesTimeOffActivitiesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeUuid: z.string(),
-    timeOffType: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeUuid: "employee_uuid",
-      timeOffType: "time_off_type",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetVersionEmployeesTimeOffActivitiesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeUuid: z.string(),
+      timeOffType: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeUuid: "employee_uuid",
+        timeOffType: "time_off_type",
+      });
+    })
+  );
 
 export function getVersionEmployeesTimeOffActivitiesRequestToJSON(
   getVersionEmployeesTimeOffActivitiesRequest:
@@ -104,15 +108,18 @@ export const GetVersionEmployeesTimeOffActivitiesResponse$inboundSchema:
     GetVersionEmployeesTimeOffActivitiesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Time-Off-Activity-List": z.array(TimeOffActivity$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Time-Off-Activity-List": "timeOffActivityList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Time-Off-Activity-List": z.array(TimeOffActivity$inboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Time-Off-Activity-List": "timeOffActivityList",
+      });
+    })
+  );
 
 export function getVersionEmployeesTimeOffActivitiesResponseFromJSON(
   jsonString: string,

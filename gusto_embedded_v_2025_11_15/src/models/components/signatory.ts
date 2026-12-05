@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -68,26 +68,28 @@ export type Signatory = {
 /** @internal */
 export const IdentityVerificationStatus$inboundSchema: z.ZodNativeEnum<
   typeof IdentityVerificationStatus
-> = z.nativeEnum(IdentityVerificationStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(IdentityVerificationStatus));
 
 /** @internal */
 export const SignatoryHomeAddress$inboundSchema: z.ZodType<
   SignatoryHomeAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  street_1: z.string().optional(),
-  street_2: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().default("USA"),
-}).transform((v) => {
-  return remap$(v, {
-    "street_1": "street1",
-    "street_2": "street2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street_1: z.string().optional(),
+    street_2: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().default("USA"),
+  }).transform((v) => {
+    return remap$(v, {
+      "street_1": "street1",
+      "street_2": "street2",
+    });
+  })
+);
 
 export function signatoryHomeAddressFromJSON(
   jsonString: string,
@@ -104,32 +106,34 @@ export const Signatory$inboundSchema: z.ZodType<
   Signatory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  first_name: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  title: z.nullable(z.string()).optional(),
-  phone: z.nullable(z.string()).optional(),
-  email: z.string().optional(),
-  birthday: z.nullable(z.string()).optional(),
-  is_admin: z.boolean().optional(),
-  has_ssn: z.boolean().optional(),
-  version: z.string().optional(),
-  identity_verification_status: z.nullable(
-    IdentityVerificationStatus$inboundSchema,
-  ).optional(),
-  home_address: z.nullable(z.lazy(() => SignatoryHomeAddress$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "is_admin": "isAdmin",
-    "has_ssn": "hasSsn",
-    "identity_verification_status": "identityVerificationStatus",
-    "home_address": "homeAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    first_name: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    title: z.nullable(z.string()).optional(),
+    phone: z.nullable(z.string()).optional(),
+    email: z.string().optional(),
+    birthday: z.nullable(z.string()).optional(),
+    is_admin: z.boolean().optional(),
+    has_ssn: z.boolean().optional(),
+    version: z.string().optional(),
+    identity_verification_status: z.nullable(
+      IdentityVerificationStatus$inboundSchema,
+    ).optional(),
+    home_address: z.nullable(z.lazy(() => SignatoryHomeAddress$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "is_admin": "isAdmin",
+      "has_ssn": "hasSsn",
+      "identity_verification_status": "identityVerificationStatus",
+      "home_address": "homeAddress",
+    });
+  })
+);
 
 export function signatoryFromJSON(
   jsonString: string,

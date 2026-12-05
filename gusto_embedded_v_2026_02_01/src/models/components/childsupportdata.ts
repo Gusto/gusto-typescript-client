@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -54,7 +54,7 @@ export type Agencies = {
    */
   name?: string | undefined;
   /**
-   * Specifies if remitting payment to the agency is required outside of Gusto. If true, Gusto includes garnishment amounts for this agency in payroll calculation, but does not debit for or remit payment to the agency automatically. As of September 2024, only garnishments for South Carolina Integrated Child Support Services require manual payment.
+   * Specifies if remitting payment to the agency is required outside of Gusto. If true, Gusto includes garnishment amounts for this agency in payroll calculation, but does not debit for or remit payment to the agency automatically. Gusto remits South Carolina Integrated Child Support Services garnishments on payrolls with a check date on or after December 1, 2026. South Carolina garnishments on earlier check dates require manual payment.
    */
   manualPaymentRequired?: boolean | undefined;
   /**
@@ -82,10 +82,12 @@ export const FipsCodes$inboundSchema: z.ZodType<
   FipsCodes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  code: z.string().optional(),
-  county: z.nullable(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.string().optional(),
+    county: z.nullable(z.string()).optional(),
+  })
+);
 
 export function fipsCodesFromJSON(
   jsonString: string,
@@ -100,17 +102,19 @@ export function fipsCodesFromJSON(
 /** @internal */
 export const ChildSupportDataKey$inboundSchema: z.ZodNativeEnum<
   typeof ChildSupportDataKey
-> = z.nativeEnum(ChildSupportDataKey);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ChildSupportDataKey));
 
 /** @internal */
 export const RequiredAttributes$inboundSchema: z.ZodType<
   RequiredAttributes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: ChildSupportDataKey$inboundSchema.optional(),
-  label: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: ChildSupportDataKey$inboundSchema.optional(),
+    label: z.string().optional(),
+  })
+);
 
 export function requiredAttributesFromJSON(
   jsonString: string,
@@ -127,20 +131,22 @@ export const Agencies$inboundSchema: z.ZodType<
   Agencies,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  state: z.string().optional(),
-  name: z.string().optional(),
-  manual_payment_required: z.boolean().optional(),
-  fips_codes: z.array(z.lazy(() => FipsCodes$inboundSchema)).optional(),
-  required_attributes: z.array(z.lazy(() => RequiredAttributes$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "manual_payment_required": "manualPaymentRequired",
-    "fips_codes": "fipsCodes",
-    "required_attributes": "requiredAttributes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: z.string().optional(),
+    name: z.string().optional(),
+    manual_payment_required: z.boolean().optional(),
+    fips_codes: z.array(z.lazy(() => FipsCodes$inboundSchema)).optional(),
+    required_attributes: z.array(z.lazy(() => RequiredAttributes$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "manual_payment_required": "manualPaymentRequired",
+      "fips_codes": "fipsCodes",
+      "required_attributes": "requiredAttributes",
+    });
+  })
+);
 
 export function agenciesFromJSON(
   jsonString: string,
@@ -157,9 +163,11 @@ export const ChildSupportData$inboundSchema: z.ZodType<
   ChildSupportData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  agencies: z.array(z.lazy(() => Agencies$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    agencies: z.array(z.lazy(() => Agencies$inboundSchema)).optional(),
+  })
+);
 
 export function childSupportDataFromJSON(
   jsonString: string,

@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { EarningType, EarningType$inboundSchema } from "./earningtype.js";
@@ -27,10 +27,12 @@ export const EarningTypeList$inboundSchema: z.ZodType<
   EarningTypeList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  default: z.array(EarningType$inboundSchema).optional(),
-  custom: z.array(EarningType$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    default: z.array(EarningType$inboundSchema).optional(),
+    custom: z.array(EarningType$inboundSchema).optional(),
+  })
+);
 
 export function earningTypeListFromJSON(
   jsonString: string,

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { blobLikeSchema } from "../../types/blobs.js";
 import { ClosedEnum } from "../../types/enums.js";
 
@@ -63,15 +64,17 @@ export const CompanyAttachmentCreateRequestBodyDocument$outboundSchema:
     CompanyAttachmentCreateRequestBodyDocument$Outbound,
     z.ZodTypeDef,
     CompanyAttachmentCreateRequestBodyDocument
-  > = z.object({
-    fileName: z.string(),
-    content: z.union([
-      z.instanceof(ReadableStream<Uint8Array>),
-      z.instanceof(Blob),
-      z.instanceof(ArrayBuffer),
-      z.instanceof(Uint8Array),
-    ]),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fileName: z.string(),
+      content: z.union([
+        z.instanceof(ReadableStream<Uint8Array>),
+        z.instanceof(Blob),
+        z.instanceof(ArrayBuffer),
+        z.instanceof(Uint8Array),
+      ]),
+    })
+  );
 
 export function companyAttachmentCreateRequestBodyDocumentToJSON(
   companyAttachmentCreateRequestBodyDocument:
@@ -86,8 +89,10 @@ export function companyAttachmentCreateRequestBodyDocumentToJSON(
 
 /** @internal */
 export const CompanyAttachmentCreateRequestBodyCategory$outboundSchema:
-  z.ZodNativeEnum<typeof CompanyAttachmentCreateRequestBodyCategory> = z
-    .nativeEnum(CompanyAttachmentCreateRequestBodyCategory);
+  z.ZodNativeEnum<typeof CompanyAttachmentCreateRequestBodyCategory> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompanyAttachmentCreateRequestBodyCategory)
+    );
 
 /** @internal */
 export type CompanyAttachmentCreateRequestBody$Outbound = {
@@ -100,12 +105,14 @@ export const CompanyAttachmentCreateRequestBody$outboundSchema: z.ZodType<
   CompanyAttachmentCreateRequestBody$Outbound,
   z.ZodTypeDef,
   CompanyAttachmentCreateRequestBody
-> = z.object({
-  document: z.lazy(() =>
-    CompanyAttachmentCreateRequestBodyDocument$outboundSchema
-  ).or(blobLikeSchema),
-  category: CompanyAttachmentCreateRequestBodyCategory$outboundSchema,
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    document: z.lazy(() =>
+      CompanyAttachmentCreateRequestBodyDocument$outboundSchema
+    ).or(blobLikeSchema),
+    category: CompanyAttachmentCreateRequestBodyCategory$outboundSchema,
+  })
+);
 
 export function companyAttachmentCreateRequestBodyToJSON(
   companyAttachmentCreateRequestBody: CompanyAttachmentCreateRequestBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -58,26 +58,28 @@ export const EmployeeFederalTaxPre2020$inboundSchema: z.ZodType<
   EmployeeFederalTaxPre2020,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string(),
-  employee_uuid: z.string().optional(),
-  employee_id: z.number().int().optional(),
-  company_id: z.number().int().optional(),
-  w4_data_type: z.literal("pre_2020_w4"),
-  filing_status: z.nullable(z.string()).optional(),
-  federal_withholding_allowance: z.nullable(z.number()).optional(),
-  additional_withholding: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "employee_id": "employeeId",
-    "company_id": "companyId",
-    "w4_data_type": "w4DataType",
-    "filing_status": "filingStatus",
-    "federal_withholding_allowance": "federalWithholdingAllowance",
-    "additional_withholding": "additionalWithholding",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    employee_uuid: z.string().optional(),
+    employee_id: z.number().int().optional(),
+    company_id: z.number().int().optional(),
+    w4_data_type: z.literal("pre_2020_w4"),
+    filing_status: z.nullable(z.string()).optional(),
+    federal_withholding_allowance: z.nullable(z.number()).optional(),
+    additional_withholding: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "employee_id": "employeeId",
+      "company_id": "companyId",
+      "w4_data_type": "w4DataType",
+      "filing_status": "filingStatus",
+      "federal_withholding_allowance": "federalWithholdingAllowance",
+      "additional_withholding": "additionalWithholding",
+    });
+  })
+);
 
 export function employeeFederalTaxPre2020FromJSON(
   jsonString: string,

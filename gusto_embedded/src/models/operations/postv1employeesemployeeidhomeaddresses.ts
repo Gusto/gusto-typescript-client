@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -68,8 +68,8 @@ export type PostV1EmployeesEmployeeIdHomeAddressesResponse = {
 export const PostV1EmployeesEmployeeIdHomeAddressesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1EmployeesEmployeeIdHomeAddressesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1EmployeesEmployeeIdHomeAddressesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1EmployeesEmployeeIdHomeAddressesHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -89,24 +89,26 @@ export const PostV1EmployeesEmployeeIdHomeAddressesRequestBody$outboundSchema:
     PostV1EmployeesEmployeeIdHomeAddressesRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdHomeAddressesRequestBody
-  > = z.object({
-    street1: z.string().optional(),
-    street2: z.nullable(z.string()).optional(),
-    city: z.string().optional(),
-    state: z.string().optional(),
-    zip: z.string().optional(),
-    effectiveDate: z.nullable(
-      z.instanceof(RFCDate).transform(v => v.toString()),
-    ).optional(),
-    courtesyWithholding: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      street1: "street_1",
-      street2: "street_2",
-      effectiveDate: "effective_date",
-      courtesyWithholding: "courtesy_withholding",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      street1: z.string().optional(),
+      street2: z.nullable(z.string()).optional(),
+      city: z.string().optional(),
+      state: z.string().optional(),
+      zip: z.string().optional(),
+      effectiveDate: z.nullable(
+        z.instanceof(RFCDate).transform(v => v.toString()),
+      ).optional(),
+      courtesyWithholding: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        street1: "street_1",
+        street2: "street_2",
+        effectiveDate: "effective_date",
+        courtesyWithholding: "courtesy_withholding",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdHomeAddressesRequestBodyToJSON(
   postV1EmployeesEmployeeIdHomeAddressesRequestBody:
@@ -132,21 +134,23 @@ export const PostV1EmployeesEmployeeIdHomeAddressesRequest$outboundSchema:
     PostV1EmployeesEmployeeIdHomeAddressesRequest$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdHomeAddressesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1EmployeesEmployeeIdHomeAddressesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    employeeId: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1EmployeesEmployeeIdHomeAddressesRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1EmployeesEmployeeIdHomeAddressesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      employeeId: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1EmployeesEmployeeIdHomeAddressesRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdHomeAddressesRequestToJSON(
   postV1EmployeesEmployeeIdHomeAddressesRequest:
@@ -165,15 +169,17 @@ export const PostV1EmployeesEmployeeIdHomeAddressesResponse$inboundSchema:
     PostV1EmployeesEmployeeIdHomeAddressesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Address": EmployeeAddress$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Address": "employeeAddress",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Address": EmployeeAddress$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Address": "employeeAddress",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdHomeAddressesResponseFromJSON(
   jsonString: string,

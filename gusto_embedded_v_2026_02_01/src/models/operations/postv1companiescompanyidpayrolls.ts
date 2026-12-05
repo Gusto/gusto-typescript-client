@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -136,17 +136,19 @@ export type PostV1CompaniesCompanyIdPayrollsResponse = {
 export const PostV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const OffCycleReason$outboundSchema: z.ZodNativeEnum<
   typeof OffCycleReason
-> = z.nativeEnum(OffCycleReason);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OffCycleReason));
 
 /** @internal */
 export const WithholdingPayPeriod$outboundSchema: z.ZodNativeEnum<
   typeof WithholdingPayPeriod
-> = z.nativeEnum(WithholdingPayPeriod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(WithholdingPayPeriod));
 
 /** @internal */
 export type PostV1CompaniesCompanyIdPayrollsRequestBody$Outbound = {
@@ -169,33 +171,35 @@ export const PostV1CompaniesCompanyIdPayrollsRequestBody$outboundSchema:
     PostV1CompaniesCompanyIdPayrollsRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPayrollsRequestBody
-  > = z.object({
-    offCycle: z.boolean(),
-    offCycleReason: OffCycleReason$outboundSchema,
-    startDate: z.instanceof(RFCDate).transform(v => v.toString()),
-    endDate: z.instanceof(RFCDate).transform(v => v.toString()),
-    payScheduleUuid: z.string().optional(),
-    employeeUuids: z.nullable(z.array(z.string())).optional(),
-    checkDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-    withholdingPayPeriod: WithholdingPayPeriod$outboundSchema.optional(),
-    skipRegularDeductions: z.boolean().optional(),
-    fixedWithholdingRate: z.boolean().optional(),
-    isCheckOnlyPayroll: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      offCycle: "off_cycle",
-      offCycleReason: "off_cycle_reason",
-      startDate: "start_date",
-      endDate: "end_date",
-      payScheduleUuid: "pay_schedule_uuid",
-      employeeUuids: "employee_uuids",
-      checkDate: "check_date",
-      withholdingPayPeriod: "withholding_pay_period",
-      skipRegularDeductions: "skip_regular_deductions",
-      fixedWithholdingRate: "fixed_withholding_rate",
-      isCheckOnlyPayroll: "is_check_only_payroll",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      offCycle: z.boolean(),
+      offCycleReason: OffCycleReason$outboundSchema,
+      startDate: z.instanceof(RFCDate).transform(v => v.toString()),
+      endDate: z.instanceof(RFCDate).transform(v => v.toString()),
+      payScheduleUuid: z.string().optional(),
+      employeeUuids: z.nullable(z.array(z.string())).optional(),
+      checkDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+      withholdingPayPeriod: WithholdingPayPeriod$outboundSchema.optional(),
+      skipRegularDeductions: z.boolean().optional(),
+      fixedWithholdingRate: z.boolean().optional(),
+      isCheckOnlyPayroll: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        offCycle: "off_cycle",
+        offCycleReason: "off_cycle_reason",
+        startDate: "start_date",
+        endDate: "end_date",
+        payScheduleUuid: "pay_schedule_uuid",
+        employeeUuids: "employee_uuids",
+        checkDate: "check_date",
+        withholdingPayPeriod: "withholding_pay_period",
+        skipRegularDeductions: "skip_regular_deductions",
+        fixedWithholdingRate: "fixed_withholding_rate",
+        isCheckOnlyPayroll: "is_check_only_payroll",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPayrollsRequestBodyToJSON(
   postV1CompaniesCompanyIdPayrollsRequestBody:
@@ -222,21 +226,23 @@ export const PostV1CompaniesCompanyIdPayrollsRequest$outboundSchema: z.ZodType<
   PostV1CompaniesCompanyIdPayrollsRequest$Outbound,
   z.ZodTypeDef,
   PostV1CompaniesCompanyIdPayrollsRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-02-01"),
-  companyId: z.string(),
-  requestBody: z.lazy(() =>
-    PostV1CompaniesCompanyIdPayrollsRequestBody$outboundSchema
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-02-01"),
+    companyId: z.string(),
+    requestBody: z.lazy(() =>
+      PostV1CompaniesCompanyIdPayrollsRequestBody$outboundSchema
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function postV1CompaniesCompanyIdPayrollsRequestToJSON(
   postV1CompaniesCompanyIdPayrollsRequest:
@@ -254,15 +260,17 @@ export const PostV1CompaniesCompanyIdPayrollsResponse$inboundSchema: z.ZodType<
   PostV1CompaniesCompanyIdPayrollsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Payroll-Unprocessed": PayrollUnprocessed$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Payroll-Unprocessed": "payrollUnprocessed",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Payroll-Unprocessed": PayrollUnprocessed$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Payroll-Unprocessed": "payrollUnprocessed",
+    });
+  })
+);
 
 export function postV1CompaniesCompanyIdPayrollsResponseFromJSON(
   jsonString: string,

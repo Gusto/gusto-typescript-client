@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -68,8 +68,10 @@ export type PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceResponse
 export const PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -87,21 +89,23 @@ export const PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceRequest
     PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceRequest$Outbound,
     z.ZodTypeDef,
     PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyUuid: z.string(),
-    partnerManagedCompanyRetrieveTermsOfServiceRequest:
-      PartnerManagedCompanyRetrieveTermsOfServiceRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyUuid: z.string(),
       partnerManagedCompanyRetrieveTermsOfServiceRequest:
-        "Partner-Managed-Company-Retrieve-Terms-Of-Service-Request",
-    });
-  });
+        PartnerManagedCompanyRetrieveTermsOfServiceRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        partnerManagedCompanyRetrieveTermsOfServiceRequest:
+          "Partner-Managed-Company-Retrieve-Terms-Of-Service-Request",
+      });
+    })
+  );
 
 export function postPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceRequestToJSON(
   postPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceRequest:
@@ -121,17 +125,19 @@ export const PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceRespons
     PostPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Partner-Managed-Company-Terms-Of-Service-Response":
-      PartnerManagedCompanyTermsOfServiceResponse$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Partner-Managed-Company-Terms-Of-Service-Response":
-        "partnerManagedCompanyTermsOfServiceResponse",
-    });
-  });
+        PartnerManagedCompanyTermsOfServiceResponse$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Partner-Managed-Company-Terms-Of-Service-Response":
+          "partnerManagedCompanyTermsOfServiceResponse",
+      });
+    })
+  );
 
 export function postPartnerManagedCompaniesCompanyUuidRetrieveTermsOfServiceResponseFromJSON(
   jsonString: string,

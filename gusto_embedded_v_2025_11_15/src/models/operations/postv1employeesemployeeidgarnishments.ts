@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,7 +62,9 @@ export type PostV1EmployeesEmployeeIdGarnishmentsResponse = {
 export const PostV1EmployeesEmployeeIdGarnishmentsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1EmployeesEmployeeIdGarnishmentsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1EmployeesEmployeeIdGarnishmentsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1EmployeesEmployeeIdGarnishmentsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostV1EmployeesEmployeeIdGarnishmentsRequest$Outbound = {
@@ -77,19 +79,21 @@ export const PostV1EmployeesEmployeeIdGarnishmentsRequest$outboundSchema:
     PostV1EmployeesEmployeeIdGarnishmentsRequest$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdGarnishmentsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1EmployeesEmployeeIdGarnishmentsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeId: z.string(),
-    garnishmentRequest: GarnishmentRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      garnishmentRequest: "Garnishment-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1EmployeesEmployeeIdGarnishmentsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeId: z.string(),
+      garnishmentRequest: GarnishmentRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        garnishmentRequest: "Garnishment-Request",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdGarnishmentsRequestToJSON(
   postV1EmployeesEmployeeIdGarnishmentsRequest:
@@ -108,15 +112,17 @@ export const PostV1EmployeesEmployeeIdGarnishmentsResponse$inboundSchema:
     PostV1EmployeesEmployeeIdGarnishmentsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    Garnishment: Garnishment$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Garnishment": "garnishment",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      Garnishment: Garnishment$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Garnishment": "garnishment",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdGarnishmentsResponseFromJSON(
   jsonString: string,

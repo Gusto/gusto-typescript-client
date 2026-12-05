@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -118,58 +118,60 @@ export type AchTransaction = {
 /** @internal */
 export const PaymentEventType$inboundSchema: z.ZodNativeEnum<
   typeof PaymentEventType
-> = z.nativeEnum(PaymentEventType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentEventType));
 
 /** @internal */
 export const RecipientType$inboundSchema: z.ZodNativeEnum<
   typeof RecipientType
-> = z.nativeEnum(RecipientType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RecipientType));
 
 /** @internal */
 export const PaymentStatus$inboundSchema: z.ZodNativeEnum<
   typeof PaymentStatus
-> = z.nativeEnum(PaymentStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentStatus));
 
 /** @internal */
 export const PaymentDirection$inboundSchema: z.ZodNativeEnum<
   typeof PaymentDirection
-> = z.nativeEnum(PaymentDirection);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentDirection));
 
 /** @internal */
 export const AchTransaction$inboundSchema: z.ZodType<
   AchTransaction,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string().optional(),
-  payment_event_type: PaymentEventType$inboundSchema.optional(),
-  payment_event_uuid: z.string().optional(),
-  recipient_type: z.nullable(RecipientType$inboundSchema).optional(),
-  recipient_uuid: z.string().optional(),
-  error_code: z.nullable(z.string()).optional(),
-  transaction_type: z.string().optional(),
-  payment_status: PaymentStatus$inboundSchema.optional(),
-  payment_direction: PaymentDirection$inboundSchema.optional(),
-  payment_event_check_date: z.string().optional(),
-  payment_date: z.string().optional(),
-  amount: z.string().optional(),
-  description: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "payment_event_type": "paymentEventType",
-    "payment_event_uuid": "paymentEventUuid",
-    "recipient_type": "recipientType",
-    "recipient_uuid": "recipientUuid",
-    "error_code": "errorCode",
-    "transaction_type": "transactionType",
-    "payment_status": "paymentStatus",
-    "payment_direction": "paymentDirection",
-    "payment_event_check_date": "paymentEventCheckDate",
-    "payment_date": "paymentDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string().optional(),
+    payment_event_type: PaymentEventType$inboundSchema.optional(),
+    payment_event_uuid: z.string().optional(),
+    recipient_type: z.nullable(RecipientType$inboundSchema).optional(),
+    recipient_uuid: z.string().optional(),
+    error_code: z.nullable(z.string()).optional(),
+    transaction_type: z.string().optional(),
+    payment_status: PaymentStatus$inboundSchema.optional(),
+    payment_direction: PaymentDirection$inboundSchema.optional(),
+    payment_event_check_date: z.string().optional(),
+    payment_date: z.string().optional(),
+    amount: z.string().optional(),
+    description: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "payment_event_type": "paymentEventType",
+      "payment_event_uuid": "paymentEventUuid",
+      "recipient_type": "recipientType",
+      "recipient_uuid": "recipientUuid",
+      "error_code": "errorCode",
+      "transaction_type": "transactionType",
+      "payment_status": "paymentStatus",
+      "payment_direction": "paymentDirection",
+      "payment_event_check_date": "paymentEventCheckDate",
+      "payment_date": "paymentDate",
+    });
+  })
+);
 
 export function achTransactionFromJSON(
   jsonString: string,

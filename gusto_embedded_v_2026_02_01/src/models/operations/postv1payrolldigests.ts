@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -112,13 +112,15 @@ export const PostV1PayrollDigestsSecurity$outboundSchema: z.ZodType<
   PostV1PayrollDigestsSecurity$Outbound,
   z.ZodTypeDef,
   PostV1PayrollDigestsSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function postV1PayrollDigestsSecurityToJSON(
   postV1PayrollDigestsSecurity: PostV1PayrollDigestsSecurity,
@@ -132,18 +134,24 @@ export function postV1PayrollDigestsSecurityToJSON(
 
 /** @internal */
 export const PostV1PayrollDigestsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1PayrollDigestsHeaderXGustoAPIVersion> = z
-    .nativeEnum(PostV1PayrollDigestsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PostV1PayrollDigestsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1PayrollDigestsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export const PostV1PayrollDigestsBatchAction$outboundSchema: z.ZodNativeEnum<
   typeof PostV1PayrollDigestsBatchAction
-> = z.nativeEnum(PostV1PayrollDigestsBatchAction);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PostV1PayrollDigestsBatchAction)
+);
 
 /** @internal */
 export const PostV1PayrollDigestsEntityType$outboundSchema: z.ZodNativeEnum<
   typeof PostV1PayrollDigestsEntityType
-> = z.nativeEnum(PostV1PayrollDigestsEntityType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PostV1PayrollDigestsEntityType)
+);
 
 /** @internal */
 export type PostV1PayrollDigestsBatch$Outbound = {
@@ -156,14 +164,16 @@ export const PostV1PayrollDigestsBatch$outboundSchema: z.ZodType<
   PostV1PayrollDigestsBatch$Outbound,
   z.ZodTypeDef,
   PostV1PayrollDigestsBatch
-> = z.object({
-  entityType: PostV1PayrollDigestsEntityType$outboundSchema,
-  uuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    entityType: "entity_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    entityType: PostV1PayrollDigestsEntityType$outboundSchema,
+    uuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      entityType: "entity_type",
+    });
+  })
+);
 
 export function postV1PayrollDigestsBatchToJSON(
   postV1PayrollDigestsBatch: PostV1PayrollDigestsBatch,
@@ -185,16 +195,18 @@ export const PostV1PayrollDigestsRequestBody$outboundSchema: z.ZodType<
   PostV1PayrollDigestsRequestBody$Outbound,
   z.ZodTypeDef,
   PostV1PayrollDigestsRequestBody
-> = z.object({
-  idempotencyKey: z.string(),
-  batchAction: PostV1PayrollDigestsBatchAction$outboundSchema,
-  batch: z.array(z.lazy(() => PostV1PayrollDigestsBatch$outboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    idempotencyKey: "idempotency_key",
-    batchAction: "batch_action",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    idempotencyKey: z.string(),
+    batchAction: PostV1PayrollDigestsBatchAction$outboundSchema,
+    batch: z.array(z.lazy(() => PostV1PayrollDigestsBatch$outboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      idempotencyKey: "idempotency_key",
+      batchAction: "batch_action",
+    });
+  })
+);
 
 export function postV1PayrollDigestsRequestBodyToJSON(
   postV1PayrollDigestsRequestBody: PostV1PayrollDigestsRequestBody,
@@ -217,16 +229,18 @@ export const PostV1PayrollDigestsRequest$outboundSchema: z.ZodType<
   PostV1PayrollDigestsRequest$Outbound,
   z.ZodTypeDef,
   PostV1PayrollDigestsRequest
-> = z.object({
-  xGustoAPIVersion: PostV1PayrollDigestsHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  requestBody: z.lazy(() => PostV1PayrollDigestsRequestBody$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PostV1PayrollDigestsHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    requestBody: z.lazy(() => PostV1PayrollDigestsRequestBody$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function postV1PayrollDigestsRequestToJSON(
   postV1PayrollDigestsRequest: PostV1PayrollDigestsRequest,
@@ -243,15 +257,17 @@ export const PostV1PayrollDigestsResponse$inboundSchema: z.ZodType<
   PostV1PayrollDigestsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Payroll-Digest": PayrollDigest$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Payroll-Digest": "payrollDigest",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Payroll-Digest": PayrollDigest$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Payroll-Digest": "payrollDigest",
+    });
+  })
+);
 
 export function postV1PayrollDigestsResponseFromJSON(
   jsonString: string,

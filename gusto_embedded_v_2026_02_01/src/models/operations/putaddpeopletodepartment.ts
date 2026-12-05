@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type PutAddPeopleToDepartmentResponse = {
 
 /** @internal */
 export const PutAddPeopleToDepartmentHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutAddPeopleToDepartmentHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutAddPeopleToDepartmentHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutAddPeopleToDepartmentHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutAddPeopleToDepartmentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutAddPeopleToDepartmentRequest$Outbound = {
@@ -72,20 +74,22 @@ export const PutAddPeopleToDepartmentRequest$outboundSchema: z.ZodType<
   PutAddPeopleToDepartmentRequest$Outbound,
   z.ZodTypeDef,
   PutAddPeopleToDepartmentRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutAddPeopleToDepartmentHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-  departmentUuid: z.string(),
-  departmentPeopleRequestBody: DepartmentPeopleRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    departmentUuid: "department_uuid",
-    departmentPeopleRequestBody: "Department-People-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutAddPeopleToDepartmentHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-02-01",
+      ),
+    departmentUuid: z.string(),
+    departmentPeopleRequestBody: DepartmentPeopleRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      departmentUuid: "department_uuid",
+      departmentPeopleRequestBody: "Department-People-Request-Body",
+    });
+  })
+);
 
 export function putAddPeopleToDepartmentRequestToJSON(
   putAddPeopleToDepartmentRequest: PutAddPeopleToDepartmentRequest,
@@ -102,15 +106,17 @@ export const PutAddPeopleToDepartmentResponse$inboundSchema: z.ZodType<
   PutAddPeopleToDepartmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Department: Department$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Department": "department",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Department: Department$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Department": "department",
+    });
+  })
+);
 
 export function putAddPeopleToDepartmentResponseFromJSON(
   jsonString: string,

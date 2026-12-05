@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,8 @@ export type GetV1CompaniesCompanyUuidTaxRequirementsResponse = {
 export const GetV1CompaniesCompanyUuidTaxRequirementsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyUuidTaxRequirementsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyUuidTaxRequirementsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyUuidTaxRequirementsHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -72,17 +72,19 @@ export const GetV1CompaniesCompanyUuidTaxRequirementsRequest$outboundSchema:
     GetV1CompaniesCompanyUuidTaxRequirementsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyUuidTaxRequirementsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyUuidTaxRequirementsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyUuidTaxRequirementsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidTaxRequirementsRequestToJSON(
   getV1CompaniesCompanyUuidTaxRequirementsRequest:
@@ -101,17 +103,19 @@ export const GetV1CompaniesCompanyUuidTaxRequirementsResponse$inboundSchema:
     GetV1CompaniesCompanyUuidTaxRequirementsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Tax-Requirement-States-List": z.array(
-      TaxRequirementStatesList$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Tax-Requirement-States-List": "taxRequirementStatesList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Tax-Requirement-States-List": z.array(
+        TaxRequirementStatesList$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Tax-Requirement-States-List": "taxRequirementStatesList",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidTaxRequirementsResponseFromJSON(
   jsonString: string,

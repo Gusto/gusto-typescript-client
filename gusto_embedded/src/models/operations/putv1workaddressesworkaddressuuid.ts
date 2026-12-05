@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -68,7 +68,9 @@ export type PutV1WorkAddressesWorkAddressUuidResponse = {
 export const PutV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PutV1WorkAddressesWorkAddressUuidRequestBody$Outbound = {
@@ -83,17 +85,19 @@ export const PutV1WorkAddressesWorkAddressUuidRequestBody$outboundSchema:
     PutV1WorkAddressesWorkAddressUuidRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1WorkAddressesWorkAddressUuidRequestBody
-  > = z.object({
-    version: z.string(),
-    locationUuid: z.string().optional(),
-    effectiveDate: z.instanceof(RFCDate).transform(v => v.toString())
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      locationUuid: "location_uuid",
-      effectiveDate: "effective_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string(),
+      locationUuid: z.string().optional(),
+      effectiveDate: z.instanceof(RFCDate).transform(v => v.toString())
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        locationUuid: "location_uuid",
+        effectiveDate: "effective_date",
+      });
+    })
+  );
 
 export function putV1WorkAddressesWorkAddressUuidRequestBodyToJSON(
   putV1WorkAddressesWorkAddressUuidRequestBody:
@@ -118,21 +122,23 @@ export const PutV1WorkAddressesWorkAddressUuidRequest$outboundSchema: z.ZodType<
   PutV1WorkAddressesWorkAddressUuidRequest$Outbound,
   z.ZodTypeDef,
   PutV1WorkAddressesWorkAddressUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-06-15"),
-  workAddressUuid: z.string(),
-  requestBody: z.lazy(() =>
-    PutV1WorkAddressesWorkAddressUuidRequestBody$outboundSchema
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    workAddressUuid: "work_address_uuid",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-06-15"),
+    workAddressUuid: z.string(),
+    requestBody: z.lazy(() =>
+      PutV1WorkAddressesWorkAddressUuidRequestBody$outboundSchema
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      workAddressUuid: "work_address_uuid",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1WorkAddressesWorkAddressUuidRequestToJSON(
   putV1WorkAddressesWorkAddressUuidRequest:
@@ -150,15 +156,17 @@ export const PutV1WorkAddressesWorkAddressUuidResponse$inboundSchema: z.ZodType<
   PutV1WorkAddressesWorkAddressUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Employee-Work-Address": EmployeeWorkAddress$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Employee-Work-Address": "employeeWorkAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Employee-Work-Address": EmployeeWorkAddress$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Employee-Work-Address": "employeeWorkAddress",
+    });
+  })
+);
 
 export function putV1WorkAddressesWorkAddressUuidResponseFromJSON(
   jsonString: string,

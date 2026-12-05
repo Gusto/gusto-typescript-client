@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -21,13 +21,15 @@ export const PartnerManagedCompanyTermsOfServiceResponse$inboundSchema:
     PartnerManagedCompanyTermsOfServiceResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    latest_terms_accepted: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "latest_terms_accepted": "latestTermsAccepted",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      latest_terms_accepted: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "latest_terms_accepted": "latestTermsAccepted",
+      });
+    })
+  );
 
 export function partnerManagedCompanyTermsOfServiceResponseFromJSON(
   jsonString: string,

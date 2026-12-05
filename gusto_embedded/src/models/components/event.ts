@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -56,27 +56,29 @@ export type Event = {
 
 /** @internal */
 export const ResourceType$inboundSchema: z.ZodNativeEnum<typeof ResourceType> =
-  z.nativeEnum(ResourceType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResourceType));
 
 /** @internal */
-export const Event$inboundSchema: z.ZodType<Event, z.ZodTypeDef, unknown> = z
-  .object({
-    uuid: z.string(),
-    event_type: z.string().optional(),
-    resource_type: ResourceType$inboundSchema.optional(),
-    resource_uuid: z.string().optional(),
-    entity_type: z.string().optional(),
-    entity_uuid: z.string().optional(),
-    timestamp: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "event_type": "eventType",
-      "resource_type": "resourceType",
-      "resource_uuid": "resourceUuid",
-      "entity_type": "entityType",
-      "entity_uuid": "entityUuid",
-    });
-  });
+export const Event$inboundSchema: z.ZodType<Event, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string(),
+      event_type: z.string().optional(),
+      resource_type: ResourceType$inboundSchema.optional(),
+      resource_uuid: z.string().optional(),
+      entity_type: z.string().optional(),
+      entity_uuid: z.string().optional(),
+      timestamp: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "event_type": "eventType",
+        "resource_type": "resourceType",
+        "resource_uuid": "resourceUuid",
+        "entity_type": "entityType",
+        "entity_uuid": "entityUuid",
+      });
+    })
+  );
 
 export function eventFromJSON(
   jsonString: string,

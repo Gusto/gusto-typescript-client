@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,8 +60,10 @@ export type PostV1CompaniesCompanyUuidSignatoriesInviteResponse = {
 export const PostV1CompaniesCompanyUuidSignatoriesInviteHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyUuidSignatoriesInviteHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyUuidSignatoriesInviteHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyUuidSignatoriesInviteHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -77,19 +79,21 @@ export const PostV1CompaniesCompanyUuidSignatoriesInviteRequest$outboundSchema:
     PostV1CompaniesCompanyUuidSignatoriesInviteRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidSignatoriesInviteRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyUuidSignatoriesInviteHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyUuid: z.string(),
-    signatoryInviteRequest: SignatoryInviteRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      signatoryInviteRequest: "Signatory-Invite-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyUuidSignatoriesInviteHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyUuid: z.string(),
+      signatoryInviteRequest: SignatoryInviteRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        signatoryInviteRequest: "Signatory-Invite-Request",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidSignatoriesInviteRequestToJSON(
   postV1CompaniesCompanyUuidSignatoriesInviteRequest:
@@ -108,15 +112,17 @@ export const PostV1CompaniesCompanyUuidSignatoriesInviteResponse$inboundSchema:
     PostV1CompaniesCompanyUuidSignatoriesInviteResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    Signatory: Signatory$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Signatory": "signatory",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      Signatory: Signatory$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Signatory": "signatory",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidSignatoriesInviteResponseFromJSON(
   jsonString: string,

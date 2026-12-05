@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form, Form$inboundSchema } from "../components/form.js";
@@ -48,9 +48,10 @@ export type GetV1CompanyFormResponse = {
 
 /** @internal */
 export const GetV1CompanyFormHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompanyFormHeaderXGustoAPIVersion> = z.nativeEnum(
-    GetV1CompanyFormHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof GetV1CompanyFormHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompanyFormHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompanyFormRequest$Outbound = {
@@ -63,16 +64,18 @@ export const GetV1CompanyFormRequest$outboundSchema: z.ZodType<
   GetV1CompanyFormRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompanyFormRequest
-> = z.object({
-  xGustoAPIVersion: GetV1CompanyFormHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  formId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    formId: "form_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1CompanyFormHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    formId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      formId: "form_id",
+    });
+  })
+);
 
 export function getV1CompanyFormRequestToJSON(
   getV1CompanyFormRequest: GetV1CompanyFormRequest,
@@ -87,15 +90,17 @@ export const GetV1CompanyFormResponse$inboundSchema: z.ZodType<
   GetV1CompanyFormResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Form: Form$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form": "form",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Form: Form$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form": "form",
+    });
+  })
+);
 
 export function getV1CompanyFormResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -55,8 +55,10 @@ export type GetV1ExternalPayrollResponse = {
 
 /** @internal */
 export const GetV1ExternalPayrollHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1ExternalPayrollHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1ExternalPayrollHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1ExternalPayrollHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1ExternalPayrollHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1ExternalPayrollRequest$Outbound = {
@@ -70,18 +72,20 @@ export const GetV1ExternalPayrollRequest$outboundSchema: z.ZodType<
   GetV1ExternalPayrollRequest$Outbound,
   z.ZodTypeDef,
   GetV1ExternalPayrollRequest
-> = z.object({
-  xGustoAPIVersion: GetV1ExternalPayrollHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  companyUuid: z.string(),
-  externalPayrollId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    externalPayrollId: "external_payroll_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1ExternalPayrollHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-06-15"),
+    companyUuid: z.string(),
+    externalPayrollId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      externalPayrollId: "external_payroll_id",
+    });
+  })
+);
 
 export function getV1ExternalPayrollRequestToJSON(
   getV1ExternalPayrollRequest: GetV1ExternalPayrollRequest,
@@ -98,15 +102,17 @@ export const GetV1ExternalPayrollResponse$inboundSchema: z.ZodType<
   GetV1ExternalPayrollResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "External-Payroll": ExternalPayroll$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "External-Payroll": "externalPayroll",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "External-Payroll": ExternalPayroll$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "External-Payroll": "externalPayroll",
+    });
+  })
+);
 
 export function getV1ExternalPayrollResponseFromJSON(
   jsonString: string,

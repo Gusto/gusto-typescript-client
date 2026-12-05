@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -43,22 +43,24 @@ export const PayrollPayrollStatusMetaType$inboundSchema: z.ZodType<
   PayrollPayrollStatusMetaType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  cancellable: z.boolean().optional(),
-  expected_check_date: z.string().optional(),
-  initial_check_date: z.nullable(z.string()).optional(),
-  expected_debit_time: z.string().optional(),
-  payroll_late: z.nullable(z.boolean()).optional(),
-  initial_debit_cutoff_time: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "expected_check_date": "expectedCheckDate",
-    "initial_check_date": "initialCheckDate",
-    "expected_debit_time": "expectedDebitTime",
-    "payroll_late": "payrollLate",
-    "initial_debit_cutoff_time": "initialDebitCutoffTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cancellable: z.boolean().optional(),
+    expected_check_date: z.string().optional(),
+    initial_check_date: z.nullable(z.string()).optional(),
+    expected_debit_time: z.string().optional(),
+    payroll_late: z.nullable(z.boolean()).optional(),
+    initial_debit_cutoff_time: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "expected_check_date": "expectedCheckDate",
+      "initial_check_date": "initialCheckDate",
+      "expected_debit_time": "expectedDebitTime",
+      "payroll_late": "payrollLate",
+      "initial_debit_cutoff_time": "initialDebitCutoffTime",
+    });
+  })
+);
 
 export function payrollPayrollStatusMetaTypeFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,8 +59,10 @@ export type GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsResponse = {
 export const GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -76,17 +78,19 @@ export const GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsRequest$outb
     GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsRequestToJSON(
   getV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsRequest:
@@ -104,17 +108,20 @@ export const GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsResponse$inb
     GetV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Unprocessed-Termination-Pay-Periods": z.array(
-      UnprocessedTerminationPayPeriod$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Unprocessed-Termination-Pay-Periods": "unprocessedTerminationPayPeriods",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Unprocessed-Termination-Pay-Periods": z.array(
+        UnprocessedTerminationPayPeriod$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Unprocessed-Termination-Pay-Periods":
+          "unprocessedTerminationPayPeriods",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdUnprocessedTerminationPayPeriodsResponseFromJSON(
   jsonString: string,

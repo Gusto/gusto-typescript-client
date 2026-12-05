@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for updating an employee's Section 603 high earner status
@@ -26,13 +27,15 @@ export const EmployeeSection603HighEarnerStatusUpdateRequest$outboundSchema:
     EmployeeSection603HighEarnerStatusUpdateRequest$Outbound,
     z.ZodTypeDef,
     EmployeeSection603HighEarnerStatusUpdateRequest
-  > = z.object({
-    isHighEarner: z.boolean(),
-  }).transform((v) => {
-    return remap$(v, {
-      isHighEarner: "is_high_earner",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      isHighEarner: z.boolean(),
+    }).transform((v) => {
+      return remap$(v, {
+        isHighEarner: "is_high_earner",
+      });
+    })
+  );
 
 export function employeeSection603HighEarnerStatusUpdateRequestToJSON(
   employeeSection603HighEarnerStatusUpdateRequest:

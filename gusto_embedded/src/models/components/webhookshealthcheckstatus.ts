@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -41,23 +41,27 @@ export type WebhooksHealthCheckStatus = {
 /** @internal */
 export const WebhooksHealthCheckStatusStatus$inboundSchema: z.ZodNativeEnum<
   typeof WebhooksHealthCheckStatusStatus
-> = z.nativeEnum(WebhooksHealthCheckStatusStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(WebhooksHealthCheckStatusStatus)
+);
 
 /** @internal */
 export const WebhooksHealthCheckStatus$inboundSchema: z.ZodType<
   WebhooksHealthCheckStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  status: WebhooksHealthCheckStatusStatus$inboundSchema.optional(),
-  last_checked_at: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "last_checked_at": "lastCheckedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: WebhooksHealthCheckStatusStatus$inboundSchema.optional(),
+    last_checked_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "last_checked_at": "lastCheckedAt",
+    });
+  })
+);
 
 export function webhooksHealthCheckStatusFromJSON(
   jsonString: string,

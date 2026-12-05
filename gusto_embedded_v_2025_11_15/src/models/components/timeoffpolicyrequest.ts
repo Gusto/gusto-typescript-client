@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -95,12 +96,14 @@ export type TimeOffPolicyRequest = {
 /** @internal */
 export const TimeOffPolicyRequestPolicyType$outboundSchema: z.ZodNativeEnum<
   typeof TimeOffPolicyRequestPolicyType
-> = z.nativeEnum(TimeOffPolicyRequestPolicyType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(TimeOffPolicyRequestPolicyType)
+);
 
 /** @internal */
 export const AccrualMethod$outboundSchema: z.ZodNativeEnum<
   typeof AccrualMethod
-> = z.nativeEnum(AccrualMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccrualMethod));
 
 /** @internal */
 export type TimeOffPolicyRequest$Outbound = {
@@ -123,33 +126,35 @@ export const TimeOffPolicyRequest$outboundSchema: z.ZodType<
   TimeOffPolicyRequest$Outbound,
   z.ZodTypeDef,
   TimeOffPolicyRequest
-> = z.object({
-  name: z.string(),
-  policyType: TimeOffPolicyRequestPolicyType$outboundSchema,
-  accrualMethod: AccrualMethod$outboundSchema,
-  accrualRate: z.nullable(z.string()).optional(),
-  accrualRateUnit: z.nullable(z.string()).optional(),
-  paidOutOnTermination: z.boolean().optional(),
-  accrualWaitingPeriodDays: z.nullable(z.number().int()).optional(),
-  carryoverLimitHours: z.nullable(z.string()).optional(),
-  maxAccrualHoursPerYear: z.nullable(z.string()).optional(),
-  maxHours: z.nullable(z.string()).optional(),
-  policyResetDate: z.nullable(z.string()).optional(),
-  complete: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    policyType: "policy_type",
-    accrualMethod: "accrual_method",
-    accrualRate: "accrual_rate",
-    accrualRateUnit: "accrual_rate_unit",
-    paidOutOnTermination: "paid_out_on_termination",
-    accrualWaitingPeriodDays: "accrual_waiting_period_days",
-    carryoverLimitHours: "carryover_limit_hours",
-    maxAccrualHoursPerYear: "max_accrual_hours_per_year",
-    maxHours: "max_hours",
-    policyResetDate: "policy_reset_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    policyType: TimeOffPolicyRequestPolicyType$outboundSchema,
+    accrualMethod: AccrualMethod$outboundSchema,
+    accrualRate: z.nullable(z.string()).optional(),
+    accrualRateUnit: z.nullable(z.string()).optional(),
+    paidOutOnTermination: z.boolean().optional(),
+    accrualWaitingPeriodDays: z.nullable(z.number().int()).optional(),
+    carryoverLimitHours: z.nullable(z.string()).optional(),
+    maxAccrualHoursPerYear: z.nullable(z.string()).optional(),
+    maxHours: z.nullable(z.string()).optional(),
+    policyResetDate: z.nullable(z.string()).optional(),
+    complete: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      policyType: "policy_type",
+      accrualMethod: "accrual_method",
+      accrualRate: "accrual_rate",
+      accrualRateUnit: "accrual_rate_unit",
+      paidOutOnTermination: "paid_out_on_termination",
+      accrualWaitingPeriodDays: "accrual_waiting_period_days",
+      carryoverLimitHours: "carryover_limit_hours",
+      maxAccrualHoursPerYear: "max_accrual_hours_per_year",
+      maxHours: "max_hours",
+      policyResetDate: "policy_reset_date",
+    });
+  })
+);
 
 export function timeOffPolicyRequestToJSON(
   timeOffPolicyRequest: TimeOffPolicyRequest,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -52,29 +52,31 @@ export const EmployeeAddress$inboundSchema: z.ZodType<
   EmployeeAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  employee_uuid: z.string().optional(),
-  effective_date: z.string().transform(v => new RFCDate(v)).optional(),
-  courtesy_withholding: z.boolean().optional(),
-  street_1: z.string().optional(),
-  street_2: z.nullable(z.string()).optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().default("USA"),
-  active: z.boolean().optional(),
-  version: z.string(),
-  warnings: z.array(WarningObject$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "effective_date": "effectiveDate",
-    "courtesy_withholding": "courtesyWithholding",
-    "street_1": "street1",
-    "street_2": "street2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    employee_uuid: z.string().optional(),
+    effective_date: z.string().transform(v => new RFCDate(v)).optional(),
+    courtesy_withholding: z.boolean().optional(),
+    street_1: z.string().optional(),
+    street_2: z.nullable(z.string()).optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().default("USA"),
+    active: z.boolean().optional(),
+    version: z.string(),
+    warnings: z.array(WarningObject$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "effective_date": "effectiveDate",
+      "courtesy_withholding": "courtesyWithholding",
+      "street_1": "street1",
+      "street_2": "street2",
+    });
+  })
+);
 
 export function employeeAddressFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -60,11 +60,13 @@ export type ContractorPaymentSummary = {
 };
 
 /** @internal */
-export const Total$inboundSchema: z.ZodType<Total, z.ZodTypeDef, unknown> = z
-  .object({
-    reimbursements: z.string().optional(),
-    wages: z.string().optional(),
-  });
+export const Total$inboundSchema: z.ZodType<Total, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      reimbursements: z.string().optional(),
+      wages: z.string().optional(),
+    })
+  );
 
 export function totalFromJSON(
   jsonString: string,
@@ -81,18 +83,20 @@ export const ContractorPayments$inboundSchema: z.ZodType<
   ContractorPayments,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contractor_uuid: z.number().optional(),
-  reimbursement_total: z.string().optional(),
-  wage_total: z.string().optional(),
-  payments: z.array(ContractorPayment$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_uuid": "contractorUuid",
-    "reimbursement_total": "reimbursementTotal",
-    "wage_total": "wageTotal",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractor_uuid: z.number().optional(),
+    reimbursement_total: z.string().optional(),
+    wage_total: z.string().optional(),
+    payments: z.array(ContractorPayment$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_uuid": "contractorUuid",
+      "reimbursement_total": "reimbursementTotal",
+      "wage_total": "wageTotal",
+    });
+  })
+);
 
 export function contractorPaymentsFromJSON(
   jsonString: string,
@@ -109,15 +113,17 @@ export const ContractorPaymentSummary$inboundSchema: z.ZodType<
   ContractorPaymentSummary,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  total: z.lazy(() => Total$inboundSchema).optional(),
-  contractor_payments: z.array(z.lazy(() => ContractorPayments$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_payments": "contractorPayments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    total: z.lazy(() => Total$inboundSchema).optional(),
+    contractor_payments: z.array(z.lazy(() => ContractorPayments$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_payments": "contractorPayments",
+    });
+  })
+);
 
 export function contractorPaymentSummaryFromJSON(
   jsonString: string,

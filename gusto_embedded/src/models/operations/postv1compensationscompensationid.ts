@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PostV1CompensationsCompensationIdResponse = {
 export const PostV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompensationsCompensationIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1CompensationsCompensationIdHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompensationsCompensationIdHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostV1CompensationsCompensationIdRequest$Outbound = {
@@ -74,19 +76,21 @@ export const PostV1CompensationsCompensationIdRequest$outboundSchema: z.ZodType<
   PostV1CompensationsCompensationIdRequest$Outbound,
   z.ZodTypeDef,
   PostV1CompensationsCompensationIdRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-06-15"),
-  jobId: z.string(),
-  compensationsRequestBody: CompensationsRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    jobId: "job_id",
-    compensationsRequestBody: "Compensations-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-06-15"),
+    jobId: z.string(),
+    compensationsRequestBody: CompensationsRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      jobId: "job_id",
+      compensationsRequestBody: "Compensations-Request-Body",
+    });
+  })
+);
 
 export function postV1CompensationsCompensationIdRequestToJSON(
   postV1CompensationsCompensationIdRequest:
@@ -104,15 +108,17 @@ export const PostV1CompensationsCompensationIdResponse$inboundSchema: z.ZodType<
   PostV1CompensationsCompensationIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Compensation: Compensation$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Compensation": "compensation",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Compensation: Compensation$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Compensation": "compensation",
+    });
+  })
+);
 
 export function postV1CompensationsCompensationIdResponseFromJSON(
   jsonString: string,

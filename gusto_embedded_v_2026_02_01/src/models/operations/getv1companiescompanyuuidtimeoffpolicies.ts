@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,8 @@ export type GetV1CompaniesCompanyUuidTimeOffPoliciesResponse = {
 export const GetV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -72,17 +72,19 @@ export const GetV1CompaniesCompanyUuidTimeOffPoliciesRequest$outboundSchema:
     GetV1CompaniesCompanyUuidTimeOffPoliciesRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyUuidTimeOffPoliciesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidTimeOffPoliciesRequestToJSON(
   getV1CompaniesCompanyUuidTimeOffPoliciesRequest:
@@ -101,15 +103,17 @@ export const GetV1CompaniesCompanyUuidTimeOffPoliciesResponse$inboundSchema:
     GetV1CompaniesCompanyUuidTimeOffPoliciesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Time-Off-Policies": z.array(TimeOffPolicy$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Time-Off-Policies": "timeOffPolicies",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Time-Off-Policies": z.array(TimeOffPolicy$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Time-Off-Policies": "timeOffPolicies",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidTimeOffPoliciesResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -46,7 +46,9 @@ export type DeleteV1CompensationsCompensationIdResponse = {
 export const DeleteV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1CompensationsCompensationIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(DeleteV1CompensationsCompensationIdHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1CompensationsCompensationIdHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type DeleteV1CompensationsCompensationIdRequest$Outbound = {
@@ -60,17 +62,19 @@ export const DeleteV1CompensationsCompensationIdRequest$outboundSchema:
     DeleteV1CompensationsCompensationIdRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1CompensationsCompensationIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    compensationId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      compensationId: "compensation_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      compensationId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        compensationId: "compensation_id",
+      });
+    })
+  );
 
 export function deleteV1CompensationsCompensationIdRequestToJSON(
   deleteV1CompensationsCompensationIdRequest:
@@ -89,13 +93,15 @@ export const DeleteV1CompensationsCompensationIdResponse$inboundSchema:
     DeleteV1CompensationsCompensationIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1CompensationsCompensationIdResponseFromJSON(
   jsonString: string,

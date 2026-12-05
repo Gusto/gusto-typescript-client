@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -47,7 +48,9 @@ export type CreateFlowRequest = {
 /** @internal */
 export const CreateFlowRequestEntityType$outboundSchema: z.ZodNativeEnum<
   typeof CreateFlowRequestEntityType
-> = z.nativeEnum(CreateFlowRequestEntityType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateFlowRequestEntityType)
+);
 
 /** @internal */
 export type CreateFlowRequest$Outbound = {
@@ -62,18 +65,20 @@ export const CreateFlowRequest$outboundSchema: z.ZodType<
   CreateFlowRequest$Outbound,
   z.ZodTypeDef,
   CreateFlowRequest
-> = z.object({
-  flowType: z.string(),
-  entityUuid: z.string().optional(),
-  entityType: CreateFlowRequestEntityType$outboundSchema.optional(),
-  options: z.record(z.any()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    flowType: "flow_type",
-    entityUuid: "entity_uuid",
-    entityType: "entity_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    flowType: z.string(),
+    entityUuid: z.string().optional(),
+    entityType: CreateFlowRequestEntityType$outboundSchema.optional(),
+    options: z.record(z.any()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      flowType: "flow_type",
+      entityUuid: "entity_uuid",
+      entityType: "entity_type",
+    });
+  })
+);
 
 export function createFlowRequestToJSON(
   createFlowRequest: CreateFlowRequest,

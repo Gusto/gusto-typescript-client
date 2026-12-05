@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetCompaniesCompanyUuidSuspensionsResponse = {
 export const GetCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetCompaniesCompanyUuidSuspensionsRequest$Outbound = {
@@ -68,17 +70,19 @@ export const GetCompaniesCompanyUuidSuspensionsRequest$outboundSchema:
     GetCompaniesCompanyUuidSuspensionsRequest$Outbound,
     z.ZodTypeDef,
     GetCompaniesCompanyUuidSuspensionsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidSuspensionsRequestToJSON(
   getCompaniesCompanyUuidSuspensionsRequest:
@@ -94,16 +98,18 @@ export function getCompaniesCompanyUuidSuspensionsRequestToJSON(
 /** @internal */
 export const GetCompaniesCompanyUuidSuspensionsResponse$inboundSchema:
   z.ZodType<GetCompaniesCompanyUuidSuspensionsResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "Company-Suspension-List": z.array(CompanySuspension$inboundSchema)
-        .optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "Company-Suspension-List": "companySuspensionList",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "Company-Suspension-List": z.array(CompanySuspension$inboundSchema)
+          .optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "Company-Suspension-List": "companySuspensionList",
+        });
+      })
+    );
 
 export function getCompaniesCompanyUuidSuspensionsResponseFromJSON(
   jsonString: string,

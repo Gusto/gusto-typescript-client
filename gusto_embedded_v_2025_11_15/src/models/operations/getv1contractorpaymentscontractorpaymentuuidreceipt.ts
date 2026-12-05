@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1ContractorPaymentsContractorPaymentUuidReceiptResponse = {
 export const GetV1ContractorPaymentsContractorPaymentUuidReceiptHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorPaymentsContractorPaymentUuidReceiptHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorPaymentsContractorPaymentUuidReceiptHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1ContractorPaymentsContractorPaymentUuidReceiptHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -74,17 +76,19 @@ export const GetV1ContractorPaymentsContractorPaymentUuidReceiptRequest$outbound
     GetV1ContractorPaymentsContractorPaymentUuidReceiptRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorPaymentsContractorPaymentUuidReceiptRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorPaymentsContractorPaymentUuidReceiptHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    contractorPaymentUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorPaymentUuid: "contractor_payment_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorPaymentsContractorPaymentUuidReceiptHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      contractorPaymentUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorPaymentUuid: "contractor_payment_uuid",
+      });
+    })
+  );
 
 export function getV1ContractorPaymentsContractorPaymentUuidReceiptRequestToJSON(
   getV1ContractorPaymentsContractorPaymentUuidReceiptRequest:
@@ -102,16 +106,18 @@ export const GetV1ContractorPaymentsContractorPaymentUuidReceiptResponse$inbound
     GetV1ContractorPaymentsContractorPaymentUuidReceiptResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Payment-Receipt": ContractorPaymentReceipt$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Payment-Receipt": "contractorPaymentReceipt",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Payment-Receipt": ContractorPaymentReceipt$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Payment-Receipt": "contractorPaymentReceipt",
+      });
+    })
+  );
 
 export function getV1ContractorPaymentsContractorPaymentUuidReceiptResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -91,8 +91,10 @@ export type PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsResponse = {
 export const PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -113,24 +115,26 @@ export const PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBody$o
     PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBody
-  > = z.object({
-    employeeUuid: z.string(),
-    policyUuid: z.string(),
-    employerNote: z.string().optional(),
-    approverUuid: z.string().optional(),
-    startDate: z.string(),
-    endDate: z.string(),
-    days: z.record(z.string()),
-  }).transform((v) => {
-    return remap$(v, {
-      employeeUuid: "employee_uuid",
-      policyUuid: "policy_uuid",
-      employerNote: "employer_note",
-      approverUuid: "approver_uuid",
-      startDate: "start_date",
-      endDate: "end_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employeeUuid: z.string(),
+      policyUuid: z.string(),
+      employerNote: z.string().optional(),
+      approverUuid: z.string().optional(),
+      startDate: z.string(),
+      endDate: z.string(),
+      days: z.record(z.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        employeeUuid: "employee_uuid",
+        policyUuid: "policy_uuid",
+        employerNote: "employer_note",
+        approverUuid: "approver_uuid",
+        startDate: "start_date",
+        endDate: "end_date",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBodyToJSON(
   postV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBody:
@@ -157,21 +161,23 @@ export const PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequest$outbo
     PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequestToJSON(
   postV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsRequest:
@@ -189,16 +195,18 @@ export const PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsResponse$inbo
     PostV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffAdminApprovedRequestsResponseFromJSON(
   jsonString: string,

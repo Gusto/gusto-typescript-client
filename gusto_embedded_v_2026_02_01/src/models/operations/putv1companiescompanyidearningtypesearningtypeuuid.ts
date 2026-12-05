@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -77,8 +77,10 @@ export type PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponse = {
 export const PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -95,15 +97,17 @@ export const PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBody$outbo
     PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBody
-  > = z.object({
-    name: z.string().optional(),
-    category: z.string().optional(),
-    includedInOvertimePay: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      includedInOvertimePay: "included_in_overtime_pay",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      name: z.string().optional(),
+      category: z.string().optional(),
+      includedInOvertimePay: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        includedInOvertimePay: "included_in_overtime_pay",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBodyToJSON(
   putV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBody:
@@ -131,23 +135,25 @@ export const PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest$outboundS
     PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    earningTypeUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      earningTypeUuid: "earning_type_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      earningTypeUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        earningTypeUuid: "earning_type_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestToJSON(
   putV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest:
@@ -165,15 +171,17 @@ export const PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponse$inboundS
     PutV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Earning-Type": EarningType$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Earning-Type": "earningType",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Earning-Type": EarningType$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Earning-Type": "earningType",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponseFromJSON(
   jsonString: string,

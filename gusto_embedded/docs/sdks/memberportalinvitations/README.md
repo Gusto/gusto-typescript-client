@@ -13,7 +13,7 @@
 
 ## postV1EmployeesEmployeeIdMemberPortalInvitations
 
-Generates a member portal invitation for the specified employee. If the employee already has an invitation and its token has expired, calling this endpoint regenerates the invitation and overrides the prior token.
+Generates a member portal invitation for the specified employee. If the employee already has an invitation that is not `complete`, calling this endpoint resends it with a new token, and the link from the earlier invitation stops working. A member who already verified must verify again. The `embedded_member_portal_invitation.created` webhook fires again with the new `invitation_url`.
 
 scope: `member_portal_invitation:write`
 
@@ -307,7 +307,7 @@ import {
 
 ## postV1ContractorsContractorUuidMemberPortalInvitations
 
-Generates a member portal invitation for the specified contractor. If the contractor already has an invitation and its token has expired, calling this endpoint regenerates the invitation and overrides the prior token.
+Generates a member portal invitation for the specified contractor. If the contractor already has an invitation that is not `complete`, calling this endpoint resends it with a new token, and the link from the earlier invitation stops working. A member who already verified must verify again. The `embedded_member_portal_invitation.created` webhook fires again with the new `invitation_url`.
 
 scope: `member_portal_invitation:write`
 

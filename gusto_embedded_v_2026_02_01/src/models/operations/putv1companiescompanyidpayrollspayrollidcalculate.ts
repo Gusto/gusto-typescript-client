@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateResponse = {
 export const PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -71,19 +73,21 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateRequest$outboundSc
     PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    payrollId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payrollId: "payroll_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      payrollId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payrollId: "payroll_id",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdCalculateRequestToJSON(
   putV1CompaniesCompanyIdPayrollsPayrollIdCalculateRequest:
@@ -101,13 +105,15 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateResponse$inboundSc
     PutV1CompaniesCompanyIdPayrollsPayrollIdCalculateResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdCalculateResponseFromJSON(
   jsonString: string,
