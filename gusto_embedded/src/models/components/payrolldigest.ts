@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -61,29 +61,31 @@ export type PayrollDigest = {
 /** @internal */
 export const PayrollDigestBatchAction$inboundSchema: z.ZodNativeEnum<
   typeof PayrollDigestBatchAction
-> = z.nativeEnum(PayrollDigestBatchAction);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollDigestBatchAction));
 
 /** @internal */
 export const PayrollDigestStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollDigestStatus
-> = z.nativeEnum(PayrollDigestStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollDigestStatus));
 
 /** @internal */
 export const PayrollDigest$inboundSchema: z.ZodType<
   PayrollDigest,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  idempotency_key: z.string(),
-  batch_action: PayrollDigestBatchAction$inboundSchema,
-  status: PayrollDigestStatus$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "idempotency_key": "idempotencyKey",
-    "batch_action": "batchAction",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    idempotency_key: z.string(),
+    batch_action: PayrollDigestBatchAction$inboundSchema,
+    status: PayrollDigestStatus$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "idempotency_key": "idempotencyKey",
+      "batch_action": "batchAction",
+    });
+  })
+);
 
 export function payrollDigestFromJSON(
   jsonString: string,

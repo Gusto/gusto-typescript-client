@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,19 +35,21 @@ export const PaidHoliday$inboundSchema: z.ZodType<
   PaidHoliday,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  holiday_key: z.nullable(z.string()).optional(),
-  holiday_name: z.string().optional(),
-  start_date: z.string().optional(),
-  end_date: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "holiday_key": "holidayKey",
-    "holiday_name": "holidayName",
-    "start_date": "startDate",
-    "end_date": "endDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    holiday_key: z.nullable(z.string()).optional(),
+    holiday_name: z.string().optional(),
+    start_date: z.string().optional(),
+    end_date: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "holiday_key": "holidayKey",
+      "holiday_name": "holidayName",
+      "start_date": "startDate",
+      "end_date": "endDate",
+    });
+  })
+);
 
 export function paidHolidayFromJSON(
   jsonString: string,

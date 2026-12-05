@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,13 +65,15 @@ export const GetV1BulkReportsRequestUuidSecurity$outboundSchema: z.ZodType<
   GetV1BulkReportsRequestUuidSecurity$Outbound,
   z.ZodTypeDef,
   GetV1BulkReportsRequestUuidSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function getV1BulkReportsRequestUuidSecurityToJSON(
   getV1BulkReportsRequestUuidSecurity: GetV1BulkReportsRequestUuidSecurity,
@@ -85,8 +87,10 @@ export function getV1BulkReportsRequestUuidSecurityToJSON(
 
 /** @internal */
 export const GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1BulkReportsRequestUuidRequest$Outbound = {
@@ -99,18 +103,20 @@ export const GetV1BulkReportsRequestUuidRequest$outboundSchema: z.ZodType<
   GetV1BulkReportsRequestUuidRequest$Outbound,
   z.ZodTypeDef,
   GetV1BulkReportsRequestUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-  requestUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    requestUuid: "request_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1BulkReportsRequestUuidHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-02-01",
+      ),
+    requestUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      requestUuid: "request_uuid",
+    });
+  })
+);
 
 export function getV1BulkReportsRequestUuidRequestToJSON(
   getV1BulkReportsRequestUuidRequest: GetV1BulkReportsRequestUuidRequest,
@@ -127,15 +133,17 @@ export const GetV1BulkReportsRequestUuidResponse$inboundSchema: z.ZodType<
   GetV1BulkReportsRequestUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Bulk-Report": BulkReport$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Bulk-Report": "bulkReport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Bulk-Report": BulkReport$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Bulk-Report": "bulkReport",
+    });
+  })
+);
 
 export function getV1BulkReportsRequestUuidResponseFromJSON(
   jsonString: string,

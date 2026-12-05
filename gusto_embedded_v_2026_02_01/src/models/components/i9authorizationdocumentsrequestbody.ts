@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type Documents = {
   /**
@@ -52,21 +53,23 @@ export const Documents$outboundSchema: z.ZodType<
   Documents$Outbound,
   z.ZodTypeDef,
   Documents
-> = z.object({
-  documentType: z.string(),
-  documentTitle: z.string(),
-  documentNumber: z.string().optional(),
-  expirationDate: z.string().optional(),
-  issuingAuthority: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    documentType: "document_type",
-    documentTitle: "document_title",
-    documentNumber: "document_number",
-    expirationDate: "expiration_date",
-    issuingAuthority: "issuing_authority",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    documentType: z.string(),
+    documentTitle: z.string(),
+    documentNumber: z.string().optional(),
+    expirationDate: z.string().optional(),
+    issuingAuthority: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      documentType: "document_type",
+      documentTitle: "document_title",
+      documentNumber: "document_number",
+      expirationDate: "expiration_date",
+      issuingAuthority: "issuing_authority",
+    });
+  })
+);
 
 export function documentsToJSON(documents: Documents): string {
   return JSON.stringify(Documents$outboundSchema.parse(documents));
@@ -82,9 +85,11 @@ export const I9AuthorizationDocumentsRequestBody$outboundSchema: z.ZodType<
   I9AuthorizationDocumentsRequestBody$Outbound,
   z.ZodTypeDef,
   I9AuthorizationDocumentsRequestBody
-> = z.object({
-  documents: z.array(z.lazy(() => Documents$outboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    documents: z.array(z.lazy(() => Documents$outboundSchema)),
+  })
+);
 
 export function i9AuthorizationDocumentsRequestBodyToJSON(
   i9AuthorizationDocumentsRequestBody: I9AuthorizationDocumentsRequestBody,

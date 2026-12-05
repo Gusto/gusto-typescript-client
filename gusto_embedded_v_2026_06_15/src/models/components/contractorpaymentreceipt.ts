@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -167,13 +167,15 @@ export const ContractorPaymentReceiptTotals$inboundSchema: z.ZodType<
   ContractorPaymentReceiptTotals,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_debit: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_debit": "companyDebit",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_debit: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_debit": "companyDebit",
+    });
+  })
+);
 
 export function contractorPaymentReceiptTotalsFromJSON(
   jsonString: string,
@@ -187,34 +189,37 @@ export function contractorPaymentReceiptTotalsFromJSON(
 
 /** @internal */
 export const ContractorPaymentReceiptPaymentMethod$inboundSchema:
-  z.ZodNativeEnum<typeof ContractorPaymentReceiptPaymentMethod> = z.nativeEnum(
-    ContractorPaymentReceiptPaymentMethod,
-  );
+  z.ZodNativeEnum<typeof ContractorPaymentReceiptPaymentMethod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ContractorPaymentReceiptPaymentMethod)
+    );
 
 /** @internal */
 export const ContractorPaymentReceiptContractorPayments$inboundSchema:
   z.ZodType<ContractorPaymentReceiptContractorPayments, z.ZodTypeDef, unknown> =
-    z.object({
-      contractor_uuid: z.string().optional(),
-      contractor_first_name: z.string().optional(),
-      contractor_last_name: z.string().optional(),
-      contractor_business_name: z.string().optional(),
-      contractor_type: z.string().optional(),
-      payment_method: ContractorPaymentReceiptPaymentMethod$inboundSchema
-        .optional(),
-      wage: z.string().optional(),
-      bonus: z.string().optional(),
-      reimbursement: z.string().optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "contractor_uuid": "contractorUuid",
-        "contractor_first_name": "contractorFirstName",
-        "contractor_last_name": "contractorLastName",
-        "contractor_business_name": "contractorBusinessName",
-        "contractor_type": "contractorType",
-        "payment_method": "paymentMethod",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        contractor_uuid: z.string().optional(),
+        contractor_first_name: z.string().optional(),
+        contractor_last_name: z.string().optional(),
+        contractor_business_name: z.string().optional(),
+        contractor_type: z.string().optional(),
+        payment_method: ContractorPaymentReceiptPaymentMethod$inboundSchema
+          .optional(),
+        wage: z.string().optional(),
+        bonus: z.string().optional(),
+        reimbursement: z.string().optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "contractor_uuid": "contractorUuid",
+          "contractor_first_name": "contractorFirstName",
+          "contractor_last_name": "contractorLastName",
+          "contractor_business_name": "contractorBusinessName",
+          "contractor_type": "contractorType",
+          "payment_method": "paymentMethod",
+        });
+      })
+    );
 
 export function contractorPaymentReceiptContractorPaymentsFromJSON(
   jsonString: string,
@@ -237,19 +242,21 @@ export const Licensee$inboundSchema: z.ZodType<
   Licensee,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  address: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  postal_code: z.string().optional(),
-  phone_number: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "postal_code": "postalCode",
-    "phone_number": "phoneNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    address: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    postal_code: z.string().optional(),
+    phone_number: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "postal_code": "postalCode",
+      "phone_number": "phoneNumber",
+    });
+  })
+);
 
 export function licenseeFromJSON(
   jsonString: string,
@@ -266,34 +273,37 @@ export const ContractorPaymentReceipt$inboundSchema: z.ZodType<
   ContractorPaymentReceipt,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contractor_payment_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  name_of_sender: z.string().optional(),
-  name_of_recipient: z.string().optional(),
-  debit_date: z.string().transform(v => new RFCDate(v)).optional(),
-  license: z.string().optional(),
-  license_uri: z.string().optional(),
-  right_to_refund: z.string().optional(),
-  liability_of_licensee: z.string().optional(),
-  totals: z.lazy(() => ContractorPaymentReceiptTotals$inboundSchema).optional(),
-  contractor_payments: z.array(
-    z.lazy(() => ContractorPaymentReceiptContractorPayments$inboundSchema),
-  ).optional(),
-  licensee: z.lazy(() => Licensee$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_payment_uuid": "contractorPaymentUuid",
-    "company_uuid": "companyUuid",
-    "name_of_sender": "nameOfSender",
-    "name_of_recipient": "nameOfRecipient",
-    "debit_date": "debitDate",
-    "license_uri": "licenseUri",
-    "right_to_refund": "rightToRefund",
-    "liability_of_licensee": "liabilityOfLicensee",
-    "contractor_payments": "contractorPayments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractor_payment_uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    name_of_sender: z.string().optional(),
+    name_of_recipient: z.string().optional(),
+    debit_date: z.string().transform(v => new RFCDate(v)).optional(),
+    license: z.string().optional(),
+    license_uri: z.string().optional(),
+    right_to_refund: z.string().optional(),
+    liability_of_licensee: z.string().optional(),
+    totals: z.lazy(() => ContractorPaymentReceiptTotals$inboundSchema)
+      .optional(),
+    contractor_payments: z.array(
+      z.lazy(() => ContractorPaymentReceiptContractorPayments$inboundSchema),
+    ).optional(),
+    licensee: z.lazy(() => Licensee$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_payment_uuid": "contractorPaymentUuid",
+      "company_uuid": "companyUuid",
+      "name_of_sender": "nameOfSender",
+      "name_of_recipient": "nameOfRecipient",
+      "debit_date": "debitDate",
+      "license_uri": "licenseUri",
+      "right_to_refund": "rightToRefund",
+      "liability_of_licensee": "liabilityOfLicensee",
+      "contractor_payments": "contractorPayments",
+    });
+  })
+);
 
 export function contractorPaymentReceiptFromJSON(
   jsonString: string,

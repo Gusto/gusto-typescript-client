@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -37,6 +37,7 @@ export type GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion
  */
 export const DocumentType = {
   PrintablePayrollChecks: "printable_payroll_checks",
+  PrintableContractorPaymentChecks: "printable_contractor_payment_checks",
 } as const;
 /**
  * The type of document being generated
@@ -72,13 +73,15 @@ export type GetV1GeneratedDocumentsDocumentTypeRequestUuidResponse = {
 export const GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
 export const DocumentType$outboundSchema: z.ZodNativeEnum<typeof DocumentType> =
-  z.nativeEnum(DocumentType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DocumentType));
 
 /** @internal */
 export type GetV1GeneratedDocumentsDocumentTypeRequestUuidRequest$Outbound = {
@@ -93,19 +96,21 @@ export const GetV1GeneratedDocumentsDocumentTypeRequestUuidRequest$outboundSchem
     GetV1GeneratedDocumentsDocumentTypeRequestUuidRequest$Outbound,
     z.ZodTypeDef,
     GetV1GeneratedDocumentsDocumentTypeRequestUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    documentType: DocumentType$outboundSchema,
-    requestUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      documentType: "document_type",
-      requestUuid: "request_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1GeneratedDocumentsDocumentTypeRequestUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      documentType: DocumentType$outboundSchema,
+      requestUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        documentType: "document_type",
+        requestUuid: "request_uuid",
+      });
+    })
+  );
 
 export function getV1GeneratedDocumentsDocumentTypeRequestUuidRequestToJSON(
   getV1GeneratedDocumentsDocumentTypeRequestUuidRequest:
@@ -124,15 +129,17 @@ export const GetV1GeneratedDocumentsDocumentTypeRequestUuidResponse$inboundSchem
     GetV1GeneratedDocumentsDocumentTypeRequestUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Generated-Document": GeneratedDocument$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Generated-Document": "generatedDocument",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Generated-Document": GeneratedDocument$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Generated-Document": "generatedDocument",
+      });
+    })
+  );
 
 export function getV1GeneratedDocumentsDocumentTypeRequestUuidResponseFromJSON(
   jsonString: string,

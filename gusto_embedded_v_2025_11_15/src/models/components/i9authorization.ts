@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -87,43 +87,45 @@ export type I9Authorization = {
 /** @internal */
 export const AuthorizationStatus$inboundSchema: z.ZodNativeEnum<
   typeof AuthorizationStatus
-> = z.nativeEnum(AuthorizationStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AuthorizationStatus));
 
 /** @internal */
 export const DocumentType$inboundSchema: z.ZodNativeEnum<typeof DocumentType> =
-  z.nativeEnum(DocumentType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DocumentType));
 
 /** @internal */
 export const I9Authorization$inboundSchema: z.ZodType<
   I9Authorization,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  form_uuid: z.nullable(z.string()).optional(),
-  version: z.string(),
-  authorization_status: AuthorizationStatus$inboundSchema,
-  document_type: z.nullable(DocumentType$inboundSchema).optional(),
-  has_document_number: z.nullable(z.boolean()).optional(),
-  expiration_date: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string()).optional(),
-  employer_signed: z.boolean(),
-  employee_signed: z.boolean(),
-  additional_info: z.nullable(z.string()).optional(),
-  alt_procedure: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "form_uuid": "formUuid",
-    "authorization_status": "authorizationStatus",
-    "document_type": "documentType",
-    "has_document_number": "hasDocumentNumber",
-    "expiration_date": "expirationDate",
-    "employer_signed": "employerSigned",
-    "employee_signed": "employeeSigned",
-    "additional_info": "additionalInfo",
-    "alt_procedure": "altProcedure",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    form_uuid: z.nullable(z.string()).optional(),
+    version: z.string(),
+    authorization_status: AuthorizationStatus$inboundSchema,
+    document_type: z.nullable(DocumentType$inboundSchema).optional(),
+    has_document_number: z.nullable(z.boolean()).optional(),
+    expiration_date: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string()).optional(),
+    employer_signed: z.boolean(),
+    employee_signed: z.boolean(),
+    additional_info: z.nullable(z.string()).optional(),
+    alt_procedure: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "form_uuid": "formUuid",
+      "authorization_status": "authorizationStatus",
+      "document_type": "documentType",
+      "has_document_number": "hasDocumentNumber",
+      "expiration_date": "expirationDate",
+      "employer_signed": "employerSigned",
+      "employee_signed": "employeeSigned",
+      "additional_info": "additionalInfo",
+      "alt_procedure": "altProcedure",
+    });
+  })
+);
 
 export function i9AuthorizationFromJSON(
   jsonString: string,

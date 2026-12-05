@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -91,45 +91,47 @@ export type CompanyBenefit = {
 };
 
 /** @internal */
-export const Source$inboundSchema: z.ZodNativeEnum<typeof Source> = z
-  .nativeEnum(Source);
+export const Source$inboundSchema: z.ZodNativeEnum<typeof Source> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Source));
 
 /** @internal */
-export const CatchUpType$inboundSchema: z.ZodNativeEnum<typeof CatchUpType> = z
-  .nativeEnum(CatchUpType);
+export const CatchUpType$inboundSchema: z.ZodNativeEnum<typeof CatchUpType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CatchUpType));
 
 /** @internal */
 export const CompanyBenefit$inboundSchema: z.ZodType<
   CompanyBenefit,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string().optional(),
-  enrollment_count: z.number().int().optional(),
-  company_uuid: z.string().optional(),
-  uuid: z.string(),
-  benefit_type: z.number().int().optional(),
-  active: z.boolean().default(true),
-  description: z.string().optional(),
-  source: Source$inboundSchema.optional(),
-  partner_name: z.nullable(z.string()).optional(),
-  deletable: z.boolean().optional(),
-  supports_percentage_amounts: z.boolean().optional(),
-  responsible_for_employer_taxes: z.boolean().optional(),
-  responsible_for_employee_w2: z.boolean().optional(),
-  catch_up_type: z.nullable(CatchUpType$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "enrollment_count": "enrollmentCount",
-    "company_uuid": "companyUuid",
-    "benefit_type": "benefitType",
-    "partner_name": "partnerName",
-    "supports_percentage_amounts": "supportsPercentageAmounts",
-    "responsible_for_employer_taxes": "responsibleForEmployerTaxes",
-    "responsible_for_employee_w2": "responsibleForEmployeeW2",
-    "catch_up_type": "catchUpType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string().optional(),
+    enrollment_count: z.number().int().optional(),
+    company_uuid: z.string().optional(),
+    uuid: z.string(),
+    benefit_type: z.number().int().optional(),
+    active: z.boolean().default(true),
+    description: z.string().optional(),
+    source: Source$inboundSchema.optional(),
+    partner_name: z.nullable(z.string()).optional(),
+    deletable: z.boolean().optional(),
+    supports_percentage_amounts: z.boolean().optional(),
+    responsible_for_employer_taxes: z.boolean().optional(),
+    responsible_for_employee_w2: z.boolean().optional(),
+    catch_up_type: z.nullable(CatchUpType$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "enrollment_count": "enrollmentCount",
+      "company_uuid": "companyUuid",
+      "benefit_type": "benefitType",
+      "partner_name": "partnerName",
+      "supports_percentage_amounts": "supportsPercentageAmounts",
+      "responsible_for_employer_taxes": "responsibleForEmployerTaxes",
+      "responsible_for_employee_w2": "responsibleForEmployeeW2",
+      "catch_up_type": "catchUpType",
+    });
+  })
+);
 
 export function companyBenefitFromJSON(
   jsonString: string,

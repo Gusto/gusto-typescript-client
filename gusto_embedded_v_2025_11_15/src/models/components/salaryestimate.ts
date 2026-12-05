@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -100,26 +100,28 @@ export type SalaryEstimate = {
 /** @internal */
 export const ExperienceLevel$inboundSchema: z.ZodNativeEnum<
   typeof ExperienceLevel
-> = z.nativeEnum(ExperienceLevel);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExperienceLevel));
 
 /** @internal */
 export const Occupations$inboundSchema: z.ZodType<
   Occupations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  code: z.string(),
-  name: z.string().optional(),
-  description: z.string().optional(),
-  experience_level: ExperienceLevel$inboundSchema,
-  time_percentage: z.string(),
-  primary: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "experience_level": "experienceLevel",
-    "time_percentage": "timePercentage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.string(),
+    name: z.string().optional(),
+    description: z.string().optional(),
+    experience_level: ExperienceLevel$inboundSchema,
+    time_percentage: z.string(),
+    primary: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "experience_level": "experienceLevel",
+      "time_percentage": "timePercentage",
+    });
+  })
+);
 
 export function occupationsFromJSON(
   jsonString: string,
@@ -136,30 +138,36 @@ export const SalaryEstimate$inboundSchema: z.ZodType<
   SalaryEstimate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  employee_uuid: z.nullable(z.string()),
-  employee_job_uuid: z.nullable(z.string()).optional(),
-  annual_net_revenue: z.nullable(z.string()),
-  zip_code: z.nullable(z.string()),
-  result: z.nullable(z.number().int()).optional(),
-  accepted_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  updated_at: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  occupations: z.array(z.lazy(() => Occupations$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "employee_job_uuid": "employeeJobUuid",
-    "annual_net_revenue": "annualNetRevenue",
-    "zip_code": "zipCode",
-    "accepted_at": "acceptedAt",
-    "created_at": "createdAt",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    employee_uuid: z.nullable(z.string()),
+    employee_job_uuid: z.nullable(z.string()).optional(),
+    annual_net_revenue: z.nullable(z.string()),
+    zip_code: z.nullable(z.string()),
+    result: z.nullable(z.number().int()).optional(),
+    accepted_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    updated_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    occupations: z.array(z.lazy(() => Occupations$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "employee_job_uuid": "employeeJobUuid",
+      "annual_net_revenue": "annualNetRevenue",
+      "zip_code": "zipCode",
+      "accepted_at": "acceptedAt",
+      "created_at": "createdAt",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function salaryEstimateFromJSON(
   jsonString: string,

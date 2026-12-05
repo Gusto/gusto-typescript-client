@@ -89,6 +89,26 @@ yarn add @tanstack/react-query react react-dom
 ## Requirements
 
 For supported JavaScript runtimes, please consult [RUNTIMES.md](RUNTIMES.md).
+
+### Lazy operation loading in Node.js
+
+The `/node` entry point and its lazy SDK classes are generated for every SDK. No `gen.yaml` flag is needed; Node.js applications opt in to loading operation functions on first use by changing their import:
+
+```typescript
+import { GustoEmbedded } from "@gusto/embedded-api/node";
+
+const sdk = new GustoEmbedded();
+```
+
+The `/node` entry point keeps the same method signatures, pagination behaviour, and response helpers. Operation modules load through dynamic imports when a method is called. Models and error classes are shared with the standard entry points, rather than bundled into separate copies.
+
+The standard package entry point and SDK subpaths retain their static imports. Keep using those entry points in browser bundles, including IIFE and UMD builds, to avoid dynamic-import chunks. Custom root exports may still load additional modules.
+
+The Node SDK classes live in `src/sdk/*.lazy.ts`. Custom code regions in the standard SDK classes are not copied to these classes; apply any required customisations to their separate regions. Accept-header enums have the same values, but their enum objects are specific to each entry point.
+
+Generated model schemas are constructed synchronously and cached on first use with either entry point. Importing a model does not construct its schema; parsing or inspecting a schema does. This does not require changing the configured Zod version.
+
+`Object.freeze`, `Object.seal`, and `Object.preventExtensions` construct the schema and apply to the cached Zod object. Zod's own restrictions on frozen schemas still apply, including methods that install properties on first access.
 <!-- End Requirements [requirements] -->
 
 <!-- Start SDK Example Usage [usage] -->
@@ -278,6 +298,7 @@ run();
 * [delete](docs/sdks/contractorpaymentgroups/README.md#delete) - Cancel a contractor payment group
 * [getV1ContractorPaymentGroupsIdPartnerDisbursements](docs/sdks/contractorpaymentgroups/README.md#getv1contractorpaymentgroupsidpartnerdisbursements) - Get partner disbursements for a contractor payment group
 * [patchV1ContractorPaymentGroupsIdPartnerDisbursements](docs/sdks/contractorpaymentgroups/README.md#patchv1contractorpaymentgroupsidpartnerdisbursements) - Update partner disbursements for a contractor payment group
+* [postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks](docs/sdks/contractorpaymentgroups/README.md#postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecks) - Generate printable contractor payment checks (pdf)
 
 ### [ContractorPaymentMethod](docs/sdks/contractorpaymentmethod/README.md)
 
@@ -618,6 +639,11 @@ run();
 * [update](docs/sdks/signatories/README.md#update) - Update a signatory
 * [delete](docs/sdks/signatories/README.md#delete) - Delete a signatory
 
+### [TaxFilings](docs/sdks/taxfilings/README.md)
+
+* [getTaxFilings](docs/sdks/taxfilings/README.md#gettaxfilings) - Get all tax filings for a company
+* [getTaxFiling](docs/sdks/taxfilings/README.md#gettaxfiling) - Get a tax filing for a company
+
 ### [TaxPayments](docs/sdks/taxpayments/README.md)
 
 * [getTaxPayments](docs/sdks/taxpayments/README.md#gettaxpayments) - Get all tax payments for a company
@@ -652,6 +678,10 @@ run();
 * [addEmployees](docs/sdks/timeoffpolicies/README.md#addemployees) - Add employees to a time off policy
 * [removeEmployees](docs/sdks/timeoffpolicies/README.md#removeemployees) - Remove employees from a time off policy
 * [updateBalance](docs/sdks/timeoffpolicies/README.md#updatebalance) - Update employee time off balances
+
+### [TreasuryTippedOccupationCodes](docs/sdks/treasurytippedoccupationcodes/README.md)
+
+* [getCompaniesCompanyUuidTreasuryTippedOccupationCodes](docs/sdks/treasurytippedoccupationcodes/README.md#getcompaniescompanyuuidtreasurytippedoccupationcodes) - Get Treasury Tipped Occupation Codes
 
 ### [Webhooks](docs/sdks/webhooks/README.md)
 
@@ -745,6 +775,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`contractorPaymentGroupsGetList`](docs/sdks/contractorpaymentgroups/README.md#getlist) - Get contractor payment groups for a company
 - [`contractorPaymentGroupsGetV1ContractorPaymentGroupsIdPartnerDisbursements`](docs/sdks/contractorpaymentgroups/README.md#getv1contractorpaymentgroupsidpartnerdisbursements) - Get partner disbursements for a contractor payment group
 - [`contractorPaymentGroupsPatchV1ContractorPaymentGroupsIdPartnerDisbursements`](docs/sdks/contractorpaymentgroups/README.md#patchv1contractorpaymentgroupsidpartnerdisbursements) - Update partner disbursements for a contractor payment group
+- [`contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks`](docs/sdks/contractorpaymentgroups/README.md#postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecks) - Generate printable contractor payment checks (pdf)
 - [`contractorPaymentGroupsPreview`](docs/sdks/contractorpaymentgroups/README.md#preview) - Preview a contractor payment group
 - [`contractorPaymentMethodGet`](docs/sdks/contractorpaymentmethod/README.md#get) - Get a contractor's payment method
 - [`contractorPaymentMethodGetBankAccounts`](docs/sdks/contractorpaymentmethod/README.md#getbankaccounts) - Get all contractor bank accounts
@@ -967,6 +998,8 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`signatoriesInvite`](docs/sdks/signatories/README.md#invite) - Invite a signatory
 - [`signatoriesList`](docs/sdks/signatories/README.md#list) - Get the signatories for a company
 - [`signatoriesUpdate`](docs/sdks/signatories/README.md#update) - Update a signatory
+- [`taxFilingsGetTaxFiling`](docs/sdks/taxfilings/README.md#gettaxfiling) - Get a tax filing for a company
+- [`taxFilingsGetTaxFilings`](docs/sdks/taxfilings/README.md#gettaxfilings) - Get all tax filings for a company
 - [`taxPaymentsGetTaxPayment`](docs/sdks/taxpayments/README.md#gettaxpayment) - Get a tax payment for a company
 - [`taxPaymentsGetTaxPayments`](docs/sdks/taxpayments/README.md#gettaxpayments) - Get all tax payments for a company
 - [`taxRequirementsGet`](docs/sdks/taxrequirements/README.md#get) - Get tax requirements for a state
@@ -990,6 +1023,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`timeOffRequestsPostV1CompaniesCompanyUuidTimeOffRequestsPreview`](docs/sdks/timeoffrequests/README.md#postv1companiescompanyuuidtimeoffrequestspreview) - Preview a time off request
 - [`timeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidApprove`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuidapprove) - Approve a time off request
 - [`timeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidDecline`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuiddecline) - Decline a time off request
+- [`treasuryTippedOccupationCodesGetCompaniesCompanyUuidTreasuryTippedOccupationCodes`](docs/sdks/treasurytippedoccupationcodes/README.md#getcompaniescompanyuuidtreasurytippedoccupationcodes) - Get Treasury Tipped Occupation Codes
 - [`webhooksCreateSubscription`](docs/sdks/webhooks/README.md#createsubscription) - Create a webhook subscription
 - [`webhooksDeleteSubscription`](docs/sdks/webhooks/README.md#deletesubscription) - Delete a webhook subscription
 - [`webhooksGetSubscription`](docs/sdks/webhooks/README.md#getsubscription) - Get a webhook subscription
@@ -1084,6 +1118,7 @@ To learn about this feature and how to get started, check
 - [`useContractorPaymentGroupsGetList`](docs/sdks/contractorpaymentgroups/README.md#getlist) - Get contractor payment groups for a company
 - [`useContractorPaymentGroupsGetV1ContractorPaymentGroupsIdPartnerDisbursements`](docs/sdks/contractorpaymentgroups/README.md#getv1contractorpaymentgroupsidpartnerdisbursements) - Get partner disbursements for a contractor payment group
 - [`useContractorPaymentGroupsPatchV1ContractorPaymentGroupsIdPartnerDisbursementsMutation`](docs/sdks/contractorpaymentgroups/README.md#patchv1contractorpaymentgroupsidpartnerdisbursements) - Update partner disbursements for a contractor payment group
+- [`useContractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksMutation`](docs/sdks/contractorpaymentgroups/README.md#postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecks) - Generate printable contractor payment checks (pdf)
 - [`useContractorPaymentGroupsPreviewMutation`](docs/sdks/contractorpaymentgroups/README.md#preview) - Preview a contractor payment group
 - [`useContractorPaymentMethodGet`](docs/sdks/contractorpaymentmethod/README.md#get) - Get a contractor's payment method
 - [`useContractorPaymentMethodGetBankAccounts`](docs/sdks/contractorpaymentmethod/README.md#getbankaccounts) - Get all contractor bank accounts
@@ -1306,6 +1341,8 @@ To learn about this feature and how to get started, check
 - [`useSignatoriesInviteMutation`](docs/sdks/signatories/README.md#invite) - Invite a signatory
 - [`useSignatoriesList`](docs/sdks/signatories/README.md#list) - Get the signatories for a company
 - [`useSignatoriesUpdateMutation`](docs/sdks/signatories/README.md#update) - Update a signatory
+- [`useTaxFilingsGetTaxFiling`](docs/sdks/taxfilings/README.md#gettaxfiling) - Get a tax filing for a company
+- [`useTaxFilingsGetTaxFilings`](docs/sdks/taxfilings/README.md#gettaxfilings) - Get all tax filings for a company
 - [`useTaxPaymentsGetTaxPayment`](docs/sdks/taxpayments/README.md#gettaxpayment) - Get a tax payment for a company
 - [`useTaxPaymentsGetTaxPayments`](docs/sdks/taxpayments/README.md#gettaxpayments) - Get all tax payments for a company
 - [`useTaxRequirementsGet`](docs/sdks/taxrequirements/README.md#get) - Get tax requirements for a state
@@ -1329,6 +1366,7 @@ To learn about this feature and how to get started, check
 - [`useTimeOffRequestsPostV1CompaniesCompanyUuidTimeOffRequestsPreviewMutation`](docs/sdks/timeoffrequests/README.md#postv1companiescompanyuuidtimeoffrequestspreview) - Preview a time off request
 - [`useTimeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidApproveMutation`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuidapprove) - Approve a time off request
 - [`useTimeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidDeclineMutation`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuiddecline) - Decline a time off request
+- [`useTreasuryTippedOccupationCodesGetCompaniesCompanyUuidTreasuryTippedOccupationCodes`](docs/sdks/treasurytippedoccupationcodes/README.md#getcompaniescompanyuuidtreasurytippedoccupationcodes) - Get Treasury Tipped Occupation Codes
 - [`useWebhooksCreateSubscriptionMutation`](docs/sdks/webhooks/README.md#createsubscription) - Create a webhook subscription
 - [`useWebhooksDeleteSubscriptionMutation`](docs/sdks/webhooks/README.md#deletesubscription) - Delete a webhook subscription
 - [`useWebhooksGetSubscription`](docs/sdks/webhooks/README.md#getsubscription) - Get a webhook subscription
@@ -1517,13 +1555,13 @@ run();
 
 
 **Inherit from [`GustoEmbeddedError`](./src/models/errors/gustoembeddederror.ts)**:
-* [`UnprocessableEntityError`](./src/models/errors/unprocessableentityerror.ts): Unprocessable Entity    This may happen when the body of your request contains errors such as `invalid_attribute_value`, or the request fails due to an `invalid_operation`. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Applicable to 171 of 313 methods.*
-* [`ConflictErrorObject`](./src/models/errors/conflicterrorobject.ts): Conflict    This may happen when the resource version provided does not match the current version — retrieve the latest version and retry — or when the request conflicts with another in-progress operation on the same resource. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Status code `409`. Applicable to 4 of 313 methods.*
-* [`ForbiddenErrorObject`](./src/models/errors/forbiddenerrorobject.ts): Forbidden    The targeted company has been archived because its EIN was reassigned to a replacement company. Use the replacement company referenced in the error metadata. Status code `403`. Applicable to 1 of 313 methods.*
-* [`PayrollBatchConflictError`](./src/models/errors/payrollbatchconflicterror.ts): Error response when a payroll cancellation idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 313 methods.*
-* [`PayrollDigestConflictError`](./src/models/errors/payrolldigestconflicterror.ts): Error response when a payroll digest idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 313 methods.*
-* [`PeopleBatchConflictError`](./src/models/errors/peoplebatchconflicterror.ts): Error response when a people batch idempotency key conflict occurs. Status code `409`. Applicable to 1 of 313 methods.*
-* [`PayrollBlockersError`](./src/models/errors/payrollblockerserror.ts): Payroll Blockers Error  For detailed information, see the [Payroll Blockers guide](https://docs.gusto.com/embedded-payroll/docs/payroll-blockers). Status code `422`. Applicable to 1 of 313 methods.*
+* [`UnprocessableEntityError`](./src/models/errors/unprocessableentityerror.ts): Unprocessable Entity    This may happen when the body of your request contains errors such as `invalid_attribute_value`, or the request fails due to an `invalid_operation`. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Applicable to 174 of 317 methods.*
+* [`ConflictErrorObject`](./src/models/errors/conflicterrorobject.ts): Conflict    This may happen when the resource version provided does not match the current version — retrieve the latest version and retry — or when the request conflicts with another in-progress operation on the same resource. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Status code `409`. Applicable to 6 of 317 methods.*
+* [`ForbiddenErrorObject`](./src/models/errors/forbiddenerrorobject.ts): Forbidden    The targeted company has been archived because its EIN was reassigned to a replacement company. Use the replacement company referenced in the error metadata. Status code `403`. Applicable to 1 of 317 methods.*
+* [`PayrollBatchConflictError`](./src/models/errors/payrollbatchconflicterror.ts): Error response when a payroll cancellation idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 317 methods.*
+* [`PayrollDigestConflictError`](./src/models/errors/payrolldigestconflicterror.ts): Error response when a payroll digest idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 317 methods.*
+* [`PeopleBatchConflictError`](./src/models/errors/peoplebatchconflicterror.ts): Error response when a people batch idempotency key conflict occurs. Status code `409`. Applicable to 1 of 317 methods.*
+* [`PayrollBlockersError`](./src/models/errors/payrollblockerserror.ts): Payroll Blockers Error  For detailed information, see the [Payroll Blockers guide](https://docs.gusto.com/embedded-payroll/docs/payroll-blockers). Status code `422`. Applicable to 1 of 317 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>
@@ -1658,7 +1696,7 @@ import { GustoEmbedded } from "@gusto/embedded-api";
 const sdk = new GustoEmbedded({ debugLogger: console });
 ```
 
-You can also enable a default debug logger by setting an environment variable `GUSTOEMBEDDED_DEBUG` to true.
+You can also enable a default debug logger by setting an environment variable `GUSTOEMBEDDED_DEBUG` to `true`, `1`, `yes` or `on` (case-insensitive). Any other value leaves it off.
 <!-- End Debugging [debug] -->
 
 <!-- Placeholder for Future Speakeasy SDK Sections -->

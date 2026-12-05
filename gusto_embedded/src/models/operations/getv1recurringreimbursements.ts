@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type GetV1RecurringReimbursementsResponse = {
 
 /** @internal */
 export const GetV1RecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1RecurringReimbursementsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1RecurringReimbursementsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1RecurringReimbursementsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1RecurringReimbursementsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1RecurringReimbursementsRequest$Outbound = {
@@ -67,17 +69,19 @@ export const GetV1RecurringReimbursementsRequest$outboundSchema: z.ZodType<
   GetV1RecurringReimbursementsRequest$Outbound,
   z.ZodTypeDef,
   GetV1RecurringReimbursementsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1RecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-06-15",
-    ),
-  id: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1RecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+    });
+  })
+);
 
 export function getV1RecurringReimbursementsRequestToJSON(
   getV1RecurringReimbursementsRequest: GetV1RecurringReimbursementsRequest,
@@ -94,15 +98,17 @@ export const GetV1RecurringReimbursementsResponse$inboundSchema: z.ZodType<
   GetV1RecurringReimbursementsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Recurring-Reimbursement": RecurringReimbursement$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Recurring-Reimbursement": "recurringReimbursement",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Recurring-Reimbursement": RecurringReimbursement$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Recurring-Reimbursement": "recurringReimbursement",
+    });
+  })
+);
 
 export function getV1RecurringReimbursementsResponseFromJSON(
   jsonString: string,

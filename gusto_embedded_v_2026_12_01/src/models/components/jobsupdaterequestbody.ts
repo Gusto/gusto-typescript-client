@@ -47,7 +47,7 @@ export type JobsUpdateRequestBody = {
    */
   stateWcClassCode?: string | null | undefined;
   /**
-   * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Only applied on PUT; ignored on POST.
+   * U.S. Treasury Tipped Occupation Code (TTOC) entries to write for this job. Each entry sets the code that takes effect on its effective date. An entry on a date that already has a code replaces that code. Existing entries on other dates are kept. All entries are written together, or none are. At most 25 entries. Two entries whose effective dates resolve to the same stored date return a 422 (dates before 2026-01-01 count as 2026-01-01).
    */
   treasuryTippedOccupationCodes?:
     | Array<JobsUpdateRequestBodyTreasuryTippedOccupationCodes>

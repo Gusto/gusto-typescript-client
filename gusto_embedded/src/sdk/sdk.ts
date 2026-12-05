@@ -56,10 +56,12 @@ import { Reports } from "./reports.js";
 import { ReverseWireTransactions } from "./reversewiretransactions.js";
 import { SalaryEstimates } from "./salaryestimates.js";
 import { Signatories } from "./signatories.js";
+import { TaxFilings } from "./taxfilings.js";
 import { TaxPayments } from "./taxpayments.js";
 import { TaxRequirements } from "./taxrequirements.js";
 import { TimeOffPolicies } from "./timeoffpolicies.js";
 import { TimeOffRequests } from "./timeoffrequests.js";
+import { TreasuryTippedOccupationCodes } from "./treasurytippedoccupationcodes.js";
 import { Webhooks } from "./webhooks.js";
 import { WireInRequests } from "./wireinrequests.js";
 
@@ -360,6 +362,11 @@ export class GustoEmbedded extends ClientSDK {
     return (this._signatories ??= new Signatories(this._options));
   }
 
+  private _taxFilings?: TaxFilings;
+  get taxFilings(): TaxFilings {
+    return (this._taxFilings ??= new TaxFilings(this._options));
+  }
+
   private _taxPayments?: TaxPayments;
   get taxPayments(): TaxPayments {
     return (this._taxPayments ??= new TaxPayments(this._options));
@@ -373,6 +380,12 @@ export class GustoEmbedded extends ClientSDK {
   private _introspection?: Introspection;
   get introspection(): Introspection {
     return (this._introspection ??= new Introspection(this._options));
+  }
+
+  private _treasuryTippedOccupationCodes?: TreasuryTippedOccupationCodes;
+  get treasuryTippedOccupationCodes(): TreasuryTippedOccupationCodes {
+    return (this._treasuryTippedOccupationCodes ??=
+      new TreasuryTippedOccupationCodes(this._options));
   }
 
   private _webhooks?: Webhooks;

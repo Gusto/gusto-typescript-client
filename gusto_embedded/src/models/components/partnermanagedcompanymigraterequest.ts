@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type PartnerManagedCompanyMigrateRequest = {
   /**
@@ -32,16 +33,18 @@ export const PartnerManagedCompanyMigrateRequest$outboundSchema: z.ZodType<
   PartnerManagedCompanyMigrateRequest$Outbound,
   z.ZodTypeDef,
   PartnerManagedCompanyMigrateRequest
-> = z.object({
-  email: z.string(),
-  ipAddress: z.string().optional(),
-  externalUserId: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    ipAddress: "ip_address",
-    externalUserId: "external_user_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    email: z.string(),
+    ipAddress: z.string().optional(),
+    externalUserId: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      ipAddress: "ip_address",
+      externalUserId: "external_user_id",
+    });
+  })
+);
 
 export function partnerManagedCompanyMigrateRequestToJSON(
   partnerManagedCompanyMigrateRequest: PartnerManagedCompanyMigrateRequest,

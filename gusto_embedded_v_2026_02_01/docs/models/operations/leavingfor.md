@@ -11,11 +11,11 @@ The competitor the company is switching to. Required if `reason` is `'switching_
 ```typescript
 import { LeavingFor } from "@gusto/embedded-api-v-2026-02-01/models/operations/postcompaniescompanyuuidsuspensions.js";
 
-let value: LeavingFor = "square";
+let value: LeavingFor = "sequoia_one";
 ```
 
 ## Values
 
 ```typescript
-"accountant" | "adp" | "adp_total_source" | "bamboo_hr" | "bank_or_financial_institution" | "check" | "deel" | "gusto_com" | "homebase" | "insperity" | "intuit_or_quickbooks" | "justworks" | "manual" | "namely" | "onpay" | "other" | "other_peo" | "oyster" | "patriot" | "paychex" | "paycom" | "paylocity" | "remote" | "rippling" | "square" | "surepayroll" | "toast" | "trinet" | "velocity_global" | "zenefits"
+"accountant" | "adp" | "adp_total_source" | "bamboo_hr" | "bank_or_financial_institution" | "check" | "deel" | "gusto_com" | "homebase" | "insperity" | "intuit_or_quickbooks" | "justworks" | "manual" | "mercury" | "namely" | "onpay" | "other" | "other_peo" | "oyster" | "patriot" | "paychex" | "paycom" | "paylocity" | "remote" | "rippling" | "rippling_peo" | "sequoia_one" | "square" | "surepayroll" | "toast" | "trinet" | "velocity_global" | "zenefits"
 ```

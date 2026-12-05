@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -71,13 +71,15 @@ export const PutV1PartnerManagedCompaniesCompanyUuidDisassociateSecurity$outboun
     PutV1PartnerManagedCompaniesCompanyUuidDisassociateSecurity$Outbound,
     z.ZodTypeDef,
     PutV1PartnerManagedCompaniesCompanyUuidDisassociateSecurity
-  > = z.object({
-    systemAccessAuth: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      systemAccessAuth: "SystemAccessAuth",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      systemAccessAuth: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        systemAccessAuth: "SystemAccessAuth",
+      });
+    })
+  );
 
 export function putV1PartnerManagedCompaniesCompanyUuidDisassociateSecurityToJSON(
   putV1PartnerManagedCompaniesCompanyUuidDisassociateSecurity:
@@ -93,8 +95,10 @@ export function putV1PartnerManagedCompaniesCompanyUuidDisassociateSecurityToJSO
 export const PutV1PartnerManagedCompaniesCompanyUuidDisassociateHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1PartnerManagedCompaniesCompanyUuidDisassociateHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1PartnerManagedCompaniesCompanyUuidDisassociateHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1PartnerManagedCompaniesCompanyUuidDisassociateHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -110,17 +114,19 @@ export const PutV1PartnerManagedCompaniesCompanyUuidDisassociateRequest$outbound
     PutV1PartnerManagedCompaniesCompanyUuidDisassociateRequest$Outbound,
     z.ZodTypeDef,
     PutV1PartnerManagedCompaniesCompanyUuidDisassociateRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1PartnerManagedCompaniesCompanyUuidDisassociateHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1PartnerManagedCompaniesCompanyUuidDisassociateHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function putV1PartnerManagedCompaniesCompanyUuidDisassociateRequestToJSON(
   putV1PartnerManagedCompaniesCompanyUuidDisassociateRequest:
@@ -138,17 +144,19 @@ export const PutV1PartnerManagedCompaniesCompanyUuidDisassociateResponse$inbound
     PutV1PartnerManagedCompaniesCompanyUuidDisassociateResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Partner-Managed-Company-Disassociate-Response":
-      PartnerManagedCompanyDisassociateResponse$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Partner-Managed-Company-Disassociate-Response":
-        "partnerManagedCompanyDisassociateResponse",
-    });
-  });
+        PartnerManagedCompanyDisassociateResponse$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Partner-Managed-Company-Disassociate-Response":
+          "partnerManagedCompanyDisassociateResponse",
+      });
+    })
+  );
 
 export function putV1PartnerManagedCompaniesCompanyUuidDisassociateResponseFromJSON(
   jsonString: string,

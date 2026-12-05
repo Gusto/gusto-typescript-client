@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -48,8 +48,10 @@ export type GetV1CompanyIndustryResponse = {
 
 /** @internal */
 export const GetV1CompanyIndustryHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompanyIndustryHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompanyIndustryHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompanyIndustryHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompanyIndustryHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompanyIndustryRequest$Outbound = {
@@ -62,16 +64,18 @@ export const GetV1CompanyIndustryRequest$outboundSchema: z.ZodType<
   GetV1CompanyIndustryRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompanyIndustryRequest
-> = z.object({
-  xGustoAPIVersion: GetV1CompanyIndustryHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  companyId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1CompanyIndustryHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-06-15"),
+    companyId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+    });
+  })
+);
 
 export function getV1CompanyIndustryRequestToJSON(
   getV1CompanyIndustryRequest: GetV1CompanyIndustryRequest,
@@ -88,15 +92,17 @@ export const GetV1CompanyIndustryResponse$inboundSchema: z.ZodType<
   GetV1CompanyIndustryResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Industry: Industry$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Industry": "industry",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Industry: Industry$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Industry": "industry",
+    });
+  })
+);
 
 export function getV1CompanyIndustryResponseFromJSON(
   jsonString: string,

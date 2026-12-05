@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -84,11 +84,13 @@ export type PostCompaniesPayrollSkipCompanyUuidResponse = {
 export const PostCompaniesPayrollSkipCompanyUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostCompaniesPayrollSkipCompanyUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostCompaniesPayrollSkipCompanyUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostCompaniesPayrollSkipCompanyUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
-export const PayrollType$outboundSchema: z.ZodNativeEnum<typeof PayrollType> = z
-  .nativeEnum(PayrollType);
+export const PayrollType$outboundSchema: z.ZodNativeEnum<typeof PayrollType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollType));
 
 /** @internal */
 export type PostCompaniesPayrollSkipCompanyUuidRequestBody$Outbound = {
@@ -105,21 +107,23 @@ export const PostCompaniesPayrollSkipCompanyUuidRequestBody$outboundSchema:
     PostCompaniesPayrollSkipCompanyUuidRequestBody$Outbound,
     z.ZodTypeDef,
     PostCompaniesPayrollSkipCompanyUuidRequestBody
-  > = z.object({
-    payrollType: PayrollType$outboundSchema,
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-    payScheduleUuid: z.string().optional(),
-    employeeUuids: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      payrollType: "payroll_type",
-      startDate: "start_date",
-      endDate: "end_date",
-      payScheduleUuid: "pay_schedule_uuid",
-      employeeUuids: "employee_uuids",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      payrollType: PayrollType$outboundSchema,
+      startDate: z.string().optional(),
+      endDate: z.string().optional(),
+      payScheduleUuid: z.string().optional(),
+      employeeUuids: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        payrollType: "payroll_type",
+        startDate: "start_date",
+        endDate: "end_date",
+        payScheduleUuid: "pay_schedule_uuid",
+        employeeUuids: "employee_uuids",
+      });
+    })
+  );
 
 export function postCompaniesPayrollSkipCompanyUuidRequestBodyToJSON(
   postCompaniesPayrollSkipCompanyUuidRequestBody:
@@ -145,21 +149,23 @@ export const PostCompaniesPayrollSkipCompanyUuidRequest$outboundSchema:
     PostCompaniesPayrollSkipCompanyUuidRequest$Outbound,
     z.ZodTypeDef,
     PostCompaniesPayrollSkipCompanyUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostCompaniesPayrollSkipCompanyUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PostCompaniesPayrollSkipCompanyUuidRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostCompaniesPayrollSkipCompanyUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PostCompaniesPayrollSkipCompanyUuidRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postCompaniesPayrollSkipCompanyUuidRequestToJSON(
   postCompaniesPayrollSkipCompanyUuidRequest:
@@ -178,13 +184,15 @@ export const PostCompaniesPayrollSkipCompanyUuidResponse$inboundSchema:
     PostCompaniesPayrollSkipCompanyUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function postCompaniesPayrollSkipCompanyUuidResponseFromJSON(
   jsonString: string,

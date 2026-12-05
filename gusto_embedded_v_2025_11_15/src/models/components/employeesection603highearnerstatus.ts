@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -31,16 +31,18 @@ export const EmployeeSection603HighEarnerStatus$inboundSchema: z.ZodType<
   EmployeeSection603HighEarnerStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.string(),
-  effective_year: z.number().int(),
-  is_high_earner: z.nullable(z.boolean()),
-}).transform((v) => {
-  return remap$(v, {
-    "effective_year": "effectiveYear",
-    "is_high_earner": "isHighEarner",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    effective_year: z.number().int(),
+    is_high_earner: z.nullable(z.boolean()),
+  }).transform((v) => {
+    return remap$(v, {
+      "effective_year": "effectiveYear",
+      "is_high_earner": "isHighEarner",
+    });
+  })
+);
 
 export function employeeSection603HighEarnerStatusFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,8 +54,10 @@ export type PutV1CompanyIndustryResponse = {
 
 /** @internal */
 export const PutV1CompanyIndustryHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1CompanyIndustryHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1CompanyIndustryHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1CompanyIndustryHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1CompanyIndustryHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1CompanyIndustryRequest$Outbound = {
@@ -70,20 +72,22 @@ export const PutV1CompanyIndustryRequest$outboundSchema: z.ZodType<
   PutV1CompanyIndustryRequest$Outbound,
   z.ZodTypeDef,
   PutV1CompanyIndustryRequest
-> = z.object({
-  xGustoAPIVersion: PutV1CompanyIndustryHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  companyId: z.string(),
-  companyIndustrySelectionRequiredBody:
-    CompanyIndustrySelectionRequiredBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PutV1CompanyIndustryHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    companyId: z.string(),
     companyIndustrySelectionRequiredBody:
-      "Company-Industry-Selection-Required-Body",
-  });
-});
+      CompanyIndustrySelectionRequiredBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      companyIndustrySelectionRequiredBody:
+        "Company-Industry-Selection-Required-Body",
+    });
+  })
+);
 
 export function putV1CompanyIndustryRequestToJSON(
   putV1CompanyIndustryRequest: PutV1CompanyIndustryRequest,
@@ -100,15 +104,17 @@ export const PutV1CompanyIndustryResponse$inboundSchema: z.ZodType<
   PutV1CompanyIndustryResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Industry: Industry$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Industry": "industry",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Industry: Industry$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Industry": "industry",
+    });
+  })
+);
 
 export function putV1CompanyIndustryResponseFromJSON(
   jsonString: string,

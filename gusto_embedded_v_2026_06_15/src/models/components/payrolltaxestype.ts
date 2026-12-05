@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -27,11 +27,13 @@ export const PayrollTaxesType$inboundSchema: z.ZodType<
   PayrollTaxesType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  employer: z.boolean().optional(),
-  amount: z.number().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    employer: z.boolean().optional(),
+    amount: z.number().optional(),
+  })
+);
 
 export function payrollTaxesTypeFromJSON(
   jsonString: string,

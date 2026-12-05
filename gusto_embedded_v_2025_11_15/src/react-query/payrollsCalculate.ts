@@ -61,7 +61,7 @@ export type PayrollsCalculateMutationError =
  *
  * If the company is blocked from running payroll due to issues like incomplete setup, missing information or other compliance issues, the response will be 422 Unprocessable Entity with a categorization of the blockers as described in the error responses.
  *
- * scope: `payrolls:run`
+ * scope: `payrolls:write`
  */
 export function usePayrollsCalculateMutation(
   options?: MutationHookOptions<

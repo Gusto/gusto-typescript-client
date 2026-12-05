@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Admin, Admin$inboundSchema } from "../components/admin.js";
@@ -55,7 +55,7 @@ export type GetV1CompaniesCompanyIdAdminsResponse = {
 /** @internal */
 export const HeaderXGustoAPIVersion$outboundSchema: z.ZodNativeEnum<
   typeof HeaderXGustoAPIVersion
-> = z.nativeEnum(HeaderXGustoAPIVersion);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(HeaderXGustoAPIVersion));
 
 /** @internal */
 export type GetV1CompaniesCompanyIdAdminsRequest$Outbound = {
@@ -70,17 +70,21 @@ export const GetV1CompaniesCompanyIdAdminsRequest$outboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdAdminsRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompaniesCompanyIdAdminsRequest
-> = z.object({
-  xGustoAPIVersion: HeaderXGustoAPIVersion$outboundSchema.default("2026-06-15"),
-  companyId: z.string(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: HeaderXGustoAPIVersion$outboundSchema.default(
+      "2026-06-15",
+    ),
+    companyId: z.string(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdAdminsRequestToJSON(
   getV1CompaniesCompanyIdAdminsRequest: GetV1CompaniesCompanyIdAdminsRequest,
@@ -97,15 +101,17 @@ export const GetV1CompaniesCompanyIdAdminsResponse$inboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdAdminsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Admins: z.array(Admin$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Admins": "admins",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Admins: z.array(Admin$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Admins": "admins",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdAdminsResponseFromJSON(
   jsonString: string,

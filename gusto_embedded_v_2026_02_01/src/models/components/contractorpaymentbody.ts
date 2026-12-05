@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
@@ -58,7 +59,9 @@ export type ContractorPaymentBody = {
 /** @internal */
 export const ContractorPaymentBodyPaymentMethod$outboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentBodyPaymentMethod
-> = z.nativeEnum(ContractorPaymentBodyPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorPaymentBodyPaymentMethod)
+);
 
 /** @internal */
 export type ContractorPaymentBody$Outbound = {
@@ -78,25 +81,27 @@ export const ContractorPaymentBody$outboundSchema: z.ZodType<
   ContractorPaymentBody$Outbound,
   z.ZodTypeDef,
   ContractorPaymentBody
-> = z.object({
-  contractorUuid: z.string(),
-  date: z.instanceof(RFCDate).transform(v => v.toString()),
-  paymentMethod: ContractorPaymentBodyPaymentMethod$outboundSchema.default(
-    "Direct Deposit",
-  ),
-  wage: z.string().optional(),
-  hours: z.string().optional(),
-  bonus: z.string().optional(),
-  reimbursement: z.string().optional(),
-  invoiceNumber: z.string().optional(),
-  memo: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contractorUuid: "contractor_uuid",
-    paymentMethod: "payment_method",
-    invoiceNumber: "invoice_number",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractorUuid: z.string(),
+    date: z.instanceof(RFCDate).transform(v => v.toString()),
+    paymentMethod: ContractorPaymentBodyPaymentMethod$outboundSchema.default(
+      "Direct Deposit",
+    ),
+    wage: z.string().optional(),
+    hours: z.string().optional(),
+    bonus: z.string().optional(),
+    reimbursement: z.string().optional(),
+    invoiceNumber: z.string().optional(),
+    memo: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractorUuid: "contractor_uuid",
+      paymentMethod: "payment_method",
+      invoiceNumber: "invoice_number",
+    });
+  })
+);
 
 export function contractorPaymentBodyToJSON(
   contractorPaymentBody: ContractorPaymentBody,

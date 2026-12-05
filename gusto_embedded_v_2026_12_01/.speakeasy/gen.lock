@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: a659351f-cfad-4755-93a5-2e88dde93fec
 management:
-  docChecksum: bf71ed5178cd3579e2447c6233f9817b
+  docChecksum: c913fd733d752c2cec81d4fa661d3f6c
   docVersion: "2026-12-01"
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.0.1
-  configChecksum: 19f52f86295b2d75ef67898b2ce5284e
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 0.0.2
+  configChecksum: 0bdbb68691e5ec7ea2fb6cfb4d792cf8
   repoURL: https://github.com/Gusto/gusto-typescript-client.git
   repoSubDirectory: gusto_embedded_v_2026_12_01
   installationURL: https://github.com/Gusto/gusto-typescript-client
   published: true
 persistentEdits:
-  generation_id: 0af2ee4e-4301-40b0-b4d2-5169dff6105e
-  pristine_commit_hash: 23e58c55c0f848adb0c738c20f11f1e715648495
-  pristine_tree_hash: ddce8e1e922aacd95b0b38b11f211c892d6e7c1a
+  generation_id: 1979d005-34de-470a-a5f5-5d40ab89a617
+  pristine_commit_hash: fed33dd1661447cfdc97cf2cc8babc6de06cea48
+  pristine_tree_hash: 086b959d0542c9ab5c5a464d8a02f0b8dfa37a39
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1031,8 +1031,8 @@ trackedFiles:
     pristine_git_object: 4155eb55fdf4c78e7596a9cebd3ecfb6bdea417a
   docs/models/components/embeddedtimeoffrequestpreview.md:
     id: 21cd672e13c4
-    last_write_checksum: sha1:90e56b3d1b21c78b057bd854a3a53ec2fdd7c2e1
-    pristine_git_object: 9de3e3ec23fd3297cc2752ad4937521914977cdb
+    last_write_checksum: sha1:fbad2ca91347eed42ecd772d488ff798760eca42
+    pristine_git_object: 54d0427a115e6a4f140de3b1c305416c4225a790
   docs/models/components/embeddedtimeoffrequeststatus.md:
     id: 3944d768546e
     last_write_checksum: sha1:8771a15cf8d01e3d73e1f6f298bea691b4c08afc
@@ -1787,16 +1787,12 @@ trackedFiles:
     pristine_git_object: 5121a2b278e85dc637af0e6574bbec88f2681f78
   docs/models/components/jobscreaterequestbody.md:
     id: af4c2b4f96c0
-    last_write_checksum: sha1:fdc0c6da3fe81dd8e56a83027e52f140d084c2f8
-    pristine_git_object: 2771b6bd3eccccf5afddfd223038dbc06bd8738e
-  docs/models/components/jobscreaterequestbodytreasurytippedoccupationcodes.md:
-    id: a5c2cacaa015
-    last_write_checksum: sha1:522af09bd18d03fdb6234230510cb3719fb0978f
-    pristine_git_object: 33ba5cc3e23a788c04a94375e0ec4fa9df274c1a
+    last_write_checksum: sha1:5aa45113e34da4a4f72245bd965287d075ddfe4f
+    pristine_git_object: f3e5d3d1f98237f8852821ff5cbc052deb9a2f7d
   docs/models/components/jobsupdaterequestbody.md:
     id: c6a467a6aa0d
-    last_write_checksum: sha1:306e1c9393694c4e5e157b705664abb3d01d371c
-    pristine_git_object: ea40c02229cce6fdce71940600aac8af657f1a86
+    last_write_checksum: sha1:ae402768ff2e8bf9ab48b9b0a67f2a789f15de6a
+    pristine_git_object: 4d64fdc7c65e904bf8d1e539d5042d6069dea59c
   docs/models/components/jobsupdaterequestbodytreasurytippedoccupationcodes.md:
     id: f148226d6fef
     last_write_checksum: sha1:68b1821eef645290fc5b554ff61f47269b690f68
@@ -8259,12 +8255,12 @@ trackedFiles:
     pristine_git_object: d46cf001aebf2d88ca7076a6fa1287267b09f151
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:0f5310c4495a534baa8224fc59d50c95e4203175
-    pristine_git_object: dc640f010bb74c1ee4385fc981e190f946e18280
+    last_write_checksum: sha1:6fdc6715a2b55499c5366df76c44367fbc817595
+    pristine_git_object: e843d93c1d00a2ffb1b1ed22cf9605cc77d04495
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:0e8da047dd8cfeb3f833ef0ac1ea3458cc2bb0a0
-    pristine_git_object: ec9a999e8f0208f9fd0a9d5f014a68e5564281b8
+    last_write_checksum: sha1:72096bb9a5e18aec673816b3864f6ef1d80a076c
+    pristine_git_object: e8d0bff27c9b260c3c1db9a737847ecd4045494c
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:3a89ce46214a969ac38e8f08dfbe693a1a2416f7
@@ -9575,8 +9571,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:37688597b66f00a3a9edf9e7e2c6e23cbb401e77
-    pristine_git_object: c82e0d3b7b91a11c07930ba790811d120227379e
+    last_write_checksum: sha1:7521dac9f17b552172beb769a2ba82a4718daa03
+    pristine_git_object: 1feed7045bc6b34726343ba55329ebf5759ce920
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -9959,8 +9955,8 @@ trackedFiles:
     pristine_git_object: ed2d602c071a88b9ff64a16105613eabf76e8d85
   src/models/components/embeddedtimeoffrequestpreview.ts:
     id: 811a5b086e17
-    last_write_checksum: sha1:70d39fbf3b44bac164ca10855905cca64a172059
-    pristine_git_object: 2afa328c4e6ef6a88278aad2378ab7f4c10728ed
+    last_write_checksum: sha1:625cdd66d43356df24b1deffc2afa83a2b914df3
+    pristine_git_object: 1daf6d93138b578a6b682da8da0c9382aa0840ae
   src/models/components/employee.ts:
     id: a35431351ad0
     last_write_checksum: sha1:8194595cade1fdcbec8579928b7ca11ffb76880c
@@ -10235,12 +10231,12 @@ trackedFiles:
     pristine_git_object: ff14ee00dfae9d7e4d182dae53619d7a1dc9d21e
   src/models/components/jobscreaterequestbody.ts:
     id: 5ca7217fd478
-    last_write_checksum: sha1:e5c39ed18417451a752fba81af4d1a9e5668519e
-    pristine_git_object: 2ac946548aec2289fb398c03c519798689fdb341
+    last_write_checksum: sha1:20ac6df36c0ff5bdcb90c672006a2349585f9423
+    pristine_git_object: d7cbd81371c9a47659e9948d5ef4c31ad9fb14e1
   src/models/components/jobsupdaterequestbody.ts:
     id: 450c8e62d2e1
-    last_write_checksum: sha1:58483c6f027c1af4901ca58adf7bbb9ead880a96
-    pristine_git_object: e9264395479e6511d72f9ec89015cd427bb69110
+    last_write_checksum: sha1:ce08485ac03c46bc91c1b7fd6a4ae451227840d2
+    pristine_git_object: 74c604de02924e172e62a8413a69f8878d07d060
   src/models/components/location.ts:
     id: 47c90487a25b
     last_write_checksum: sha1:99978a20b84e21de255ace1539bcb788adb7a9cb
@@ -18735,7 +18731,7 @@ examples:
         application/json: {"employee_uuid": "<id>", "policy_uuid": "<id>", "start_date": "<value>", "end_date": "<value>", "days": {"key": "<value>", "key1": "<value>", "key2": "<value>"}}
       responses:
         "200":
-          application/json: {"balance_hours": "64.0", "this_request_hours": "16.0", "other_requested_hours": "0.0", "remaining_balance_hours": "48.0", "allow_negative_balance": false, "unlimited": false}
+          application/json: {"balance_hours": "64.0", "this_request_hours": "16.0", "other_requested_hours": "0.0", "remaining_balance_hours": "48.0", "allow_negative_balance": false, "negative_balance_limit_hours": 8, "unlimited": false}
         "404":
           application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
   get-v1-time_off-requests-time_off_request_uuid:
@@ -18956,3 +18952,4 @@ examples:
           application/json: [{}]
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Typescript SDK Changes:\n* `gustoembedded.jobsAndCompensations.createJob()`: \n  *  `request.jobsCreateRequestBody.treasuryTippedOccupationCodes` **Removed** (Breaking ⚠️)\n* `gustoembedded.timeOffRequests.postV1CompaniesCompanyUuidTimeOffRequestsPreview()`:  `response.negativeBalanceLimitHours` **Added**\n"

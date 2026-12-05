@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdResponse = {
 export const DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -71,19 +73,21 @@ export const DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdRequest$outboun
     DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeId: z.string(),
-    bankAccountUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      bankAccountUuid: "bank_account_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeId: z.string(),
+      bankAccountUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        bankAccountUuid: "bank_account_uuid",
+      });
+    })
+  );
 
 export function deleteV1EmployeesEmployeeIdBankAccountsBankAccountIdRequestToJSON(
   deleteV1EmployeesEmployeeIdBankAccountsBankAccountIdRequest:
@@ -101,13 +105,15 @@ export const DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdResponse$inboun
     DeleteV1EmployeesEmployeeIdBankAccountsBankAccountIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1EmployeesEmployeeIdBankAccountsBankAccountIdResponseFromJSON(
   jsonString: string,

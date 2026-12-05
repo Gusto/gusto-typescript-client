@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -73,8 +73,10 @@ export type GetV1CompaniesCompanyIdEmployeesPaymentDetailsResponse = {
 export const GetV1CompaniesCompanyIdEmployeesPaymentDetailsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdEmployeesPaymentDetailsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdEmployeesPaymentDetailsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdEmployeesPaymentDetailsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -93,23 +95,25 @@ export const GetV1CompaniesCompanyIdEmployeesPaymentDetailsRequest$outboundSchem
     GetV1CompaniesCompanyIdEmployeesPaymentDetailsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdEmployeesPaymentDetailsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdEmployeesPaymentDetailsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyId: z.string(),
-    employeeUuid: z.string().optional(),
-    payrollUuid: z.string().optional(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      employeeUuid: "employee_uuid",
-      payrollUuid: "payroll_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdEmployeesPaymentDetailsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyId: z.string(),
+      employeeUuid: z.string().optional(),
+      payrollUuid: z.string().optional(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        employeeUuid: "employee_uuid",
+        payrollUuid: "payroll_uuid",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdEmployeesPaymentDetailsRequestToJSON(
   getV1CompaniesCompanyIdEmployeesPaymentDetailsRequest:
@@ -128,17 +132,19 @@ export const GetV1CompaniesCompanyIdEmployeesPaymentDetailsResponse$inboundSchem
     GetV1CompaniesCompanyIdEmployeesPaymentDetailsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Payment-Details-List": z.array(
-      EmployeePaymentDetailsList$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Payment-Details-List": "employeePaymentDetailsList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Payment-Details-List": z.array(
+        EmployeePaymentDetailsList$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Payment-Details-List": "employeePaymentDetailsList",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdEmployeesPaymentDetailsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,8 @@ export type GetV1LocationsLocationUuidMinimumWagesResponse = {
 export const GetV1LocationsLocationUuidMinimumWagesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1LocationsLocationUuidMinimumWagesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1LocationsLocationUuidMinimumWagesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1LocationsLocationUuidMinimumWagesHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -74,19 +74,21 @@ export const GetV1LocationsLocationUuidMinimumWagesRequest$outboundSchema:
     GetV1LocationsLocationUuidMinimumWagesRequest$Outbound,
     z.ZodTypeDef,
     GetV1LocationsLocationUuidMinimumWagesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1LocationsLocationUuidMinimumWagesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    locationUuid: z.string(),
-    effectiveDate: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      locationUuid: "location_uuid",
-      effectiveDate: "effective_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1LocationsLocationUuidMinimumWagesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      locationUuid: z.string(),
+      effectiveDate: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        locationUuid: "location_uuid",
+        effectiveDate: "effective_date",
+      });
+    })
+  );
 
 export function getV1LocationsLocationUuidMinimumWagesRequestToJSON(
   getV1LocationsLocationUuidMinimumWagesRequest:
@@ -105,15 +107,17 @@ export const GetV1LocationsLocationUuidMinimumWagesResponse$inboundSchema:
     GetV1LocationsLocationUuidMinimumWagesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Minimum-Wage-List": z.array(MinimumWage$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Minimum-Wage-List": "minimumWageList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Minimum-Wage-List": z.array(MinimumWage$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Minimum-Wage-List": "minimumWageList",
+      });
+    })
+  );
 
 export function getV1LocationsLocationUuidMinimumWagesResponseFromJSON(
   jsonString: string,

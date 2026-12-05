@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -113,18 +113,20 @@ export type TimeOffPolicy = {
 };
 
 /** @internal */
-export const PolicyType$inboundSchema: z.ZodNativeEnum<typeof PolicyType> = z
-  .nativeEnum(PolicyType);
+export const PolicyType$inboundSchema: z.ZodNativeEnum<typeof PolicyType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PolicyType));
 
 /** @internal */
 export const TimeOffPolicyEmployees$inboundSchema: z.ZodType<
   TimeOffPolicyEmployees,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  balance: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    balance: z.string().optional(),
+  })
+);
 
 export function timeOffPolicyEmployeesFromJSON(
   jsonString: string,
@@ -141,40 +143,42 @@ export const TimeOffPolicy$inboundSchema: z.ZodType<
   TimeOffPolicy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string(),
-  name: z.string(),
-  policy_type: PolicyType$inboundSchema,
-  accrual_method: z.string(),
-  accrual_rate: z.nullable(z.string()).optional(),
-  accrual_rate_unit: z.nullable(z.string()).optional(),
-  paid_out_on_termination: z.boolean().optional(),
-  accrual_waiting_period_days: z.nullable(z.number().int()).optional(),
-  carryover_limit_hours: z.nullable(z.string()).optional(),
-  max_accrual_hours_per_year: z.nullable(z.string()).optional(),
-  max_hours: z.nullable(z.string()).optional(),
-  policy_reset_date: z.nullable(z.string()).optional(),
-  complete: z.boolean().optional(),
-  version: z.nullable(z.string()).optional(),
-  is_active: z.boolean(),
-  employees: z.array(z.lazy(() => TimeOffPolicyEmployees$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "policy_type": "policyType",
-    "accrual_method": "accrualMethod",
-    "accrual_rate": "accrualRate",
-    "accrual_rate_unit": "accrualRateUnit",
-    "paid_out_on_termination": "paidOutOnTermination",
-    "accrual_waiting_period_days": "accrualWaitingPeriodDays",
-    "carryover_limit_hours": "carryoverLimitHours",
-    "max_accrual_hours_per_year": "maxAccrualHoursPerYear",
-    "max_hours": "maxHours",
-    "policy_reset_date": "policyResetDate",
-    "is_active": "isActive",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string(),
+    name: z.string(),
+    policy_type: PolicyType$inboundSchema,
+    accrual_method: z.string(),
+    accrual_rate: z.nullable(z.string()).optional(),
+    accrual_rate_unit: z.nullable(z.string()).optional(),
+    paid_out_on_termination: z.boolean().optional(),
+    accrual_waiting_period_days: z.nullable(z.number().int()).optional(),
+    carryover_limit_hours: z.nullable(z.string()).optional(),
+    max_accrual_hours_per_year: z.nullable(z.string()).optional(),
+    max_hours: z.nullable(z.string()).optional(),
+    policy_reset_date: z.nullable(z.string()).optional(),
+    complete: z.boolean().optional(),
+    version: z.nullable(z.string()).optional(),
+    is_active: z.boolean(),
+    employees: z.array(z.lazy(() => TimeOffPolicyEmployees$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "policy_type": "policyType",
+      "accrual_method": "accrualMethod",
+      "accrual_rate": "accrualRate",
+      "accrual_rate_unit": "accrualRateUnit",
+      "paid_out_on_termination": "paidOutOnTermination",
+      "accrual_waiting_period_days": "accrualWaitingPeriodDays",
+      "carryover_limit_hours": "carryoverLimitHours",
+      "max_accrual_hours_per_year": "maxAccrualHoursPerYear",
+      "max_hours": "maxHours",
+      "policy_reset_date": "policyResetDate",
+      "is_active": "isActive",
+    });
+  })
+);
 
 export function timeOffPolicyFromJSON(
   jsonString: string,

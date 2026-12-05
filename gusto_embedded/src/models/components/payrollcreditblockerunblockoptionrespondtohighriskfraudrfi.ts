@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -37,13 +37,15 @@ export const PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadata$
     PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    information_request_uuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      "information_request_uuid": "informationRequestUuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      information_request_uuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        "information_request_uuid": "informationRequestUuid",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadataFromJSON(
   jsonString: string,
@@ -66,18 +68,20 @@ export const PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi$inboundS
     PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    unblock_type: z.literal("respond_to_high_risk_fraud_rfi"),
-    check_date: z.string(),
-    metadata: z.lazy(() =>
-      PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadata$inboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "unblock_type": "unblockType",
-      "check_date": "checkDate",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      unblock_type: z.literal("respond_to_high_risk_fraud_rfi"),
+      check_date: z.string(),
+      metadata: z.lazy(() =>
+        PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiMetadata$inboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "unblock_type": "unblockType",
+        "check_date": "checkDate",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfiFromJSON(
   jsonString: string,

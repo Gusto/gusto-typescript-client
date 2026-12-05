@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
@@ -205,7 +206,9 @@ export type EmployeeBenefitCreateRequest = {
 /** @internal */
 export const EmployeeBenefitCreateRequestType$outboundSchema: z.ZodNativeEnum<
   typeof EmployeeBenefitCreateRequestType
-> = z.nativeEnum(EmployeeBenefitCreateRequestType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(EmployeeBenefitCreateRequestType)
+);
 
 /** @internal */
 export type EmployeeBenefitCreateRequestValue2$Outbound = {
@@ -218,10 +221,12 @@ export const EmployeeBenefitCreateRequestValue2$outboundSchema: z.ZodType<
   EmployeeBenefitCreateRequestValue2$Outbound,
   z.ZodTypeDef,
   EmployeeBenefitCreateRequestValue2
-> = z.object({
-  rate: z.string().optional(),
-  threshold: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    rate: z.string().optional(),
+    threshold: z.string().optional(),
+  })
+);
 
 export function employeeBenefitCreateRequestValue2ToJSON(
   employeeBenefitCreateRequestValue2: EmployeeBenefitCreateRequestValue2,
@@ -243,10 +248,12 @@ export const EmployeeBenefitCreateRequestValue$outboundSchema: z.ZodType<
   EmployeeBenefitCreateRequestValue$Outbound,
   z.ZodTypeDef,
   EmployeeBenefitCreateRequestValue
-> = z.union([
-  z.string(),
-  z.array(z.lazy(() => EmployeeBenefitCreateRequestValue2$outboundSchema)),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.array(z.lazy(() => EmployeeBenefitCreateRequestValue2$outboundSchema)),
+  ])
+);
 
 export function employeeBenefitCreateRequestValueToJSON(
   employeeBenefitCreateRequestValue: EmployeeBenefitCreateRequestValue,
@@ -272,13 +279,15 @@ export const EmployeeBenefitCreateRequestContribution$outboundSchema: z.ZodType<
   EmployeeBenefitCreateRequestContribution$Outbound,
   z.ZodTypeDef,
   EmployeeBenefitCreateRequestContribution
-> = z.object({
-  type: EmployeeBenefitCreateRequestType$outboundSchema.optional(),
-  value: z.union([
-    z.string(),
-    z.array(z.lazy(() => EmployeeBenefitCreateRequestValue2$outboundSchema)),
-  ]).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: EmployeeBenefitCreateRequestType$outboundSchema.optional(),
+    value: z.union([
+      z.string(),
+      z.array(z.lazy(() => EmployeeBenefitCreateRequestValue2$outboundSchema)),
+    ]).optional(),
+  })
+);
 
 export function employeeBenefitCreateRequestContributionToJSON(
   employeeBenefitCreateRequestContribution:
@@ -293,14 +302,18 @@ export function employeeBenefitCreateRequestContributionToJSON(
 
 /** @internal */
 export const EmployeeBenefitCreateRequestLimitOption$outboundSchema:
-  z.ZodNativeEnum<typeof EmployeeBenefitCreateRequestLimitOption> = z
-    .nativeEnum(EmployeeBenefitCreateRequestLimitOption);
+  z.ZodNativeEnum<typeof EmployeeBenefitCreateRequestLimitOption> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(EmployeeBenefitCreateRequestLimitOption)
+    );
 
 /** @internal */
 export const EmployeeBenefitCreateRequestDeductionReducesTaxableIncome$outboundSchema:
   z.ZodNativeEnum<
     typeof EmployeeBenefitCreateRequestDeductionReducesTaxableIncome
-  > = z.nativeEnum(EmployeeBenefitCreateRequestDeductionReducesTaxableIncome);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(EmployeeBenefitCreateRequestDeductionReducesTaxableIncome)
+  );
 
 /** @internal */
 export type EmployeeBenefitCreateRequest$Outbound = {
@@ -328,50 +341,54 @@ export const EmployeeBenefitCreateRequest$outboundSchema: z.ZodType<
   EmployeeBenefitCreateRequest$Outbound,
   z.ZodTypeDef,
   EmployeeBenefitCreateRequest
-> = z.object({
-  companyBenefitUuid: z.string(),
-  active: z.boolean().default(true),
-  employeeDeduction: z.string().default("0.00"),
-  deductAsPercentage: z.boolean().default(false),
-  employeeDeductionAnnualMaximum: z.nullable(z.string()).optional(),
-  contribution: z.lazy(() =>
-    EmployeeBenefitCreateRequestContribution$outboundSchema
-  ).optional(),
-  elective: z.boolean().default(false),
-  companyContributionAnnualMaximum: z.nullable(z.string()).optional(),
-  limitOption: z.nullable(
-    EmployeeBenefitCreateRequestLimitOption$outboundSchema,
-  ).optional(),
-  catchUp: z.boolean().default(false),
-  coverageAmount: z.nullable(z.string()).optional(),
-  coverageSalaryMultiplier: z.string().default("0.00"),
-  deductionReducesTaxableIncome: z.nullable(
-    EmployeeBenefitCreateRequestDeductionReducesTaxableIncome$outboundSchema,
-  ).optional(),
-  companyContribution: z.string().default("0.00"),
-  contributeAsPercentage: z.boolean().default(false),
-  effectiveDate: z.instanceof(RFCDate).default(() => new RFCDate("1970-01-01"))
-    .transform(v => v.toString()),
-  expirationDate: z.nullable(z.instanceof(RFCDate).transform(v => v.toString()))
-    .default(null),
-}).transform((v) => {
-  return remap$(v, {
-    companyBenefitUuid: "company_benefit_uuid",
-    employeeDeduction: "employee_deduction",
-    deductAsPercentage: "deduct_as_percentage",
-    employeeDeductionAnnualMaximum: "employee_deduction_annual_maximum",
-    companyContributionAnnualMaximum: "company_contribution_annual_maximum",
-    limitOption: "limit_option",
-    catchUp: "catch_up",
-    coverageAmount: "coverage_amount",
-    coverageSalaryMultiplier: "coverage_salary_multiplier",
-    deductionReducesTaxableIncome: "deduction_reduces_taxable_income",
-    companyContribution: "company_contribution",
-    contributeAsPercentage: "contribute_as_percentage",
-    effectiveDate: "effective_date",
-    expirationDate: "expiration_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    companyBenefitUuid: z.string(),
+    active: z.boolean().default(true),
+    employeeDeduction: z.string().default("0.00"),
+    deductAsPercentage: z.boolean().default(false),
+    employeeDeductionAnnualMaximum: z.nullable(z.string()).optional(),
+    contribution: z.lazy(() =>
+      EmployeeBenefitCreateRequestContribution$outboundSchema
+    ).optional(),
+    elective: z.boolean().default(false),
+    companyContributionAnnualMaximum: z.nullable(z.string()).optional(),
+    limitOption: z.nullable(
+      EmployeeBenefitCreateRequestLimitOption$outboundSchema,
+    ).optional(),
+    catchUp: z.boolean().default(false),
+    coverageAmount: z.nullable(z.string()).optional(),
+    coverageSalaryMultiplier: z.string().default("0.00"),
+    deductionReducesTaxableIncome: z.nullable(
+      EmployeeBenefitCreateRequestDeductionReducesTaxableIncome$outboundSchema,
+    ).optional(),
+    companyContribution: z.string().default("0.00"),
+    contributeAsPercentage: z.boolean().default(false),
+    effectiveDate: z.instanceof(RFCDate).default(() =>
+      new RFCDate("1970-01-01")
+    ).transform(v => v.toString()),
+    expirationDate: z.nullable(
+      z.instanceof(RFCDate).transform(v => v.toString()),
+    ).default(null),
+  }).transform((v) => {
+    return remap$(v, {
+      companyBenefitUuid: "company_benefit_uuid",
+      employeeDeduction: "employee_deduction",
+      deductAsPercentage: "deduct_as_percentage",
+      employeeDeductionAnnualMaximum: "employee_deduction_annual_maximum",
+      companyContributionAnnualMaximum: "company_contribution_annual_maximum",
+      limitOption: "limit_option",
+      catchUp: "catch_up",
+      coverageAmount: "coverage_amount",
+      coverageSalaryMultiplier: "coverage_salary_multiplier",
+      deductionReducesTaxableIncome: "deduction_reduces_taxable_income",
+      companyContribution: "company_contribution",
+      contributeAsPercentage: "contribute_as_percentage",
+      effectiveDate: "effective_date",
+      expirationDate: "expiration_date",
+    });
+  })
+);
 
 export function employeeBenefitCreateRequestToJSON(
   employeeBenefitCreateRequest: EmployeeBenefitCreateRequest,

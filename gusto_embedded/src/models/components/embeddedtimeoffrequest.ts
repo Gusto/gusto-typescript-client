@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -104,21 +104,25 @@ export type EmbeddedTimeOffRequest = {
 /** @internal */
 export const EmbeddedTimeOffRequestStatus$inboundSchema: z.ZodNativeEnum<
   typeof EmbeddedTimeOffRequestStatus
-> = z.nativeEnum(EmbeddedTimeOffRequestStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(EmbeddedTimeOffRequestStatus)
+);
 
 /** @internal */
 export const EmbeddedTimeOffRequestEmployee$inboundSchema: z.ZodType<
   EmbeddedTimeOffRequestEmployee,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  full_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "full_name": "fullName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    full_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "full_name": "fullName",
+    });
+  })
+);
 
 export function embeddedTimeOffRequestEmployeeFromJSON(
   jsonString: string,
@@ -135,14 +139,16 @@ export const Initiator$inboundSchema: z.ZodType<
   Initiator,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  full_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "full_name": "fullName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    full_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "full_name": "fullName",
+    });
+  })
+);
 
 export function initiatorFromJSON(
   jsonString: string,
@@ -159,14 +165,16 @@ export const Approver$inboundSchema: z.ZodType<
   Approver,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  full_name: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "full_name": "fullName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    full_name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "full_name": "fullName",
+    });
+  })
+);
 
 export function approverFromJSON(
   jsonString: string,
@@ -183,25 +191,27 @@ export const EmbeddedTimeOffRequest$inboundSchema: z.ZodType<
   EmbeddedTimeOffRequest,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  status: EmbeddedTimeOffRequestStatus$inboundSchema,
-  employee_note: z.nullable(z.string()),
-  employer_note: z.nullable(z.string()),
-  policy_type: z.nullable(z.string()),
-  policy_uuid: z.nullable(z.string()),
-  days: z.record(z.string()),
-  employee: z.lazy(() => EmbeddedTimeOffRequestEmployee$inboundSchema),
-  initiator: z.nullable(z.lazy(() => Initiator$inboundSchema)),
-  approver: z.nullable(z.lazy(() => Approver$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_note": "employeeNote",
-    "employer_note": "employerNote",
-    "policy_type": "policyType",
-    "policy_uuid": "policyUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    status: EmbeddedTimeOffRequestStatus$inboundSchema,
+    employee_note: z.nullable(z.string()),
+    employer_note: z.nullable(z.string()),
+    policy_type: z.nullable(z.string()),
+    policy_uuid: z.nullable(z.string()),
+    days: z.record(z.string()),
+    employee: z.lazy(() => EmbeddedTimeOffRequestEmployee$inboundSchema),
+    initiator: z.nullable(z.lazy(() => Initiator$inboundSchema)),
+    approver: z.nullable(z.lazy(() => Approver$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_note": "employeeNote",
+      "employer_note": "employerNote",
+      "policy_type": "policyType",
+      "policy_uuid": "policyUuid",
+    });
+  })
+);
 
 export function embeddedTimeOffRequestFromJSON(
   jsonString: string,

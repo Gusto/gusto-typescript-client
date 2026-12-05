@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -70,10 +70,12 @@ export const ContractorPaymentSummaryByDatesTotal$inboundSchema: z.ZodType<
   ContractorPaymentSummaryByDatesTotal,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  reimbursements: z.string().optional(),
-  wages: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    reimbursements: z.string().optional(),
+    wages: z.string().optional(),
+  })
+);
 
 export function contractorPaymentSummaryByDatesTotalFromJSON(
   jsonString: string,
@@ -92,20 +94,22 @@ export const ContractorPaymentSummaryByDatesContractorPayments$inboundSchema:
     ContractorPaymentSummaryByDatesContractorPayments,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    contractor_uuid: z.string().optional(),
-    check_date: z.string().optional(),
-    reimbursement_total: z.string().optional(),
-    wage_total: z.string().optional(),
-    payments: z.array(ContractorPayment$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "contractor_uuid": "contractorUuid",
-      "check_date": "checkDate",
-      "reimbursement_total": "reimbursementTotal",
-      "wage_total": "wageTotal",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      contractor_uuid: z.string().optional(),
+      check_date: z.string().optional(),
+      reimbursement_total: z.string().optional(),
+      wage_total: z.string().optional(),
+      payments: z.array(ContractorPayment$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "contractor_uuid": "contractorUuid",
+        "check_date": "checkDate",
+        "reimbursement_total": "reimbursementTotal",
+        "wage_total": "wageTotal",
+      });
+    })
+  );
 
 export function contractorPaymentSummaryByDatesContractorPaymentsFromJSON(
   jsonString: string,
@@ -128,19 +132,19 @@ export const ContractorPaymentSummaryByDates$inboundSchema: z.ZodType<
   ContractorPaymentSummaryByDates,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  total: z.lazy(() => ContractorPaymentSummaryByDatesTotal$inboundSchema)
-    .optional(),
-  contractor_payments: z.array(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    total: z.lazy(() => ContractorPaymentSummaryByDatesTotal$inboundSchema)
+      .optional(),
+    contractor_payments: z.array(z.lazy(() =>
       ContractorPaymentSummaryByDatesContractorPayments$inboundSchema
-    ),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_payments": "contractorPayments",
-  });
-});
+    )).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_payments": "contractorPayments",
+    });
+  })
+);
 
 export function contractorPaymentSummaryByDatesFromJSON(
   jsonString: string,

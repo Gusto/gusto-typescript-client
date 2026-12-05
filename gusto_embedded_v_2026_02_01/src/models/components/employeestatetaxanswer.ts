@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -29,8 +29,10 @@ export type EmployeeStateTaxAnswer = {
 };
 
 /** @internal */
-export const Value$inboundSchema: z.ZodType<Value, z.ZodTypeDef, unknown> = z
-  .union([z.string(), z.number(), z.boolean()]);
+export const Value$inboundSchema: z.ZodType<Value, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([z.string(), z.number(), z.boolean()])
+  );
 
 export function valueFromJSON(
   jsonString: string,
@@ -47,16 +49,19 @@ export const EmployeeStateTaxAnswer$inboundSchema: z.ZodType<
   EmployeeStateTaxAnswer,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  value: z.nullable(z.union([z.string(), z.number(), z.boolean()])).optional(),
-  valid_from: z.string().optional(),
-  valid_up_to: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "valid_from": "validFrom",
-    "valid_up_to": "validUpTo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    value: z.nullable(z.union([z.string(), z.number(), z.boolean()]))
+      .optional(),
+    valid_from: z.string().optional(),
+    valid_up_to: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "valid_from": "validFrom",
+      "valid_up_to": "validUpTo",
+    });
+  })
+);
 
 export function employeeStateTaxAnswerFromJSON(
   jsonString: string,

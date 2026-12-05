@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -106,13 +106,15 @@ export const EmployeeOnboardingStatusOnboardingStep$inboundSchema: z.ZodType<
   EmployeeOnboardingStatusOnboardingStep,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  title: z.string().optional(),
-  id: z.string().optional(),
-  required: z.boolean().optional(),
-  completed: z.boolean().optional(),
-  requirements: z.array(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string().optional(),
+    id: z.string().optional(),
+    required: z.boolean().optional(),
+    completed: z.boolean().optional(),
+    requirements: z.array(z.string()).optional(),
+  })
+);
 
 export function employeeOnboardingStatusOnboardingStepFromJSON(
   jsonString: string,
@@ -126,25 +128,28 @@ export function employeeOnboardingStatusOnboardingStepFromJSON(
 }
 
 /** @internal */
-export const Field$inboundSchema: z.ZodNativeEnum<typeof Field> = z.nativeEnum(
-  Field,
-);
+export const Field$inboundSchema: z.ZodNativeEnum<typeof Field> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Field));
 
 /** @internal */
 export const EmployeeOnboardingStatusCategory$inboundSchema: z.ZodNativeEnum<
   typeof EmployeeOnboardingStatusCategory
-> = z.nativeEnum(EmployeeOnboardingStatusCategory);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(EmployeeOnboardingStatusCategory)
+);
 
 /** @internal */
 export const Blockers$inboundSchema: z.ZodType<
   Blockers,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  field: Field$inboundSchema.optional(),
-  category: EmployeeOnboardingStatusCategory$inboundSchema.optional(),
-  message: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    field: Field$inboundSchema.optional(),
+    category: EmployeeOnboardingStatusCategory$inboundSchema.optional(),
+    message: z.string().optional(),
+  })
+);
 
 export function blockersFromJSON(
   jsonString: string,
@@ -161,19 +166,21 @@ export const EmployeeOnboardingStatus$inboundSchema: z.ZodType<
   EmployeeOnboardingStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  onboarding_status: z.string().optional(),
-  onboarding_steps: z.array(
-    z.lazy(() => EmployeeOnboardingStatusOnboardingStep$inboundSchema),
-  ).optional(),
-  blockers: z.array(z.lazy(() => Blockers$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "onboarding_status": "onboardingStatus",
-    "onboarding_steps": "onboardingSteps",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    onboarding_status: z.string().optional(),
+    onboarding_steps: z.array(
+      z.lazy(() => EmployeeOnboardingStatusOnboardingStep$inboundSchema),
+    ).optional(),
+    blockers: z.array(z.lazy(() => Blockers$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "onboarding_status": "onboardingStatus",
+      "onboarding_steps": "onboardingSteps",
+    });
+  })
+);
 
 export function employeeOnboardingStatusFromJSON(
   jsonString: string,

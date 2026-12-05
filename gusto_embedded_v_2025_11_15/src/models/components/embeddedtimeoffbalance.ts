@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -50,21 +50,23 @@ export const Balances$inboundSchema: z.ZodType<
   Balances,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  policy_uuid: z.string().optional(),
-  balance_hours: z.string().optional(),
-  accrued_hours: z.string().optional(),
-  used_hours: z.string().optional(),
-  pending_hours: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "policy_uuid": "policyUuid",
-    "balance_hours": "balanceHours",
-    "accrued_hours": "accruedHours",
-    "used_hours": "usedHours",
-    "pending_hours": "pendingHours",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    policy_uuid: z.string().optional(),
+    balance_hours: z.string().optional(),
+    accrued_hours: z.string().optional(),
+    used_hours: z.string().optional(),
+    pending_hours: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "policy_uuid": "policyUuid",
+      "balance_hours": "balanceHours",
+      "accrued_hours": "accruedHours",
+      "used_hours": "usedHours",
+      "pending_hours": "pendingHours",
+    });
+  })
+);
 
 export function balancesFromJSON(
   jsonString: string,
@@ -81,14 +83,16 @@ export const EmbeddedTimeOffBalance$inboundSchema: z.ZodType<
   EmbeddedTimeOffBalance,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  balances: z.array(z.lazy(() => Balances$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    balances: z.array(z.lazy(() => Balances$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+    });
+  })
+);
 
 export function embeddedTimeOffBalanceFromJSON(
   jsonString: string,

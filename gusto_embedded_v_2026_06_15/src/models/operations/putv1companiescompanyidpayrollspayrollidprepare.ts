@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -89,8 +92,10 @@ export type PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareResponse = {
 export const PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -105,13 +110,15 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBody$outbound
     PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBody
-  > = z.object({
-    employeeUuids: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      employeeUuids: "employee_uuids",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employeeUuids: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        employeeUuids: "employee_uuids",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBodyToJSON(
   putV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBody:
@@ -142,27 +149,37 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequest$outboundSche
     PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyId: z.string(),
-    payrollId: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-    sortBy: z.string().optional(),
-    requestBody: z.lazy(() =>
-      PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBody$outboundSchema
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payrollId: "payroll_id",
-      sortBy: "sort_by",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyId: z.string(),
+      payrollId: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+      sortBy: z.string().refine(
+        matchesPattern$(
+          "^(first_name|last_name)(:(asc|desc))?(,(first_name|last_name)(:(asc|desc))?)*$",
+        ),
+        {
+          message:
+            "Value must match pattern ^(first_name|last_name)(:(asc|desc))?(,(first_name|last_name)(:(asc|desc))?)*$",
+        },
+      ).optional(),
+      requestBody: z.lazy(() =>
+        PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestBody$outboundSchema
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payrollId: "payroll_id",
+        sortBy: "sort_by",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequestToJSON(
   putV1CompaniesCompanyIdPayrollsPayrollIdPrepareRequest:
@@ -181,15 +198,17 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareResponse$inboundSche
     PutV1CompaniesCompanyIdPayrollsPayrollIdPrepareResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Prepared": PayrollPrepared$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Prepared": "payrollPrepared",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Prepared": PayrollPrepared$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Prepared": "payrollPrepared",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdPrepareResponseFromJSON(
   jsonString: string,

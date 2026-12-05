@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -69,16 +69,18 @@ export const UnblockOptions$inboundSchema: z.ZodType<
   UnblockOptions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  unblock_type: z.string().optional(),
-  check_date: z.string().optional(),
-  metadata: z.record(z.any()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "unblock_type": "unblockType",
-    "check_date": "checkDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    unblock_type: z.string().optional(),
+    check_date: z.string().optional(),
+    metadata: z.record(z.any()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "unblock_type": "unblockType",
+      "check_date": "checkDate",
+    });
+  })
+);
 
 export function unblockOptionsFromJSON(
   jsonString: string,
@@ -93,28 +95,32 @@ export function unblockOptionsFromJSON(
 /** @internal */
 export const PayrollSubmissionBlockerTypeStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollSubmissionBlockerTypeStatus
-> = z.nativeEnum(PayrollSubmissionBlockerTypeStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollSubmissionBlockerTypeStatus)
+);
 
 /** @internal */
 export const PayrollSubmissionBlockerType$inboundSchema: z.ZodType<
   PayrollSubmissionBlockerType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  blocker_type: z.string().optional(),
-  blocker_name: z.string().optional(),
-  unblock_options: z.array(z.lazy(() => UnblockOptions$inboundSchema))
-    .optional(),
-  selected_option: z.nullable(z.string()).optional(),
-  status: PayrollSubmissionBlockerTypeStatus$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "blocker_type": "blockerType",
-    "blocker_name": "blockerName",
-    "unblock_options": "unblockOptions",
-    "selected_option": "selectedOption",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    blocker_type: z.string().optional(),
+    blocker_name: z.string().optional(),
+    unblock_options: z.array(z.lazy(() => UnblockOptions$inboundSchema))
+      .optional(),
+    selected_option: z.nullable(z.string()).optional(),
+    status: PayrollSubmissionBlockerTypeStatus$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "blocker_type": "blockerType",
+      "blocker_name": "blockerName",
+      "unblock_options": "unblockOptions",
+      "selected_option": "selectedOption",
+    });
+  })
+);
 
 export function payrollSubmissionBlockerTypeFromJSON(
   jsonString: string,

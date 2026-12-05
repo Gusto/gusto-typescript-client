@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -58,7 +58,9 @@ export type GetCompaniesCompanyUuidPaidHolidaysResponse = {
 export const GetCompaniesCompanyUuidPaidHolidaysHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetCompaniesCompanyUuidPaidHolidaysHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetCompaniesCompanyUuidPaidHolidaysHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetCompaniesCompanyUuidPaidHolidaysHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetCompaniesCompanyUuidPaidHolidaysRequest$Outbound = {
@@ -73,18 +75,20 @@ export const GetCompaniesCompanyUuidPaidHolidaysRequest$outboundSchema:
     GetCompaniesCompanyUuidPaidHolidaysRequest$Outbound,
     z.ZodTypeDef,
     GetCompaniesCompanyUuidPaidHolidaysRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetCompaniesCompanyUuidPaidHolidaysHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyUuid: z.string(),
-    year: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetCompaniesCompanyUuidPaidHolidaysHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyUuid: z.string(),
+      year: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidPaidHolidaysRequestToJSON(
   getCompaniesCompanyUuidPaidHolidaysRequest:
@@ -103,15 +107,17 @@ export const GetCompaniesCompanyUuidPaidHolidaysResponse$inboundSchema:
     GetCompaniesCompanyUuidPaidHolidaysResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Paid-Holidays": z.array(PaidHoliday$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Paid-Holidays": "paidHolidays",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Paid-Holidays": z.array(PaidHoliday$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Paid-Holidays": "paidHolidays",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidPaidHolidaysResponseFromJSON(
   jsonString: string,

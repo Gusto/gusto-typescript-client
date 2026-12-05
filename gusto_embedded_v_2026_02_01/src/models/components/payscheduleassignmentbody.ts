@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const PayScheduleAssignmentBodyType = {
@@ -72,7 +73,9 @@ export type PayScheduleAssignmentBody = {
 /** @internal */
 export const PayScheduleAssignmentBodyType$outboundSchema: z.ZodNativeEnum<
   typeof PayScheduleAssignmentBodyType
-> = z.nativeEnum(PayScheduleAssignmentBodyType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayScheduleAssignmentBodyType)
+);
 
 /** @internal */
 export type PayScheduleAssignmentBodyEmployees$Outbound = {
@@ -85,15 +88,17 @@ export const PayScheduleAssignmentBodyEmployees$outboundSchema: z.ZodType<
   PayScheduleAssignmentBodyEmployees$Outbound,
   z.ZodTypeDef,
   PayScheduleAssignmentBodyEmployees
-> = z.object({
-  employeeUuid: z.string().optional(),
-  payScheduleUuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    employeeUuid: "employee_uuid",
-    payScheduleUuid: "pay_schedule_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employeeUuid: z.string().optional(),
+    payScheduleUuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      employeeUuid: "employee_uuid",
+      payScheduleUuid: "pay_schedule_uuid",
+    });
+  })
+);
 
 export function payScheduleAssignmentBodyEmployeesToJSON(
   payScheduleAssignmentBodyEmployees: PayScheduleAssignmentBodyEmployees,
@@ -116,15 +121,17 @@ export const Departments$outboundSchema: z.ZodType<
   Departments$Outbound,
   z.ZodTypeDef,
   Departments
-> = z.object({
-  departmentUuid: z.string().optional(),
-  payScheduleUuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    departmentUuid: "department_uuid",
-    payScheduleUuid: "pay_schedule_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    departmentUuid: z.string().optional(),
+    payScheduleUuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      departmentUuid: "department_uuid",
+      payScheduleUuid: "pay_schedule_uuid",
+    });
+  })
+);
 
 export function departmentsToJSON(departments: Departments): string {
   return JSON.stringify(Departments$outboundSchema.parse(departments));
@@ -146,24 +153,26 @@ export const PayScheduleAssignmentBody$outboundSchema: z.ZodType<
   PayScheduleAssignmentBody$Outbound,
   z.ZodTypeDef,
   PayScheduleAssignmentBody
-> = z.object({
-  type: z.nullable(PayScheduleAssignmentBodyType$outboundSchema),
-  hourlyPayScheduleUuid: z.string().optional(),
-  salariedPayScheduleUuid: z.string().optional(),
-  defaultPayScheduleUuid: z.string().optional(),
-  partialAssignment: z.boolean().optional(),
-  employees: z.array(
-    z.lazy(() => PayScheduleAssignmentBodyEmployees$outboundSchema),
-  ).optional(),
-  departments: z.array(z.lazy(() => Departments$outboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    hourlyPayScheduleUuid: "hourly_pay_schedule_uuid",
-    salariedPayScheduleUuid: "salaried_pay_schedule_uuid",
-    defaultPayScheduleUuid: "default_pay_schedule_uuid",
-    partialAssignment: "partial_assignment",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(PayScheduleAssignmentBodyType$outboundSchema),
+    hourlyPayScheduleUuid: z.string().optional(),
+    salariedPayScheduleUuid: z.string().optional(),
+    defaultPayScheduleUuid: z.string().optional(),
+    partialAssignment: z.boolean().optional(),
+    employees: z.array(
+      z.lazy(() => PayScheduleAssignmentBodyEmployees$outboundSchema),
+    ).optional(),
+    departments: z.array(z.lazy(() => Departments$outboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      hourlyPayScheduleUuid: "hourly_pay_schedule_uuid",
+      salariedPayScheduleUuid: "salaried_pay_schedule_uuid",
+      defaultPayScheduleUuid: "default_pay_schedule_uuid",
+      partialAssignment: "partial_assignment",
+    });
+  })
+);
 
 export function payScheduleAssignmentBodyToJSON(
   payScheduleAssignmentBody: PayScheduleAssignmentBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -61,7 +61,9 @@ export type PutV1CompensationsCompensationIdResponse = {
 export const PutV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompensationsCompensationIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1CompensationsCompensationIdHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1CompensationsCompensationIdHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PutV1CompensationsCompensationIdRequest$Outbound = {
@@ -75,19 +77,22 @@ export const PutV1CompensationsCompensationIdRequest$outboundSchema: z.ZodType<
   PutV1CompensationsCompensationIdRequest$Outbound,
   z.ZodTypeDef,
   PutV1CompensationsCompensationIdRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  compensationId: z.string(),
-  compensationsUpdateRequestBody: CompensationsUpdateRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    compensationId: "compensation_id",
-    compensationsUpdateRequestBody: "Compensations-Update-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1CompensationsCompensationIdHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    compensationId: z.string(),
+    compensationsUpdateRequestBody:
+      CompensationsUpdateRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      compensationId: "compensation_id",
+      compensationsUpdateRequestBody: "Compensations-Update-Request-Body",
+    });
+  })
+);
 
 export function putV1CompensationsCompensationIdRequestToJSON(
   putV1CompensationsCompensationIdRequest:
@@ -105,15 +110,17 @@ export const PutV1CompensationsCompensationIdResponse$inboundSchema: z.ZodType<
   PutV1CompensationsCompensationIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Compensation: Compensation$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Compensation": "compensation",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Compensation: Compensation$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Compensation": "compensation",
+    });
+  })
+);
 
 export function putV1CompensationsCompensationIdResponseFromJSON(
   jsonString: string,

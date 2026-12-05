@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -27,15 +27,17 @@ export const PartnerManagedCompanyDisassociateResponse$inboundSchema: z.ZodType<
   PartnerManagedCompanyDisassociateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string(),
-  company_name: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "company_name": "companyName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string(),
+    company_name: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "company_name": "companyName",
+    });
+  })
+);
 
 export function partnerManagedCompanyDisassociateResponseFromJSON(
   jsonString: string,

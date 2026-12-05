@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
@@ -14,7 +15,7 @@ import { RFCDate } from "../../types/rfcdate.js";
  *
  * - `Every week`: Weekly pay.
  * - `Every other week`: Biweekly pay.
- * - `Twice per month`: Two pay dates per month; require day_1 and day_2 (use 31 for last day of month).
+ * - `Twice per month`: Two pay dates per month. Provide first_pay_period_pay_day and second_pay_period_pay_day for a regular schedule, and add first_pay_period_end_day and second_pay_period_end_day for a flexible schedule. Legacy day_1/day_2 are still accepted separately. Use 31 for the last day of the month.
  * - `Monthly`: One pay date per month; require day_1 (1-31).
  */
 export const Frequency = {
@@ -30,7 +31,7 @@ export const Frequency = {
  *
  * - `Every week`: Weekly pay.
  * - `Every other week`: Biweekly pay.
- * - `Twice per month`: Two pay dates per month; require day_1 and day_2 (use 31 for last day of month).
+ * - `Twice per month`: Two pay dates per month. Provide first_pay_period_pay_day and second_pay_period_pay_day for a regular schedule, and add first_pay_period_end_day and second_pay_period_end_day for a flexible schedule. Legacy day_1/day_2 are still accepted separately. Use 31 for the last day of the month.
  * - `Monthly`: One pay date per month; require day_1 (1-31).
  */
 export type Frequency = ClosedEnum<typeof Frequency>;
@@ -69,21 +70,45 @@ export type PayScheduleCreateRequest = {
   anchorPayDate: RFCDate;
   anchorEndOfPayPeriod: RFCDate;
   /**
-   * An integer between 1 and 31 indicating the first day of the month that employees are paid. This field is only relevant for pay schedules with the "Twice per month" and "Monthly" frequencies. It will be null for pay schedules with other frequencies.
+   * Legacy field, retained unchanged for compatibility. The first pay day for Monthly and regular Twice per month schedules, or the first pay-period end day for flexible Twice per month schedules. Prefer the explicit pay-period fields. Do not combine day_1/day_2 with explicit fields in a request.
    *
    * @remarks
    *
-   * On create: required for Twice per month and Monthly; omit or null for Every week and Every other week.
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   day1?: number | null | undefined;
   /**
-   * An integer between 1 and 31 indicating the second day of the month that employees are paid. This field is the second pay date for pay schedules with the "Twice per month" frequency. For semi-monthly pay schedules, set this field to 31. For months shorter than 31 days, the second pay date is set to the last day of the month. It will be null for pay schedules with other frequencies.
+   * Legacy field, retained unchanged for compatibility. The second pay day for regular Twice per month schedules, or the second pay-period end day for flexible Twice per month schedules. A value of 31 means the last day of the month. Prefer the explicit pay-period fields. Do not combine day_1/day_2 with explicit fields in a request.
    *
    * @remarks
    *
-   * On create: only for Twice per month; omit or null for other frequencies.
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   day2?: number | null | undefined;
+  /**
+   * The first pay day (1-31) for Monthly or Twice per month. For Twice per month, provide both pay-day fields together. Pay days alone configure a regular schedule; adding both explicit period-end days configures a flexible schedule. Omitted fields preserve existing values on update or persisted preview. Pay days on an existing flexible schedule cannot both be cleared. Do not mix explicit fields with day_1/day_2.
+   *
+   * @remarks
+   */
+  firstPayPeriodPayDay?: number | null | undefined;
+  /**
+   * The second pay day (1-31) for Twice per month. Provide both pay-day fields together. Pay days alone configure a regular schedule; adding both explicit period-end days configures a flexible schedule. Omitted fields preserve existing values on update or persisted preview. Pay days on an existing flexible schedule cannot both be cleared. A pay day may fall in the following month. Do not mix explicit fields with day_1/day_2.
+   *
+   * @remarks
+   */
+  secondPayPeriodPayDay?: number | null | undefined;
+  /**
+   * The last day (1-31) of the first pay period for a flexible Twice per month schedule. On create or conversion, both explicit period-end days are required. On an existing flexible schedule, omitted values are preserved and changing them requires a matching anchor_end_of_pay_period and anchor_pay_date. Do not mix explicit fields with day_1/day_2.
+   *
+   * @remarks
+   */
+  firstPayPeriodEndDay?: number | null | undefined;
+  /**
+   * The last day (1-31) of the second pay period for a flexible Twice per month schedule. A value of 31 means the last day of the month. On create or conversion, both explicit period-end days are required. On an existing flexible schedule, omitted values are preserved and changing them requires a matching anchor_end_of_pay_period and anchor_pay_date. Do not mix explicit fields with day_1/day_2.
+   *
+   * @remarks
+   */
+  secondPayPeriodEndDay?: number | null | undefined;
   /**
    * A custom pay schedule name; defaults to the pay frequency description when null or omitted.
    *
@@ -96,13 +121,13 @@ export type PayScheduleCreateRequest = {
 };
 
 /** @internal */
-export const Frequency$outboundSchema: z.ZodNativeEnum<typeof Frequency> = z
-  .nativeEnum(Frequency);
+export const Frequency$outboundSchema: z.ZodNativeEnum<typeof Frequency> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Frequency));
 
 /** @internal */
 export const WorkweekStartDay$outboundSchema: z.ZodNativeEnum<
   typeof WorkweekStartDay
-> = z.nativeEnum(WorkweekStartDay);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(WorkweekStartDay));
 
 /** @internal */
 export type PayScheduleCreateRequest$Outbound = {
@@ -111,6 +136,10 @@ export type PayScheduleCreateRequest$Outbound = {
   anchor_end_of_pay_period: string;
   day_1?: number | null | undefined;
   day_2?: number | null | undefined;
+  first_pay_period_pay_day?: number | null | undefined;
+  second_pay_period_pay_day?: number | null | undefined;
+  first_pay_period_end_day?: number | null | undefined;
+  second_pay_period_end_day?: number | null | undefined;
   custom_name?: string | null | undefined;
   workweek_start_day?: string | undefined;
 };
@@ -120,24 +149,34 @@ export const PayScheduleCreateRequest$outboundSchema: z.ZodType<
   PayScheduleCreateRequest$Outbound,
   z.ZodTypeDef,
   PayScheduleCreateRequest
-> = z.object({
-  frequency: Frequency$outboundSchema,
-  anchorPayDate: z.instanceof(RFCDate).transform(v => v.toString()),
-  anchorEndOfPayPeriod: z.instanceof(RFCDate).transform(v => v.toString()),
-  day1: z.nullable(z.number().int()).optional(),
-  day2: z.nullable(z.number().int()).optional(),
-  customName: z.nullable(z.string()).optional(),
-  workweekStartDay: WorkweekStartDay$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    anchorPayDate: "anchor_pay_date",
-    anchorEndOfPayPeriod: "anchor_end_of_pay_period",
-    day1: "day_1",
-    day2: "day_2",
-    customName: "custom_name",
-    workweekStartDay: "workweek_start_day",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    frequency: Frequency$outboundSchema,
+    anchorPayDate: z.instanceof(RFCDate).transform(v => v.toString()),
+    anchorEndOfPayPeriod: z.instanceof(RFCDate).transform(v => v.toString()),
+    day1: z.nullable(z.number().int()).optional(),
+    day2: z.nullable(z.number().int()).optional(),
+    firstPayPeriodPayDay: z.nullable(z.number().int()).optional(),
+    secondPayPeriodPayDay: z.nullable(z.number().int()).optional(),
+    firstPayPeriodEndDay: z.nullable(z.number().int()).optional(),
+    secondPayPeriodEndDay: z.nullable(z.number().int()).optional(),
+    customName: z.nullable(z.string()).optional(),
+    workweekStartDay: WorkweekStartDay$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      anchorPayDate: "anchor_pay_date",
+      anchorEndOfPayPeriod: "anchor_end_of_pay_period",
+      day1: "day_1",
+      day2: "day_2",
+      firstPayPeriodPayDay: "first_pay_period_pay_day",
+      secondPayPeriodPayDay: "second_pay_period_pay_day",
+      firstPayPeriodEndDay: "first_pay_period_end_day",
+      secondPayPeriodEndDay: "second_pay_period_end_day",
+      customName: "custom_name",
+      workweekStartDay: "workweek_start_day",
+    });
+  })
+);
 
 export function payScheduleCreateRequestToJSON(
   payScheduleCreateRequest: PayScheduleCreateRequest,

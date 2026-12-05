@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type GetReverseWireTransactionsResponse = {
 
 /** @internal */
 export const GetReverseWireTransactionsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetReverseWireTransactionsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetReverseWireTransactionsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetReverseWireTransactionsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetReverseWireTransactionsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetReverseWireTransactionsRequest$Outbound = {
@@ -82,22 +84,24 @@ export const GetReverseWireTransactionsRequest$outboundSchema: z.ZodType<
   GetReverseWireTransactionsRequest$Outbound,
   z.ZodTypeDef,
   GetReverseWireTransactionsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetReverseWireTransactionsHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-06-15",
-    ),
-  companyUuid: z.string(),
-  payrollUuid: z.string().optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    payrollUuid: "payroll_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetReverseWireTransactionsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    companyUuid: z.string(),
+    payrollUuid: z.string().optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      payrollUuid: "payroll_uuid",
+    });
+  })
+);
 
 export function getReverseWireTransactionsRequestToJSON(
   getReverseWireTransactionsRequest: GetReverseWireTransactionsRequest,
@@ -114,16 +118,19 @@ export const GetReverseWireTransactionsResponse$inboundSchema: z.ZodType<
   GetReverseWireTransactionsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Reverse-Wire-Transaction-List": z.array(ReverseWireTransaction$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Reverse-Wire-Transaction-List": "reverseWireTransactionList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Reverse-Wire-Transaction-List": z.array(
+      ReverseWireTransaction$inboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Reverse-Wire-Transaction-List": "reverseWireTransactionList",
+    });
+  })
+);
 
 export function getReverseWireTransactionsResponseFromJSON(
   jsonString: string,

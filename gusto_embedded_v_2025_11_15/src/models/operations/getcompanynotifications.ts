@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -67,12 +67,14 @@ export type GetCompanyNotificationsResponse = {
 
 /** @internal */
 export const GetCompanyNotificationsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetCompanyNotificationsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetCompanyNotificationsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetCompanyNotificationsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetCompanyNotificationsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
-export const Status$outboundSchema: z.ZodNativeEnum<typeof Status> = z
-  .nativeEnum(Status);
+export const Status$outboundSchema: z.ZodNativeEnum<typeof Status> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Status));
 
 /** @internal */
 export type GetCompanyNotificationsRequest$Outbound = {
@@ -88,19 +90,23 @@ export const GetCompanyNotificationsRequest$outboundSchema: z.ZodType<
   GetCompanyNotificationsRequest$Outbound,
   z.ZodTypeDef,
   GetCompanyNotificationsRequest
-> = z.object({
-  xGustoAPIVersion: GetCompanyNotificationsHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  companyUuid: z.string(),
-  status: Status$outboundSchema.optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetCompanyNotificationsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    companyUuid: z.string(),
+    status: Status$outboundSchema.optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+    });
+  })
+);
 
 export function getCompanyNotificationsRequestToJSON(
   getCompanyNotificationsRequest: GetCompanyNotificationsRequest,
@@ -117,15 +123,17 @@ export const GetCompanyNotificationsResponse$inboundSchema: z.ZodType<
   GetCompanyNotificationsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Notifications-List": z.array(Notification$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Notifications-List": "notificationsList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Notifications-List": z.array(Notification$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Notifications-List": "notificationsList",
+    });
+  })
+);
 
 export function getCompanyNotificationsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -122,50 +122,54 @@ export type ContractorPayment = {
 /** @internal */
 export const ContractorPaymentPaymentMethod$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentPaymentMethod
-> = z.nativeEnum(ContractorPaymentPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorPaymentPaymentMethod)
+);
 
 /** @internal */
 export const ContractorPaymentStatus$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentStatus
-> = z.nativeEnum(ContractorPaymentStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContractorPaymentStatus));
 
 /** @internal */
 export const ContractorPaymentWageType$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentWageType
-> = z.nativeEnum(ContractorPaymentWageType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ContractorPaymentWageType));
 
 /** @internal */
 export const ContractorPayment$inboundSchema: z.ZodType<
   ContractorPayment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  contractor_uuid: z.string().optional(),
-  bonus: z.string().optional(),
-  date: z.string().optional(),
-  hours: z.string().optional(),
-  payment_method: ContractorPaymentPaymentMethod$inboundSchema.optional(),
-  reimbursement: z.string().optional(),
-  status: ContractorPaymentStatus$inboundSchema.optional(),
-  hourly_rate: z.string().optional(),
-  may_cancel: z.boolean().optional(),
-  wage: z.string().optional(),
-  wage_type: ContractorPaymentWageType$inboundSchema.optional(),
-  wage_total: z.string().optional(),
-  invoice_number: z.nullable(z.string()).optional(),
-  memo: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_uuid": "contractorUuid",
-    "payment_method": "paymentMethod",
-    "hourly_rate": "hourlyRate",
-    "may_cancel": "mayCancel",
-    "wage_type": "wageType",
-    "wage_total": "wageTotal",
-    "invoice_number": "invoiceNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    contractor_uuid: z.string().optional(),
+    bonus: z.string().optional(),
+    date: z.string().optional(),
+    hours: z.string().optional(),
+    payment_method: ContractorPaymentPaymentMethod$inboundSchema.optional(),
+    reimbursement: z.string().optional(),
+    status: ContractorPaymentStatus$inboundSchema.optional(),
+    hourly_rate: z.string().optional(),
+    may_cancel: z.boolean().optional(),
+    wage: z.string().optional(),
+    wage_type: ContractorPaymentWageType$inboundSchema.optional(),
+    wage_total: z.string().optional(),
+    invoice_number: z.nullable(z.string()).optional(),
+    memo: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_uuid": "contractorUuid",
+      "payment_method": "paymentMethod",
+      "hourly_rate": "hourlyRate",
+      "may_cancel": "mayCancel",
+      "wage_type": "wageType",
+      "wage_total": "wageTotal",
+      "invoice_number": "invoiceNumber",
+    });
+  })
+);
 
 export function contractorPaymentFromJSON(
   jsonString: string,

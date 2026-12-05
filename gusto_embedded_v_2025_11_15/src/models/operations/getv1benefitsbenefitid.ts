@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -51,8 +51,10 @@ export type GetV1BenefitsBenefitIdResponse = {
 
 /** @internal */
 export const GetV1BenefitsBenefitIdHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1BenefitsBenefitIdHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1BenefitsBenefitIdHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1BenefitsBenefitIdHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1BenefitsBenefitIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1BenefitsBenefitIdRequest$Outbound = {
@@ -65,16 +67,20 @@ export const GetV1BenefitsBenefitIdRequest$outboundSchema: z.ZodType<
   GetV1BenefitsBenefitIdRequest$Outbound,
   z.ZodTypeDef,
   GetV1BenefitsBenefitIdRequest
-> = z.object({
-  xGustoAPIVersion: GetV1BenefitsBenefitIdHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  benefitId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    benefitId: "benefit_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1BenefitsBenefitIdHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    benefitId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      benefitId: "benefit_id",
+    });
+  })
+);
 
 export function getV1BenefitsBenefitIdRequestToJSON(
   getV1BenefitsBenefitIdRequest: GetV1BenefitsBenefitIdRequest,
@@ -91,15 +97,17 @@ export const GetV1BenefitsBenefitIdResponse$inboundSchema: z.ZodType<
   GetV1BenefitsBenefitIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Supported-Benefit": SupportedBenefit$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Supported-Benefit": "supportedBenefit",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Supported-Benefit": SupportedBenefit$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Supported-Benefit": "supportedBenefit",
+    });
+  })
+);
 
 export function getV1BenefitsBenefitIdResponseFromJSON(
   jsonString: string,

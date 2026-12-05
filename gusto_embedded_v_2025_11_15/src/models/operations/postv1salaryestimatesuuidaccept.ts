@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -63,7 +63,9 @@ export type PostV1SalaryEstimatesUuidAcceptResponse = {
 export const PostV1SalaryEstimatesUuidAcceptHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1SalaryEstimatesUuidAcceptHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1SalaryEstimatesUuidAcceptHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1SalaryEstimatesUuidAcceptHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostV1SalaryEstimatesUuidAcceptRequestBody$Outbound = {
@@ -76,13 +78,15 @@ export const PostV1SalaryEstimatesUuidAcceptRequestBody$outboundSchema:
     PostV1SalaryEstimatesUuidAcceptRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1SalaryEstimatesUuidAcceptRequestBody
-  > = z.object({
-    employeeJobUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      employeeJobUuid: "employee_job_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employeeJobUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        employeeJobUuid: "employee_job_uuid",
+      });
+    })
+  );
 
 export function postV1SalaryEstimatesUuidAcceptRequestBodyToJSON(
   postV1SalaryEstimatesUuidAcceptRequestBody:
@@ -107,20 +111,22 @@ export const PostV1SalaryEstimatesUuidAcceptRequest$outboundSchema: z.ZodType<
   PostV1SalaryEstimatesUuidAcceptRequest$Outbound,
   z.ZodTypeDef,
   PostV1SalaryEstimatesUuidAcceptRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1SalaryEstimatesUuidAcceptHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  uuid: z.string(),
-  requestBody: z.lazy(() =>
-    PostV1SalaryEstimatesUuidAcceptRequestBody$outboundSchema
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1SalaryEstimatesUuidAcceptHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    uuid: z.string(),
+    requestBody: z.lazy(() =>
+      PostV1SalaryEstimatesUuidAcceptRequestBody$outboundSchema
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function postV1SalaryEstimatesUuidAcceptRequestToJSON(
   postV1SalaryEstimatesUuidAcceptRequest:
@@ -138,15 +144,17 @@ export const PostV1SalaryEstimatesUuidAcceptResponse$inboundSchema: z.ZodType<
   PostV1SalaryEstimatesUuidAcceptResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Salary-Estimate": SalaryEstimate$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Salary-Estimate": "salaryEstimate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Salary-Estimate": SalaryEstimate$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Salary-Estimate": "salaryEstimate",
+    });
+  })
+);
 
 export function postV1SalaryEstimatesUuidAcceptResponseFromJSON(
   jsonString: string,

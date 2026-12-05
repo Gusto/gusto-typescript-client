@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -49,8 +49,10 @@ export type PostV1EmployeesEmployeeIdMemberPortalInvitationsResponse = {
 export const PostV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -65,17 +67,19 @@ export const PostV1EmployeesEmployeeIdMemberPortalInvitationsRequest$outboundSch
     PostV1EmployeesEmployeeIdMemberPortalInvitationsRequest$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdMemberPortalInvitationsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdMemberPortalInvitationsRequestToJSON(
   postV1EmployeesEmployeeIdMemberPortalInvitationsRequest:
@@ -93,13 +97,15 @@ export const PostV1EmployeesEmployeeIdMemberPortalInvitationsResponse$inboundSch
     PostV1EmployeesEmployeeIdMemberPortalInvitationsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdMemberPortalInvitationsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,8 +62,8 @@ export type PostV1CompaniesCompanyIdCompanyBenefitsResponse = {
 export const PostV1CompaniesCompanyIdCompanyBenefitsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdCompanyBenefitsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyIdCompanyBenefitsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyIdCompanyBenefitsHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -79,19 +79,21 @@ export const PostV1CompaniesCompanyIdCompanyBenefitsRequest$outboundSchema:
     PostV1CompaniesCompanyIdCompanyBenefitsRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdCompanyBenefitsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyIdCompanyBenefitsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyId: z.string(),
-    companyBenefitCreateRequest: CompanyBenefitCreateRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      companyBenefitCreateRequest: "Company-Benefit-Create-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyIdCompanyBenefitsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyId: z.string(),
+      companyBenefitCreateRequest: CompanyBenefitCreateRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        companyBenefitCreateRequest: "Company-Benefit-Create-Request",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdCompanyBenefitsRequestToJSON(
   postV1CompaniesCompanyIdCompanyBenefitsRequest:
@@ -110,15 +112,17 @@ export const PostV1CompaniesCompanyIdCompanyBenefitsResponse$inboundSchema:
     PostV1CompaniesCompanyIdCompanyBenefitsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Company-Benefit": CompanyBenefit$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Company-Benefit": "companyBenefit",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Company-Benefit": CompanyBenefit$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Company-Benefit": "companyBenefit",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdCompanyBenefitsResponseFromJSON(
   jsonString: string,

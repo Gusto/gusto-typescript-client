@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -65,7 +65,7 @@ export type PaymentConfigs = {
    */
   partnerUuid?: string | undefined;
   /**
-   * Payment limit for 1-day or 2-day payroll (string representation of decimal).
+   * Payment limit for 1-day or 2-day payroll (string representation of decimal). Applies to the 24-hour aggregate of all payments; a payment that exceeds it moves to 4-day.
    */
   fastPaymentLimit?: string | null | undefined;
   /**
@@ -89,25 +89,27 @@ export type PaymentConfigs = {
 
 /** @internal */
 export const PaymentSpeed$inboundSchema: z.ZodNativeEnum<typeof PaymentSpeed> =
-  z.nativeEnum(PaymentSpeed);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentSpeed));
 
 /** @internal */
-export const BlockerType$inboundSchema: z.ZodNativeEnum<typeof BlockerType> = z
-  .nativeEnum(BlockerType);
+export const BlockerType$inboundSchema: z.ZodNativeEnum<typeof BlockerType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BlockerType));
 
 /** @internal */
 export const EarnedFastAchBlockers$inboundSchema: z.ZodType<
   EarnedFastAchBlockers,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  blocker_type: BlockerType$inboundSchema.optional(),
-  threshold: z.number().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "blocker_type": "blockerType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    blocker_type: BlockerType$inboundSchema.optional(),
+    threshold: z.number().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "blocker_type": "blockerType",
+    });
+  })
+);
 
 export function earnedFastAchBlockersFromJSON(
   jsonString: string,
@@ -124,25 +126,27 @@ export const PaymentConfigs$inboundSchema: z.ZodType<
   PaymentConfigs,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string().optional(),
-  partner_uuid: z.string().optional(),
-  fast_payment_limit: z.nullable(z.string()).optional(),
-  payment_speed: PaymentSpeed$inboundSchema.optional(),
-  partner_owned_disbursement: z.boolean().optional(),
-  earned_fast_ach_blockers: z.array(
-    z.lazy(() => EarnedFastAchBlockers$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "partner_uuid": "partnerUuid",
-    "fast_payment_limit": "fastPaymentLimit",
-    "payment_speed": "paymentSpeed",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-    "earned_fast_ach_blockers": "earnedFastAchBlockers",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string().optional(),
+    partner_uuid: z.string().optional(),
+    fast_payment_limit: z.nullable(z.string()).optional(),
+    payment_speed: PaymentSpeed$inboundSchema.optional(),
+    partner_owned_disbursement: z.boolean().optional(),
+    earned_fast_ach_blockers: z.array(
+      z.lazy(() => EarnedFastAchBlockers$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "partner_uuid": "partnerUuid",
+      "fast_payment_limit": "fastPaymentLimit",
+      "payment_speed": "paymentSpeed",
+      "partner_owned_disbursement": "partnerOwnedDisbursement",
+      "earned_fast_ach_blockers": "earnedFastAchBlockers",
+    });
+  })
+);
 
 export function paymentConfigsFromJSON(
   jsonString: string,

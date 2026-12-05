@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -114,31 +114,33 @@ export type Notification = {
 /** @internal */
 export const NotificationStatus$inboundSchema: z.ZodNativeEnum<
   typeof NotificationStatus
-> = z.nativeEnum(NotificationStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(NotificationStatus));
 
 /** @internal */
 export const NotificationEntityType$inboundSchema: z.ZodNativeEnum<
   typeof NotificationEntityType
-> = z.nativeEnum(NotificationEntityType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(NotificationEntityType));
 
 /** @internal */
 export const Resources$inboundSchema: z.ZodType<
   Resources,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  entity_type: NotificationEntityType$inboundSchema,
-  entity_uuid: z.string(),
-  reference_type: z.string().optional(),
-  reference_uuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "entity_type": "entityType",
-    "entity_uuid": "entityUuid",
-    "reference_type": "referenceType",
-    "reference_uuid": "referenceUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    entity_type: NotificationEntityType$inboundSchema,
+    entity_uuid: z.string(),
+    reference_type: z.string().optional(),
+    reference_uuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "entity_type": "entityType",
+      "entity_uuid": "entityUuid",
+      "reference_type": "referenceType",
+      "reference_uuid": "referenceUuid",
+    });
+  })
+);
 
 export function resourcesFromJSON(
   jsonString: string,
@@ -155,28 +157,30 @@ export const Notification$inboundSchema: z.ZodType<
   Notification,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string(),
-  title: z.string(),
-  message: z.string(),
-  status: NotificationStatus$inboundSchema,
-  category: z.string(),
-  actionable: z.boolean(),
-  can_block_payroll: z.boolean(),
-  published_at: z.string(),
-  due_at: z.nullable(z.string()),
-  template_variables: z.record(z.string()).optional(),
-  resources: z.array(z.lazy(() => Resources$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "can_block_payroll": "canBlockPayroll",
-    "published_at": "publishedAt",
-    "due_at": "dueAt",
-    "template_variables": "templateVariables",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string(),
+    title: z.string(),
+    message: z.string(),
+    status: NotificationStatus$inboundSchema,
+    category: z.string(),
+    actionable: z.boolean(),
+    can_block_payroll: z.boolean(),
+    published_at: z.string(),
+    due_at: z.nullable(z.string()),
+    template_variables: z.record(z.string()).optional(),
+    resources: z.array(z.lazy(() => Resources$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "can_block_payroll": "canBlockPayroll",
+      "published_at": "publishedAt",
+      "due_at": "dueAt",
+      "template_variables": "templateVariables",
+    });
+  })
+);
 
 export function notificationFromJSON(
   jsonString: string,

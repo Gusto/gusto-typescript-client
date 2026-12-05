@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -82,14 +82,14 @@ export type PutV1EmployeesEmployeeIdOnboardingStatusResponse = {
 export const PutV1EmployeesEmployeeIdOnboardingStatusHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1EmployeesEmployeeIdOnboardingStatusHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1EmployeesEmployeeIdOnboardingStatusHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1EmployeesEmployeeIdOnboardingStatusHeaderXGustoAPIVersion)
   );
 
 /** @internal */
 export const OnboardingStatus$outboundSchema: z.ZodNativeEnum<
   typeof OnboardingStatus
-> = z.nativeEnum(OnboardingStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OnboardingStatus));
 
 /** @internal */
 export type PutV1EmployeesEmployeeIdOnboardingStatusRequestBody$Outbound = {
@@ -102,13 +102,15 @@ export const PutV1EmployeesEmployeeIdOnboardingStatusRequestBody$outboundSchema:
     PutV1EmployeesEmployeeIdOnboardingStatusRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdOnboardingStatusRequestBody
-  > = z.object({
-    onboardingStatus: OnboardingStatus$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      onboardingStatus: "onboarding_status",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      onboardingStatus: OnboardingStatus$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        onboardingStatus: "onboarding_status",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdOnboardingStatusRequestBodyToJSON(
   putV1EmployeesEmployeeIdOnboardingStatusRequestBody:
@@ -134,21 +136,23 @@ export const PutV1EmployeesEmployeeIdOnboardingStatusRequest$outboundSchema:
     PutV1EmployeesEmployeeIdOnboardingStatusRequest$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdOnboardingStatusRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1EmployeesEmployeeIdOnboardingStatusHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1EmployeesEmployeeIdOnboardingStatusRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1EmployeesEmployeeIdOnboardingStatusHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1EmployeesEmployeeIdOnboardingStatusRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdOnboardingStatusRequestToJSON(
   putV1EmployeesEmployeeIdOnboardingStatusRequest:
@@ -167,16 +171,18 @@ export const PutV1EmployeesEmployeeIdOnboardingStatusResponse$inboundSchema:
     PutV1EmployeesEmployeeIdOnboardingStatusResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Onboarding-Status": EmployeeOnboardingStatus$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Onboarding-Status": "employeeOnboardingStatus",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Onboarding-Status": EmployeeOnboardingStatus$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Onboarding-Status": "employeeOnboardingStatus",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdOnboardingStatusResponseFromJSON(
   jsonString: string,

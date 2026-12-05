@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -94,8 +94,10 @@ export type GetV1CompaniesCompanyIdContractorPaymentsResponse = {
 export const GetV1CompaniesCompanyIdContractorPaymentsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdContractorPaymentsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdContractorPaymentsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdContractorPaymentsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -116,27 +118,29 @@ export const GetV1CompaniesCompanyIdContractorPaymentsRequest$outboundSchema:
     GetV1CompaniesCompanyIdContractorPaymentsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdContractorPaymentsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdContractorPaymentsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyId: z.string(),
-    startDate: z.string(),
-    endDate: z.string(),
-    contractorUuid: z.string().optional(),
-    groupByDate: z.boolean().optional(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      startDate: "start_date",
-      endDate: "end_date",
-      contractorUuid: "contractor_uuid",
-      groupByDate: "group_by_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdContractorPaymentsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyId: z.string(),
+      startDate: z.string(),
+      endDate: z.string(),
+      contractorUuid: z.string().optional(),
+      groupByDate: z.boolean().optional(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        startDate: "start_date",
+        endDate: "end_date",
+        contractorUuid: "contractor_uuid",
+        groupByDate: "group_by_date",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdContractorPaymentsRequestToJSON(
   getV1CompaniesCompanyIdContractorPaymentsRequest:
@@ -155,10 +159,12 @@ export const GetV1CompaniesCompanyIdContractorPaymentsResponseBody$inboundSchema
     GetV1CompaniesCompanyIdContractorPaymentsResponseBody,
     z.ZodTypeDef,
     unknown
-  > = z.union([
-    ContractorPaymentSummary$inboundSchema,
-    ContractorPaymentSummaryByDates$inboundSchema,
-  ]);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      ContractorPaymentSummary$inboundSchema,
+      ContractorPaymentSummaryByDates$inboundSchema,
+    ])
+  );
 
 export function getV1CompaniesCompanyIdContractorPaymentsResponseBodyFromJSON(
   jsonString: string,
@@ -182,17 +188,19 @@ export const GetV1CompaniesCompanyIdContractorPaymentsResponse$inboundSchema:
     GetV1CompaniesCompanyIdContractorPaymentsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    oneOf: z.union([
-      ContractorPaymentSummary$inboundSchema,
-      ContractorPaymentSummaryByDates$inboundSchema,
-    ]).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      oneOf: z.union([
+        ContractorPaymentSummary$inboundSchema,
+        ContractorPaymentSummaryByDates$inboundSchema,
+      ]).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdContractorPaymentsResponseFromJSON(
   jsonString: string,

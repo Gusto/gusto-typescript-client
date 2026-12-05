@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -106,14 +106,14 @@ export type PostV1EmployeesEmployeeIdSalaryEstimatesResponse = {
 export const PostV1EmployeesEmployeeIdSalaryEstimatesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1EmployeesEmployeeIdSalaryEstimatesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1EmployeesEmployeeIdSalaryEstimatesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1EmployeesEmployeeIdSalaryEstimatesHeaderXGustoAPIVersion)
   );
 
 /** @internal */
 export const ExperienceLevel$outboundSchema: z.ZodNativeEnum<
   typeof ExperienceLevel
-> = z.nativeEnum(ExperienceLevel);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExperienceLevel));
 
 /** @internal */
 export type Occupations$Outbound = {
@@ -128,17 +128,19 @@ export const Occupations$outboundSchema: z.ZodType<
   Occupations$Outbound,
   z.ZodTypeDef,
   Occupations
-> = z.object({
-  code: z.string(),
-  experienceLevel: ExperienceLevel$outboundSchema,
-  timePercentage: z.string(),
-  primary: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    experienceLevel: "experience_level",
-    timePercentage: "time_percentage",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.string(),
+    experienceLevel: ExperienceLevel$outboundSchema,
+    timePercentage: z.string(),
+    primary: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      experienceLevel: "experience_level",
+      timePercentage: "time_percentage",
+    });
+  })
+);
 
 export function occupationsToJSON(occupations: Occupations): string {
   return JSON.stringify(Occupations$outboundSchema.parse(occupations));
@@ -157,16 +159,18 @@ export const PostV1EmployeesEmployeeIdSalaryEstimatesRequestBody$outboundSchema:
     PostV1EmployeesEmployeeIdSalaryEstimatesRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdSalaryEstimatesRequestBody
-  > = z.object({
-    annualNetRevenue: z.nullable(z.number()).optional(),
-    zipCode: z.string(),
-    occupations: z.array(z.lazy(() => Occupations$outboundSchema)),
-  }).transform((v) => {
-    return remap$(v, {
-      annualNetRevenue: "annual_net_revenue",
-      zipCode: "zip_code",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      annualNetRevenue: z.nullable(z.number()).optional(),
+      zipCode: z.string(),
+      occupations: z.array(z.lazy(() => Occupations$outboundSchema)),
+    }).transform((v) => {
+      return remap$(v, {
+        annualNetRevenue: "annual_net_revenue",
+        zipCode: "zip_code",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdSalaryEstimatesRequestBodyToJSON(
   postV1EmployeesEmployeeIdSalaryEstimatesRequestBody:
@@ -192,21 +196,23 @@ export const PostV1EmployeesEmployeeIdSalaryEstimatesRequest$outboundSchema:
     PostV1EmployeesEmployeeIdSalaryEstimatesRequest$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdSalaryEstimatesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1EmployeesEmployeeIdSalaryEstimatesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    employeeId: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1EmployeesEmployeeIdSalaryEstimatesRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1EmployeesEmployeeIdSalaryEstimatesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      employeeId: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1EmployeesEmployeeIdSalaryEstimatesRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdSalaryEstimatesRequestToJSON(
   postV1EmployeesEmployeeIdSalaryEstimatesRequest:
@@ -225,15 +231,17 @@ export const PostV1EmployeesEmployeeIdSalaryEstimatesResponse$inboundSchema:
     PostV1EmployeesEmployeeIdSalaryEstimatesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Salary-Estimate": SalaryEstimate$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Salary-Estimate": "salaryEstimate",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Salary-Estimate": SalaryEstimate$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Salary-Estimate": "salaryEstimate",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdSalaryEstimatesResponseFromJSON(
   jsonString: string,

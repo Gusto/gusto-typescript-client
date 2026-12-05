@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,8 +62,10 @@ export type GetV1CompaniesCompanyIdContractorPaymentContractorPaymentResponse =
 export const GetV1CompaniesCompanyIdContractorPaymentContractorPaymentHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdContractorPaymentContractorPaymentHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdContractorPaymentContractorPaymentHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdContractorPaymentContractorPaymentHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -80,19 +82,21 @@ export const GetV1CompaniesCompanyIdContractorPaymentContractorPaymentRequest$ou
     GetV1CompaniesCompanyIdContractorPaymentContractorPaymentRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdContractorPaymentContractorPaymentRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdContractorPaymentContractorPaymentHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    contractorPaymentId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      contractorPaymentId: "contractor_payment_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdContractorPaymentContractorPaymentHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      contractorPaymentId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        contractorPaymentId: "contractor_payment_id",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdContractorPaymentContractorPaymentRequestToJSON(
   getV1CompaniesCompanyIdContractorPaymentContractorPaymentRequest:
@@ -110,15 +114,17 @@ export const GetV1CompaniesCompanyIdContractorPaymentContractorPaymentResponse$i
     GetV1CompaniesCompanyIdContractorPaymentContractorPaymentResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Payment": ContractorPayment$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Payment": "contractorPayment",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Payment": ContractorPayment$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Payment": "contractorPayment",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdContractorPaymentContractorPaymentResponseFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -36,8 +37,8 @@ export type PlaidProcessorTokenRequest = {
 };
 
 /** @internal */
-export const OwnerType$outboundSchema: z.ZodNativeEnum<typeof OwnerType> = z
-  .nativeEnum(OwnerType);
+export const OwnerType$outboundSchema: z.ZodNativeEnum<typeof OwnerType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OwnerType));
 
 /** @internal */
 export type PlaidProcessorTokenRequest$Outbound = {
@@ -51,17 +52,19 @@ export const PlaidProcessorTokenRequest$outboundSchema: z.ZodType<
   PlaidProcessorTokenRequest$Outbound,
   z.ZodTypeDef,
   PlaidProcessorTokenRequest
-> = z.object({
-  ownerType: OwnerType$outboundSchema,
-  ownerId: z.string(),
-  processorToken: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    ownerType: "owner_type",
-    ownerId: "owner_id",
-    processorToken: "processor_token",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    ownerType: OwnerType$outboundSchema,
+    ownerId: z.string(),
+    processorToken: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      ownerType: "owner_type",
+      ownerId: "owner_id",
+      processorToken: "processor_token",
+    });
+  })
+);
 
 export function plaidProcessorTokenRequestToJSON(
   plaidProcessorTokenRequest: PlaidProcessorTokenRequest,

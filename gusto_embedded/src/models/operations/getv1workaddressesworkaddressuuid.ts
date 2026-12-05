@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetV1WorkAddressesWorkAddressUuidResponse = {
 export const GetV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1WorkAddressesWorkAddressUuidRequest$Outbound = {
@@ -67,17 +69,19 @@ export const GetV1WorkAddressesWorkAddressUuidRequest$outboundSchema: z.ZodType<
   GetV1WorkAddressesWorkAddressUuidRequest$Outbound,
   z.ZodTypeDef,
   GetV1WorkAddressesWorkAddressUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-06-15"),
-  workAddressUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    workAddressUuid: "work_address_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1WorkAddressesWorkAddressUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-06-15"),
+    workAddressUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      workAddressUuid: "work_address_uuid",
+    });
+  })
+);
 
 export function getV1WorkAddressesWorkAddressUuidRequestToJSON(
   getV1WorkAddressesWorkAddressUuidRequest:
@@ -95,15 +99,17 @@ export const GetV1WorkAddressesWorkAddressUuidResponse$inboundSchema: z.ZodType<
   GetV1WorkAddressesWorkAddressUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Employee-Work-Address": EmployeeWorkAddress$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Employee-Work-Address": "employeeWorkAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Employee-Work-Address": EmployeeWorkAddress$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Employee-Work-Address": "employeeWorkAddress",
+    });
+  })
+);
 
 export function getV1WorkAddressesWorkAddressUuidResponseFromJSON(
   jsonString: string,

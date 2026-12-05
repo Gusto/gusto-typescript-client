@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -44,9 +44,10 @@ export type GetV1TokenInfoResponse = {
 
 /** @internal */
 export const GetV1TokenInfoHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1TokenInfoHeaderXGustoAPIVersion> = z.nativeEnum(
-    GetV1TokenInfoHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof GetV1TokenInfoHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1TokenInfoHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1TokenInfoRequest$Outbound = {
@@ -58,15 +59,16 @@ export const GetV1TokenInfoRequest$outboundSchema: z.ZodType<
   GetV1TokenInfoRequest$Outbound,
   z.ZodTypeDef,
   GetV1TokenInfoRequest
-> = z.object({
-  xGustoAPIVersion: GetV1TokenInfoHeaderXGustoAPIVersion$outboundSchema.default(
-    "2025-11-15",
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1TokenInfoHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-11-15"),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+    });
+  })
+);
 
 export function getV1TokenInfoRequestToJSON(
   getV1TokenInfoRequest: GetV1TokenInfoRequest,
@@ -81,15 +83,17 @@ export const GetV1TokenInfoResponse$inboundSchema: z.ZodType<
   GetV1TokenInfoResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Token-Info": TokenInfo$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Token-Info": "tokenInfo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Token-Info": TokenInfo$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Token-Info": "tokenInfo",
+    });
+  })
+);
 
 export function getV1TokenInfoResponseFromJSON(
   jsonString: string,

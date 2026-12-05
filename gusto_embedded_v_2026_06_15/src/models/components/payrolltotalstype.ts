@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -107,53 +107,55 @@ export const PayrollTotalsType$inboundSchema: z.ZodType<
   PayrollTotalsType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_debit: z.string().optional(),
-  net_pay_debit: z.string().optional(),
-  tax_debit: z.string().optional(),
-  reimbursement_debit: z.string().optional(),
-  child_support_debit: z.string().optional(),
-  reimbursements: z.string().optional(),
-  net_pay: z.string().optional(),
-  gross_pay: z.string().optional(),
-  employee_bonuses: z.string().optional(),
-  employee_commissions: z.string().optional(),
-  employee_cash_tips: z.string().optional(),
-  employee_paycheck_tips: z.string().optional(),
-  additional_earnings: z.string().optional(),
-  owners_draw: z.string().optional(),
-  check_amount: z.string().optional(),
-  employer_taxes: z.string().optional(),
-  employee_taxes: z.string().optional(),
-  benefits: z.string().optional(),
-  employee_benefits_deductions: z.string().optional(),
-  imputed_pay: z.string().optional(),
-  deferred_payroll_taxes: z.string().optional(),
-  other_deductions: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_debit": "companyDebit",
-    "net_pay_debit": "netPayDebit",
-    "tax_debit": "taxDebit",
-    "reimbursement_debit": "reimbursementDebit",
-    "child_support_debit": "childSupportDebit",
-    "net_pay": "netPay",
-    "gross_pay": "grossPay",
-    "employee_bonuses": "employeeBonuses",
-    "employee_commissions": "employeeCommissions",
-    "employee_cash_tips": "employeeCashTips",
-    "employee_paycheck_tips": "employeePaycheckTips",
-    "additional_earnings": "additionalEarnings",
-    "owners_draw": "ownersDraw",
-    "check_amount": "checkAmount",
-    "employer_taxes": "employerTaxes",
-    "employee_taxes": "employeeTaxes",
-    "employee_benefits_deductions": "employeeBenefitsDeductions",
-    "imputed_pay": "imputedPay",
-    "deferred_payroll_taxes": "deferredPayrollTaxes",
-    "other_deductions": "otherDeductions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_debit: z.string().optional(),
+    net_pay_debit: z.string().optional(),
+    tax_debit: z.string().optional(),
+    reimbursement_debit: z.string().optional(),
+    child_support_debit: z.string().optional(),
+    reimbursements: z.string().optional(),
+    net_pay: z.string().optional(),
+    gross_pay: z.string().optional(),
+    employee_bonuses: z.string().optional(),
+    employee_commissions: z.string().optional(),
+    employee_cash_tips: z.string().optional(),
+    employee_paycheck_tips: z.string().optional(),
+    additional_earnings: z.string().optional(),
+    owners_draw: z.string().optional(),
+    check_amount: z.string().optional(),
+    employer_taxes: z.string().optional(),
+    employee_taxes: z.string().optional(),
+    benefits: z.string().optional(),
+    employee_benefits_deductions: z.string().optional(),
+    imputed_pay: z.string().optional(),
+    deferred_payroll_taxes: z.string().optional(),
+    other_deductions: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_debit": "companyDebit",
+      "net_pay_debit": "netPayDebit",
+      "tax_debit": "taxDebit",
+      "reimbursement_debit": "reimbursementDebit",
+      "child_support_debit": "childSupportDebit",
+      "net_pay": "netPay",
+      "gross_pay": "grossPay",
+      "employee_bonuses": "employeeBonuses",
+      "employee_commissions": "employeeCommissions",
+      "employee_cash_tips": "employeeCashTips",
+      "employee_paycheck_tips": "employeePaycheckTips",
+      "additional_earnings": "additionalEarnings",
+      "owners_draw": "ownersDraw",
+      "check_amount": "checkAmount",
+      "employer_taxes": "employerTaxes",
+      "employee_taxes": "employeeTaxes",
+      "employee_benefits_deductions": "employeeBenefitsDeductions",
+      "imputed_pay": "imputedPay",
+      "deferred_payroll_taxes": "deferredPayrollTaxes",
+      "other_deductions": "otherDeductions",
+    });
+  })
+);
 
 export function payrollTotalsTypeFromJSON(
   jsonString: string,

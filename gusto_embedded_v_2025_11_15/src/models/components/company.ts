@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -288,35 +288,36 @@ export type Company = {
 };
 
 /** @internal */
-export const EntityType$inboundSchema: z.ZodNativeEnum<typeof EntityType> = z
-  .nativeEnum(EntityType);
+export const EntityType$inboundSchema: z.ZodNativeEnum<typeof EntityType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EntityType));
 
 /** @internal */
-export const Tier$inboundSchema: z.ZodNativeEnum<typeof Tier> = z.nativeEnum(
-  Tier,
-);
+export const Tier$inboundSchema: z.ZodNativeEnum<typeof Tier> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Tier));
 
 /** @internal */
 export const CompanyStatus$inboundSchema: z.ZodNativeEnum<
   typeof CompanyStatus
-> = z.nativeEnum(CompanyStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CompanyStatus));
 
 /** @internal */
 export const PayScheduleType$inboundSchema: z.ZodNativeEnum<
   typeof PayScheduleType
-> = z.nativeEnum(PayScheduleType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayScheduleType));
 
 /** @internal */
-export const FundingType$inboundSchema: z.ZodNativeEnum<typeof FundingType> = z
-  .nativeEnum(FundingType);
+export const FundingType$inboundSchema: z.ZodNativeEnum<typeof FundingType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FundingType));
 
 /** @internal */
-export const Hourly$inboundSchema: z.ZodType<Hourly, z.ZodTypeDef, unknown> = z
-  .object({
-    uuid: z.nullable(z.string()).optional(),
-    name: z.string().optional(),
-    multiple: z.number().optional(),
-  });
+export const Hourly$inboundSchema: z.ZodType<Hourly, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.nullable(z.string()).optional(),
+      name: z.string().optional(),
+      multiple: z.number().optional(),
+    })
+  );
 
 export function hourlyFromJSON(
   jsonString: string,
@@ -329,11 +330,13 @@ export function hourlyFromJSON(
 }
 
 /** @internal */
-export const Fixed$inboundSchema: z.ZodType<Fixed, z.ZodTypeDef, unknown> = z
-  .object({
-    uuid: z.nullable(z.string()).optional(),
-    name: z.string().optional(),
-  });
+export const Fixed$inboundSchema: z.ZodType<Fixed, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.nullable(z.string()).optional(),
+      name: z.string().optional(),
+    })
+  );
 
 export function fixedFromJSON(
   jsonString: string,
@@ -350,10 +353,12 @@ export const CompanyPaidTimeOff$inboundSchema: z.ZodType<
   CompanyPaidTimeOff,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.nullable(z.string()).optional(),
-  name: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.nullable(z.string()).optional(),
+    name: z.string().optional(),
+  })
+);
 
 export function companyPaidTimeOffFromJSON(
   jsonString: string,
@@ -370,16 +375,18 @@ export const Compensations$inboundSchema: z.ZodType<
   Compensations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hourly: z.array(z.lazy(() => Hourly$inboundSchema)).optional(),
-  fixed: z.array(z.lazy(() => Fixed$inboundSchema)).optional(),
-  paid_time_off: z.array(z.lazy(() => CompanyPaidTimeOff$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "paid_time_off": "paidTimeOff",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hourly: z.array(z.lazy(() => Hourly$inboundSchema)).optional(),
+    fixed: z.array(z.lazy(() => Fixed$inboundSchema)).optional(),
+    paid_time_off: z.array(z.lazy(() => CompanyPaidTimeOff$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "paid_time_off": "paidTimeOff",
+    });
+  })
+);
 
 export function compensationsFromJSON(
   jsonString: string,
@@ -396,19 +403,21 @@ export const CompanyHomeAddress$inboundSchema: z.ZodType<
   CompanyHomeAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  street_1: z.string().optional(),
-  street_2: z.nullable(z.string()).optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "street_1": "street1",
-    "street_2": "street2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street_1: z.string().optional(),
+    street_2: z.nullable(z.string()).optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "street_1": "street1",
+      "street_2": "street2",
+    });
+  })
+);
 
 export function companyHomeAddressFromJSON(
   jsonString: string,
@@ -425,22 +434,24 @@ export const PrimarySignatory$inboundSchema: z.ZodType<
   PrimarySignatory,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  first_name: z.string().optional(),
-  middle_initial: z.nullable(z.string()).optional(),
-  last_name: z.string().optional(),
-  phone: z.string().optional(),
-  email: z.string().optional(),
-  home_address: z.lazy(() => CompanyHomeAddress$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "middle_initial": "middleInitial",
-    "last_name": "lastName",
-    "home_address": "homeAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    first_name: z.string().optional(),
+    middle_initial: z.nullable(z.string()).optional(),
+    last_name: z.string().optional(),
+    phone: z.string().optional(),
+    email: z.string().optional(),
+    home_address: z.lazy(() => CompanyHomeAddress$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "middle_initial": "middleInitial",
+      "last_name": "lastName",
+      "home_address": "homeAddress",
+    });
+  })
+);
 
 export function primarySignatoryFromJSON(
   jsonString: string,
@@ -457,17 +468,19 @@ export const PrimaryPayrollAdmin$inboundSchema: z.ZodType<
   PrimaryPayrollAdmin,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  first_name: z.string().optional(),
-  last_name: z.string().optional(),
-  phone: z.nullable(z.string()).optional(),
-  email: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "last_name": "lastName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    first_name: z.string().optional(),
+    last_name: z.string().optional(),
+    phone: z.nullable(z.string()).optional(),
+    email: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "last_name": "lastName",
+    });
+  })
+);
 
 export function primaryPayrollAdminFromJSON(
   jsonString: string,
@@ -481,46 +494,49 @@ export function primaryPayrollAdminFromJSON(
 
 /** @internal */
 export const Company$inboundSchema: z.ZodType<Company, z.ZodTypeDef, unknown> =
-  z.object({
-    ein: z.string().optional(),
-    entity_type: z.nullable(EntityType$inboundSchema).optional(),
-    contractor_only: z.boolean().optional(),
-    tier: z.nullable(Tier$inboundSchema).optional(),
-    is_suspended: z.boolean().optional(),
-    company_status: CompanyStatus$inboundSchema.optional(),
-    uuid: z.string(),
-    name: z.string().optional(),
-    slug: z.string().optional(),
-    trade_name: z.nullable(z.string()).optional(),
-    is_partner_managed: z.boolean().optional(),
-    is_high_risk_business: z.boolean().optional(),
-    is_marijuana_business: z.boolean().optional(),
-    pay_schedule_type: z.nullable(PayScheduleType$inboundSchema).optional(),
-    join_date: z.nullable(z.string()).optional(),
-    funding_type: z.nullable(FundingType$inboundSchema).optional(),
-    locations: z.array(CompanyAddress$inboundSchema).optional(),
-    compensations: z.lazy(() => Compensations$inboundSchema).optional(),
-    primary_signatory: z.nullable(z.lazy(() => PrimarySignatory$inboundSchema))
-      .optional(),
-    primary_payroll_admin: z.lazy(() => PrimaryPayrollAdmin$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "entity_type": "entityType",
-      "contractor_only": "contractorOnly",
-      "is_suspended": "isSuspended",
-      "company_status": "companyStatus",
-      "trade_name": "tradeName",
-      "is_partner_managed": "isPartnerManaged",
-      "is_high_risk_business": "isHighRiskBusiness",
-      "is_marijuana_business": "isMarijuanaBusiness",
-      "pay_schedule_type": "payScheduleType",
-      "join_date": "joinDate",
-      "funding_type": "fundingType",
-      "primary_signatory": "primarySignatory",
-      "primary_payroll_admin": "primaryPayrollAdmin",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ein: z.string().optional(),
+      entity_type: z.nullable(EntityType$inboundSchema).optional(),
+      contractor_only: z.boolean().optional(),
+      tier: z.nullable(Tier$inboundSchema).optional(),
+      is_suspended: z.boolean().optional(),
+      company_status: CompanyStatus$inboundSchema.optional(),
+      uuid: z.string(),
+      name: z.string().optional(),
+      slug: z.string().optional(),
+      trade_name: z.nullable(z.string()).optional(),
+      is_partner_managed: z.boolean().optional(),
+      is_high_risk_business: z.boolean().optional(),
+      is_marijuana_business: z.boolean().optional(),
+      pay_schedule_type: z.nullable(PayScheduleType$inboundSchema).optional(),
+      join_date: z.nullable(z.string()).optional(),
+      funding_type: z.nullable(FundingType$inboundSchema).optional(),
+      locations: z.array(CompanyAddress$inboundSchema).optional(),
+      compensations: z.lazy(() => Compensations$inboundSchema).optional(),
+      primary_signatory: z.nullable(
+        z.lazy(() => PrimarySignatory$inboundSchema),
+      ).optional(),
+      primary_payroll_admin: z.lazy(() => PrimaryPayrollAdmin$inboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "entity_type": "entityType",
+        "contractor_only": "contractorOnly",
+        "is_suspended": "isSuspended",
+        "company_status": "companyStatus",
+        "trade_name": "tradeName",
+        "is_partner_managed": "isPartnerManaged",
+        "is_high_risk_business": "isHighRiskBusiness",
+        "is_marijuana_business": "isMarijuanaBusiness",
+        "pay_schedule_type": "payScheduleType",
+        "join_date": "joinDate",
+        "funding_type": "fundingType",
+        "primary_signatory": "primarySignatory",
+        "primary_payroll_admin": "primaryPayrollAdmin",
+      });
+    })
+  );
 
 export function companyFromJSON(
   jsonString: string,

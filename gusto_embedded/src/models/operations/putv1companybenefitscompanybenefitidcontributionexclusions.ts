@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponse =
 export const PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -84,21 +86,23 @@ export const PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest$o
     PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyBenefitId: z.string(),
-    contributionExclusionUpdateRequest:
-      ContributionExclusionUpdateRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyBenefitId: "company_benefit_id",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyBenefitId: z.string(),
       contributionExclusionUpdateRequest:
-        "Contribution-Exclusion-Update-Request",
-    });
-  });
+        ContributionExclusionUpdateRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyBenefitId: "company_benefit_id",
+        contributionExclusionUpdateRequest:
+          "Contribution-Exclusion-Update-Request",
+      });
+    })
+  );
 
 export function putV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequestToJSON(
   putV1CompanyBenefitsCompanyBenefitIdContributionExclusionsRequest:
@@ -116,16 +120,18 @@ export const PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponse$
     PutV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contribution-Exclusions": z.array(ContributionExclusion$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contribution-Exclusions": "contributionExclusions",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contribution-Exclusions": z.array(ContributionExclusion$inboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contribution-Exclusions": "contributionExclusions",
+      });
+    })
+  );
 
 export function putV1CompanyBenefitsCompanyBenefitIdContributionExclusionsResponseFromJSON(
   jsonString: string,

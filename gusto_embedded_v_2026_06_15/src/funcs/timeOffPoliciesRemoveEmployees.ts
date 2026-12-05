@@ -8,9 +8,12 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
+import {
+  ConflictErrorObject,
+  ConflictErrorObject$inboundSchema,
+} from "../models/errors/conflicterrorobject.js";
 import { GustoEmbeddedError } from "../models/errors/gustoembeddederror.js";
 import {
   ConnectionError,
@@ -56,6 +59,7 @@ export function timeOffPoliciesRemoveEmployees(
   Result<
     PutV1TimeOffPoliciesTimeOffPolicyUuidRemoveEmployeesResponse,
     | NotFoundErrorObject
+    | ConflictErrorObject
     | UnprocessableEntityError
     | GustoEmbeddedError
     | ResponseValidationError
@@ -83,6 +87,7 @@ async function $do(
     Result<
       PutV1TimeOffPoliciesTimeOffPolicyUuidRemoveEmployeesResponse,
       | NotFoundErrorObject
+      | ConflictErrorObject
       | UnprocessableEntityError
       | GustoEmbeddedError
       | ResponseValidationError
@@ -116,9 +121,14 @@ async function $do(
       { explode: false, charEncoding: "percent" },
     ),
   };
-  const path = pathToFunc(
+  const pathResult = encodePath(
     "/v1/time_off_policies/{time_off_policy_uuid}/remove_employees",
-  )(pathParams);
+    pathParams,
+  );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -186,6 +196,7 @@ async function $do(
   const [result] = await M.match<
     PutV1TimeOffPoliciesTimeOffPolicyUuidRemoveEmployeesResponse,
     | NotFoundErrorObject
+    | ConflictErrorObject
     | UnprocessableEntityError
     | GustoEmbeddedError
     | ResponseValidationError
@@ -202,6 +213,7 @@ async function $do(
       { key: "Time-Off-Policy" },
     ),
     M.jsonErr(404, NotFoundErrorObject$inboundSchema),
+    M.jsonErr(409, ConflictErrorObject$inboundSchema),
     M.jsonErr(422, UnprocessableEntityError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

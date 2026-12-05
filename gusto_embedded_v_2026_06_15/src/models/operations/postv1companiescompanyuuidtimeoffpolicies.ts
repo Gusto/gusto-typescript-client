@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,8 +62,10 @@ export type PostV1CompaniesCompanyUuidTimeOffPoliciesResponse = {
 export const PostV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -79,19 +81,21 @@ export const PostV1CompaniesCompanyUuidTimeOffPoliciesRequest$outboundSchema:
     PostV1CompaniesCompanyUuidTimeOffPoliciesRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidTimeOffPoliciesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    timeOffPolicyRequest: TimeOffPolicyRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      timeOffPolicyRequest: "Time-Off-Policy-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyUuidTimeOffPoliciesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      timeOffPolicyRequest: TimeOffPolicyRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        timeOffPolicyRequest: "Time-Off-Policy-Request",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffPoliciesRequestToJSON(
   postV1CompaniesCompanyUuidTimeOffPoliciesRequest:
@@ -110,15 +114,17 @@ export const PostV1CompaniesCompanyUuidTimeOffPoliciesResponse$inboundSchema:
     PostV1CompaniesCompanyUuidTimeOffPoliciesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Time-Off-Policy": TimeOffPolicy$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Time-Off-Policy": "timeOffPolicy",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Time-Off-Policy": TimeOffPolicy$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Time-Off-Policy": "timeOffPolicy",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidTimeOffPoliciesResponseFromJSON(
   jsonString: string,

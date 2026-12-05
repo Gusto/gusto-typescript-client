@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -52,27 +52,29 @@ export type I9AuthorizationDocumentOption = {
 };
 
 /** @internal */
-export const Section$inboundSchema: z.ZodNativeEnum<typeof Section> = z
-  .nativeEnum(Section);
+export const Section$inboundSchema: z.ZodNativeEnum<typeof Section> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Section));
 
 /** @internal */
 export const I9AuthorizationDocumentOption$inboundSchema: z.ZodType<
   I9AuthorizationDocumentOption,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  section: Section$inboundSchema,
-  description: z.string(),
-  document_type: z.string(),
-  document_title: z.array(z.string()),
-  common_choice: z.boolean(),
-}).transform((v) => {
-  return remap$(v, {
-    "document_type": "documentType",
-    "document_title": "documentTitle",
-    "common_choice": "commonChoice",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    section: Section$inboundSchema,
+    description: z.string(),
+    document_type: z.string(),
+    document_title: z.array(z.string()),
+    common_choice: z.boolean(),
+  }).transform((v) => {
+    return remap$(v, {
+      "document_type": "documentType",
+      "document_title": "documentTitle",
+      "common_choice": "commonChoice",
+    });
+  })
+);
 
 export function i9AuthorizationDocumentOptionFromJSON(
   jsonString: string,

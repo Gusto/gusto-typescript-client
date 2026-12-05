@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -69,31 +69,33 @@ export const EmployeeFederalTaxRev2020$inboundSchema: z.ZodType<
   EmployeeFederalTaxRev2020,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string(),
-  employee_uuid: z.string().optional(),
-  employee_id: z.number().int().optional(),
-  company_id: z.number().int().optional(),
-  w4_data_type: z.literal("rev_2020_w4"),
-  filing_status: z.nullable(z.string()),
-  extra_withholding: z.nullable(z.string()),
-  two_jobs: z.nullable(z.boolean()),
-  dependents_amount: z.nullable(z.string()),
-  other_income: z.nullable(z.string()),
-  deductions: z.nullable(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "employee_id": "employeeId",
-    "company_id": "companyId",
-    "w4_data_type": "w4DataType",
-    "filing_status": "filingStatus",
-    "extra_withholding": "extraWithholding",
-    "two_jobs": "twoJobs",
-    "dependents_amount": "dependentsAmount",
-    "other_income": "otherIncome",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    employee_uuid: z.string().optional(),
+    employee_id: z.number().int().optional(),
+    company_id: z.number().int().optional(),
+    w4_data_type: z.literal("rev_2020_w4"),
+    filing_status: z.nullable(z.string()),
+    extra_withholding: z.nullable(z.string()),
+    two_jobs: z.nullable(z.boolean()),
+    dependents_amount: z.nullable(z.string()),
+    other_income: z.nullable(z.string()),
+    deductions: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "employee_id": "employeeId",
+      "company_id": "companyId",
+      "w4_data_type": "w4DataType",
+      "filing_status": "filingStatus",
+      "extra_withholding": "extraWithholding",
+      "two_jobs": "twoJobs",
+      "dependents_amount": "dependentsAmount",
+      "other_income": "otherIncome",
+    });
+  })
+);
 
 export function employeeFederalTaxRev2020FromJSON(
   jsonString: string,

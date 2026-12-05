@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetV1HomeAddressesHomeAddressUuidResponse = {
 export const GetV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1HomeAddressesHomeAddressUuidRequest$Outbound = {
@@ -67,17 +69,19 @@ export const GetV1HomeAddressesHomeAddressUuidRequest$outboundSchema: z.ZodType<
   GetV1HomeAddressesHomeAddressUuidRequest$Outbound,
   z.ZodTypeDef,
   GetV1HomeAddressesHomeAddressUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  homeAddressUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    homeAddressUuid: "home_address_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    homeAddressUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      homeAddressUuid: "home_address_uuid",
+    });
+  })
+);
 
 export function getV1HomeAddressesHomeAddressUuidRequestToJSON(
   getV1HomeAddressesHomeAddressUuidRequest:
@@ -95,15 +99,17 @@ export const GetV1HomeAddressesHomeAddressUuidResponse$inboundSchema: z.ZodType<
   GetV1HomeAddressesHomeAddressUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Employee-Address": EmployeeAddress$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Employee-Address": "employeeAddress",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Employee-Address": EmployeeAddress$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Employee-Address": "employeeAddress",
+    });
+  })
+);
 
 export function getV1HomeAddressesHomeAddressUuidResponseFromJSON(
   jsonString: string,

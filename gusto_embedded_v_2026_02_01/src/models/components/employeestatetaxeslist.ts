@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -35,20 +35,22 @@ export const EmployeeStateTaxesList$inboundSchema: z.ZodType<
   EmployeeStateTaxesList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  employee_uuid: z.string().optional(),
-  state: z.string().optional(),
-  file_new_hire_report: z.nullable(z.boolean()).optional(),
-  is_work_state: z.boolean().optional(),
-  questions: z.array(EmployeeStateTaxQuestion$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "file_new_hire_report": "fileNewHireReport",
-    "is_work_state": "isWorkState",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    employee_uuid: z.string().optional(),
+    state: z.string().optional(),
+    file_new_hire_report: z.nullable(z.boolean()).optional(),
+    is_work_state: z.boolean().optional(),
+    questions: z.array(EmployeeStateTaxQuestion$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "file_new_hire_report": "fileNewHireReport",
+      "is_work_state": "isWorkState",
+    });
+  })
+);
 
 export function employeeStateTaxesListFromJSON(
   jsonString: string,

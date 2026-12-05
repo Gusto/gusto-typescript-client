@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -73,13 +73,15 @@ export const PutV1VerifyWebhookSubscriptionUuidSecurity$outboundSchema:
     PutV1VerifyWebhookSubscriptionUuidSecurity$Outbound,
     z.ZodTypeDef,
     PutV1VerifyWebhookSubscriptionUuidSecurity
-  > = z.object({
-    systemAccessAuth: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      systemAccessAuth: "SystemAccessAuth",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      systemAccessAuth: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        systemAccessAuth: "SystemAccessAuth",
+      });
+    })
+  );
 
 export function putV1VerifyWebhookSubscriptionUuidSecurityToJSON(
   putV1VerifyWebhookSubscriptionUuidSecurity:
@@ -96,7 +98,9 @@ export function putV1VerifyWebhookSubscriptionUuidSecurityToJSON(
 export const PutV1VerifyWebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1VerifyWebhookSubscriptionUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1VerifyWebhookSubscriptionUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1VerifyWebhookSubscriptionUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PutV1VerifyWebhookSubscriptionUuidRequestBody$Outbound = {
@@ -109,13 +113,15 @@ export const PutV1VerifyWebhookSubscriptionUuidRequestBody$outboundSchema:
     PutV1VerifyWebhookSubscriptionUuidRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1VerifyWebhookSubscriptionUuidRequestBody
-  > = z.object({
-    verificationToken: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      verificationToken: "verification_token",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      verificationToken: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        verificationToken: "verification_token",
+      });
+    })
+  );
 
 export function putV1VerifyWebhookSubscriptionUuidRequestBodyToJSON(
   putV1VerifyWebhookSubscriptionUuidRequestBody:
@@ -141,21 +147,23 @@ export const PutV1VerifyWebhookSubscriptionUuidRequest$outboundSchema:
     PutV1VerifyWebhookSubscriptionUuidRequest$Outbound,
     z.ZodTypeDef,
     PutV1VerifyWebhookSubscriptionUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1VerifyWebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    webhookSubscriptionUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1VerifyWebhookSubscriptionUuidRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      webhookSubscriptionUuid: "webhook_subscription_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1VerifyWebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      webhookSubscriptionUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1VerifyWebhookSubscriptionUuidRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        webhookSubscriptionUuid: "webhook_subscription_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1VerifyWebhookSubscriptionUuidRequestToJSON(
   putV1VerifyWebhookSubscriptionUuidRequest:
@@ -171,15 +179,17 @@ export function putV1VerifyWebhookSubscriptionUuidRequestToJSON(
 /** @internal */
 export const PutV1VerifyWebhookSubscriptionUuidResponse$inboundSchema:
   z.ZodType<PutV1VerifyWebhookSubscriptionUuidResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "Webhook-Subscription": WebhookSubscription$inboundSchema.optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "Webhook-Subscription": "webhookSubscription",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "Webhook-Subscription": WebhookSubscription$inboundSchema.optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "Webhook-Subscription": "webhookSubscription",
+        });
+      })
+    );
 
 export function putV1VerifyWebhookSubscriptionUuidResponseFromJSON(
   jsonString: string,

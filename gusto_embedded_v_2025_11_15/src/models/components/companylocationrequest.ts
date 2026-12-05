@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for creating a company location (company address).
@@ -65,25 +66,27 @@ export const CompanyLocationRequest$outboundSchema: z.ZodType<
   CompanyLocationRequest$Outbound,
   z.ZodTypeDef,
   CompanyLocationRequest
-> = z.object({
-  street1: z.string(),
-  street2: z.nullable(z.string()).optional(),
-  city: z.string(),
-  state: z.string(),
-  zip: z.string(),
-  country: z.string().default("USA"),
-  phoneNumber: z.string(),
-  mailingAddress: z.boolean().optional(),
-  filingAddress: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    street1: "street_1",
-    street2: "street_2",
-    phoneNumber: "phone_number",
-    mailingAddress: "mailing_address",
-    filingAddress: "filing_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street1: z.string(),
+    street2: z.nullable(z.string()).optional(),
+    city: z.string(),
+    state: z.string(),
+    zip: z.string(),
+    country: z.string().default("USA"),
+    phoneNumber: z.string(),
+    mailingAddress: z.boolean().optional(),
+    filingAddress: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      street1: "street_1",
+      street2: "street_2",
+      phoneNumber: "phone_number",
+      mailingAddress: "mailing_address",
+      filingAddress: "filing_address",
+    });
+  })
+);
 
 export function companyLocationRequestToJSON(
   companyLocationRequest: CompanyLocationRequest,

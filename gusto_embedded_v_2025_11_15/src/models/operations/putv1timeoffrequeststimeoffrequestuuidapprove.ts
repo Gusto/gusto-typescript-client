@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -75,8 +75,10 @@ export type PutV1TimeOffRequestsTimeOffRequestUuidApproveResponse = {
 export const PutV1TimeOffRequestsTimeOffRequestUuidApproveHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1TimeOffRequestsTimeOffRequestUuidApproveHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1TimeOffRequestsTimeOffRequestUuidApproveHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1TimeOffRequestsTimeOffRequestUuidApproveHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -93,16 +95,18 @@ export const PutV1TimeOffRequestsTimeOffRequestUuidApproveRequestBody$outboundSc
     PutV1TimeOffRequestsTimeOffRequestUuidApproveRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffRequestsTimeOffRequestUuidApproveRequestBody
-  > = z.object({
-    approverUuid: z.string().optional(),
-    employerNote: z.string().optional(),
-    days: z.record(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      approverUuid: "approver_uuid",
-      employerNote: "employer_note",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      approverUuid: z.string().optional(),
+      employerNote: z.string().optional(),
+      days: z.record(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        approverUuid: "approver_uuid",
+        employerNote: "employer_note",
+      });
+    })
+  );
 
 export function putV1TimeOffRequestsTimeOffRequestUuidApproveRequestBodyToJSON(
   putV1TimeOffRequestsTimeOffRequestUuidApproveRequestBody:
@@ -129,21 +133,23 @@ export const PutV1TimeOffRequestsTimeOffRequestUuidApproveRequest$outboundSchema
     PutV1TimeOffRequestsTimeOffRequestUuidApproveRequest$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffRequestsTimeOffRequestUuidApproveRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1TimeOffRequestsTimeOffRequestUuidApproveHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    timeOffRequestUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1TimeOffRequestsTimeOffRequestUuidApproveRequestBody$outboundSchema
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      timeOffRequestUuid: "time_off_request_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1TimeOffRequestsTimeOffRequestUuidApproveHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      timeOffRequestUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1TimeOffRequestsTimeOffRequestUuidApproveRequestBody$outboundSchema
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        timeOffRequestUuid: "time_off_request_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1TimeOffRequestsTimeOffRequestUuidApproveRequestToJSON(
   putV1TimeOffRequestsTimeOffRequestUuidApproveRequest:
@@ -162,16 +168,18 @@ export const PutV1TimeOffRequestsTimeOffRequestUuidApproveResponse$inboundSchema
     PutV1TimeOffRequestsTimeOffRequestUuidApproveResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
+      });
+    })
+  );
 
 export function putV1TimeOffRequestsTimeOffRequestUuidApproveResponseFromJSON(
   jsonString: string,

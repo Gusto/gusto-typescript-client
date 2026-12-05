@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -95,38 +95,44 @@ export type EmployeePaymentDetailsList = {
 
 /** @internal */
 export const EmployeePaymentDetailsListPaymentMethod$inboundSchema:
-  z.ZodNativeEnum<typeof EmployeePaymentDetailsListPaymentMethod> = z
-    .nativeEnum(EmployeePaymentDetailsListPaymentMethod);
+  z.ZodNativeEnum<typeof EmployeePaymentDetailsListPaymentMethod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(EmployeePaymentDetailsListPaymentMethod)
+    );
 
 /** @internal */
 export const EmployeePaymentDetailsListSplitBy$inboundSchema: z.ZodNativeEnum<
   typeof EmployeePaymentDetailsListSplitBy
-> = z.nativeEnum(EmployeePaymentDetailsListSplitBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(EmployeePaymentDetailsListSplitBy)
+);
 
 /** @internal */
 export const EmployeePaymentDetailsListSplits$inboundSchema: z.ZodType<
   EmployeePaymentDetailsListSplits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  bank_account_uuid: z.string().optional(),
-  name: z.string().optional(),
-  hidden_account_number: z.string().optional(),
-  encrypted_account_number: z.nullable(z.string()).optional(),
-  routing_number: z.string().optional(),
-  account_type: z.string().optional(),
-  priority: z.number().int().optional(),
-  split_amount: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "bank_account_uuid": "bankAccountUuid",
-    "hidden_account_number": "hiddenAccountNumber",
-    "encrypted_account_number": "encryptedAccountNumber",
-    "routing_number": "routingNumber",
-    "account_type": "accountType",
-    "split_amount": "splitAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    bank_account_uuid: z.string().optional(),
+    name: z.string().optional(),
+    hidden_account_number: z.string().optional(),
+    encrypted_account_number: z.nullable(z.string()).optional(),
+    routing_number: z.string().optional(),
+    account_type: z.string().optional(),
+    priority: z.number().int().optional(),
+    split_amount: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "bank_account_uuid": "bankAccountUuid",
+      "hidden_account_number": "hiddenAccountNumber",
+      "encrypted_account_number": "encryptedAccountNumber",
+      "routing_number": "routingNumber",
+      "account_type": "accountType",
+      "split_amount": "splitAmount",
+    });
+  })
+);
 
 export function employeePaymentDetailsListSplitsFromJSON(
   jsonString: string,
@@ -143,26 +149,28 @@ export const EmployeePaymentDetailsList$inboundSchema: z.ZodType<
   EmployeePaymentDetailsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  first_name: z.string().optional(),
-  last_name: z.string().optional(),
-  payment_method: EmployeePaymentDetailsListPaymentMethod$inboundSchema
-    .optional(),
-  split_by: z.nullable(EmployeePaymentDetailsListSplitBy$inboundSchema)
-    .optional(),
-  splits: z.nullable(
-    z.array(z.lazy(() => EmployeePaymentDetailsListSplits$inboundSchema)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "payment_method": "paymentMethod",
-    "split_by": "splitBy",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    first_name: z.string().optional(),
+    last_name: z.string().optional(),
+    payment_method: EmployeePaymentDetailsListPaymentMethod$inboundSchema
+      .optional(),
+    split_by: z.nullable(EmployeePaymentDetailsListSplitBy$inboundSchema)
+      .optional(),
+    splits: z.nullable(
+      z.array(z.lazy(() => EmployeePaymentDetailsListSplits$inboundSchema)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "payment_method": "paymentMethod",
+      "split_by": "splitBy",
+    });
+  })
+);
 
 export function employeePaymentDetailsListFromJSON(
   jsonString: string,

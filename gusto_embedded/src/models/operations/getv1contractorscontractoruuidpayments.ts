@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -68,8 +68,8 @@ export type GetV1ContractorsContractorUuidPaymentsResponse = {
 export const GetV1ContractorsContractorUuidPaymentsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorsContractorUuidPaymentsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorsContractorUuidPaymentsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1ContractorsContractorUuidPaymentsHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -87,21 +87,23 @@ export const GetV1ContractorsContractorUuidPaymentsRequest$outboundSchema:
     GetV1ContractorsContractorUuidPaymentsRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorsContractorUuidPaymentsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorsContractorUuidPaymentsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    contractorUuid: z.string(),
-    sortBy: z.string().optional(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-      sortBy: "sort_by",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorsContractorUuidPaymentsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      contractorUuid: z.string(),
+      sortBy: z.string().optional(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+        sortBy: "sort_by",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidPaymentsRequestToJSON(
   getV1ContractorsContractorUuidPaymentsRequest:
@@ -120,17 +122,19 @@ export const GetV1ContractorsContractorUuidPaymentsResponse$inboundSchema:
     GetV1ContractorsContractorUuidPaymentsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Payment-Listings": z.array(
-      ContractorPaymentListing$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Payment-Listings": "contractorPaymentListings",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Payment-Listings": z.array(
+        ContractorPaymentListing$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Payment-Listings": "contractorPaymentListings",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidPaymentsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PutRemovePeopleFromDepartmentResponse = {
 /** @internal */
 export const PutRemovePeopleFromDepartmentHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof PutRemovePeopleFromDepartmentHeaderXGustoAPIVersion> =
-    z.nativeEnum(PutRemovePeopleFromDepartmentHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutRemovePeopleFromDepartmentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutRemovePeopleFromDepartmentRequest$Outbound = {
@@ -74,20 +76,21 @@ export const PutRemovePeopleFromDepartmentRequest$outboundSchema: z.ZodType<
   PutRemovePeopleFromDepartmentRequest$Outbound,
   z.ZodTypeDef,
   PutRemovePeopleFromDepartmentRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutRemovePeopleFromDepartmentHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  departmentUuid: z.string(),
-  departmentPeopleRequestBody: DepartmentPeopleRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    departmentUuid: "department_uuid",
-    departmentPeopleRequestBody: "Department-People-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutRemovePeopleFromDepartmentHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-06-15"),
+    departmentUuid: z.string(),
+    departmentPeopleRequestBody: DepartmentPeopleRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      departmentUuid: "department_uuid",
+      departmentPeopleRequestBody: "Department-People-Request-Body",
+    });
+  })
+);
 
 export function putRemovePeopleFromDepartmentRequestToJSON(
   putRemovePeopleFromDepartmentRequest: PutRemovePeopleFromDepartmentRequest,
@@ -104,15 +107,17 @@ export const PutRemovePeopleFromDepartmentResponse$inboundSchema: z.ZodType<
   PutRemovePeopleFromDepartmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Department: Department$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Department": "department",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Department: Department$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Department": "department",
+    });
+  })
+);
 
 export function putRemovePeopleFromDepartmentResponseFromJSON(
   jsonString: string,

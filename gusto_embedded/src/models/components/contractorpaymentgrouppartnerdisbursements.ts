@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -78,36 +78,42 @@ export type ContractorPaymentGroupPartnerDisbursements = {
 export const ContractorPaymentGroupPartnerDisbursementsPaymentMethod$inboundSchema:
   z.ZodNativeEnum<
     typeof ContractorPaymentGroupPartnerDisbursementsPaymentMethod
-  > = z.nativeEnum(ContractorPaymentGroupPartnerDisbursementsPaymentMethod);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(ContractorPaymentGroupPartnerDisbursementsPaymentMethod)
+  );
 
 /** @internal */
 export const ContractorPaymentGroupPartnerDisbursementsPaymentStatus$inboundSchema:
   z.ZodNativeEnum<
     typeof ContractorPaymentGroupPartnerDisbursementsPaymentStatus
-  > = z.nativeEnum(ContractorPaymentGroupPartnerDisbursementsPaymentStatus);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(ContractorPaymentGroupPartnerDisbursementsPaymentStatus)
+  );
 
 /** @internal */
 export const Disbursements$inboundSchema: z.ZodType<
   Disbursements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contractor_payment_uuid: z.string().optional(),
-  contractor_uuid: z.string().optional(),
-  payment_method:
-    ContractorPaymentGroupPartnerDisbursementsPaymentMethod$inboundSchema
-      .optional(),
-  payment_status:
-    ContractorPaymentGroupPartnerDisbursementsPaymentStatus$inboundSchema
-      .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_payment_uuid": "contractorPaymentUuid",
-    "contractor_uuid": "contractorUuid",
-    "payment_method": "paymentMethod",
-    "payment_status": "paymentStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractor_payment_uuid: z.string().optional(),
+    contractor_uuid: z.string().optional(),
+    payment_method:
+      ContractorPaymentGroupPartnerDisbursementsPaymentMethod$inboundSchema
+        .optional(),
+    payment_status:
+      ContractorPaymentGroupPartnerDisbursementsPaymentStatus$inboundSchema
+        .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_payment_uuid": "contractorPaymentUuid",
+      "contractor_uuid": "contractorUuid",
+      "payment_method": "paymentMethod",
+      "payment_status": "paymentStatus",
+    });
+  })
+);
 
 export function disbursementsFromJSON(
   jsonString: string,
@@ -122,15 +128,17 @@ export function disbursementsFromJSON(
 /** @internal */
 export const ContractorPaymentGroupPartnerDisbursements$inboundSchema:
   z.ZodType<ContractorPaymentGroupPartnerDisbursements, z.ZodTypeDef, unknown> =
-    z.object({
-      contractor_payment_group_uuid: z.string().optional(),
-      disbursements: z.array(z.lazy(() => Disbursements$inboundSchema))
-        .optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "contractor_payment_group_uuid": "contractorPaymentGroupUuid",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        contractor_payment_group_uuid: z.string().optional(),
+        disbursements: z.array(z.lazy(() => Disbursements$inboundSchema))
+          .optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "contractor_payment_group_uuid": "contractorPaymentGroupUuid",
+        });
+      })
+    );
 
 export function contractorPaymentGroupPartnerDisbursementsFromJSON(
   jsonString: string,

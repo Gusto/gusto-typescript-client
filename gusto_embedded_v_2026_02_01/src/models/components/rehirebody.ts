@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -50,7 +51,7 @@ export type RehireBody = {
 /** @internal */
 export const RehireBodyEmploymentStatus$outboundSchema: z.ZodNativeEnum<
   typeof RehireBodyEmploymentStatus
-> = z.nativeEnum(RehireBodyEmploymentStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RehireBodyEmploymentStatus));
 
 /** @internal */
 export type RehireBody$Outbound = {
@@ -66,21 +67,23 @@ export const RehireBody$outboundSchema: z.ZodType<
   RehireBody$Outbound,
   z.ZodTypeDef,
   RehireBody
-> = z.object({
-  effectiveDate: z.string(),
-  fileNewHireReport: z.boolean(),
-  workLocationUuid: z.string(),
-  employmentStatus: RehireBodyEmploymentStatus$outboundSchema.optional(),
-  twoPercentShareholder: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    effectiveDate: "effective_date",
-    fileNewHireReport: "file_new_hire_report",
-    workLocationUuid: "work_location_uuid",
-    employmentStatus: "employment_status",
-    twoPercentShareholder: "two_percent_shareholder",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    effectiveDate: z.string(),
+    fileNewHireReport: z.boolean(),
+    workLocationUuid: z.string(),
+    employmentStatus: RehireBodyEmploymentStatus$outboundSchema.optional(),
+    twoPercentShareholder: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      effectiveDate: "effective_date",
+      fileNewHireReport: "file_new_hire_report",
+      workLocationUuid: "work_location_uuid",
+      employmentStatus: "employment_status",
+      twoPercentShareholder: "two_percent_shareholder",
+    });
+  })
+);
 
 export function rehireBodyToJSON(rehireBody: RehireBody): string {
   return JSON.stringify(RehireBody$outboundSchema.parse(rehireBody));

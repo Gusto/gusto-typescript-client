@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -127,14 +128,17 @@ export type FederalTaxDetailsUpdate = {
 
 /** @internal */
 export const FederalTaxDetailsUpdateTaxPayerType$outboundSchema:
-  z.ZodNativeEnum<typeof FederalTaxDetailsUpdateTaxPayerType> = z.nativeEnum(
-    FederalTaxDetailsUpdateTaxPayerType,
-  );
+  z.ZodNativeEnum<typeof FederalTaxDetailsUpdateTaxPayerType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(FederalTaxDetailsUpdateTaxPayerType)
+    );
 
 /** @internal */
 export const FederalTaxDetailsUpdateFilingForm$outboundSchema: z.ZodNativeEnum<
   typeof FederalTaxDetailsUpdateFilingForm
-> = z.nativeEnum(FederalTaxDetailsUpdateFilingForm);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(FederalTaxDetailsUpdateFilingForm)
+);
 
 /** @internal */
 export type FederalTaxDetailsUpdate$Outbound = {
@@ -151,21 +155,23 @@ export const FederalTaxDetailsUpdate$outboundSchema: z.ZodType<
   FederalTaxDetailsUpdate$Outbound,
   z.ZodTypeDef,
   FederalTaxDetailsUpdate
-> = z.object({
-  version: z.string(),
-  legalName: z.string().optional(),
-  ein: z.string().optional(),
-  taxPayerType: FederalTaxDetailsUpdateTaxPayerType$outboundSchema.optional(),
-  filingForm: FederalTaxDetailsUpdateFilingForm$outboundSchema.optional(),
-  taxableAsScorp: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    legalName: "legal_name",
-    taxPayerType: "tax_payer_type",
-    filingForm: "filing_form",
-    taxableAsScorp: "taxable_as_scorp",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    legalName: z.string().optional(),
+    ein: z.string().optional(),
+    taxPayerType: FederalTaxDetailsUpdateTaxPayerType$outboundSchema.optional(),
+    filingForm: FederalTaxDetailsUpdateFilingForm$outboundSchema.optional(),
+    taxableAsScorp: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      legalName: "legal_name",
+      taxPayerType: "tax_payer_type",
+      filingForm: "filing_form",
+      taxableAsScorp: "taxable_as_scorp",
+    });
+  })
+);
 
 export function federalTaxDetailsUpdateToJSON(
   federalTaxDetailsUpdate: FederalTaxDetailsUpdate,

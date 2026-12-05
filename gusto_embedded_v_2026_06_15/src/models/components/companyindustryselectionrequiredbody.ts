@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type CompanyIndustrySelectionRequiredBody = {
   /**
@@ -32,16 +33,18 @@ export const CompanyIndustrySelectionRequiredBody$outboundSchema: z.ZodType<
   CompanyIndustrySelectionRequiredBody$Outbound,
   z.ZodTypeDef,
   CompanyIndustrySelectionRequiredBody
-> = z.object({
-  title: z.nullable(z.string()).optional(),
-  naicsCode: z.string(),
-  sicCodes: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    naicsCode: "naics_code",
-    sicCodes: "sic_codes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.nullable(z.string()).optional(),
+    naicsCode: z.string(),
+    sicCodes: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      naicsCode: "naics_code",
+      sicCodes: "sic_codes",
+    });
+  })
+);
 
 export function companyIndustrySelectionRequiredBodyToJSON(
   companyIndustrySelectionRequiredBody: CompanyIndustrySelectionRequiredBody,

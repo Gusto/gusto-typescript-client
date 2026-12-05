@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -273,7 +273,7 @@ export type BankAccounts = {
   /**
    * Account nickname
    */
-  name?: string | null | undefined;
+  name: string;
   /**
    * Type of bank account
    */
@@ -376,17 +376,23 @@ export type PostV1CompaniesCompanyIdPeopleBatchesResponse = {
 export const PostV1CompaniesCompanyIdPeopleBatchesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdPeopleBatchesHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const PostV1CompaniesCompanyIdPeopleBatchesBatchAction$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesBatchAction> = z
-    .nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesBatchAction);
+  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesBatchAction> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesBatchAction)
+    );
 
 /** @internal */
 export const PostV1CompaniesCompanyIdPeopleBatchesEntityType$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesEntityType> = z
-    .nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesEntityType);
+  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesEntityType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesEntityType)
+    );
 
 /** @internal */
 export type Person$Outbound = {
@@ -407,30 +413,32 @@ export const Person$outboundSchema: z.ZodType<
   Person$Outbound,
   z.ZodTypeDef,
   Person
-> = z.object({
-  externalId: z.string(),
-  firstName: z.string(),
-  lastName: z.string(),
-  middleInitial: z.nullable(z.string()).optional(),
-  preferredFirstName: z.nullable(z.string()).optional(),
-  email: z.nullable(z.string()).optional(),
-  workEmail: z.nullable(z.string()).optional(),
-  ssn: z.nullable(z.string()).optional(),
-  dateOfBirth: z.nullable(z.instanceof(RFCDate).transform(v => v.toString()))
-    .optional(),
-  selfOnboarding: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    externalId: "external_id",
-    firstName: "first_name",
-    lastName: "last_name",
-    middleInitial: "middle_initial",
-    preferredFirstName: "preferred_first_name",
-    workEmail: "work_email",
-    dateOfBirth: "date_of_birth",
-    selfOnboarding: "self_onboarding",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    externalId: z.string(),
+    firstName: z.string(),
+    lastName: z.string(),
+    middleInitial: z.nullable(z.string()).optional(),
+    preferredFirstName: z.nullable(z.string()).optional(),
+    email: z.nullable(z.string()).optional(),
+    workEmail: z.nullable(z.string()).optional(),
+    ssn: z.nullable(z.string()).optional(),
+    dateOfBirth: z.nullable(z.instanceof(RFCDate).transform(v => v.toString()))
+      .optional(),
+    selfOnboarding: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      externalId: "external_id",
+      firstName: "first_name",
+      lastName: "last_name",
+      middleInitial: "middle_initial",
+      preferredFirstName: "preferred_first_name",
+      workEmail: "work_email",
+      dateOfBirth: "date_of_birth",
+      selfOnboarding: "self_onboarding",
+    });
+  })
+);
 
 export function personToJSON(person: Person): string {
   return JSON.stringify(Person$outboundSchema.parse(person));
@@ -453,21 +461,23 @@ export const PostV1CompaniesCompanyIdPeopleBatchesHomeAddress$outboundSchema:
     PostV1CompaniesCompanyIdPeopleBatchesHomeAddress$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPeopleBatchesHomeAddress
-  > = z.object({
-    street1: z.string(),
-    street2: z.string().optional(),
-    city: z.string(),
-    state: z.string(),
-    zip: z.string(),
-    country: z.string().optional(),
-    workFromHome: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      street1: "street_1",
-      street2: "street_2",
-      workFromHome: "work_from_home",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      street1: z.string(),
+      street2: z.string().optional(),
+      city: z.string(),
+      state: z.string(),
+      zip: z.string(),
+      country: z.string().optional(),
+      workFromHome: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        street1: "street_1",
+        street2: "street_2",
+        workFromHome: "work_from_home",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPeopleBatchesHomeAddressToJSON(
   postV1CompaniesCompanyIdPeopleBatchesHomeAddress:
@@ -491,13 +501,15 @@ export const PostV1CompaniesCompanyIdPeopleBatchesWorkAddress$outboundSchema:
     PostV1CompaniesCompanyIdPeopleBatchesWorkAddress$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPeopleBatchesWorkAddress
-  > = z.object({
-    locationUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      locationUuid: "location_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      locationUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        locationUuid: "location_uuid",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPeopleBatchesWorkAddressToJSON(
   postV1CompaniesCompanyIdPeopleBatchesWorkAddress:
@@ -524,20 +536,22 @@ export const PostV1CompaniesCompanyIdPeopleBatchesJob$outboundSchema: z.ZodType<
   PostV1CompaniesCompanyIdPeopleBatchesJob$Outbound,
   z.ZodTypeDef,
   PostV1CompaniesCompanyIdPeopleBatchesJob
-> = z.object({
-  title: z.string(),
-  hireDate: z.instanceof(RFCDate).transform(v => v.toString()),
-  twoPercentShareholder: z.boolean().optional(),
-  stateWcCovered: z.nullable(z.boolean()).optional(),
-  stateWcClassCode: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    hireDate: "hire_date",
-    twoPercentShareholder: "two_percent_shareholder",
-    stateWcCovered: "state_wc_covered",
-    stateWcClassCode: "state_wc_class_code",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string(),
+    hireDate: z.instanceof(RFCDate).transform(v => v.toString()),
+    twoPercentShareholder: z.boolean().optional(),
+    stateWcCovered: z.nullable(z.boolean()).optional(),
+    stateWcClassCode: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      hireDate: "hire_date",
+      twoPercentShareholder: "two_percent_shareholder",
+      stateWcCovered: "state_wc_covered",
+      stateWcClassCode: "state_wc_class_code",
+    });
+  })
+);
 
 export function postV1CompaniesCompanyIdPeopleBatchesJobToJSON(
   postV1CompaniesCompanyIdPeopleBatchesJob:
@@ -560,25 +574,27 @@ export const Department$outboundSchema: z.ZodType<
   Department$Outbound,
   z.ZodTypeDef,
   Department
-> = z.object({
-  departmentUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    departmentUuid: "department_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    departmentUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      departmentUuid: "department_uuid",
+    });
+  })
+);
 
 export function departmentToJSON(department: Department): string {
   return JSON.stringify(Department$outboundSchema.parse(department));
 }
 
 /** @internal */
-export const PaymentUnit$outboundSchema: z.ZodNativeEnum<typeof PaymentUnit> = z
-  .nativeEnum(PaymentUnit);
+export const PaymentUnit$outboundSchema: z.ZodNativeEnum<typeof PaymentUnit> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentUnit));
 
 /** @internal */
-export const FlsaStatus$outboundSchema: z.ZodNativeEnum<typeof FlsaStatus> = z
-  .nativeEnum(FlsaStatus);
+export const FlsaStatus$outboundSchema: z.ZodNativeEnum<typeof FlsaStatus> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FlsaStatus));
 
 /** @internal */
 export type Compensation$Outbound = {
@@ -592,38 +608,44 @@ export const Compensation$outboundSchema: z.ZodType<
   Compensation$Outbound,
   z.ZodTypeDef,
   Compensation
-> = z.object({
-  rate: z.string(),
-  paymentUnit: PaymentUnit$outboundSchema,
-  flsaStatus: FlsaStatus$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    paymentUnit: "payment_unit",
-    flsaStatus: "flsa_status",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    rate: z.string(),
+    paymentUnit: PaymentUnit$outboundSchema,
+    flsaStatus: FlsaStatus$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      paymentUnit: "payment_unit",
+      flsaStatus: "flsa_status",
+    });
+  })
+);
 
 export function compensationToJSON(compensation: Compensation): string {
   return JSON.stringify(Compensation$outboundSchema.parse(compensation));
 }
 
 /** @internal */
-export const AccountType$outboundSchema: z.ZodNativeEnum<typeof AccountType> = z
-  .nativeEnum(AccountType);
+export const AccountType$outboundSchema: z.ZodNativeEnum<typeof AccountType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccountType));
 
 /** @internal */
 export const PostV1CompaniesCompanyIdPeopleBatchesType$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesType> = z
-    .nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesType);
+  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesType)
+    );
 
 /** @internal */
 export const PostV1CompaniesCompanyIdPeopleBatchesSplitBy$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesSplitBy> = z
-    .nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesSplitBy);
+  z.ZodNativeEnum<typeof PostV1CompaniesCompanyIdPeopleBatchesSplitBy> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1CompaniesCompanyIdPeopleBatchesSplitBy)
+    );
 
 /** @internal */
 export type BankAccounts$Outbound = {
-  name?: string | null | undefined;
+  name: string;
   account_type: string;
   routing_number: string;
   account_number: string;
@@ -637,23 +659,25 @@ export const BankAccounts$outboundSchema: z.ZodType<
   BankAccounts$Outbound,
   z.ZodTypeDef,
   BankAccounts
-> = z.object({
-  name: z.nullable(z.string()).optional(),
-  accountType: AccountType$outboundSchema,
-  routingNumber: z.string(),
-  accountNumber: z.string(),
-  type: PostV1CompaniesCompanyIdPeopleBatchesType$outboundSchema,
-  splitBy: PostV1CompaniesCompanyIdPeopleBatchesSplitBy$outboundSchema,
-  splitAmount: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    accountType: "account_type",
-    routingNumber: "routing_number",
-    accountNumber: "account_number",
-    splitBy: "split_by",
-    splitAmount: "split_amount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    accountType: AccountType$outboundSchema,
+    routingNumber: z.string(),
+    accountNumber: z.string(),
+    type: PostV1CompaniesCompanyIdPeopleBatchesType$outboundSchema,
+    splitBy: PostV1CompaniesCompanyIdPeopleBatchesSplitBy$outboundSchema,
+    splitAmount: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      accountType: "account_type",
+      routingNumber: "routing_number",
+      accountNumber: "account_number",
+      splitBy: "split_by",
+      splitAmount: "split_amount",
+    });
+  })
+);
 
 export function bankAccountsToJSON(bankAccounts: BankAccounts): string {
   return JSON.stringify(BankAccounts$outboundSchema.parse(bankAccounts));
@@ -681,28 +705,32 @@ export const PostV1CompaniesCompanyIdPeopleBatchesBatch$outboundSchema:
     PostV1CompaniesCompanyIdPeopleBatchesBatch$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPeopleBatchesBatch
-  > = z.object({
-    entityType: PostV1CompaniesCompanyIdPeopleBatchesEntityType$outboundSchema,
-    person: z.lazy(() => Person$outboundSchema),
-    homeAddress: z.lazy(() =>
-      PostV1CompaniesCompanyIdPeopleBatchesHomeAddress$outboundSchema
-    ).optional(),
-    workAddress: z.lazy(() =>
-      PostV1CompaniesCompanyIdPeopleBatchesWorkAddress$outboundSchema
-    ).optional(),
-    job: z.lazy(() => PostV1CompaniesCompanyIdPeopleBatchesJob$outboundSchema)
-      .optional(),
-    department: z.lazy(() => Department$outboundSchema).optional(),
-    compensation: z.lazy(() => Compensation$outboundSchema).optional(),
-    bankAccounts: z.array(z.lazy(() => BankAccounts$outboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      entityType: "entity_type",
-      homeAddress: "home_address",
-      workAddress: "work_address",
-      bankAccounts: "bank_accounts",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      entityType:
+        PostV1CompaniesCompanyIdPeopleBatchesEntityType$outboundSchema,
+      person: z.lazy(() => Person$outboundSchema),
+      homeAddress: z.lazy(() =>
+        PostV1CompaniesCompanyIdPeopleBatchesHomeAddress$outboundSchema
+      ).optional(),
+      workAddress: z.lazy(() =>
+        PostV1CompaniesCompanyIdPeopleBatchesWorkAddress$outboundSchema
+      ).optional(),
+      job: z.lazy(() => PostV1CompaniesCompanyIdPeopleBatchesJob$outboundSchema)
+        .optional(),
+      department: z.lazy(() => Department$outboundSchema).optional(),
+      compensation: z.lazy(() => Compensation$outboundSchema).optional(),
+      bankAccounts: z.array(z.lazy(() => BankAccounts$outboundSchema))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        entityType: "entity_type",
+        homeAddress: "home_address",
+        workAddress: "work_address",
+        bankAccounts: "bank_accounts",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPeopleBatchesBatchToJSON(
   postV1CompaniesCompanyIdPeopleBatchesBatch:
@@ -728,19 +756,21 @@ export const PostV1CompaniesCompanyIdPeopleBatchesRequestBody$outboundSchema:
     PostV1CompaniesCompanyIdPeopleBatchesRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPeopleBatchesRequestBody
-  > = z.object({
-    idempotencyKey: z.string(),
-    batchAction:
-      PostV1CompaniesCompanyIdPeopleBatchesBatchAction$outboundSchema,
-    batch: z.array(
-      z.lazy(() => PostV1CompaniesCompanyIdPeopleBatchesBatch$outboundSchema),
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      idempotencyKey: "idempotency_key",
-      batchAction: "batch_action",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      idempotencyKey: z.string(),
+      batchAction:
+        PostV1CompaniesCompanyIdPeopleBatchesBatchAction$outboundSchema,
+      batch: z.array(
+        z.lazy(() => PostV1CompaniesCompanyIdPeopleBatchesBatch$outboundSchema),
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        idempotencyKey: "idempotency_key",
+        batchAction: "batch_action",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPeopleBatchesRequestBodyToJSON(
   postV1CompaniesCompanyIdPeopleBatchesRequestBody:
@@ -766,21 +796,23 @@ export const PostV1CompaniesCompanyIdPeopleBatchesRequest$outboundSchema:
     PostV1CompaniesCompanyIdPeopleBatchesRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPeopleBatchesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyIdPeopleBatchesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1CompaniesCompanyIdPeopleBatchesRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyIdPeopleBatchesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1CompaniesCompanyIdPeopleBatchesRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPeopleBatchesRequestToJSON(
   postV1CompaniesCompanyIdPeopleBatchesRequest:
@@ -799,15 +831,17 @@ export const PostV1CompaniesCompanyIdPeopleBatchesResponse$inboundSchema:
     PostV1CompaniesCompanyIdPeopleBatchesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "People-Batch": PeopleBatch$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "People-Batch": "peopleBatch",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "People-Batch": PeopleBatch$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "People-Batch": "peopleBatch",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPeopleBatchesResponseFromJSON(
   jsonString: string,

@@ -11,5 +11,5 @@ let value: SubscriptionTypes = "Contractor";
 ## Values
 
 ```typescript
-"BankAccount" | "Company" | "CompanyBenefit" | "Contractor" | "ContractorPayment" | "Employee" | "EmployeeBenefit" | "EmployeeJobCompensation" | "ExternalPayroll" | "Form" | "Location" | "Notification" | "Payroll" | "PayrollSync" | "PaySchedule" | "Signatory" | "TimeOffRequest"
+"BankAccount" | "Company" | "CompanyBenefit" | "Contractor" | "ContractorPayment" | "Employee" | "EmployeeBenefit" | "EmployeeJobCompensation" | "ExternalPayroll" | "Form" | "Location" | "Notification" | "Payroll" | "PayrollSync" | "PaySchedule" | "Signatory" | "TimeOffRequest" | "TimeSheetsBatch"
 ```
