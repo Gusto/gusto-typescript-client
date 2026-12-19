@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -48,8 +48,10 @@ export type GetV1LocationsLocationIdResponse = {
 
 /** @internal */
 export const GetV1LocationsLocationIdHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1LocationsLocationIdHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1LocationsLocationIdHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1LocationsLocationIdHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1LocationsLocationIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1LocationsLocationIdRequest$Outbound = {
@@ -62,18 +64,20 @@ export const GetV1LocationsLocationIdRequest$outboundSchema: z.ZodType<
   GetV1LocationsLocationIdRequest$Outbound,
   z.ZodTypeDef,
   GetV1LocationsLocationIdRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1LocationsLocationIdHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  locationId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    locationId: "location_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1LocationsLocationIdHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    locationId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      locationId: "location_id",
+    });
+  })
+);
 
 export function getV1LocationsLocationIdRequestToJSON(
   getV1LocationsLocationIdRequest: GetV1LocationsLocationIdRequest,
@@ -90,15 +94,17 @@ export const GetV1LocationsLocationIdResponse$inboundSchema: z.ZodType<
   GetV1LocationsLocationIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Location: Location$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Location": "location",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Location: Location$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Location": "location",
+    });
+  })
+);
 
 export function getV1LocationsLocationIdResponseFromJSON(
   jsonString: string,

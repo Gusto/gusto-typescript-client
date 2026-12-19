@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,10 @@ export type PostEmployeeYtdBenefitAmountsFromDifferentCompanyResponse = {
 export const PostEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -75,21 +77,23 @@ export const PostEmployeeYtdBenefitAmountsFromDifferentCompanyRequest$outboundSc
     PostEmployeeYtdBenefitAmountsFromDifferentCompanyRequest$Outbound,
     z.ZodTypeDef,
     PostEmployeeYtdBenefitAmountsFromDifferentCompanyRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-    ytdBenefitAmountsFromDifferentCompanyBody:
-      YtdBenefitAmountsFromDifferentCompanyBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
       ytdBenefitAmountsFromDifferentCompanyBody:
-        "Ytd-Benefit-Amounts-From-Different-Company-Body",
-    });
-  });
+        YtdBenefitAmountsFromDifferentCompanyBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        ytdBenefitAmountsFromDifferentCompanyBody:
+          "Ytd-Benefit-Amounts-From-Different-Company-Body",
+      });
+    })
+  );
 
 export function postEmployeeYtdBenefitAmountsFromDifferentCompanyRequestToJSON(
   postEmployeeYtdBenefitAmountsFromDifferentCompanyRequest:
@@ -107,13 +111,15 @@ export const PostEmployeeYtdBenefitAmountsFromDifferentCompanyResponse$inboundSc
     PostEmployeeYtdBenefitAmountsFromDifferentCompanyResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function postEmployeeYtdBenefitAmountsFromDifferentCompanyResponseFromJSON(
   jsonString: string,

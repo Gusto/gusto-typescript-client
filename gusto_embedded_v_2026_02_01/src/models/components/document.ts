@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -130,19 +130,21 @@ export type Document = {
 /** @internal */
 export const DocumentRecipientType$inboundSchema: z.ZodNativeEnum<
   typeof DocumentRecipientType
-> = z.nativeEnum(DocumentRecipientType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DocumentRecipientType));
 
 /** @internal */
-export const Pages$inboundSchema: z.ZodType<Pages, z.ZodTypeDef, unknown> = z
-  .object({
-    image_url: z.string().optional(),
-    page_number: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "image_url": "imageUrl",
-      "page_number": "pageNumber",
-    });
-  });
+export const Pages$inboundSchema: z.ZodType<Pages, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      image_url: z.string().optional(),
+      page_number: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "image_url": "imageUrl",
+        "page_number": "pageNumber",
+      });
+    })
+  );
 
 export function pagesFromJSON(
   jsonString: string,
@@ -155,23 +157,25 @@ export function pagesFromJSON(
 }
 
 /** @internal */
-export const Fields$inboundSchema: z.ZodType<Fields, z.ZodTypeDef, unknown> = z
-  .object({
-    key: z.nullable(z.string()).optional(),
-    value: z.nullable(z.string()).optional(),
-    x: z.nullable(z.number().int()).optional(),
-    y: z.nullable(z.number().int()).optional(),
-    width: z.nullable(z.number().int()).optional(),
-    height: z.nullable(z.number().int()).optional(),
-    page_number: z.nullable(z.number().int()).optional(),
-    data_type: z.string().optional(),
-    required: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "page_number": "pageNumber",
-      "data_type": "dataType",
-    });
-  });
+export const Fields$inboundSchema: z.ZodType<Fields, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      key: z.nullable(z.string()).optional(),
+      value: z.nullable(z.string()).optional(),
+      x: z.nullable(z.number().int()).optional(),
+      y: z.nullable(z.number().int()).optional(),
+      width: z.nullable(z.number().int()).optional(),
+      height: z.nullable(z.number().int()).optional(),
+      page_number: z.nullable(z.number().int()).optional(),
+      data_type: z.string().optional(),
+      required: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "page_number": "pageNumber",
+        "data_type": "dataType",
+      });
+    })
+  );
 
 export function fieldsFromJSON(
   jsonString: string,
@@ -188,28 +192,30 @@ export const Document$inboundSchema: z.ZodType<
   Document,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  title: z.string().optional(),
-  name: z.string().optional(),
-  recipient_type: DocumentRecipientType$inboundSchema.optional(),
-  recipient_uuid: z.string().optional(),
-  pages: z.array(z.lazy(() => Pages$inboundSchema)).optional(),
-  fields: z.array(z.lazy(() => Fields$inboundSchema)).optional(),
-  signed_at: z.nullable(z.string()).optional(),
-  description: z.string().optional(),
-  requires_signing: z.boolean().optional(),
-  draft: z.boolean().optional(),
-  year: z.nullable(z.number().int()).optional(),
-  quarter: z.nullable(z.number().int()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "recipient_type": "recipientType",
-    "recipient_uuid": "recipientUuid",
-    "signed_at": "signedAt",
-    "requires_signing": "requiresSigning",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    title: z.string().optional(),
+    name: z.string().optional(),
+    recipient_type: DocumentRecipientType$inboundSchema.optional(),
+    recipient_uuid: z.string().optional(),
+    pages: z.array(z.lazy(() => Pages$inboundSchema)).optional(),
+    fields: z.array(z.lazy(() => Fields$inboundSchema)).optional(),
+    signed_at: z.nullable(z.string()).optional(),
+    description: z.string().optional(),
+    requires_signing: z.boolean().optional(),
+    draft: z.boolean().optional(),
+    year: z.nullable(z.number().int()).optional(),
+    quarter: z.nullable(z.number().int()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "recipient_type": "recipientType",
+      "recipient_uuid": "recipientUuid",
+      "signed_at": "signedAt",
+      "requires_signing": "requiresSigning",
+    });
+  })
+);
 
 export function documentFromJSON(
   jsonString: string,

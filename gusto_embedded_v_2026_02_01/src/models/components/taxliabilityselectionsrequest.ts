@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type LiabilitySelections = {
   /**
@@ -42,17 +43,19 @@ export const LiabilitySelections$outboundSchema: z.ZodType<
   LiabilitySelections$Outbound,
   z.ZodTypeDef,
   LiabilitySelections
-> = z.object({
-  taxId: z.number().int(),
-  lastUnpaidExternalPayrollUuid: z.nullable(z.string()),
-  unpaidLiabilityAmount: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    taxId: "tax_id",
-    lastUnpaidExternalPayrollUuid: "last_unpaid_external_payroll_uuid",
-    unpaidLiabilityAmount: "unpaid_liability_amount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    taxId: z.number().int(),
+    lastUnpaidExternalPayrollUuid: z.nullable(z.string()),
+    unpaidLiabilityAmount: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      taxId: "tax_id",
+      lastUnpaidExternalPayrollUuid: "last_unpaid_external_payroll_uuid",
+      unpaidLiabilityAmount: "unpaid_liability_amount",
+    });
+  })
+);
 
 export function liabilitySelectionsToJSON(
   liabilitySelections: LiabilitySelections,
@@ -72,15 +75,17 @@ export const TaxLiabilitySelectionsRequest$outboundSchema: z.ZodType<
   TaxLiabilitySelectionsRequest$Outbound,
   z.ZodTypeDef,
   TaxLiabilitySelectionsRequest
-> = z.object({
-  liabilitySelections: z.array(
-    z.lazy(() => LiabilitySelections$outboundSchema),
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    liabilitySelections: "liability_selections",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    liabilitySelections: z.array(
+      z.lazy(() => LiabilitySelections$outboundSchema),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      liabilitySelections: "liability_selections",
+    });
+  })
+);
 
 export function taxLiabilitySelectionsRequestToJSON(
   taxLiabilitySelectionsRequest: TaxLiabilitySelectionsRequest,

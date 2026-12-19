@@ -33,6 +33,10 @@ export type EmbeddedTimeOffRequestPreview = {
    */
   allowNegativeBalance: boolean;
   /**
+   * How far below zero, in whole hours, the employee may request time off from this policy. For example, 8 means the balance may go down to -8 hours. Null when no limit applies, including when the policy does not allow a negative balance, for unlimited policies, and when the limit is not yet enforced for the company.
+   */
+  negativeBalanceLimitHours?: number | null | undefined;
+  /**
    * Whether the time off policy provides unlimited time off.
    */
   unlimited: boolean;
@@ -50,6 +54,7 @@ export const EmbeddedTimeOffRequestPreview$inboundSchema: z.ZodType<
     other_requested_hours: z.string(),
     remaining_balance_hours: z.nullable(z.string()),
     allow_negative_balance: z.boolean(),
+    negative_balance_limit_hours: z.nullable(z.number().int()).optional(),
     unlimited: z.boolean(),
   }).transform((v) => {
     return remap$(v, {
@@ -58,6 +63,7 @@ export const EmbeddedTimeOffRequestPreview$inboundSchema: z.ZodType<
       "other_requested_hours": "otherRequestedHours",
       "remaining_balance_hours": "remainingBalanceHours",
       "allow_negative_balance": "allowNegativeBalance",
+      "negative_balance_limit_hours": "negativeBalanceLimitHours",
     });
   })
 );

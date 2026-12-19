@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   EntityErrorObject,
   EntityErrorObject$inboundSchema,
@@ -53,16 +54,20 @@ export const UnprocessableEntityError$inboundSchema: z.ZodType<
   UnprocessableEntityError,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  errors: z.array(EntityErrorObject$inboundSchema),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new UnprocessableEntityError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    errors: z.array(EntityErrorObject$inboundSchema),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new UnprocessableEntityError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

@@ -1,0 +1,30 @@
+# BreakPolicyCreateBody
+
+Request body for creating a break policy.
+
+## Example Usage
+
+```typescript
+import { BreakPolicyCreateBody } from "@gusto/embedded-api/models/components/breakpolicycreatebody.js";
+
+let value: BreakPolicyCreateBody = {
+  name: "<value>",
+  rules: [
+    {
+      breakType: "rest",
+      isPaid: false,
+      breakDurationInMinutes: 120801,
+      forHoursWorkedInMinutes: 223564,
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                                           | Type                                                                                                                                                                                                                            | Required                                                                                                                                                                                                                        | Description                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                                                                                                                                                                                                                          | *string*                                                                                                                                                                                                                        | :heavy_check_mark:                                                                                                                                                                                                              | Name of the break policy. Must be unique among the company's active break policies. Leading and trailing spaces are removed.                                                                                                    |
+| `jurisdiction`                                                                                                                                                                                                                  | *string*                                                                                                                                                                                                                        | :heavy_minus_sign:                                                                                                                                                                                                              | Two-letter state code of the jurisdiction whose break requirements the policy follows, such as `CA`. Can't be changed after the policy is created. Omit if the policy has no jurisdiction; an empty string is rejected.         |
+| `payPremium`                                                                                                                                                                                                                    | *boolean*                                                                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                                                                              | Whether the policy pays a premium for missed or noncompliant breaks. Gusto does not add this premium to payroll for companies managed through a partner. Each time sheet's break policy returns this value so you can apply it. |
+| `rules`                                                                                                                                                                                                                         | [components.Rules](../../models/components/rules.md)[]                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                              | The policy's break rules, at most one per break type.                                                                                                                                                                           |

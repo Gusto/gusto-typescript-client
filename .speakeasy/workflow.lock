@@ -1,37 +1,37 @@
-speakeasyVersion: 1.813.1
+speakeasyVersion: 1.814.7
 sources:
     GustoEmbedded-OAS:
         sourceNamespace: gusto-embedded-oas
-        sourceRevisionDigest: sha256:f03137cd83059526e00f25578a17ee1c60e14571c38cf2eeae32374321e79f05
-        sourceBlobDigest: sha256:6a2d43d3a82d04c568d25ebec339632aa909850189a25c630542283bb5fbedfd
+        sourceRevisionDigest: sha256:ee1bec9da6cb40a425e2bc3af63ee08f6499da67dc8507556380cae5dc8564f3
+        sourceBlobDigest: sha256:64c057ac20bdc9f72bd69e7854d9b6c02c64bd1ab15aaf6f49e2d5e87db7c526
         tags:
             - latest
             - "2025-06-15"
     GustoEmbedded-OAS-v2025-11-15:
         sourceNamespace: gusto-embedded-oas-v2025-11-15
-        sourceRevisionDigest: sha256:ef89204ef58fd7612ba22d50e84c23e817db9be415e2f6f9b2163281499963d0
-        sourceBlobDigest: sha256:19ece22802e479610ff84a7e7b20d4e1d5b778c5921229332288d92c76fd0155
+        sourceRevisionDigest: sha256:0024a01a0c97ec26ab13b03b0032c94c8d85d18bac71609cbce71a1e40ad3975
+        sourceBlobDigest: sha256:e1ab3f0d7315e915aaca67696e7b7913cf3ddf8f84822f7e563974e853132c4f
         tags:
             - latest
             - "2025-11-15"
     GustoEmbedded-OAS-v2026-02-01:
         sourceNamespace: gusto-embedded-oas-v2026-02-01
-        sourceRevisionDigest: sha256:2950bdec244bd5092ed7a340bc77e6b3aaeb169803b5e3c6c18f62b32b4119cf
-        sourceBlobDigest: sha256:af41938cf287057710c7f632d19236b591f60ed5ec3bcd24865dbaf658b3ba99
+        sourceRevisionDigest: sha256:272b7e0d4bf9759172e8b5b4cdc70ef2c55f27a5f6eabbd1f672300b61cd40d3
+        sourceBlobDigest: sha256:84aba4566b5c43667ed4990359346740b3d5f18e0e8e66a3d277072dd7a9e905
         tags:
             - latest
             - "2026-02-01"
     GustoEmbedded-OAS-v2026-06-15:
         sourceNamespace: gusto-embedded-oas-v2026-06-15
-        sourceRevisionDigest: sha256:ddbe37e6efe61c35af214279a591dd22f64dc6395d1500d42b44765875ab38b5
-        sourceBlobDigest: sha256:f09626607f41e676bdf6a097cc6b3295595242da9dd598c86ef33bb80f989383
+        sourceRevisionDigest: sha256:428b31daafcb3d2dcba50be6ec1b23203d02135409fdbf49ddfa08f9b5a85320
+        sourceBlobDigest: sha256:5f8577a63bf7f75aac431a74f6f66761f04281e4baeb0eb8659657baae04bdae
         tags:
             - latest
             - "2026-06-15"
     GustoEmbedded-OAS-v2026-12-01:
         sourceNamespace: gusto-embedded-oas-v2026-12-01
-        sourceRevisionDigest: sha256:8f2af5e5353f778512e3f528956f69bea1b580297d57b31aa6d1ec8f0ceb0383
-        sourceBlobDigest: sha256:b447f982c9983f36f7fcdb7ed3c04e4da1c47d98848bdd8261997e9ae346e62f
+        sourceRevisionDigest: sha256:c5e59a6f81a19967539483a122e321654a2ef08dd9736e68e0d424720292c6a3
+        sourceBlobDigest: sha256:09a4c18230cd142cee3dbb0394d737b4b13275df470476f7ebf869c82942dc0c
         tags:
             - latest
             - "2026-12-01"
@@ -39,38 +39,38 @@ targets:
     gusto-embedded:
         source: GustoEmbedded-OAS
         sourceNamespace: gusto-embedded-oas
-        sourceRevisionDigest: sha256:f03137cd83059526e00f25578a17ee1c60e14571c38cf2eeae32374321e79f05
-        sourceBlobDigest: sha256:6a2d43d3a82d04c568d25ebec339632aa909850189a25c630542283bb5fbedfd
+        sourceRevisionDigest: sha256:ee1bec9da6cb40a425e2bc3af63ee08f6499da67dc8507556380cae5dc8564f3
+        sourceBlobDigest: sha256:64c057ac20bdc9f72bd69e7854d9b6c02c64bd1ab15aaf6f49e2d5e87db7c526
         codeSamplesNamespace: gusto-embedded-oas-typescript-code-samples
-        codeSamplesRevisionDigest: sha256:6e9f84c4aae11ba3e012c3477bd3d1f75ed714dc53d2e187d8e7839ff0490203
+        codeSamplesRevisionDigest: sha256:28c84e2dd131aa772cfd57f5f2796149a5ea38c3e6bfc50f201235579601b209
     gusto-embedded-v2025-11-15:
         source: GustoEmbedded-OAS-v2025-11-15
         sourceNamespace: gusto-embedded-oas-v2025-11-15
-        sourceRevisionDigest: sha256:ef89204ef58fd7612ba22d50e84c23e817db9be415e2f6f9b2163281499963d0
-        sourceBlobDigest: sha256:19ece22802e479610ff84a7e7b20d4e1d5b778c5921229332288d92c76fd0155
+        sourceRevisionDigest: sha256:0024a01a0c97ec26ab13b03b0032c94c8d85d18bac71609cbce71a1e40ad3975
+        sourceBlobDigest: sha256:e1ab3f0d7315e915aaca67696e7b7913cf3ddf8f84822f7e563974e853132c4f
         codeSamplesNamespace: gusto-embedded-oas-typescript-code-samples-v2025-11-15
-        codeSamplesRevisionDigest: sha256:83bbac012af8fbada584817309e31bec49d273d709f463c15adad7b8b8836fdf
+        codeSamplesRevisionDigest: sha256:5cd6b9f391513ef18ca691965f854f387d253739ecd06c95d55348a3a60775fb
     gusto-embedded-v2026-02-01:
         source: GustoEmbedded-OAS-v2026-02-01
         sourceNamespace: gusto-embedded-oas-v2026-02-01
-        sourceRevisionDigest: sha256:2950bdec244bd5092ed7a340bc77e6b3aaeb169803b5e3c6c18f62b32b4119cf
-        sourceBlobDigest: sha256:af41938cf287057710c7f632d19236b591f60ed5ec3bcd24865dbaf658b3ba99
+        sourceRevisionDigest: sha256:272b7e0d4bf9759172e8b5b4cdc70ef2c55f27a5f6eabbd1f672300b61cd40d3
+        sourceBlobDigest: sha256:84aba4566b5c43667ed4990359346740b3d5f18e0e8e66a3d277072dd7a9e905
         codeSamplesNamespace: gusto-embedded-oas-typescript-code-samples-v2026-02-01
-        codeSamplesRevisionDigest: sha256:c5fc1cf579929b9feee7267438425ccd7c0cdcd5cc71c182813e23478d593b43
+        codeSamplesRevisionDigest: sha256:6e281ece4d13ecf9da0c93643a6238c51c4cff77ff7b8e3703fce4674752aff5
     gusto-embedded-v2026-06-15:
         source: GustoEmbedded-OAS-v2026-06-15
         sourceNamespace: gusto-embedded-oas-v2026-06-15
-        sourceRevisionDigest: sha256:ddbe37e6efe61c35af214279a591dd22f64dc6395d1500d42b44765875ab38b5
-        sourceBlobDigest: sha256:f09626607f41e676bdf6a097cc6b3295595242da9dd598c86ef33bb80f989383
+        sourceRevisionDigest: sha256:428b31daafcb3d2dcba50be6ec1b23203d02135409fdbf49ddfa08f9b5a85320
+        sourceBlobDigest: sha256:5f8577a63bf7f75aac431a74f6f66761f04281e4baeb0eb8659657baae04bdae
         codeSamplesNamespace: gusto-embedded-oas-typescript-code-samples-v2026-06-15
-        codeSamplesRevisionDigest: sha256:4e6d07f0b121e0acd7083dce7e3d354b9b9c79214a92c12ca98ea338a9b8aa12
+        codeSamplesRevisionDigest: sha256:1944e8f225bb637728ab9f965c84b967e54d6968e504262af1cce16eb8957853
     gusto-embedded-v2026-12-01:
         source: GustoEmbedded-OAS-v2026-12-01
         sourceNamespace: gusto-embedded-oas-v2026-12-01
-        sourceRevisionDigest: sha256:8f2af5e5353f778512e3f528956f69bea1b580297d57b31aa6d1ec8f0ceb0383
-        sourceBlobDigest: sha256:b447f982c9983f36f7fcdb7ed3c04e4da1c47d98848bdd8261997e9ae346e62f
+        sourceRevisionDigest: sha256:c5e59a6f81a19967539483a122e321654a2ef08dd9736e68e0d424720292c6a3
+        sourceBlobDigest: sha256:09a4c18230cd142cee3dbb0394d737b4b13275df470476f7ebf869c82942dc0c
         codeSamplesNamespace: gusto-embedded-oas-typescript-code-samples-v2026-12-01
-        codeSamplesRevisionDigest: sha256:de8a482f895e255c1bf7522c44139c603173252c5bd85b98ceb0b292e86886f5
+        codeSamplesRevisionDigest: sha256:ca8fb3e50753404f1c82fe7003fe55d9eaa29b1d357160e56be2851c40053c56
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

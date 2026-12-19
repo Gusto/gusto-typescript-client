@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -136,24 +136,26 @@ export type ExternalPayroll = {
 /** @internal */
 export const ExternalPayrollStatus$inboundSchema: z.ZodNativeEnum<
   typeof ExternalPayrollStatus
-> = z.nativeEnum(ExternalPayrollStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExternalPayrollStatus));
 
 /** @internal */
 export const Earnings$inboundSchema: z.ZodType<
   Earnings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.string().optional(),
-  hours: z.string().optional(),
-  earning_type: z.string().optional(),
-  earning_id: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "earning_type": "earningType",
-    "earning_id": "earningId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.string().optional(),
+    hours: z.string().optional(),
+    earning_type: z.string().optional(),
+    earning_id: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "earning_type": "earningType",
+      "earning_id": "earningId",
+    });
+  })
+);
 
 export function earningsFromJSON(
   jsonString: string,
@@ -170,17 +172,19 @@ export const Benefits$inboundSchema: z.ZodType<
   Benefits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  benefit_id: z.number().int().optional(),
-  company_contribution_amount: z.string().optional(),
-  employee_deduction_amount: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "benefit_id": "benefitId",
-    "company_contribution_amount": "companyContributionAmount",
-    "employee_deduction_amount": "employeeDeductionAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    benefit_id: z.number().int().optional(),
+    company_contribution_amount: z.string().optional(),
+    employee_deduction_amount: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "benefit_id": "benefitId",
+      "company_contribution_amount": "companyContributionAmount",
+      "employee_deduction_amount": "employeeDeductionAmount",
+    });
+  })
+);
 
 export function benefitsFromJSON(
   jsonString: string,
@@ -197,14 +201,16 @@ export const ExternalPayrollTaxes$inboundSchema: z.ZodType<
   ExternalPayrollTaxes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  tax_id: z.number().int().optional(),
-  amount: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "tax_id": "taxId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    tax_id: z.number().int().optional(),
+    amount: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "tax_id": "taxId",
+    });
+  })
+);
 
 export function externalPayrollTaxesFromJSON(
   jsonString: string,
@@ -221,16 +227,18 @@ export const ExternalPayrollItems$inboundSchema: z.ZodType<
   ExternalPayrollItems,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  earnings: z.array(z.lazy(() => Earnings$inboundSchema)).optional(),
-  benefits: z.array(z.lazy(() => Benefits$inboundSchema)).optional(),
-  taxes: z.array(z.lazy(() => ExternalPayrollTaxes$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    earnings: z.array(z.lazy(() => Earnings$inboundSchema)).optional(),
+    benefits: z.array(z.lazy(() => Benefits$inboundSchema)).optional(),
+    taxes: z.array(z.lazy(() => ExternalPayrollTaxes$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+    });
+  })
+);
 
 export function externalPayrollItemsFromJSON(
   jsonString: string,
@@ -247,19 +255,21 @@ export const ApplicableEarnings$inboundSchema: z.ZodType<
   ApplicableEarnings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  earning_type: z.string().optional(),
-  earning_id: z.number().optional(),
-  name: z.string().optional(),
-  input_type: z.string().optional(),
-  category: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "earning_type": "earningType",
-    "earning_id": "earningId",
-    "input_type": "inputType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    earning_type: z.string().optional(),
+    earning_id: z.number().optional(),
+    name: z.string().optional(),
+    input_type: z.string().optional(),
+    category: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "earning_type": "earningType",
+      "earning_id": "earningId",
+      "input_type": "inputType",
+    });
+  })
+);
 
 export function applicableEarningsFromJSON(
   jsonString: string,
@@ -276,11 +286,13 @@ export const ApplicableBenefits$inboundSchema: z.ZodType<
   ApplicableBenefits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.number().int().optional(),
-  description: z.string().optional(),
-  active: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.number().int().optional(),
+    description: z.string().optional(),
+    active: z.boolean().optional(),
+  })
+);
 
 export function applicableBenefitsFromJSON(
   jsonString: string,
@@ -297,17 +309,19 @@ export const ApplicableTaxes$inboundSchema: z.ZodType<
   ApplicableTaxes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  id: z.number().int().optional(),
-  name: z.string().optional(),
-  employer_tax: z.boolean().optional(),
-  resident_tax: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employer_tax": "employerTax",
-    "resident_tax": "residentTax",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.number().int().optional(),
+    name: z.string().optional(),
+    employer_tax: z.boolean().optional(),
+    resident_tax: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employer_tax": "employerTax",
+      "resident_tax": "residentTax",
+    });
+  })
+);
 
 export function applicableTaxesFromJSON(
   jsonString: string,
@@ -324,9 +338,11 @@ export const ExternalPayrollMetadata$inboundSchema: z.ZodType<
   ExternalPayrollMetadata,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  deletable: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    deletable: z.boolean().optional(),
+  })
+);
 
 export function externalPayrollMetadataFromJSON(
   jsonString: string,
@@ -343,36 +359,38 @@ export const ExternalPayroll$inboundSchema: z.ZodType<
   ExternalPayroll,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string().optional(),
-  check_date: z.string().optional(),
-  payment_period_start_date: z.string().optional(),
-  payment_period_end_date: z.string().optional(),
-  status: ExternalPayrollStatus$inboundSchema.optional(),
-  external_payroll_items: z.array(
-    z.lazy(() => ExternalPayrollItems$inboundSchema),
-  ).optional(),
-  applicable_earnings: z.array(z.lazy(() => ApplicableEarnings$inboundSchema))
-    .optional(),
-  applicable_benefits: z.nullable(
-    z.array(z.lazy(() => ApplicableBenefits$inboundSchema)),
-  ).optional(),
-  applicable_taxes: z.array(z.lazy(() => ApplicableTaxes$inboundSchema))
-    .optional(),
-  metadata: z.lazy(() => ExternalPayrollMetadata$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "check_date": "checkDate",
-    "payment_period_start_date": "paymentPeriodStartDate",
-    "payment_period_end_date": "paymentPeriodEndDate",
-    "external_payroll_items": "externalPayrollItems",
-    "applicable_earnings": "applicableEarnings",
-    "applicable_benefits": "applicableBenefits",
-    "applicable_taxes": "applicableTaxes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string().optional(),
+    check_date: z.string().optional(),
+    payment_period_start_date: z.string().optional(),
+    payment_period_end_date: z.string().optional(),
+    status: ExternalPayrollStatus$inboundSchema.optional(),
+    external_payroll_items: z.array(
+      z.lazy(() => ExternalPayrollItems$inboundSchema),
+    ).optional(),
+    applicable_earnings: z.array(z.lazy(() => ApplicableEarnings$inboundSchema))
+      .optional(),
+    applicable_benefits: z.nullable(
+      z.array(z.lazy(() => ApplicableBenefits$inboundSchema)),
+    ).optional(),
+    applicable_taxes: z.array(z.lazy(() => ApplicableTaxes$inboundSchema))
+      .optional(),
+    metadata: z.lazy(() => ExternalPayrollMetadata$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "check_date": "checkDate",
+      "payment_period_start_date": "paymentPeriodStartDate",
+      "payment_period_end_date": "paymentPeriodEndDate",
+      "external_payroll_items": "externalPayrollItems",
+      "applicable_earnings": "applicableEarnings",
+      "applicable_benefits": "applicableBenefits",
+      "applicable_taxes": "applicableTaxes",
+    });
+  })
+);
 
 export function externalPayrollFromJSON(
   jsonString: string,

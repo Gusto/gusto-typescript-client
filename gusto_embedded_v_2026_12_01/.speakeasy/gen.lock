@@ -1,20 +1,20 @@
 lockVersion: 2.0.0
 id: a659351f-cfad-4755-93a5-2e88dde93fec
 management:
-  docChecksum: bf71ed5178cd3579e2447c6233f9817b
+  docChecksum: 10a44c5548c508daada794a9cb8dd2ea
   docVersion: "2026-12-01"
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.0.1
-  configChecksum: 19f52f86295b2d75ef67898b2ce5284e
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 0.0.2
+  configChecksum: facceaa6792e94b97590b64c7192ef87
   repoURL: https://github.com/Gusto/gusto-typescript-client.git
   repoSubDirectory: gusto_embedded_v_2026_12_01
   installationURL: https://github.com/Gusto/gusto-typescript-client
   published: true
 persistentEdits:
-  generation_id: 0af2ee4e-4301-40b0-b4d2-5169dff6105e
-  pristine_commit_hash: 23e58c55c0f848adb0c738c20f11f1e715648495
-  pristine_tree_hash: ddce8e1e922aacd95b0b38b11f211c892d6e7c1a
+  generation_id: 19914a3f-0c4f-406c-bb90-a0adb5fe31df
+  pristine_commit_hash: f4ffb11dd05624c21804eb3b02c33f36c0033cad
+  pristine_tree_hash: 497cccf69348af16b6919d5fd647a6a665b42d1f
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -153,6 +153,10 @@ trackedFiles:
     id: 3b22d7a42c86
     last_write_checksum: sha1:f4d9f1a724659b86f7614220018396cf2f680853
     pristine_git_object: 6974f96581150618d560c9770039a6505f1cee46
+  docs/models/components/assignedemployees.md:
+    id: feb28705c701
+    last_write_checksum: sha1:d278ddef8c761d383ec01645e9268f9cb86ea6dc
+    pristine_git_object: 212216a98e78291f92cb0a8139b0fad533084cea
   docs/models/components/authentication.md:
     id: 880c5a2c4a09
     last_write_checksum: sha1:00694216c985583fc791a9a16204e2727fd87255
@@ -229,6 +233,46 @@ trackedFiles:
     id: af98b5ff0b63
     last_write_checksum: sha1:eb4c204e2bdecac4bab8a8296ba1dfc03ccd3e75
     pristine_git_object: 22d71d2f59fd91faf78f07348d8027aedfd65829
+  docs/models/components/breakpolicy.md:
+    id: 3e6bf73c746b
+    last_write_checksum: sha1:3f7aceb28fb979ff6317c11123ba81dffe303cd0
+    pristine_git_object: 400e59b749c2678bab7e8753238b2416304364d6
+  docs/models/components/breakpolicycreatebody.md:
+    id: 8909d269a389
+    last_write_checksum: sha1:5b1bc464936a120b2746eb3e0be0ca1d03050e43
+    pristine_git_object: 12904432c7eaa16fc39d12a44046ac6881962fc8
+  docs/models/components/breakpolicycreatebodybreaktype.md:
+    id: 4499ac3cb28b
+    last_write_checksum: sha1:54b64c07d002be0fa1a1f88c3a2abcf7ff45515f
+    pristine_git_object: 941b543591077420ef108b0209e5eb9f47c12b95
+  docs/models/components/breakpolicyemployeesbody.md:
+    id: c06efd02139e
+    last_write_checksum: sha1:28bef0f59f707aa7840a79f3da7edb62e36cb6af
+    pristine_git_object: 5b138d579b84624eba77b22e454ebbe353f3bd26
+  docs/models/components/breakpolicyemployeesbodyemployees.md:
+    id: b5448b33a685
+    last_write_checksum: sha1:24d413e8b4defcd3bcab763d13479573c506eac3
+    pristine_git_object: f9cebf9a9f6347768a29feff13b0e09f187d4a13
+  docs/models/components/breakpolicyrule.md:
+    id: a52568b9bc77
+    last_write_checksum: sha1:919b0b07b6808606cf6f77aa03726f702846458d
+    pristine_git_object: a1267152ae994cc2f1be85f4a3849d34919ae5c2
+  docs/models/components/breakpolicyupdatebody.md:
+    id: 1884e4245933
+    last_write_checksum: sha1:98357c9f21e0e2d62f35b83375c294021ef563f1
+    pristine_git_object: 337d9fddb3f2e3aeece32ac0e9c02b8f16308131
+  docs/models/components/breakpolicyupdatebodybreaktype.md:
+    id: c09da54690a0
+    last_write_checksum: sha1:d467770e837438f2660c9f28c604ef014c5be2a9
+    pristine_git_object: 7670aa4ea5e03ea5482472310902ed851daf7f3c
+  docs/models/components/breakpolicyupdatebodyrules.md:
+    id: 1541fecd4227
+    last_write_checksum: sha1:8c8d884490382923d9d41e50f09b151004433142
+    pristine_git_object: 7d96d81a36bd158fdbc7d8b4e2565fdb7713a5d1
+  docs/models/components/breaktype.md:
+    id: dbb069319289
+    last_write_checksum: sha1:e1b08e31791ba257d088524f7f7da325afa25176
+    pristine_git_object: 1461ec799b7b111c499e7943a76e05dff454ec1b
   docs/models/components/bulkreport.md:
     id: 0e4a48aa1d8b
     last_write_checksum: sha1:bc8ebdec19b6ccae1df8d18086be1908b74df481
@@ -1031,8 +1075,8 @@ trackedFiles:
     pristine_git_object: 4155eb55fdf4c78e7596a9cebd3ecfb6bdea417a
   docs/models/components/embeddedtimeoffrequestpreview.md:
     id: 21cd672e13c4
-    last_write_checksum: sha1:90e56b3d1b21c78b057bd854a3a53ec2fdd7c2e1
-    pristine_git_object: 9de3e3ec23fd3297cc2752ad4937521914977cdb
+    last_write_checksum: sha1:fbad2ca91347eed42ecd772d488ff798760eca42
+    pristine_git_object: 54d0427a115e6a4f140de3b1c305416c4225a790
   docs/models/components/embeddedtimeoffrequeststatus.md:
     id: 3944d768546e
     last_write_checksum: sha1:8771a15cf8d01e3d73e1f6f298bea691b4c08afc
@@ -1787,16 +1831,12 @@ trackedFiles:
     pristine_git_object: 5121a2b278e85dc637af0e6574bbec88f2681f78
   docs/models/components/jobscreaterequestbody.md:
     id: af4c2b4f96c0
-    last_write_checksum: sha1:fdc0c6da3fe81dd8e56a83027e52f140d084c2f8
-    pristine_git_object: 2771b6bd3eccccf5afddfd223038dbc06bd8738e
-  docs/models/components/jobscreaterequestbodytreasurytippedoccupationcodes.md:
-    id: a5c2cacaa015
-    last_write_checksum: sha1:522af09bd18d03fdb6234230510cb3719fb0978f
-    pristine_git_object: 33ba5cc3e23a788c04a94375e0ec4fa9df274c1a
+    last_write_checksum: sha1:5aa45113e34da4a4f72245bd965287d075ddfe4f
+    pristine_git_object: f3e5d3d1f98237f8852821ff5cbc052deb9a2f7d
   docs/models/components/jobsupdaterequestbody.md:
     id: c6a467a6aa0d
-    last_write_checksum: sha1:306e1c9393694c4e5e157b705664abb3d01d371c
-    pristine_git_object: ea40c02229cce6fdce71940600aac8af657f1a86
+    last_write_checksum: sha1:ae402768ff2e8bf9ab48b9b0a67f2a789f15de6a
+    pristine_git_object: 4d64fdc7c65e904bf8d1e539d5042d6069dea59c
   docs/models/components/jobsupdaterequestbodytreasurytippedoccupationcodes.md:
     id: f148226d6fef
     last_write_checksum: sha1:68b1821eef645290fc5b554ff61f47269b690f68
@@ -1917,6 +1957,30 @@ trackedFiles:
     id: 7b1960681902
     last_write_checksum: sha1:e00ac6df7d1dc6f0f3f4bf8c6a4b6b2c5fa0b89d
     pristine_git_object: b0c3d113b573186bb4acb94bfd5914b78244208c
+  docs/models/components/overtimepolicy.md:
+    id: de9e6ec0e4e3
+    last_write_checksum: sha1:c2dfa5500509a2c3656ad4054a45c11c627b09f8
+    pristine_git_object: 34126298b082cd8b297c7aa5811384bb938ec98d
+  docs/models/components/overtimepolicyassignedemployees.md:
+    id: d8047b0b8105
+    last_write_checksum: sha1:1d15e92ca9888958f82d1ed9e72d4abe8354cfad
+    pristine_git_object: 835db4038d8049f47e156264310fa1072bddfd19
+  docs/models/components/overtimepolicyassignemployeesbody.md:
+    id: 374e22b99043
+    last_write_checksum: sha1:95cfe417dee01b579f0e92878f09c112c96e2fed
+    pristine_git_object: 24272bcb3627ce26d40a077eef50bc9ee6eb5217
+  docs/models/components/overtimepolicyassignemployeesbodyemployees.md:
+    id: e10de67b6efd
+    last_write_checksum: sha1:99a578135dc33185330505bb806a2ec07fde6fbc
+    pristine_git_object: 646289e9fc899372bea208e3cda197904f262e1b
+  docs/models/components/overtimepolicycreatebody.md:
+    id: 8e2944774661
+    last_write_checksum: sha1:67a21d1897466c0d160c506464ae8ff25186b59a
+    pristine_git_object: e4dcfb224c9ca81a5ee03796496814c7087a4acb
+  docs/models/components/overtimepolicyupdatebody.md:
+    id: 743075bf2695
+    last_write_checksum: sha1:6ddc00f8d3d1a32fefbd5f1df42d45b8e29f17a1
+    pristine_git_object: e182ba33235d3f8b36650d603b2d9a428e3bd55e
   docs/models/components/ownertype.md:
     id: 0fdf52c4d928
     last_write_checksum: sha1:ce90fd5b601f2d313180b9373e422bc9151fc2b9
@@ -2913,6 +2977,10 @@ trackedFiles:
     id: ab26d0e394ad
     last_write_checksum: sha1:1234d2b0236f522eaef186b8f7f4c594f46ec67e
     pristine_git_object: 03f35ef32dfb9bec8fa078066d569bdef46f2b61
+  docs/models/components/rules.md:
+    id: eb448b1a4698
+    last_write_checksum: sha1:01d2f01b72082bb12c15745968899387f87b675d
+    pristine_git_object: 678f6b33fd7aa749dda708ceb4959c040137b9a7
   docs/models/components/salaryestimate.md:
     id: 8dab5da3377d
     last_write_checksum: sha1:c0d6110e8144a4a64663a1624c65fa6fd4c4a332
@@ -3445,6 +3513,30 @@ trackedFiles:
     id: f66f8e0bc8ab
     last_write_checksum: sha1:4f43ae425fce424ed1563f9f064b039f74bfc544
     pristine_git_object: dff070ebd0193bed55c619717a0e1554226a07e1
+  docs/models/operations/deletetimetrackingbreakpoliciesbreakpolicyuuidheaderxgustoapiversion.md:
+    id: b3621242ef00
+    last_write_checksum: sha1:89ee7666f2fe8145c73ce513b4faff3cee723d38
+    pristine_git_object: 62ac09a7ef9f674844907b011b39431540eeea30
+  docs/models/operations/deletetimetrackingbreakpoliciesbreakpolicyuuidrequest.md:
+    id: 77fcdcc3e3f7
+    last_write_checksum: sha1:5658a535e7b8651e57f325d28127d58488f14cda
+    pristine_git_object: 695d395b93003ad5dfb9565b855e3ec412bb9f6f
+  docs/models/operations/deletetimetrackingbreakpoliciesbreakpolicyuuidresponse.md:
+    id: ad25a65b6114
+    last_write_checksum: sha1:be5dcabf1e15e8b926203c2d7e5514cbef7e0422
+    pristine_git_object: ec068946f8a7de656e70df6eb53b21c5b1d77a56
+  docs/models/operations/deletetimetrackingovertimepoliciesovertimepolicyuuidheaderxgustoapiversion.md:
+    id: 168b72779982
+    last_write_checksum: sha1:e1e41eb560729ce93e9875ae19e977da68e3be5c
+    pristine_git_object: 6b04e6155ecab40835a05f8c445ddf0328346f45
+  docs/models/operations/deletetimetrackingovertimepoliciesovertimepolicyuuidrequest.md:
+    id: 473417982ed8
+    last_write_checksum: sha1:f32ac62e37d9934223190cf9c5157198d65ebad2
+    pristine_git_object: 5990fdb92e3489c097fb2076fd537335f3a055cd
+  docs/models/operations/deletetimetrackingovertimepoliciesovertimepolicyuuidresponse.md:
+    id: e9673449e690
+    last_write_checksum: sha1:4c6357bdcbf64d0770adb4b51833dda75f653025
+    pristine_git_object: befb45a79934c5ad1ccaf56c8c4e1079d6b6461e
   docs/models/operations/deletev1companiescompanyidbankaccountsbankaccountidheaderxgustoapiversion.md:
     id: 4ec5299c373e
     last_write_checksum: sha1:031e05265766e86812dbe93b083918c53485f66f
@@ -3865,6 +3957,30 @@ trackedFiles:
     id: ce5d3b08d3c5
     last_write_checksum: sha1:52898259b68d80d2b4eb06b43a9ddb4dfa3211b4
     pristine_git_object: 064ed67046823c21f52cfeb0b32a00a6c90bc8c8
+  docs/models/operations/getcompaniescompanyuuidtimetrackingbreakpoliciesheaderxgustoapiversion.md:
+    id: d1ac6efe1eae
+    last_write_checksum: sha1:94f51437e23a9f4237a61f356097a4897db6fafb
+    pristine_git_object: fae0fe3ab945c780b950c6f44e3d87ffd2b44c39
+  docs/models/operations/getcompaniescompanyuuidtimetrackingbreakpoliciesrequest.md:
+    id: 0ee74dabfd00
+    last_write_checksum: sha1:ccc7a268d01e59e65e59eb08b4f2d934f448c4f6
+    pristine_git_object: 6b499fc31da864ec42d9e2d1029cbc4533cd370e
+  docs/models/operations/getcompaniescompanyuuidtimetrackingbreakpoliciesresponse.md:
+    id: d8ce014ac28c
+    last_write_checksum: sha1:7feb00f0b75826430399583d792bdba5527a6fb6
+    pristine_git_object: e9d4f5023319a3b339153998479e2d5af98e6546
+  docs/models/operations/getcompaniescompanyuuidtimetrackingovertimepoliciesheaderxgustoapiversion.md:
+    id: c3d8214b8c44
+    last_write_checksum: sha1:572eaabcf9abf5958e50db26baeb9ce5177d511e
+    pristine_git_object: c3f28fa7b6fe5ddea1fa9e0398aeb254fe19046e
+  docs/models/operations/getcompaniescompanyuuidtimetrackingovertimepoliciesrequest.md:
+    id: 44b663db3357
+    last_write_checksum: sha1:238c37b74965b3ce3469110104a9a5e42312d85a
+    pristine_git_object: 3714cbe71feea59bab367cce40a37a5bf6589d6d
+  docs/models/operations/getcompaniescompanyuuidtimetrackingovertimepoliciesresponse.md:
+    id: 9ab1310f1af4
+    last_write_checksum: sha1:15347b401dc1c2b8344131719a0e154766525b65
+    pristine_git_object: 63ffdf24e2fdb82c790f78619fd986f13b53dce9
   docs/models/operations/getcompaniescompanyuuidtreasurytippedoccupationcodesheaderxgustoapiversion.md:
     id: 55cce2f7476a
     last_write_checksum: sha1:23ad658c62848de49d0c6c8290fa1e082265aecc
@@ -4077,6 +4193,30 @@ trackedFiles:
     id: bab22db1b6b7
     last_write_checksum: sha1:6afe91a8d31bf1ba2ae30f9a6b168411eea81e1a
     pristine_git_object: 8215655854b3bf0c6191bfcd57ddf36a5e13e002
+  docs/models/operations/gettimetrackingbreakpoliciesbreakpolicyuuidheaderxgustoapiversion.md:
+    id: 266ea8f1b1ce
+    last_write_checksum: sha1:79906826e4c3abb831de2d7025e39120f4b64108
+    pristine_git_object: d77c614e042cc0c44587f4b4fea037eb82623151
+  docs/models/operations/gettimetrackingbreakpoliciesbreakpolicyuuidrequest.md:
+    id: ef517590456a
+    last_write_checksum: sha1:3f51e90df5a399f3dda171ba70a87bdc61c2f186
+    pristine_git_object: 04f0e9f8b12dedcff1c160b5cf40c6457cf589a3
+  docs/models/operations/gettimetrackingbreakpoliciesbreakpolicyuuidresponse.md:
+    id: 9b2a88fd1aa5
+    last_write_checksum: sha1:02eda5966f37e840125c2fdce015570f556f448d
+    pristine_git_object: ad556e546d490330a34281ed9d936c0d38f8b48a
+  docs/models/operations/gettimetrackingovertimepoliciesovertimepolicyuuidheaderxgustoapiversion.md:
+    id: 89b10a38688a
+    last_write_checksum: sha1:87c2634cff12c42d2fd56b954e44c091ef5c71d9
+    pristine_git_object: db0a198b7754ce8a3fc18148deb3418d58c2103c
+  docs/models/operations/gettimetrackingovertimepoliciesovertimepolicyuuidrequest.md:
+    id: 2e729459f1f3
+    last_write_checksum: sha1:be7eb5910b746bec53ace6a566418919e8a82e3a
+    pristine_git_object: 3961ff31d813bdc9fcc7e5cd5ac05df4c559a807
+  docs/models/operations/gettimetrackingovertimepoliciesovertimepolicyuuidresponse.md:
+    id: 5db9393b9ea2
+    last_write_checksum: sha1:895a57f3309a8ff938c754780e84c1f046df1579
+    pristine_git_object: b7da5b767bdae3f3f48182d541fb32046b64e2f0
   docs/models/operations/getv1benefitsbenefitidheaderxgustoapiversion.md:
     id: e35bdefad33f
     last_write_checksum: sha1:6b62c9f84c9e243a6ee7a4b5c6a6bbd7da8605de
@@ -5913,6 +6053,30 @@ trackedFiles:
     id: 8398610318da
     last_write_checksum: sha1:7ffe2b2de712add4bb034bd7bec768f36b460b11
     pristine_git_object: 918dd56edbf60c6a0155125427f0e007fafa832c
+  docs/models/operations/postcompaniescompanyuuidtimetrackingbreakpoliciesheaderxgustoapiversion.md:
+    id: 178db2c13f8e
+    last_write_checksum: sha1:8543a6fd7a0e1e9bb17a01ddaa2b732a65bcc963
+    pristine_git_object: 181ec10f9487d22a67e26a924b1b13806d390667
+  docs/models/operations/postcompaniescompanyuuidtimetrackingbreakpoliciesrequest.md:
+    id: 370bfbbf3738
+    last_write_checksum: sha1:b9e41e68b7013cc1cbbaf292d27a62f5247a1ac2
+    pristine_git_object: 5a3c43126aefbd8445011cf3c97b59c3373eb068
+  docs/models/operations/postcompaniescompanyuuidtimetrackingbreakpoliciesresponse.md:
+    id: 68796c0ed508
+    last_write_checksum: sha1:f28fa2b3b0ca3c9d3aa447dd57a242a2d185c376
+    pristine_git_object: cd12e61c39cef93520d3af95d6f48d946a42a814
+  docs/models/operations/postcompaniescompanyuuidtimetrackingovertimepoliciesheaderxgustoapiversion.md:
+    id: 88d21bb581d3
+    last_write_checksum: sha1:de5ff89f3daa8f528177476b64563d898b0d2ee1
+    pristine_git_object: c8dbc00907008e68503910734918b269cc78de72
+  docs/models/operations/postcompaniescompanyuuidtimetrackingovertimepoliciesrequest.md:
+    id: 415d25cbc05e
+    last_write_checksum: sha1:2c5490fce82f76d619d5bc3737524024002104cc
+    pristine_git_object: 8d6dd990082b78252fadbf43342382e0179e6594
+  docs/models/operations/postcompaniescompanyuuidtimetrackingovertimepoliciesresponse.md:
+    id: e95839f1afdf
+    last_write_checksum: sha1:34b94373212eac0870377d55276b6257dbe69175
+    pristine_git_object: 44693577cceb87d48cb9553d8f8becd29e1acce1
   docs/models/operations/postcompaniespayrollskipcompanyuuidheaderxgustoapiversion.md:
     id: 7305339d3a6c
     last_write_checksum: sha1:09cf0477dafbf6c9e108fc322fb283be99d0e4ea
@@ -6905,6 +7069,66 @@ trackedFiles:
     id: 6dc05195a615
     last_write_checksum: sha1:2139cf6366f579ec6322d0e7b58a6bc198ffe6fc
     pristine_git_object: 9c8fbf1c9acc5f48187a67060736593d590842c6
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidassignemployeesheaderxgustoapiversion.md:
+    id: d7c0c81e8ba8
+    last_write_checksum: sha1:ccb5d69e3190fc8fd5699630b5fe7a8dc2fa5601
+    pristine_git_object: 3e4d8df731057624c5ff5c06f61d11ae9d7f69ad
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidassignemployeesrequest.md:
+    id: 4ac10b1ec3a8
+    last_write_checksum: sha1:bf48fb824cf1020f9c8fa6bf62c3ecca9d8eb148
+    pristine_git_object: 64ded217c8a0bb97bac977360ee6354ed4d26f7f
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidassignemployeesresponse.md:
+    id: b4adb63abda1
+    last_write_checksum: sha1:e64efe06d45b8f7ea9a943044ff8cdce11be6f49
+    pristine_git_object: 1f0dcbb1f4b4567fa379ca5853041d7922a840c5
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidheaderxgustoapiversion.md:
+    id: f07a813b289f
+    last_write_checksum: sha1:925c1aa1fc5b708619931a3df41f6af5535196e5
+    pristine_git_object: a2df2e85e052e8f5af759a1c17c58b0a61d89498
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployeesheaderxgustoapiversion.md:
+    id: f24bf1519d19
+    last_write_checksum: sha1:0e13785b4f9d0f91ed302189fdb05306476a4e1f
+    pristine_git_object: 82686a2f1fb72fa33d7f2205dac62490327086fc
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployeesrequest.md:
+    id: 44688a32cc82
+    last_write_checksum: sha1:e292773b54d378cf5ca0d59651f751ca24625606
+    pristine_git_object: 3d876737823d126e3557e5c0ca39115089a50fa5
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployeesresponse.md:
+    id: b3ef7cbdc925
+    last_write_checksum: sha1:44d17335a3be1e97a27eb3bbf3be980c042a8976
+    pristine_git_object: 58a18992bc6f93d0235b2a41e0093858bdcd96be
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidrequest.md:
+    id: be55a79e6cda
+    last_write_checksum: sha1:876143f07acf2ba0a23d700bc3406f6334d89869
+    pristine_git_object: 8f56a6afc34371e3957f53792b5644882578d6e2
+  docs/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidresponse.md:
+    id: ff8edc3e228c
+    last_write_checksum: sha1:36e56a5b22c9e10c182de3dbe6c50f9707bb8fbe
+    pristine_git_object: df8a70596c570ec96efb6080ffde4723745348a7
+  docs/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidassignemployeesheaderxgustoapiversion.md:
+    id: b5d7083057a8
+    last_write_checksum: sha1:9d90c7b71785b2d769aeb7c8c214f925b91b7d3f
+    pristine_git_object: cb6f53eca2cca911d3d1b7dcaac384283bc52a0c
+  docs/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidassignemployeesrequest.md:
+    id: b51ce7fa1115
+    last_write_checksum: sha1:88d89bcee39b1c7da1378837a1f5df0dc7e6079d
+    pristine_git_object: 7737cf326a5b28045732be1fe8bdee9faa381cd5
+  docs/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidassignemployeesresponse.md:
+    id: 27a938e563fd
+    last_write_checksum: sha1:82dd3ed5b0b31df7b15bfed1f1d9db91137425e3
+    pristine_git_object: 2d6571228e05cad538a4e142f02b5cce30b97a6c
+  docs/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidheaderxgustoapiversion.md:
+    id: aa80cd9e7b57
+    last_write_checksum: sha1:289f27b40d0d8dab008b0413aee8ed403c5c5671
+    pristine_git_object: 123cdb533c71a4a961e85b4dc429924c39e870d1
+  docs/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidrequest.md:
+    id: fdbd4c594fca
+    last_write_checksum: sha1:dd7a4f87050665c308342ade6b6dcfb3f54bfc74
+    pristine_git_object: ffacf63972515ab5cd3d9be7a846c60ce514dce0
+  docs/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidresponse.md:
+    id: 298c11e3487e
+    last_write_checksum: sha1:7060163a3b8b48b5006fbdad6ba3381bef961187
+    pristine_git_object: f89c98c636295dda9386fecfc9039f4f2dc8a397
   docs/models/operations/putv1companiescompanyidbankaccountssetdefaultheaderxgustoapiversion.md:
     id: 47f7fc8a80f4
     last_write_checksum: sha1:de2f8674914b861bc3bd41ae7d41ba79635523c2
@@ -8221,6 +8445,10 @@ trackedFiles:
     id: e94091d49fcb
     last_write_checksum: sha1:d629befb512e745d4e1bc7813918c31070e114ac
     pristine_git_object: 2e07a02e186004c5701d58f9f93141a9aac582c0
+  docs/sdks/timetracking/README.md:
+    id: 91538ce44f65
+    last_write_checksum: sha1:45a0fb809565bd6e2a2e7808e04ab31b3ba0f942
+    pristine_git_object: d6ba25122970704b8aac28bfc897c8ea97f85b7f
   docs/sdks/treasurytippedoccupationcodes/README.md:
     id: fee6f44068f8
     last_write_checksum: sha1:604ef279fb582efb9330d359b171538a2da9ffd2
@@ -8259,12 +8487,12 @@ trackedFiles:
     pristine_git_object: d46cf001aebf2d88ca7076a6fa1287267b09f151
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:0f5310c4495a534baa8224fc59d50c95e4203175
-    pristine_git_object: dc640f010bb74c1ee4385fc981e190f946e18280
+    last_write_checksum: sha1:6fdc6715a2b55499c5366df76c44367fbc817595
+    pristine_git_object: e843d93c1d00a2ffb1b1ed22cf9605cc77d04495
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:0e8da047dd8cfeb3f833ef0ac1ea3458cc2bb0a0
-    pristine_git_object: ec9a999e8f0208f9fd0a9d5f014a68e5564281b8
+    last_write_checksum: sha1:72096bb9a5e18aec673816b3864f6ef1d80a076c
+    pristine_git_object: e8d0bff27c9b260c3c1db9a737847ecd4045494c
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:3a89ce46214a969ac38e8f08dfbe693a1a2416f7
@@ -9509,6 +9737,58 @@ trackedFiles:
     id: 7780a57fdf88
     last_write_checksum: sha1:ea8ae526c86ed2f901c233fb6542873cc5cc2a03
     pristine_git_object: b92f3783ab75bc9fbf8303fd6c4c1f5374381faf
+  src/funcs/timeTrackingDeleteTimeTrackingBreakPoliciesBreakPolicyUuid.ts:
+    id: 15e15998df9c
+    last_write_checksum: sha1:7bdfe6ab7ee472a9175ec72349b70008bf093b97
+    pristine_git_object: 3b1c614b7ae473a622f75cd20d23678f900b910b
+  src/funcs/timeTrackingDeleteTimeTrackingOvertimePoliciesOvertimePolicyUuid.ts:
+    id: 551dfa22f694
+    last_write_checksum: sha1:040c11512c64ee42d312600238eaa915781259fe
+    pristine_git_object: 0c5adc78ba3880403405f2bee97bc6e2d5c07cc8
+  src/funcs/timeTrackingGetCompaniesCompanyUuidTimeTrackingBreakPolicies.ts:
+    id: d154a5d3ff02
+    last_write_checksum: sha1:1764ac445daf3dc5ba06bed7835ffdc0b7fa6936
+    pristine_git_object: d4326f770208e74ba0b9f878332eee379d175464
+  src/funcs/timeTrackingGetCompaniesCompanyUuidTimeTrackingOvertimePolicies.ts:
+    id: 1a911203c055
+    last_write_checksum: sha1:8ecfe49ae4ef114a19c39d72fe2f8a0c86fe2d0d
+    pristine_git_object: 02878f800ad859a3d9dc317dca986b3c030b6f76
+  src/funcs/timeTrackingGetTimeTrackingBreakPoliciesBreakPolicyUuid.ts:
+    id: ac722012b421
+    last_write_checksum: sha1:608f9015e0b4520b2b2b92ca5d79960ae1525dc0
+    pristine_git_object: d0b30d37c44050b1fbea02941f1a59aa76f5f01b
+  src/funcs/timeTrackingGetTimeTrackingOvertimePoliciesOvertimePolicyUuid.ts:
+    id: 0c70d41ab9cd
+    last_write_checksum: sha1:31f932dba7acaff5c5148053f3bccfbd93621f26
+    pristine_git_object: f1053ff88fc77941c90853e574343008127aedbd
+  src/funcs/timeTrackingPostCompaniesCompanyUuidTimeTrackingBreakPolicies.ts:
+    id: c0ef2e266e17
+    last_write_checksum: sha1:bd4bdfd467e8c50fd4e236ed3a60f555efa8a496
+    pristine_git_object: 2eccf4deb7a1526096a36acb2b4715646dd3582f
+  src/funcs/timeTrackingPostCompaniesCompanyUuidTimeTrackingOvertimePolicies.ts:
+    id: 02a0220bd23f
+    last_write_checksum: sha1:b384f52f4ab31fc78c77a2495c12d3f2681427b8
+    pristine_git_object: 3b70c787664217c50a1b85f6ca820e9289d75ba2
+  src/funcs/timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuid.ts:
+    id: 086e381edaba
+    last_write_checksum: sha1:ef687be2b58ccc37272fbfd704ff6f200b0d0b1e
+    pristine_git_object: cd45774c6f4744f56a44b64856d917e59359232e
+  src/funcs/timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployees.ts:
+    id: acb561082698
+    last_write_checksum: sha1:98b71921d8fead5e838f4d3d825c311b0ed99230
+    pristine_git_object: f4c753a3d561b1447b2317dc76c7aa1aad646240
+  src/funcs/timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployees.ts:
+    id: b0edd0290127
+    last_write_checksum: sha1:20d5f596abdef0cbb1abcb2de110ad4cd8181d9f
+    pristine_git_object: cf40359d967ef0b4da736974afdc9bd0253b8646
+  src/funcs/timeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuid.ts:
+    id: e0ebdce4d28f
+    last_write_checksum: sha1:5a7c1e980cf668696a53fca27669020ddd3c35e2
+    pristine_git_object: 7e7af6295232450e8e0ff33dc1359f1530978c62
+  src/funcs/timeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployees.ts:
+    id: 10aa147693d6
+    last_write_checksum: sha1:8b7ad5a106d05960a49e24fcee9128ce6501bf24
+    pristine_git_object: 7a6e815a2aba0be1c6595ead635ed4d4c96deb22
   src/funcs/treasuryTippedOccupationCodesGetCompaniesCompanyUuidTreasuryTippedOccupationCodes.ts:
     id: be430a42d21d
     last_write_checksum: sha1:0dd944d1d45307808bfe9411ee4d90f4dd9de790
@@ -9575,8 +9855,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:37688597b66f00a3a9edf9e7e2c6e23cbb401e77
-    pristine_git_object: c82e0d3b7b91a11c07930ba790811d120227379e
+    last_write_checksum: sha1:4e00d9ef62ed9890ad0f83abd1c79fa31cd237b5
+    pristine_git_object: 7847f7d18e083fb45309a6e69641a601ad92415f
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -9653,6 +9933,26 @@ trackedFiles:
     id: 53a9f9676bd1
     last_write_checksum: sha1:f05e51a1f3f3ac11aa5e956225f765d4ddec9e91
     pristine_git_object: ec60c495c67f861c8dbf2ae4d21113319277f25d
+  src/models/components/breakpolicy.ts:
+    id: afbdbb3422ff
+    last_write_checksum: sha1:3ab0dd9677350e2907e751a3d40355e5e54221c8
+    pristine_git_object: da1271d18e53cead4c1a9c548f1e0b5de2d4fccc
+  src/models/components/breakpolicycreatebody.ts:
+    id: f6d7f36170c2
+    last_write_checksum: sha1:058949b6d5cf1512176235e695c45d06feca4ce6
+    pristine_git_object: fb98656e7c5dabc691dd12789e5e3986ce31682e
+  src/models/components/breakpolicyemployeesbody.ts:
+    id: 9485e868e521
+    last_write_checksum: sha1:ff2ccae27bd42f7e95af776d0c72853e557644a2
+    pristine_git_object: 49bd5bb508258dad314c8ca08c589b9a3231389f
+  src/models/components/breakpolicyrule.ts:
+    id: 37ca84758588
+    last_write_checksum: sha1:6d9148d17ed7daadbb0980eddbe435a9d95a4019
+    pristine_git_object: f2f1eab5d4d2d97b425feec74aeae641d35c8481
+  src/models/components/breakpolicyupdatebody.ts:
+    id: 7cc68c24d5e1
+    last_write_checksum: sha1:1aaa074859338c7b0fe015306a7ce6de6f133c31
+    pristine_git_object: 2cf6c87d66c331007ed8a1f26f318b892d8729e7
   src/models/components/bulkreport.ts:
     id: bcdb3b2f79d5
     last_write_checksum: sha1:29d4609c66574543642b025baed284a243dd49fa
@@ -9959,8 +10259,8 @@ trackedFiles:
     pristine_git_object: ed2d602c071a88b9ff64a16105613eabf76e8d85
   src/models/components/embeddedtimeoffrequestpreview.ts:
     id: 811a5b086e17
-    last_write_checksum: sha1:70d39fbf3b44bac164ca10855905cca64a172059
-    pristine_git_object: 2afa328c4e6ef6a88278aad2378ab7f4c10728ed
+    last_write_checksum: sha1:625cdd66d43356df24b1deffc2afa83a2b914df3
+    pristine_git_object: 1daf6d93138b578a6b682da8da0c9382aa0840ae
   src/models/components/employee.ts:
     id: a35431351ad0
     last_write_checksum: sha1:8194595cade1fdcbec8579928b7ca11ffb76880c
@@ -10235,12 +10535,12 @@ trackedFiles:
     pristine_git_object: ff14ee00dfae9d7e4d182dae53619d7a1dc9d21e
   src/models/components/jobscreaterequestbody.ts:
     id: 5ca7217fd478
-    last_write_checksum: sha1:e5c39ed18417451a752fba81af4d1a9e5668519e
-    pristine_git_object: 2ac946548aec2289fb398c03c519798689fdb341
+    last_write_checksum: sha1:20ac6df36c0ff5bdcb90c672006a2349585f9423
+    pristine_git_object: d7cbd81371c9a47659e9948d5ef4c31ad9fb14e1
   src/models/components/jobsupdaterequestbody.ts:
     id: 450c8e62d2e1
-    last_write_checksum: sha1:58483c6f027c1af4901ca58adf7bbb9ead880a96
-    pristine_git_object: e9264395479e6511d72f9ec89015cd427bb69110
+    last_write_checksum: sha1:ce08485ac03c46bc91c1b7fd6a4ae451227840d2
+    pristine_git_object: 74c604de02924e172e62a8413a69f8878d07d060
   src/models/components/location.ts:
     id: 47c90487a25b
     last_write_checksum: sha1:99978a20b84e21de255ace1539bcb788adb7a9cb
@@ -10265,6 +10565,22 @@ trackedFiles:
     id: 22f2500aefc4
     last_write_checksum: sha1:d0543f523da0281d0187347d2b74d00deb9324c1
     pristine_git_object: a05ab3f57e2bf8758e77b466ff97874467883958
+  src/models/components/overtimepolicy.ts:
+    id: 4f86e0247367
+    last_write_checksum: sha1:e61f824c9a1306a55e5f6827a68f4c2b5adff085
+    pristine_git_object: 1c5b1d6582862bbe7bd4575282c255bf4c24f53e
+  src/models/components/overtimepolicyassignemployeesbody.ts:
+    id: 512773537b51
+    last_write_checksum: sha1:68058158f1017b27dc2f58182e48c8a3d9dadd6b
+    pristine_git_object: ca8303e2b9451f5f9ce9f08c92917e073e1f6e52
+  src/models/components/overtimepolicycreatebody.ts:
+    id: 7e005e9d4ddc
+    last_write_checksum: sha1:ba71df0b4a2f1d3ab32e15d4327096a47d5f5d68
+    pristine_git_object: 580bfea50a14c9315b5409d43a08f7dc73c604fa
+  src/models/components/overtimepolicyupdatebody.ts:
+    id: 6688b328be4b
+    last_write_checksum: sha1:2cff9224024b3649266195dca22a734386857ac8
+    pristine_git_object: 83c96869825c3534f80004e44d44dd4ec88034b6
   src/models/components/paidholiday.ts:
     id: 2ccd7586bacc
     last_write_checksum: sha1:1932c2718a72012696cbe7198a32f12215164723
@@ -10773,6 +11089,14 @@ trackedFiles:
     id: ca0b44494e00
     last_write_checksum: sha1:9744c601e1cc34297a1a15b75d9e047df1f74d4f
     pristine_git_object: f00c84c116390b7abd9793ff8b78d322a724858d
+  src/models/operations/deletetimetrackingbreakpoliciesbreakpolicyuuid.ts:
+    id: be196a875d53
+    last_write_checksum: sha1:a870de29d91b658401af2902e409160bb8c6e720
+    pristine_git_object: cb35ed9218e35efdaba76636010b12debda98515
+  src/models/operations/deletetimetrackingovertimepoliciesovertimepolicyuuid.ts:
+    id: 6e17a367262b
+    last_write_checksum: sha1:1c502be0608748283224ec7602b724fa61d7200d
+    pristine_git_object: d8dc215608921676bc6c6fbc2ce16a2a8233a680
   src/models/operations/deletev1companiescompanyidbankaccountsbankaccountid.ts:
     id: ff356c9ed1e4
     last_write_checksum: sha1:bcb7dbcbd18106309959154747f83042b9c3c2d5
@@ -10897,6 +11221,14 @@ trackedFiles:
     id: 8b04ffda2360
     last_write_checksum: sha1:ee82c70640d35d0dfb2febdab082d6252bc0cd09
     pristine_git_object: e345690a3f40114dadf0c0b7c9759b3e2603db95
+  src/models/operations/getcompaniescompanyuuidtimetrackingbreakpolicies.ts:
+    id: 57fefefa9fbb
+    last_write_checksum: sha1:7c37f1148515c888883a3929a4f8c1b3f8f5fdca
+    pristine_git_object: 08495e550968e94a8505e1a577c8250c3dbfb21b
+  src/models/operations/getcompaniescompanyuuidtimetrackingovertimepolicies.ts:
+    id: 175392fcd8e4
+    last_write_checksum: sha1:c98f017a0b01ff2918a98437304ad9dd5d3d8197
+    pristine_git_object: 7773c542a3b622af12b0909d222fb24a1be812ac
   src/models/operations/getcompaniescompanyuuidtreasurytippedoccupationcodes.ts:
     id: 6521039d4355
     last_write_checksum: sha1:e5462a0e2172044f6dc08178b6ef96cdeb7a3b0f
@@ -10965,6 +11297,14 @@ trackedFiles:
     id: a4df3539b991
     last_write_checksum: sha1:f90f591c8771aab5cdcaa2fb58cad230822e30ac
     pristine_git_object: 5de00216488cd7d48a236825ce7741289456b4b0
+  src/models/operations/gettimetrackingbreakpoliciesbreakpolicyuuid.ts:
+    id: b1bd5bb00eb6
+    last_write_checksum: sha1:fcab602623de2d73cf2162bb15d05f94005ebb55
+    pristine_git_object: d3c468b22b0d75133948bd71baecf14d7710b318
+  src/models/operations/gettimetrackingovertimepoliciesovertimepolicyuuid.ts:
+    id: ed0b7862aa83
+    last_write_checksum: sha1:7bcbee722ef1ba0b79d6b977b0d2360eefd5075c
+    pristine_git_object: 6bc5148bdb30135de36e2b9100ef6297b29df216
   src/models/operations/getv1benefits.ts:
     id: 6804d4511ff1
     last_write_checksum: sha1:cca489a22fc0669258cc45ea14f711b76b75227a
@@ -11513,6 +11853,14 @@ trackedFiles:
     id: 04417643e9fd
     last_write_checksum: sha1:b9116ebbaae8df657b2f72bb0bbc176102cb7132
     pristine_git_object: 8311bcab2baa44c7e18ac916ff59650a80059f42
+  src/models/operations/postcompaniescompanyuuidtimetrackingbreakpolicies.ts:
+    id: a9ca7005d434
+    last_write_checksum: sha1:50be58dce9d64534a8bbbc938d3fe004dd636bdf
+    pristine_git_object: 191b931419ca7737e33b856443121e2c1fa277d2
+  src/models/operations/postcompaniescompanyuuidtimetrackingovertimepolicies.ts:
+    id: be24c8af3062
+    last_write_checksum: sha1:1a3ec8980442f7fc88806cd0286d2764f75abcef
+    pristine_git_object: a0004d3b36541ca360e5e77b9f7d86ebf654f350
   src/models/operations/postcompaniespayrollskipcompanyuuid.ts:
     id: 116f14c59e34
     last_write_checksum: sha1:cbc4389c675005ecb1a58a92b10067586a07678c
@@ -11785,6 +12133,26 @@ trackedFiles:
     id: a751803f628f
     last_write_checksum: sha1:4c00131c714e32e7db2f7e04f1a096948f68fcae
     pristine_git_object: b77d1d79a630d444bd5c90e455290f322ec0d0de
+  src/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuid.ts:
+    id: 23fdd9642870
+    last_write_checksum: sha1:0c278c4f602d357bbd14c2526968c934cda2d397
+    pristine_git_object: 92b9baba020d0544cf2acfa6ec5ee6d0d6f8bcce
+  src/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidassignemployees.ts:
+    id: 5cfe1f77dd1e
+    last_write_checksum: sha1:a3d14e6dac58a7e9c76d8622e43287d7323c0ce8
+    pristine_git_object: d93ef63d914d9119b292725391e0a99de216bf5a
+  src/models/operations/puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployees.ts:
+    id: ea6f41560e95
+    last_write_checksum: sha1:83ae7af496f2fdea090e99aba7f6afda47b6d066
+    pristine_git_object: 3706d94bb55bf7515edf031eaebcac1bea861988
+  src/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuid.ts:
+    id: 6fdad3d5657a
+    last_write_checksum: sha1:a7e74bf2d181864185e5b40c6e1e74898cf70955
+    pristine_git_object: 01abeb422c10531ddf88ac8cc7e9160a698fca70
+  src/models/operations/puttimetrackingovertimepoliciesovertimepolicyuuidassignemployees.ts:
+    id: f88a35bd8f32
+    last_write_checksum: sha1:4cf3bb19c54a9129d69e8ba187649773f29ed803
+    pristine_git_object: acd63e4f020ae0a2bd9fe58b121c20ffe33b879c
   src/models/operations/putv1companies.ts:
     id: d7eb1985b07d
     last_write_checksum: sha1:b45acbe14b5161ec7005d60932f83562780356ae
@@ -13885,6 +14253,74 @@ trackedFiles:
     id: 6e8e5e6db36a
     last_write_checksum: sha1:af81bf9748763d521576c5825cdc99cfc45627ba
     pristine_git_object: 5fcc87a5fbcf401cea6e877c4254539ee235814a
+  src/react-query/timeTrackingDeleteTimeTrackingBreakPoliciesBreakPolicyUuid.ts:
+    id: f218e3806454
+    last_write_checksum: sha1:36df91a5e64f0407d996db52ba569cccc8030817
+    pristine_git_object: 35b2089cc1a0525146e74167eb4003542326feed
+  src/react-query/timeTrackingDeleteTimeTrackingOvertimePoliciesOvertimePolicyUuid.ts:
+    id: 11232dba465b
+    last_write_checksum: sha1:adc5b7c617b1c11e880389bd1da38e010a366784
+    pristine_git_object: 0fb41e872b51a47e93df925d486381dba576988b
+  src/react-query/timeTrackingGetCompaniesCompanyUuidTimeTrackingBreakPolicies.core.ts:
+    id: b4b00ddcb5ae
+    last_write_checksum: sha1:f6a347fb7539bc40b2e139d141d7f92d43522c1c
+    pristine_git_object: 22442b7cde27550d99c0b98fc39d56fb38919d2d
+  src/react-query/timeTrackingGetCompaniesCompanyUuidTimeTrackingBreakPolicies.ts:
+    id: 1ce87d91df09
+    last_write_checksum: sha1:a68548a04190181fc09c6318b03caca15a1bd502
+    pristine_git_object: 5672e4b990f2f72f98c9afa373d389f3422ac46d
+  src/react-query/timeTrackingGetCompaniesCompanyUuidTimeTrackingOvertimePolicies.core.ts:
+    id: df2483afcb50
+    last_write_checksum: sha1:c406b9d1ba300ddc9ad92ba2ad72218793c1a147
+    pristine_git_object: 38d501bb28b2701231e48cba11bfec9904a566cc
+  src/react-query/timeTrackingGetCompaniesCompanyUuidTimeTrackingOvertimePolicies.ts:
+    id: 8744071190c3
+    last_write_checksum: sha1:2c47e28a98a22ae26efbfac467e2be3775cc08d7
+    pristine_git_object: 21b121967d10f8c5e7c444a9d229a68313f74047
+  src/react-query/timeTrackingGetTimeTrackingBreakPoliciesBreakPolicyUuid.core.ts:
+    id: 1213809887a9
+    last_write_checksum: sha1:e21b4ad1cc47d1e2e3f4c63fec7620a60cb0b465
+    pristine_git_object: 51912e101bda95ff1e0f8184bc089b20605deaec
+  src/react-query/timeTrackingGetTimeTrackingBreakPoliciesBreakPolicyUuid.ts:
+    id: d1c0540bd6c1
+    last_write_checksum: sha1:896c30ecaab8777949e1ac7449e557f206357774
+    pristine_git_object: dca075d9fc0c44f3492c0822da31d18fb627e035
+  src/react-query/timeTrackingGetTimeTrackingOvertimePoliciesOvertimePolicyUuid.core.ts:
+    id: a5e20d315f82
+    last_write_checksum: sha1:0696d226f541a1f1bb76ca444d44c9baddca652c
+    pristine_git_object: a9fbe942fd8094bd0ae9146b60287a1623d79b0e
+  src/react-query/timeTrackingGetTimeTrackingOvertimePoliciesOvertimePolicyUuid.ts:
+    id: 0d0bb17357b1
+    last_write_checksum: sha1:fa11cf1429e5602ee788556f5fa7c62a6fd0d87f
+    pristine_git_object: a561a628f4052cbf5bb0ebcf609339acaa94875d
+  src/react-query/timeTrackingPostCompaniesCompanyUuidTimeTrackingBreakPolicies.ts:
+    id: de7b2601a612
+    last_write_checksum: sha1:cc13a7e0633391eceab81c6c951b70318eda70d3
+    pristine_git_object: 0cd49a3e880b299f2bfdbe64e497a31a235097cf
+  src/react-query/timeTrackingPostCompaniesCompanyUuidTimeTrackingOvertimePolicies.ts:
+    id: 7ba6516b4b60
+    last_write_checksum: sha1:b68badd8611d6e8bda137cab3b73729565cd57fb
+    pristine_git_object: 54ee3bc496e49748d5da0b61102dcc6a8311a3a1
+  src/react-query/timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuid.ts:
+    id: 31a933c26d50
+    last_write_checksum: sha1:eaf333adae4a9aa38fe7545e8d54f05d3b83430d
+    pristine_git_object: ce1d2cd8360c3f87ec1bc005fd0d4a9cd1b4e4f2
+  src/react-query/timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployees.ts:
+    id: ff23b6eedebb
+    last_write_checksum: sha1:0ad8841c91e959d207f991104a85cbab4783a31d
+    pristine_git_object: 7116891ba706412307d0a73925151d456072de03
+  src/react-query/timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployees.ts:
+    id: 9dd2cd6c941b
+    last_write_checksum: sha1:59c8fcb54483dba67ebada9dede1d7cf8d3edcd2
+    pristine_git_object: f8e30a5e181c7fcec37170a12d4bd16e9d84af3c
+  src/react-query/timeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuid.ts:
+    id: 992538cd9510
+    last_write_checksum: sha1:335dffec3e336eb62537054e88cff413c752fd05
+    pristine_git_object: eebeb9fd81420d25b91da98f0d8c6dc02393f501
+  src/react-query/timeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployees.ts:
+    id: e94083d587a8
+    last_write_checksum: sha1:300a636694960c1332d4c69ee7cdf13b4db087f2
+    pristine_git_object: 12cf2cb163e06f7eea6e187bc299a1fc376a9fcc
   src/react-query/treasuryTippedOccupationCodesGetCompaniesCompanyUuidTreasuryTippedOccupationCodes.core.ts:
     id: 24b2f4f3c972
     last_write_checksum: sha1:7a53217ee3ffd0ad9ff2aa79e917b03ea5bc9910
@@ -14379,12 +14815,12 @@ trackedFiles:
     pristine_git_object: c0971f653b8938088b956bbe08c53791729bfd3b
   src/sdk/sdk.lazy.ts:
     id: 233f4c752326
-    last_write_checksum: sha1:3cc53d4b5c6869cb700f234193d4280e85272eae
-    pristine_git_object: 8e185bd22b54864b930af519ce3b6dde3da3a154
+    last_write_checksum: sha1:bab135534e7ab896576d7f9c2f1e591700be6d7a
+    pristine_git_object: 71c1e14936175bf50f3c51b0f1efe3e4f0d69fde
   src/sdk/sdk.ts:
     id: 784571af2f69
-    last_write_checksum: sha1:1cc750962b8c7908247b35cfc2caadbfdb7fbc5c
-    pristine_git_object: dae09221e1cbb90236a6f99e7121990729ad049a
+    last_write_checksum: sha1:bf19ee15f8d5de59e52c98dd639ed9bff72cbcb5
+    pristine_git_object: 10ecab83dc4cf0d5e7b056dc8c2f66ec2445f7f4
   src/sdk/signatories.lazy.ts:
     id: ce31c132b9a3
     last_write_checksum: sha1:c3422aa35681d5c02275ef08d86f001a2f299066
@@ -14441,6 +14877,14 @@ trackedFiles:
     id: d43a9d5eb29f
     last_write_checksum: sha1:5d1fa614dc81310adc3cca45a4312f9fe9466d07
     pristine_git_object: 0759c750113dbd957e98b015b11c93e00fca1f3a
+  src/sdk/timetracking.lazy.ts:
+    id: 3db050cc3752
+    last_write_checksum: sha1:8851a5bd7b368f48a5aa83b584c7ab0d3af1d052
+    pristine_git_object: 913d96d87da17166336ab6b9c4b812e5a660a1e9
+  src/sdk/timetracking.ts:
+    id: 2d59c63f4419
+    last_write_checksum: sha1:d61f7767ff7123236cbc5bf6c1f45bb0700dcb95
+    pristine_git_object: 99d0748256c681258b4639326ab3b4f1682588d8
   src/sdk/treasurytippedoccupationcodes.lazy.ts:
     id: 6c3127a9c22d
     last_write_checksum: sha1:181452b43d2b5a2496f45b49931fdf30f40b0be8
@@ -18735,7 +19179,7 @@ examples:
         application/json: {"employee_uuid": "<id>", "policy_uuid": "<id>", "start_date": "<value>", "end_date": "<value>", "days": {"key": "<value>", "key1": "<value>", "key2": "<value>"}}
       responses:
         "200":
-          application/json: {"balance_hours": "64.0", "this_request_hours": "16.0", "other_requested_hours": "0.0", "remaining_balance_hours": "48.0", "allow_negative_balance": false, "unlimited": false}
+          application/json: {"balance_hours": "64.0", "this_request_hours": "16.0", "other_requested_hours": "0.0", "remaining_balance_hours": "48.0", "allow_negative_balance": false, "negative_balance_limit_hours": 8, "unlimited": false}
         "404":
           application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
   get-v1-time_off-requests-time_off_request_uuid:
@@ -18954,5 +19398,220 @@ examples:
       responses:
         "200":
           application/json: [{}]
+  get-companies-company_uuid-time_tracking-break_policies:
+    speakeasy-default-get-companies-company-uuid-time-tracking-break-policies:
+      parameters:
+        path:
+          company_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      responses:
+        "200":
+          application/json: [{"uuid": "56637e9e-b605-4779-ac62-716754e1548b", "company_uuid": "<id>", "name": "<value>", "jurisdiction": "<value>", "pay_premium": true, "version": "<value>", "rules": [{"uuid": "f713b61c-207f-40c5-a9bb-7b702b396ab4", "break_type": "rest", "break_duration_in_minutes": 797865, "for_hours_worked_in_minutes": 269298, "minimum_time_required_in_minutes": 129376, "is_paid": true}], "assigned_employees": []}]
+        "404":
+          application/json: {"errors": []}
+        "422":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+  post-companies-company_uuid-time_tracking-break_policies:
+    speakeasy-default-post-companies-company-uuid-time-tracking-break-policies:
+      parameters:
+        path:
+          company_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"name": "<value>", "pay_premium": false, "rules": [{"break_type": "rest", "is_paid": false, "break_duration_in_minutes": 792617, "for_hours_worked_in_minutes": 611042}]}
+      responses:
+        "201":
+          application/json: {"uuid": "da2c9db0-788a-4f42-88a3-7c22338fd45a", "company_uuid": "<id>", "name": "<value>", "jurisdiction": "<value>", "pay_premium": true, "version": "<value>", "rules": [], "assigned_employees": [{"uuid": "7de294fd-4a8e-494a-8012-32f525dfc3df"}]}
+        "404":
+          application/json: {"errors": []}
+        "409":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": []}
+  get-time_tracking-break_policies-break_policy_uuid:
+    speakeasy-default-get-time-tracking-break-policies-break-policy-uuid:
+      parameters:
+        path:
+          break_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      responses:
+        "200":
+          application/json: {"uuid": "cec4d4af-f3af-4a81-8447-b4ea1c9ac6c6", "company_uuid": "<id>", "name": "<value>", "jurisdiction": "<value>", "pay_premium": true, "version": "<value>", "rules": [{"uuid": "fc32f8cf-8ce7-49af-8143-126a51fef285", "break_type": "rest", "break_duration_in_minutes": 579603, "for_hours_worked_in_minutes": 148972, "minimum_time_required_in_minutes": 311106, "is_paid": false}], "assigned_employees": []}
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": []}
+  put-time_tracking-break_policies-break_policy_uuid:
+    speakeasy-default-put-time-tracking-break-policies-break-policy-uuid:
+      parameters:
+        path:
+          break_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"version": "56d00c178bc7393b2a206ed6a86afcb4", "name": "<value>", "pay_premium": false, "rules": [{"is_paid": false, "break_duration_in_minutes": 53672, "for_hours_worked_in_minutes": 293847}]}
+      responses:
+        "200":
+          application/json: {"uuid": "67515979-ddf5-4b5f-91b7-2e7006e54777", "company_uuid": "<id>", "name": "<value>", "jurisdiction": "<value>", "pay_premium": false, "version": "<value>", "rules": [{"uuid": "1fae9431-211f-475d-b26a-1ae99a8e6315", "break_type": "rest", "break_duration_in_minutes": 521282, "for_hours_worked_in_minutes": 474205, "minimum_time_required_in_minutes": 334557, "is_paid": false}], "assigned_employees": []}
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "409":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": []}
+  delete-time_tracking-break_policies-break_policy_uuid:
+    speakeasy-default-delete-time-tracking-break-policies-break-policy-uuid:
+      parameters:
+        path:
+          break_policy_uuid: "<id>"
+        query:
+          version: "<value>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      responses:
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "409":
+          application/json: {"errors": []}
+        "422":
+          application/json: {"errors": []}
+  put-time_tracking-break_policies-break_policy_uuid-assign_employees:
+    speakeasy-default-put-time-tracking-break-policies-break-policy-uuid-assign-employees:
+      parameters:
+        path:
+          break_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"version": "56d00c178bc7393b2a206ed6a86afcb4", "employees": []}
+      responses:
+        "200":
+          application/json: {"uuid": "cadb7593-af19-4457-9516-860f311cb7ab", "company_uuid": "<id>", "name": "<value>", "jurisdiction": "<value>", "pay_premium": true, "version": null, "rules": [], "assigned_employees": []}
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "409":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+  put-time_tracking-break_policies-break_policy_uuid-remove_employees:
+    speakeasy-default-put-time-tracking-break-policies-break-policy-uuid-remove-employees:
+      parameters:
+        path:
+          break_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"version": "56d00c178bc7393b2a206ed6a86afcb4", "employees": []}
+      responses:
+        "200":
+          application/json: {"uuid": "8eb7885e-8f55-432d-aca2-ac976d909795", "company_uuid": "<id>", "name": "<value>", "jurisdiction": "<value>", "pay_premium": false, "version": "<value>", "rules": [{"uuid": "23edb612-596f-4898-9b7b-e6a913e4bd78", "break_type": "meal", "break_duration_in_minutes": 938265, "for_hours_worked_in_minutes": 682525, "minimum_time_required_in_minutes": 227095, "is_paid": false}], "assigned_employees": [{"uuid": "87bfe4bc-60c2-481e-b70f-db12157a265d"}]}
+        "404":
+          application/json: {"errors": []}
+        "409":
+          application/json: {"errors": []}
+        "422":
+          application/json: {"errors": []}
+  get-companies-company_uuid-time_tracking-overtime_policies:
+    speakeasy-default-get-companies-company-uuid-time-tracking-overtime-policies:
+      parameters:
+        path:
+          company_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      responses:
+        "200":
+          application/json: [{"uuid": "5c0123dd-a834-4f8f-8c42-89320bcec5ee", "company_uuid": "<id>", "name": "<value>", "weekly_overtime_hours_threshold": 857637, "daily_overtime_hours_threshold": 661823, "double_overtime_hours_threshold": 926734, "work_week_consecutive_days_threshold": 76377, "version": "<value>", "assigned_employees": []}]
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+  post-companies-company_uuid-time_tracking-overtime_policies:
+    speakeasy-default-post-companies-company-uuid-time-tracking-overtime-policies:
+      parameters:
+        path:
+          company_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"name": "<value>", "weekly_overtime_hours_threshold": 137278}
+      responses:
+        "201":
+          application/json: {"uuid": "78f26241-4537-411d-879e-146d560d5b20", "company_uuid": "<id>", "name": "<value>", "weekly_overtime_hours_threshold": 890289, "daily_overtime_hours_threshold": 584270, "double_overtime_hours_threshold": 646216, "work_week_consecutive_days_threshold": 52581, "version": "<value>", "assigned_employees": []}
+        "404":
+          application/json: {"errors": []}
+        "409":
+          application/json: {"errors": []}
+        "422":
+          application/json: {"errors": []}
+  get-time_tracking-overtime_policies-overtime_policy_uuid:
+    speakeasy-default-get-time-tracking-overtime-policies-overtime-policy-uuid:
+      parameters:
+        path:
+          overtime_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      responses:
+        "200":
+          application/json: {"uuid": "2d46583c-87fd-4980-8d1f-d1eb6388a7cd", "company_uuid": "<id>", "name": "<value>", "weekly_overtime_hours_threshold": 86060, "daily_overtime_hours_threshold": 978868, "double_overtime_hours_threshold": 177799, "work_week_consecutive_days_threshold": 347708, "version": "<value>", "assigned_employees": []}
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+  put-time_tracking-overtime_policies-overtime_policy_uuid:
+    speakeasy-default-put-time-tracking-overtime-policies-overtime-policy-uuid:
+      parameters:
+        path:
+          overtime_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"version": "56d00c178bc7393b2a206ed6a86afcb4"}
+      responses:
+        "200":
+          application/json: {"uuid": "d793de86-f0e5-4542-97fc-3d1263ec5611", "company_uuid": "<id>", "name": "<value>", "weekly_overtime_hours_threshold": 303158, "daily_overtime_hours_threshold": 714762, "double_overtime_hours_threshold": 769237, "work_week_consecutive_days_threshold": 11651, "version": "<value>", "assigned_employees": []}
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "409":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+  delete-time_tracking-overtime_policies-overtime_policy_uuid:
+    speakeasy-default-delete-time-tracking-overtime-policies-overtime-policy-uuid:
+      parameters:
+        path:
+          overtime_policy_uuid: "<id>"
+        query:
+          version: "<value>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      responses:
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "409":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "422":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+  put-time_tracking-overtime_policies-overtime_policy_uuid-assign_employees:
+    speakeasy-default-put-time-tracking-overtime-policies-overtime-policy-uuid-assign-employees:
+      parameters:
+        path:
+          overtime_policy_uuid: "<id>"
+        header:
+          X-Gusto-API-Version: "2026-12-01"
+      requestBody:
+        application/json: {"version": "56d00c178bc7393b2a206ed6a86afcb4", "employees": []}
+      responses:
+        "200":
+          application/json: {"uuid": "d4a7cf76-6d32-4ff6-ae5b-c9cf5f8a6195", "company_uuid": "<id>", "name": "<value>", "weekly_overtime_hours_threshold": 866048, "daily_overtime_hours_threshold": 192624, "double_overtime_hours_threshold": 652862, "work_week_consecutive_days_threshold": null, "version": "<value>", "assigned_employees": []}
+        "404":
+          application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "409":
+          application/json: {"errors": []}
+        "422":
+          application/json: {"errors": []}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Typescript SDK Changes:\n* `gustoembedded.jobsAndCompensations.createJob()`: \n  *  `request.jobsCreateRequestBody.treasuryTippedOccupationCodes` **Removed** (Breaking ⚠️)\n* `gustoembedded.timeTracking.putTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployees()`: **Added**\n* `gustoembedded.timeTracking.postCompaniesCompanyUuidTimeTrackingOvertimePolicies()`: **Added**\n* `gustoembedded.timeTracking.putTimeTrackingBreakPoliciesBreakPolicyUuid()`: **Added**\n* `gustoembedded.timeTracking.deleteTimeTrackingBreakPoliciesBreakPolicyUuid()`: **Added**\n* `gustoembedded.timeTracking.putTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployees()`: **Added**\n* `gustoembedded.timeTracking.getCompaniesCompanyUuidTimeTrackingBreakPolicies()`: **Added**\n* `gustoembedded.timeTracking.getCompaniesCompanyUuidTimeTrackingOvertimePolicies()`: **Added**\n* `gustoembedded.timeTracking.getTimeTrackingBreakPoliciesBreakPolicyUuid()`: **Added**\n* `gustoembedded.timeTracking.getTimeTrackingOvertimePoliciesOvertimePolicyUuid()`: **Added**\n* `gustoembedded.timeTracking.putTimeTrackingOvertimePoliciesOvertimePolicyUuid()`: **Added**\n* `gustoembedded.timeTracking.deleteTimeTrackingOvertimePoliciesOvertimePolicyUuid()`: **Added**\n* `gustoembedded.timeTracking.putTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployees()`: **Added**\n* `gustoembedded.timeTracking.postCompaniesCompanyUuidTimeTrackingBreakPolicies()`: **Added**\n* `gustoembedded.timeOffRequests.postV1CompaniesCompanyUuidTimeOffRequestsPreview()`:  `response.negativeBalanceLimitHours` **Added**\n"

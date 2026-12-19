@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -57,26 +57,28 @@ export type TaxRequirementStatesList = {
 };
 
 /** @internal */
-export const SetupStatus$inboundSchema: z.ZodNativeEnum<typeof SetupStatus> = z
-  .nativeEnum(SetupStatus);
+export const SetupStatus$inboundSchema: z.ZodNativeEnum<typeof SetupStatus> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SetupStatus));
 
 /** @internal */
 export const TaxRequirementStatesList$inboundSchema: z.ZodType<
   TaxRequirementStatesList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  state: z.string().optional(),
-  setup_status: SetupStatus$inboundSchema.optional(),
-  default_rates_applied: z.boolean().optional(),
-  ready_to_run_payroll: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "setup_status": "setupStatus",
-    "default_rates_applied": "defaultRatesApplied",
-    "ready_to_run_payroll": "readyToRunPayroll",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: z.string().optional(),
+    setup_status: SetupStatus$inboundSchema.optional(),
+    default_rates_applied: z.boolean().optional(),
+    ready_to_run_payroll: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "setup_status": "setupStatus",
+      "default_rates_applied": "defaultRatesApplied",
+      "ready_to_run_payroll": "readyToRunPayroll",
+    });
+  })
+);
 
 export function taxRequirementStatesListFromJSON(
   jsonString: string,

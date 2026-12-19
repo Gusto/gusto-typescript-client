@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PostV1CompaniesCompanyIdBankAccountsResponse = {
 export const PostV1CompaniesCompanyIdBankAccountsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdBankAccountsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1CompaniesCompanyIdBankAccountsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyIdBankAccountsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostV1CompaniesCompanyIdBankAccountsRequest$Outbound = {
@@ -75,19 +77,21 @@ export const PostV1CompaniesCompanyIdBankAccountsRequest$outboundSchema:
     PostV1CompaniesCompanyIdBankAccountsRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdBankAccountsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyIdBankAccountsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    companyBankAccountRequest: CompanyBankAccountRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      companyBankAccountRequest: "Company-Bank-Account-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyIdBankAccountsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      companyBankAccountRequest: CompanyBankAccountRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        companyBankAccountRequest: "Company-Bank-Account-Request",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdBankAccountsRequestToJSON(
   postV1CompaniesCompanyIdBankAccountsRequest:
@@ -106,15 +110,17 @@ export const PostV1CompaniesCompanyIdBankAccountsResponse$inboundSchema:
     PostV1CompaniesCompanyIdBankAccountsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Company-Bank-Account": CompanyBankAccount$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Company-Bank-Account": "companyBankAccount",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Company-Bank-Account": CompanyBankAccount$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Company-Bank-Account": "companyBankAccount",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdBankAccountsResponseFromJSON(
   jsonString: string,

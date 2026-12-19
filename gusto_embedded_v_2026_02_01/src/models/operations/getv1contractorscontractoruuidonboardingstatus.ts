@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1ContractorsContractorUuidOnboardingStatusResponse = {
 export const GetV1ContractorsContractorUuidOnboardingStatusHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorsContractorUuidOnboardingStatusHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorsContractorUuidOnboardingStatusHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1ContractorsContractorUuidOnboardingStatusHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -73,17 +75,19 @@ export const GetV1ContractorsContractorUuidOnboardingStatusRequest$outboundSchem
     GetV1ContractorsContractorUuidOnboardingStatusRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorsContractorUuidOnboardingStatusRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorsContractorUuidOnboardingStatusHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    contractorUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorsContractorUuidOnboardingStatusHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      contractorUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidOnboardingStatusRequestToJSON(
   getV1ContractorsContractorUuidOnboardingStatusRequest:
@@ -102,16 +106,18 @@ export const GetV1ContractorsContractorUuidOnboardingStatusResponse$inboundSchem
     GetV1ContractorsContractorUuidOnboardingStatusResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Onboarding-Status": ContractorOnboardingStatus$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Onboarding-Status": "contractorOnboardingStatus",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Onboarding-Status": ContractorOnboardingStatus$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Onboarding-Status": "contractorOnboardingStatus",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidOnboardingStatusResponseFromJSON(
   jsonString: string,

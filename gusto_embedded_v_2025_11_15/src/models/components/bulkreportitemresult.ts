@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -63,29 +63,33 @@ export type BulkReportItemResult = {
 /** @internal */
 export const BulkReportItemResultReportType$inboundSchema: z.ZodNativeEnum<
   typeof BulkReportItemResultReportType
-> = z.nativeEnum(BulkReportItemResultReportType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(BulkReportItemResultReportType)
+);
 
 /** @internal */
 export const BulkReportItemResultStatus$inboundSchema: z.ZodNativeEnum<
   typeof BulkReportItemResultStatus
-> = z.nativeEnum(BulkReportItemResultStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BulkReportItemResultStatus));
 
 /** @internal */
 export const BulkReportItemResult$inboundSchema: z.ZodType<
   BulkReportItemResult,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  report_type: BulkReportItemResultReportType$inboundSchema,
-  file_type: z.string(),
-  status: BulkReportItemResultStatus$inboundSchema,
-  error: z.nullable(z.string()),
-}).transform((v) => {
-  return remap$(v, {
-    "report_type": "reportType",
-    "file_type": "fileType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    report_type: BulkReportItemResultReportType$inboundSchema,
+    file_type: z.string(),
+    status: BulkReportItemResultStatus$inboundSchema,
+    error: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "report_type": "reportType",
+      "file_type": "fileType",
+    });
+  })
+);
 
 export function bulkReportItemResultFromJSON(
   jsonString: string,

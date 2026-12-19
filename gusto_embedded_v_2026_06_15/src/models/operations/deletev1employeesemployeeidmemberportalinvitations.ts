@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -49,8 +49,10 @@ export type DeleteV1EmployeesEmployeeIdMemberPortalInvitationsResponse = {
 export const DeleteV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -66,17 +68,19 @@ export const DeleteV1EmployeesEmployeeIdMemberPortalInvitationsRequest$outboundS
     DeleteV1EmployeesEmployeeIdMemberPortalInvitationsRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1EmployeesEmployeeIdMemberPortalInvitationsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1EmployeesEmployeeIdMemberPortalInvitationsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function deleteV1EmployeesEmployeeIdMemberPortalInvitationsRequestToJSON(
   deleteV1EmployeesEmployeeIdMemberPortalInvitationsRequest:
@@ -94,13 +98,15 @@ export const DeleteV1EmployeesEmployeeIdMemberPortalInvitationsResponse$inboundS
     DeleteV1EmployeesEmployeeIdMemberPortalInvitationsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1EmployeesEmployeeIdMemberPortalInvitationsResponseFromJSON(
   jsonString: string,

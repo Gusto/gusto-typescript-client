@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,7 +62,9 @@ export type PutV1ContractorsContractorUuidAddressResponse = {
 export const PutV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PutV1ContractorsContractorUuidAddressRequest$Outbound = {
@@ -77,19 +79,21 @@ export const PutV1ContractorsContractorUuidAddressRequest$outboundSchema:
     PutV1ContractorsContractorUuidAddressRequest$Outbound,
     z.ZodTypeDef,
     PutV1ContractorsContractorUuidAddressRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    contractorUuid: z.string(),
-    contractorAddressUpdateBody: ContractorAddressUpdateBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-      contractorAddressUpdateBody: "Contractor-Address-Update-Body",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      contractorUuid: z.string(),
+      contractorAddressUpdateBody: ContractorAddressUpdateBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+        contractorAddressUpdateBody: "Contractor-Address-Update-Body",
+      });
+    })
+  );
 
 export function putV1ContractorsContractorUuidAddressRequestToJSON(
   putV1ContractorsContractorUuidAddressRequest:
@@ -108,15 +112,17 @@ export const PutV1ContractorsContractorUuidAddressResponse$inboundSchema:
     PutV1ContractorsContractorUuidAddressResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Address": ContractorAddress$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Address": "contractorAddress",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Address": ContractorAddress$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Address": "contractorAddress",
+      });
+    })
+  );
 
 export function putV1ContractorsContractorUuidAddressResponseFromJSON(
   jsonString: string,

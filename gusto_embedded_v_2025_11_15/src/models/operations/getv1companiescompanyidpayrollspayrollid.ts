@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +63,7 @@ export type GetV1CompaniesCompanyIdPayrollsPayrollIdRequest = {
    */
   payrollId: string;
   /**
-   * Include the requested attribute in the response, for multiple attributes comma separate the values, i.e. `?include=benefits,deductions,taxes`
+   * Include the requested attribute in the response, for multiple attributes comma separate the values, i.e. `?include=benefits,deductions,taxes`. The include option `totals` is ignored and will be removed from the list of valid values in a future API version. `totals` are always included for calculated and processed payrolls.
    */
   include?:
     | Array<GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude>
@@ -91,15 +94,17 @@ export type GetV1CompaniesCompanyIdPayrollsPayrollIdResponse = {
 export const GetV1CompaniesCompanyIdPayrollsPayrollIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPayrollsPayrollIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdPayrollsPayrollIdHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdPayrollsPayrollIdHeaderXGustoAPIVersion)
   );
 
 /** @internal */
 export const GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude
-  > = z.nativeEnum(GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude)
+  );
 
 /** @internal */
 export type GetV1CompaniesCompanyIdPayrollsPayrollIdRequest$Outbound = {
@@ -118,26 +123,36 @@ export const GetV1CompaniesCompanyIdPayrollsPayrollIdRequest$outboundSchema:
     GetV1CompaniesCompanyIdPayrollsPayrollIdRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdPayrollsPayrollIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdPayrollsPayrollIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    payrollId: z.string(),
-    include: z.array(
-      GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude$outboundSchema,
-    ).optional(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-    sortBy: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payrollId: "payroll_id",
-      sortBy: "sort_by",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdPayrollsPayrollIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      payrollId: z.string(),
+      include: z.array(
+        GetV1CompaniesCompanyIdPayrollsPayrollIdQueryParamInclude$outboundSchema,
+      ).optional(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+      sortBy: z.string().refine(
+        matchesPattern$(
+          "^(first_name|last_name)(:(asc|desc))?(,(first_name|last_name)(:(asc|desc))?)*$",
+        ),
+        {
+          message:
+            "Value must match pattern ^(first_name|last_name)(:(asc|desc))?(,(first_name|last_name)(:(asc|desc))?)*$",
+        },
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payrollId: "payroll_id",
+        sortBy: "sort_by",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPayrollsPayrollIdRequestToJSON(
   getV1CompaniesCompanyIdPayrollsPayrollIdRequest:
@@ -156,15 +171,17 @@ export const GetV1CompaniesCompanyIdPayrollsPayrollIdResponse$inboundSchema:
     GetV1CompaniesCompanyIdPayrollsPayrollIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Show": PayrollShow$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Show": "payrollShow",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Show": PayrollShow$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Show": "payrollShow",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPayrollsPayrollIdResponseFromJSON(
   jsonString: string,

@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
@@ -130,7 +131,9 @@ export type PayrollShowFixedCompensations = {
    * Per-workweek amounts for this compensation, one entry per workweek
    *
    * @remarks
-   * overlapping the pay period.
+   * overlapping the pay period. Empty when the compensation isn't split
+   * across workweeks, including when only a single breakdown spanning
+   * the whole pay period was submitted.
    */
   breakdowns?: Array<PayrollShowEmployeeCompensationsBreakdowns> | undefined;
 };
@@ -179,7 +182,9 @@ export type PayrollShowHourlyCompensations = {
    * Per-workweek hours for this compensation, one entry per workweek
    *
    * @remarks
-   * overlapping the pay period.
+   * overlapping the pay period. Empty when the compensation isn't split
+   * across workweeks, including when only a single breakdown spanning
+   * the whole pay period was submitted.
    */
   breakdowns?: Array<PayrollShowBreakdowns> | undefined;
 };
@@ -988,31 +993,35 @@ export type UnprocessedPayroll = {
 /** @internal */
 export const OffCycleReasonType$inboundSchema: z.ZodNativeEnum<
   typeof OffCycleReasonType
-> = z.nativeEnum(OffCycleReasonType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OffCycleReasonType));
 
 /** @internal */
 export const PayrollWithholdingPayPeriodType$inboundSchema: z.ZodNativeEnum<
   typeof PayrollWithholdingPayPeriodType
-> = z.nativeEnum(PayrollWithholdingPayPeriodType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollWithholdingPayPeriodType)
+);
 
 /** @internal */
 export const PayrollShowPaymentMethod$inboundSchema: z.ZodNativeEnum<
   typeof PayrollShowPaymentMethod
-> = z.nativeEnum(PayrollShowPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollShowPaymentMethod));
 
 /** @internal */
 export const PayrollShowEmployeeCompensationsBreakdowns$inboundSchema:
   z.ZodType<PayrollShowEmployeeCompensationsBreakdowns, z.ZodTypeDef, unknown> =
-    z.object({
-      start_date: z.string().transform(v => new RFCDate(v)).optional(),
-      end_date: z.string().transform(v => new RFCDate(v)).optional(),
-      amount: z.string().optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "start_date": "startDate",
-        "end_date": "endDate",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        start_date: z.string().transform(v => new RFCDate(v)).optional(),
+        end_date: z.string().transform(v => new RFCDate(v)).optional(),
+        amount: z.string().optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "start_date": "startDate",
+          "end_date": "endDate",
+        });
+      })
+    );
 
 export function payrollShowEmployeeCompensationsBreakdownsFromJSON(
   jsonString: string,
@@ -1035,18 +1044,20 @@ export const PayrollShowFixedCompensations$inboundSchema: z.ZodType<
   PayrollShowFixedCompensations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  amount: z.string().optional(),
-  job_uuid: z.string().optional(),
-  breakdowns: z.array(
-    z.lazy(() => PayrollShowEmployeeCompensationsBreakdowns$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "job_uuid": "jobUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    amount: z.string().optional(),
+    job_uuid: z.string().optional(),
+    breakdowns: z.array(
+      z.lazy(() => PayrollShowEmployeeCompensationsBreakdowns$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "job_uuid": "jobUuid",
+    });
+  })
+);
 
 export function payrollShowFixedCompensationsFromJSON(
   jsonString: string,
@@ -1063,16 +1074,18 @@ export const PayrollShowBreakdowns$inboundSchema: z.ZodType<
   PayrollShowBreakdowns,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.string().transform(v => new RFCDate(v)).optional(),
-  end_date: z.string().transform(v => new RFCDate(v)).optional(),
-  hours: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().transform(v => new RFCDate(v)).optional(),
+    end_date: z.string().transform(v => new RFCDate(v)).optional(),
+    hours: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+    });
+  })
+);
 
 export function payrollShowBreakdownsFromJSON(
   jsonString: string,
@@ -1089,22 +1102,24 @@ export const PayrollShowHourlyCompensations$inboundSchema: z.ZodType<
   PayrollShowHourlyCompensations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  hours: z.string().optional(),
-  amount: z.string().optional(),
-  job_uuid: z.string().optional(),
-  compensation_multiplier: z.number().optional(),
-  flsa_status: z.string().optional(),
-  breakdowns: z.array(z.lazy(() => PayrollShowBreakdowns$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "job_uuid": "jobUuid",
-    "compensation_multiplier": "compensationMultiplier",
-    "flsa_status": "flsaStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    hours: z.string().optional(),
+    amount: z.string().optional(),
+    job_uuid: z.string().optional(),
+    compensation_multiplier: z.number().optional(),
+    flsa_status: z.string().optional(),
+    breakdowns: z.array(z.lazy(() => PayrollShowBreakdowns$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "job_uuid": "jobUuid",
+      "compensation_multiplier": "compensationMultiplier",
+      "flsa_status": "flsaStatus",
+    });
+  })
+);
 
 export function payrollShowHourlyCompensationsFromJSON(
   jsonString: string,
@@ -1121,17 +1136,19 @@ export const PayrollShowPaidTimeOff$inboundSchema: z.ZodType<
   PayrollShowPaidTimeOff,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  hours: z.string().optional(),
-  final_payout_unused_hours_input: z.nullable(z.string()).optional(),
-  approved_request_hours: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "final_payout_unused_hours_input": "finalPayoutUnusedHoursInput",
-    "approved_request_hours": "approvedRequestHours",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    hours: z.string().optional(),
+    final_payout_unused_hours_input: z.nullable(z.string()).optional(),
+    approved_request_hours: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "final_payout_unused_hours_input": "finalPayoutUnusedHoursInput",
+      "approved_request_hours": "approvedRequestHours",
+    });
+  })
+);
 
 export function payrollShowPaidTimeOffFromJSON(
   jsonString: string,
@@ -1148,12 +1165,14 @@ export const PayrollShowReimbursements$inboundSchema: z.ZodType<
   PayrollShowReimbursements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.string(),
-  description: z.nullable(z.string()),
-  uuid: z.nullable(z.string()).optional(),
-  recurring: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.string(),
+    description: z.nullable(z.string()),
+    uuid: z.nullable(z.string()).optional(),
+    recurring: z.boolean().optional(),
+  })
+);
 
 export function payrollShowReimbursementsFromJSON(
   jsonString: string,
@@ -1167,31 +1186,37 @@ export function payrollShowReimbursementsFromJSON(
 
 /** @internal */
 export const PayrollShowEmployeeCompensationsOverrideType$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollShowEmployeeCompensationsOverrideType> = z
-    .nativeEnum(PayrollShowEmployeeCompensationsOverrideType);
+  z.ZodNativeEnum<typeof PayrollShowEmployeeCompensationsOverrideType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollShowEmployeeCompensationsOverrideType)
+    );
 
 /** @internal */
 export const PayrollShowEmployeeCompensationsAmountType$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollShowEmployeeCompensationsAmountType> = z
-    .nativeEnum(PayrollShowEmployeeCompensationsAmountType);
+  z.ZodNativeEnum<typeof PayrollShowEmployeeCompensationsAmountType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollShowEmployeeCompensationsAmountType)
+    );
 
 /** @internal */
 export const PayrollShowFederal$inboundSchema: z.ZodType<
   PayrollShowFederal,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  override_type: PayrollShowEmployeeCompensationsOverrideType$inboundSchema
-    .optional(),
-  amount: z.string().optional(),
-  amount_type: PayrollShowEmployeeCompensationsAmountType$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "override_type": "overrideType",
-    "amount_type": "amountType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    override_type: PayrollShowEmployeeCompensationsOverrideType$inboundSchema
+      .optional(),
+    amount: z.string().optional(),
+    amount_type: PayrollShowEmployeeCompensationsAmountType$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "override_type": "overrideType",
+      "amount_type": "amountType",
+    });
+  })
+);
 
 export function payrollShowFederalFromJSON(
   jsonString: string,
@@ -1206,14 +1231,14 @@ export function payrollShowFederalFromJSON(
 /** @internal */
 export const PayrollShowOverrideType$inboundSchema: z.ZodNativeEnum<
   typeof PayrollShowOverrideType
-> = z.nativeEnum(PayrollShowOverrideType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollShowOverrideType));
 
 /** @internal */
 export const PayrollShowEmployeeCompensationsCustomWithholdingsAmountType$inboundSchema:
   z.ZodNativeEnum<
     typeof PayrollShowEmployeeCompensationsCustomWithholdingsAmountType
-  > = z.nativeEnum(
-    PayrollShowEmployeeCompensationsCustomWithholdingsAmountType,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PayrollShowEmployeeCompensationsCustomWithholdingsAmountType)
   );
 
 /** @internal */
@@ -1221,20 +1246,22 @@ export const PayrollShowState$inboundSchema: z.ZodType<
   PayrollShowState,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_state_field_uuid: z.string().optional(),
-  override_type: PayrollShowOverrideType$inboundSchema.optional(),
-  amount: z.string().optional(),
-  amount_type:
-    PayrollShowEmployeeCompensationsCustomWithholdingsAmountType$inboundSchema
-      .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_state_field_uuid": "employeeStateFieldUuid",
-    "override_type": "overrideType",
-    "amount_type": "amountType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_state_field_uuid: z.string().optional(),
+    override_type: PayrollShowOverrideType$inboundSchema.optional(),
+    amount: z.string().optional(),
+    amount_type:
+      PayrollShowEmployeeCompensationsCustomWithholdingsAmountType$inboundSchema
+        .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_state_field_uuid": "employeeStateFieldUuid",
+      "override_type": "overrideType",
+      "amount_type": "amountType",
+    });
+  })
+);
 
 export function payrollShowStateFromJSON(
   jsonString: string,
@@ -1251,11 +1278,13 @@ export const PayrollShowCustomWithholdings$inboundSchema: z.ZodType<
   PayrollShowCustomWithholdings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  federal: z.nullable(z.lazy(() => PayrollShowFederal$inboundSchema))
-    .optional(),
-  state: z.array(z.lazy(() => PayrollShowState$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    federal: z.nullable(z.lazy(() => PayrollShowFederal$inboundSchema))
+      .optional(),
+    state: z.array(z.lazy(() => PayrollShowState$inboundSchema)).optional(),
+  })
+);
 
 export function payrollShowCustomWithholdingsFromJSON(
   jsonString: string,
@@ -1270,25 +1299,27 @@ export function payrollShowCustomWithholdingsFromJSON(
 /** @internal */
 export const PayrollShowAmountType$inboundSchema: z.ZodNativeEnum<
   typeof PayrollShowAmountType
-> = z.nativeEnum(PayrollShowAmountType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollShowAmountType));
 
 /** @internal */
 export const PayrollShowDeductions$inboundSchema: z.ZodType<
   PayrollShowDeductions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  amount: z.number().optional(),
-  amount_type: PayrollShowAmountType$inboundSchema.optional(),
-  uuid: z.string().optional(),
-  updatable_via_payroll: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "amount_type": "amountType",
-    "updatable_via_payroll": "updatableViaPayroll",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    amount: z.number().optional(),
+    amount_type: PayrollShowAmountType$inboundSchema.optional(),
+    uuid: z.string().optional(),
+    updatable_via_payroll: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "amount_type": "amountType",
+      "updatable_via_payroll": "updatableViaPayroll",
+    });
+  })
+);
 
 export function payrollShowDeductionsFromJSON(
   jsonString: string,
@@ -1305,11 +1336,13 @@ export const PayrollShowTaxes$inboundSchema: z.ZodType<
   PayrollShowTaxes,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string(),
-  employer: z.boolean(),
-  amount: z.number(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string(),
+    employer: z.boolean(),
+    amount: z.number(),
+  })
+);
 
 export function payrollShowTaxesFromJSON(
   jsonString: string,
@@ -1326,17 +1359,19 @@ export const PayrollShowBenefits$inboundSchema: z.ZodType<
   PayrollShowBenefits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  employee_deduction: z.number().optional(),
-  company_contribution: z.number().optional(),
-  imputed: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_deduction": "employeeDeduction",
-    "company_contribution": "companyContribution",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    employee_deduction: z.number().optional(),
+    company_contribution: z.number().optional(),
+    imputed: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_deduction": "employeeDeduction",
+      "company_contribution": "companyContribution",
+    });
+  })
+);
 
 export function payrollShowBenefitsFromJSON(
   jsonString: string,
@@ -1353,10 +1388,12 @@ export const PayAdjustments$inboundSchema: z.ZodType<
   PayAdjustments,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  amount: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    amount: z.string().optional(),
+  })
+);
 
 export function payAdjustmentsFromJSON(
   jsonString: string,
@@ -1373,61 +1410,63 @@ export const EmployeeCompensations$inboundSchema: z.ZodType<
   EmployeeCompensations,
   z.ZodTypeDef,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    employee_uuid: z.string().optional(),
-    excluded: z.boolean().optional(),
-    first_name: z.nullable(z.string()).optional(),
-    preferred_first_name: z.nullable(z.string()).optional(),
-    last_name: z.nullable(z.string()).optional(),
-    gross_pay: z.nullable(z.number()).optional(),
-    net_pay: z.nullable(z.number()).optional(),
-    check_amount: z.nullable(z.number()).optional(),
-    payment_method: z.nullable(PayrollShowPaymentMethod$inboundSchema)
-      .optional(),
-    memo: z.nullable(z.string()).optional(),
-    fixed_compensations: z.array(
-      z.lazy(() => PayrollShowFixedCompensations$inboundSchema),
-    ).optional(),
-    hourly_compensations: z.array(
-      z.lazy(() => PayrollShowHourlyCompensations$inboundSchema),
-    ).optional(),
-    paid_time_off: z.array(z.lazy(() => PayrollShowPaidTimeOff$inboundSchema))
-      .optional(),
-    reimbursements: z.array(
-      z.lazy(() => PayrollShowReimbursements$inboundSchema),
-    ).optional(),
-    custom_withholdings: z.lazy(() =>
-      PayrollShowCustomWithholdings$inboundSchema
-    ).optional(),
-    version: z.any().optional(),
-    deductions: z.array(z.lazy(() => PayrollShowDeductions$inboundSchema))
-      .optional(),
-    taxes: z.array(z.lazy(() => PayrollShowTaxes$inboundSchema)).optional(),
-    benefits: z.array(z.lazy(() => PayrollShowBenefits$inboundSchema))
-      .optional(),
-    pay_adjustments: z.array(z.lazy(() => PayAdjustments$inboundSchema))
-      .optional(),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "first_name": "firstName",
-    "preferred_first_name": "preferredFirstName",
-    "last_name": "lastName",
-    "gross_pay": "grossPay",
-    "net_pay": "netPay",
-    "check_amount": "checkAmount",
-    "payment_method": "paymentMethod",
-    "fixed_compensations": "fixedCompensations",
-    "hourly_compensations": "hourlyCompensations",
-    "paid_time_off": "paidTimeOff",
-    "custom_withholdings": "customWithholdings",
-    "pay_adjustments": "payAdjustments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      employee_uuid: z.string().optional(),
+      excluded: z.boolean().optional(),
+      first_name: z.nullable(z.string()).optional(),
+      preferred_first_name: z.nullable(z.string()).optional(),
+      last_name: z.nullable(z.string()).optional(),
+      gross_pay: z.nullable(z.number()).optional(),
+      net_pay: z.nullable(z.number()).optional(),
+      check_amount: z.nullable(z.number()).optional(),
+      payment_method: z.nullable(PayrollShowPaymentMethod$inboundSchema)
+        .optional(),
+      memo: z.nullable(z.string()).optional(),
+      fixed_compensations: z.array(
+        z.lazy(() => PayrollShowFixedCompensations$inboundSchema),
+      ).optional(),
+      hourly_compensations: z.array(
+        z.lazy(() => PayrollShowHourlyCompensations$inboundSchema),
+      ).optional(),
+      paid_time_off: z.array(z.lazy(() => PayrollShowPaidTimeOff$inboundSchema))
+        .optional(),
+      reimbursements: z.array(
+        z.lazy(() => PayrollShowReimbursements$inboundSchema),
+      ).optional(),
+      custom_withholdings: z.lazy(() =>
+        PayrollShowCustomWithholdings$inboundSchema
+      ).optional(),
+      version: z.any().optional(),
+      deductions: z.array(z.lazy(() => PayrollShowDeductions$inboundSchema))
+        .optional(),
+      taxes: z.array(z.lazy(() => PayrollShowTaxes$inboundSchema)).optional(),
+      benefits: z.array(z.lazy(() => PayrollShowBenefits$inboundSchema))
+        .optional(),
+      pay_adjustments: z.array(z.lazy(() => PayAdjustments$inboundSchema))
+        .optional(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "first_name": "firstName",
+      "preferred_first_name": "preferredFirstName",
+      "last_name": "lastName",
+      "gross_pay": "grossPay",
+      "net_pay": "netPay",
+      "check_amount": "checkAmount",
+      "payment_method": "paymentMethod",
+      "fixed_compensations": "fixedCompensations",
+      "hourly_compensations": "hourlyCompensations",
+      "paid_time_off": "paidTimeOff",
+      "custom_withholdings": "customWithholdings",
+      "pay_adjustments": "payAdjustments",
+    });
+  })
+);
 
 export function employeeCompensationsFromJSON(
   jsonString: string,
@@ -1444,194 +1483,7 @@ export const PayrollShow$inboundSchema: z.ZodType<
   PayrollShow,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  check_date: z.string().optional(),
-  processed: z.boolean().optional(),
-  processed_date: z.nullable(z.string()).optional(),
-  calculated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  uuid: z.string().optional(),
-  payroll_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  off_cycle: z.boolean().optional(),
-  off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
-  auto_pilot: z.boolean().optional(),
-  external: z.boolean().optional(),
-  final_termination_payroll: z.boolean().optional(),
-  withholding_pay_period: z.nullable(
-    PayrollWithholdingPayPeriodType$inboundSchema,
-  ).optional(),
-  skip_regular_deductions: z.nullable(z.boolean()).optional(),
-  fixed_withholding_rate: z.nullable(z.boolean()).optional(),
-  pay_period: PayrollPayPeriodType$inboundSchema.optional(),
-  payroll_status_meta: PayrollPayrollStatusMetaType$inboundSchema.optional(),
-  totals: PayrollTotalsType$inboundSchema.optional(),
-  company_taxes: z.array(PayrollCompanyTaxesType$inboundSchema).optional(),
-  payroll_taxes: z.array(PayrollTaxesType$inboundSchema).optional(),
-  payment_speed_changed: PayrollPaymentSpeedChangedType$inboundSchema
-    .optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  submission_blockers: z.array(PayrollSubmissionBlockerType$inboundSchema)
-    .optional(),
-  credit_blockers: z.array(PayrollCreditBlockerType$inboundSchema).optional(),
-  processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
-    .optional(),
-  partner_owned_disbursement: z.nullable(z.boolean()).optional(),
-  employee_compensations: z.array(
-    z.lazy(() => EmployeeCompensations$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_deadline": "payrollDeadline",
-    "check_date": "checkDate",
-    "processed_date": "processedDate",
-    "calculated_at": "calculatedAt",
-    "payroll_uuid": "payrollUuid",
-    "company_uuid": "companyUuid",
-    "off_cycle": "offCycle",
-    "off_cycle_reason": "offCycleReason",
-    "auto_pilot": "autoPilot",
-    "final_termination_payroll": "finalTerminationPayroll",
-    "withholding_pay_period": "withholdingPayPeriod",
-    "skip_regular_deductions": "skipRegularDeductions",
-    "fixed_withholding_rate": "fixedWithholdingRate",
-    "pay_period": "payPeriod",
-    "payroll_status_meta": "payrollStatusMeta",
-    "company_taxes": "companyTaxes",
-    "payroll_taxes": "payrollTaxes",
-    "payment_speed_changed": "paymentSpeedChanged",
-    "created_at": "createdAt",
-    "submission_blockers": "submissionBlockers",
-    "credit_blockers": "creditBlockers",
-    "processing_request": "processingRequest",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-    "employee_compensations": "employeeCompensations",
-  });
-});
-
-export function payrollShowFromJSON(
-  jsonString: string,
-): SafeParseResult<PayrollShow, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayrollShow$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayrollShow' from JSON`,
-  );
-}
-
-/** @internal */
-export const Workweeks$inboundSchema: z.ZodType<
-  Workweeks,
-  z.ZodTypeDef,
-  unknown
-> = z.object({
-  start_date: z.string().transform(v => new RFCDate(v)).optional(),
-  end_date: z.string().transform(v => new RFCDate(v)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-  });
-});
-
-export function workweeksFromJSON(
-  jsonString: string,
-): SafeParseResult<Workweeks, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Workweeks$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Workweeks' from JSON`,
-  );
-}
-
-/** @internal */
-export const PayrollPrepared$inboundSchema: z.ZodType<
-  PayrollPrepared,
-  z.ZodTypeDef,
-  unknown
-> = z.object({
-  payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  check_date: z.string().optional(),
-  processed: z.boolean().optional(),
-  processed_date: z.nullable(z.string()).optional(),
-  calculated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  uuid: z.string().optional(),
-  payroll_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  off_cycle: z.boolean().optional(),
-  off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
-  auto_pilot: z.boolean().optional(),
-  external: z.boolean().optional(),
-  final_termination_payroll: z.boolean().optional(),
-  withholding_pay_period: z.nullable(
-    PayrollWithholdingPayPeriodType$inboundSchema,
-  ).optional(),
-  skip_regular_deductions: z.nullable(z.boolean()).optional(),
-  fixed_withholding_rate: z.nullable(z.boolean()).optional(),
-  pay_period: PayrollPayPeriodType$inboundSchema.optional(),
-  workweeks: z.nullable(z.array(z.lazy(() => Workweeks$inboundSchema)))
-    .optional(),
-  payroll_status_meta: PayrollPayrollStatusMetaType$inboundSchema.optional(),
-  employee_compensations: z.array(
-    PayrollEmployeeCompensationsType$inboundSchema,
-  ).optional(),
-  payment_speed_changed: PayrollPaymentSpeedChangedType$inboundSchema
-    .optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  fixed_compensation_types: z.array(
-    PayrollFixedCompensationTypesType$inboundSchema,
-  ).optional(),
-  processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
-    .optional(),
-  partner_owned_disbursement: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_deadline": "payrollDeadline",
-    "check_date": "checkDate",
-    "processed_date": "processedDate",
-    "calculated_at": "calculatedAt",
-    "payroll_uuid": "payrollUuid",
-    "company_uuid": "companyUuid",
-    "off_cycle": "offCycle",
-    "off_cycle_reason": "offCycleReason",
-    "auto_pilot": "autoPilot",
-    "final_termination_payroll": "finalTerminationPayroll",
-    "withholding_pay_period": "withholdingPayPeriod",
-    "skip_regular_deductions": "skipRegularDeductions",
-    "fixed_withholding_rate": "fixedWithholdingRate",
-    "pay_period": "payPeriod",
-    "payroll_status_meta": "payrollStatusMeta",
-    "employee_compensations": "employeeCompensations",
-    "payment_speed_changed": "paymentSpeedChanged",
-    "created_at": "createdAt",
-    "fixed_compensation_types": "fixedCompensationTypes",
-    "processing_request": "processingRequest",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-  });
-});
-
-export function payrollPreparedFromJSON(
-  jsonString: string,
-): SafeParseResult<PayrollPrepared, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PayrollPrepared$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PayrollPrepared' from JSON`,
-  );
-}
-
-/** @internal */
-export const Payroll$inboundSchema: z.ZodType<Payroll, z.ZodTypeDef, unknown> =
+> = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -1671,6 +1523,9 @@ export const Payroll$inboundSchema: z.ZodType<Payroll, z.ZodTypeDef, unknown> =
     processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
       .optional(),
     partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+    employee_compensations: z.array(
+      z.lazy(() => EmployeeCompensations$inboundSchema),
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "payroll_deadline": "payrollDeadline",
@@ -1696,8 +1551,204 @@ export const Payroll$inboundSchema: z.ZodType<Payroll, z.ZodTypeDef, unknown> =
       "credit_blockers": "creditBlockers",
       "processing_request": "processingRequest",
       "partner_owned_disbursement": "partnerOwnedDisbursement",
+      "employee_compensations": "employeeCompensations",
     });
-  });
+  })
+);
+
+export function payrollShowFromJSON(
+  jsonString: string,
+): SafeParseResult<PayrollShow, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayrollShow$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayrollShow' from JSON`,
+  );
+}
+
+/** @internal */
+export const Workweeks$inboundSchema: z.ZodType<
+  Workweeks,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().transform(v => new RFCDate(v)).optional(),
+    end_date: z.string().transform(v => new RFCDate(v)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+    });
+  })
+);
+
+export function workweeksFromJSON(
+  jsonString: string,
+): SafeParseResult<Workweeks, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Workweeks$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Workweeks' from JSON`,
+  );
+}
+
+/** @internal */
+export const PayrollPrepared$inboundSchema: z.ZodType<
+  PayrollPrepared,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    check_date: z.string().optional(),
+    processed: z.boolean().optional(),
+    processed_date: z.nullable(z.string()).optional(),
+    calculated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    uuid: z.string().optional(),
+    payroll_uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    off_cycle: z.boolean().optional(),
+    off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
+    auto_pilot: z.boolean().optional(),
+    external: z.boolean().optional(),
+    final_termination_payroll: z.boolean().optional(),
+    withholding_pay_period: z.nullable(
+      PayrollWithholdingPayPeriodType$inboundSchema,
+    ).optional(),
+    skip_regular_deductions: z.nullable(z.boolean()).optional(),
+    fixed_withholding_rate: z.nullable(z.boolean()).optional(),
+    pay_period: PayrollPayPeriodType$inboundSchema.optional(),
+    workweeks: z.nullable(z.array(z.lazy(() => Workweeks$inboundSchema)))
+      .optional(),
+    payroll_status_meta: PayrollPayrollStatusMetaType$inboundSchema.optional(),
+    employee_compensations: z.array(
+      PayrollEmployeeCompensationsType$inboundSchema,
+    ).optional(),
+    payment_speed_changed: PayrollPaymentSpeedChangedType$inboundSchema
+      .optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    fixed_compensation_types: z.array(
+      PayrollFixedCompensationTypesType$inboundSchema,
+    ).optional(),
+    processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
+      .optional(),
+    partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_deadline": "payrollDeadline",
+      "check_date": "checkDate",
+      "processed_date": "processedDate",
+      "calculated_at": "calculatedAt",
+      "payroll_uuid": "payrollUuid",
+      "company_uuid": "companyUuid",
+      "off_cycle": "offCycle",
+      "off_cycle_reason": "offCycleReason",
+      "auto_pilot": "autoPilot",
+      "final_termination_payroll": "finalTerminationPayroll",
+      "withholding_pay_period": "withholdingPayPeriod",
+      "skip_regular_deductions": "skipRegularDeductions",
+      "fixed_withholding_rate": "fixedWithholdingRate",
+      "pay_period": "payPeriod",
+      "payroll_status_meta": "payrollStatusMeta",
+      "employee_compensations": "employeeCompensations",
+      "payment_speed_changed": "paymentSpeedChanged",
+      "created_at": "createdAt",
+      "fixed_compensation_types": "fixedCompensationTypes",
+      "processing_request": "processingRequest",
+      "partner_owned_disbursement": "partnerOwnedDisbursement",
+    });
+  })
+);
+
+export function payrollPreparedFromJSON(
+  jsonString: string,
+): SafeParseResult<PayrollPrepared, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PayrollPrepared$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PayrollPrepared' from JSON`,
+  );
+}
+
+/** @internal */
+export const Payroll$inboundSchema: z.ZodType<Payroll, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ).optional(),
+      check_date: z.string().optional(),
+      processed: z.boolean().optional(),
+      processed_date: z.nullable(z.string()).optional(),
+      calculated_at: z.nullable(
+        z.string().datetime({ offset: true }).transform(v => new Date(v)),
+      ).optional(),
+      uuid: z.string().optional(),
+      payroll_uuid: z.string().optional(),
+      company_uuid: z.string().optional(),
+      off_cycle: z.boolean().optional(),
+      off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
+      auto_pilot: z.boolean().optional(),
+      external: z.boolean().optional(),
+      final_termination_payroll: z.boolean().optional(),
+      withholding_pay_period: z.nullable(
+        PayrollWithholdingPayPeriodType$inboundSchema,
+      ).optional(),
+      skip_regular_deductions: z.nullable(z.boolean()).optional(),
+      fixed_withholding_rate: z.nullable(z.boolean()).optional(),
+      pay_period: PayrollPayPeriodType$inboundSchema.optional(),
+      payroll_status_meta: PayrollPayrollStatusMetaType$inboundSchema
+        .optional(),
+      totals: PayrollTotalsType$inboundSchema.optional(),
+      company_taxes: z.array(PayrollCompanyTaxesType$inboundSchema).optional(),
+      payroll_taxes: z.array(PayrollTaxesType$inboundSchema).optional(),
+      payment_speed_changed: PayrollPaymentSpeedChangedType$inboundSchema
+        .optional(),
+      created_at: z.string().datetime({ offset: true }).transform(v =>
+        new Date(v)
+      ).optional(),
+      submission_blockers: z.array(PayrollSubmissionBlockerType$inboundSchema)
+        .optional(),
+      credit_blockers: z.array(PayrollCreditBlockerType$inboundSchema)
+        .optional(),
+      processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
+        .optional(),
+      partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "payroll_deadline": "payrollDeadline",
+        "check_date": "checkDate",
+        "processed_date": "processedDate",
+        "calculated_at": "calculatedAt",
+        "payroll_uuid": "payrollUuid",
+        "company_uuid": "companyUuid",
+        "off_cycle": "offCycle",
+        "off_cycle_reason": "offCycleReason",
+        "auto_pilot": "autoPilot",
+        "final_termination_payroll": "finalTerminationPayroll",
+        "withholding_pay_period": "withholdingPayPeriod",
+        "skip_regular_deductions": "skipRegularDeductions",
+        "fixed_withholding_rate": "fixedWithholdingRate",
+        "pay_period": "payPeriod",
+        "payroll_status_meta": "payrollStatusMeta",
+        "company_taxes": "companyTaxes",
+        "payroll_taxes": "payrollTaxes",
+        "payment_speed_changed": "paymentSpeedChanged",
+        "created_at": "createdAt",
+        "submission_blockers": "submissionBlockers",
+        "credit_blockers": "creditBlockers",
+        "processing_request": "processingRequest",
+        "partner_owned_disbursement": "partnerOwnedDisbursement",
+      });
+    })
+  );
 
 export function payrollFromJSON(
   jsonString: string,
@@ -1714,15 +1765,17 @@ export const PayrollUnprocessedWorkweeks$inboundSchema: z.ZodType<
   PayrollUnprocessedWorkweeks,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.string().transform(v => new RFCDate(v)).optional(),
-  end_date: z.string().transform(v => new RFCDate(v)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().transform(v => new RFCDate(v)).optional(),
+    end_date: z.string().transform(v => new RFCDate(v)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+    });
+  })
+);
 
 export function payrollUnprocessedWorkweeksFromJSON(
   jsonString: string,
@@ -1739,72 +1792,75 @@ export const PayrollUnprocessed$inboundSchema: z.ZodType<
   PayrollUnprocessed,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  check_date: z.string().optional(),
-  processed: z.boolean().optional(),
-  processed_date: z.nullable(z.string()).optional(),
-  calculated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  uuid: z.string().optional(),
-  payroll_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  off_cycle: z.boolean().optional(),
-  off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
-  auto_pilot: z.boolean().optional(),
-  external: z.boolean().optional(),
-  final_termination_payroll: z.boolean().optional(),
-  withholding_pay_period: z.nullable(
-    PayrollWithholdingPayPeriodType$inboundSchema,
-  ).optional(),
-  skip_regular_deductions: z.nullable(z.boolean()).optional(),
-  fixed_withholding_rate: z.nullable(z.boolean()).optional(),
-  pay_period: PayrollPayPeriodType$inboundSchema.optional(),
-  workweeks: z.nullable(
-    z.array(z.lazy(() => PayrollUnprocessedWorkweeks$inboundSchema)),
-  ).optional(),
-  payroll_status_meta: PayrollPayrollStatusMetaType$inboundSchema.optional(),
-  employee_compensations: z.array(
-    PayrollUnprocessedEmployeeCompensationsType$inboundSchema,
-  ).optional(),
-  payment_speed_changed: PayrollPaymentSpeedChangedType$inboundSchema
-    .optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  fixed_compensation_types: z.array(
-    PayrollFixedCompensationTypesType$inboundSchema,
-  ).optional(),
-  processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
-    .optional(),
-  partner_owned_disbursement: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_deadline": "payrollDeadline",
-    "check_date": "checkDate",
-    "processed_date": "processedDate",
-    "calculated_at": "calculatedAt",
-    "payroll_uuid": "payrollUuid",
-    "company_uuid": "companyUuid",
-    "off_cycle": "offCycle",
-    "off_cycle_reason": "offCycleReason",
-    "auto_pilot": "autoPilot",
-    "final_termination_payroll": "finalTerminationPayroll",
-    "withholding_pay_period": "withholdingPayPeriod",
-    "skip_regular_deductions": "skipRegularDeductions",
-    "fixed_withholding_rate": "fixedWithholdingRate",
-    "pay_period": "payPeriod",
-    "payroll_status_meta": "payrollStatusMeta",
-    "employee_compensations": "employeeCompensations",
-    "payment_speed_changed": "paymentSpeedChanged",
-    "created_at": "createdAt",
-    "fixed_compensation_types": "fixedCompensationTypes",
-    "processing_request": "processingRequest",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    check_date: z.string().optional(),
+    processed: z.boolean().optional(),
+    processed_date: z.nullable(z.string()).optional(),
+    calculated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    uuid: z.string().optional(),
+    payroll_uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    off_cycle: z.boolean().optional(),
+    off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
+    auto_pilot: z.boolean().optional(),
+    external: z.boolean().optional(),
+    final_termination_payroll: z.boolean().optional(),
+    withholding_pay_period: z.nullable(
+      PayrollWithholdingPayPeriodType$inboundSchema,
+    ).optional(),
+    skip_regular_deductions: z.nullable(z.boolean()).optional(),
+    fixed_withholding_rate: z.nullable(z.boolean()).optional(),
+    pay_period: PayrollPayPeriodType$inboundSchema.optional(),
+    workweeks: z.nullable(
+      z.array(z.lazy(() => PayrollUnprocessedWorkweeks$inboundSchema)),
+    ).optional(),
+    payroll_status_meta: PayrollPayrollStatusMetaType$inboundSchema.optional(),
+    employee_compensations: z.array(
+      PayrollUnprocessedEmployeeCompensationsType$inboundSchema,
+    ).optional(),
+    payment_speed_changed: PayrollPaymentSpeedChangedType$inboundSchema
+      .optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    fixed_compensation_types: z.array(
+      PayrollFixedCompensationTypesType$inboundSchema,
+    ).optional(),
+    processing_request: z.nullable(PayrollProcessingRequest$inboundSchema)
+      .optional(),
+    partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_deadline": "payrollDeadline",
+      "check_date": "checkDate",
+      "processed_date": "processedDate",
+      "calculated_at": "calculatedAt",
+      "payroll_uuid": "payrollUuid",
+      "company_uuid": "companyUuid",
+      "off_cycle": "offCycle",
+      "off_cycle_reason": "offCycleReason",
+      "auto_pilot": "autoPilot",
+      "final_termination_payroll": "finalTerminationPayroll",
+      "withholding_pay_period": "withholdingPayPeriod",
+      "skip_regular_deductions": "skipRegularDeductions",
+      "fixed_withholding_rate": "fixedWithholdingRate",
+      "pay_period": "payPeriod",
+      "payroll_status_meta": "payrollStatusMeta",
+      "employee_compensations": "employeeCompensations",
+      "payment_speed_changed": "paymentSpeedChanged",
+      "created_at": "createdAt",
+      "fixed_compensation_types": "fixedCompensationTypes",
+      "processing_request": "processingRequest",
+      "partner_owned_disbursement": "partnerOwnedDisbursement",
+    });
+  })
+);
 
 export function payrollUnprocessedFromJSON(
   jsonString: string,
@@ -1821,43 +1877,46 @@ export const UnprocessedPayroll$inboundSchema: z.ZodType<
   UnprocessedPayroll,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  check_date: z.string().optional(),
-  processed: z.boolean().optional(),
-  processed_date: z.nullable(z.string()).optional(),
-  calculated_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  uuid: z.string().optional(),
-  payroll_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  off_cycle: z.boolean().optional(),
-  off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
-  auto_pilot: z.boolean().optional(),
-  external: z.boolean().optional(),
-  pay_period: PayrollPayPeriodType$inboundSchema.optional(),
-  created_at: z.string().datetime({ offset: true }).transform(v => new Date(v))
-    .optional(),
-  partner_owned_disbursement: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_deadline": "payrollDeadline",
-    "check_date": "checkDate",
-    "processed_date": "processedDate",
-    "calculated_at": "calculatedAt",
-    "payroll_uuid": "payrollUuid",
-    "company_uuid": "companyUuid",
-    "off_cycle": "offCycle",
-    "off_cycle_reason": "offCycleReason",
-    "auto_pilot": "autoPilot",
-    "pay_period": "payPeriod",
-    "created_at": "createdAt",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_deadline: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    check_date: z.string().optional(),
+    processed: z.boolean().optional(),
+    processed_date: z.nullable(z.string()).optional(),
+    calculated_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    uuid: z.string().optional(),
+    payroll_uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    off_cycle: z.boolean().optional(),
+    off_cycle_reason: z.nullable(OffCycleReasonType$inboundSchema).optional(),
+    auto_pilot: z.boolean().optional(),
+    external: z.boolean().optional(),
+    pay_period: PayrollPayPeriodType$inboundSchema.optional(),
+    created_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_deadline": "payrollDeadline",
+      "check_date": "checkDate",
+      "processed_date": "processedDate",
+      "calculated_at": "calculatedAt",
+      "payroll_uuid": "payrollUuid",
+      "company_uuid": "companyUuid",
+      "off_cycle": "offCycle",
+      "off_cycle_reason": "offCycleReason",
+      "auto_pilot": "autoPilot",
+      "pay_period": "payPeriod",
+      "created_at": "createdAt",
+      "partner_owned_disbursement": "partnerOwnedDisbursement",
+    });
+  })
+);
 
 export function unprocessedPayrollFromJSON(
   jsonString: string,

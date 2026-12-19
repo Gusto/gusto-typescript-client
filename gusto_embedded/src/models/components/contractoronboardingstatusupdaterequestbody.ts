@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -40,7 +41,9 @@ export type ContractorOnboardingStatusUpdateRequestBody = {
 export const ContractorOnboardingStatusUpdateRequestBodyOnboardingStatus$outboundSchema:
   z.ZodNativeEnum<
     typeof ContractorOnboardingStatusUpdateRequestBodyOnboardingStatus
-  > = z.nativeEnum(ContractorOnboardingStatusUpdateRequestBodyOnboardingStatus);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(ContractorOnboardingStatusUpdateRequestBodyOnboardingStatus)
+  );
 
 /** @internal */
 export type ContractorOnboardingStatusUpdateRequestBody$Outbound = {
@@ -53,14 +56,16 @@ export const ContractorOnboardingStatusUpdateRequestBody$outboundSchema:
     ContractorOnboardingStatusUpdateRequestBody$Outbound,
     z.ZodTypeDef,
     ContractorOnboardingStatusUpdateRequestBody
-  > = z.object({
-    onboardingStatus:
-      ContractorOnboardingStatusUpdateRequestBodyOnboardingStatus$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      onboardingStatus: "onboarding_status",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      onboardingStatus:
+        ContractorOnboardingStatusUpdateRequestBodyOnboardingStatus$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        onboardingStatus: "onboarding_status",
+      });
+    })
+  );
 
 export function contractorOnboardingStatusUpdateRequestBodyToJSON(
   contractorOnboardingStatusUpdateRequestBody:

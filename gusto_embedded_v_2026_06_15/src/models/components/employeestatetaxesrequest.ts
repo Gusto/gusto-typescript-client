@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type EmployeeStateTaxesRequestValue = string | number | boolean;
 
@@ -35,7 +36,9 @@ export const EmployeeStateTaxesRequestValue$outboundSchema: z.ZodType<
   EmployeeStateTaxesRequestValue$Outbound,
   z.ZodTypeDef,
   EmployeeStateTaxesRequestValue
-> = z.union([z.string(), z.number(), z.boolean()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.number(), z.boolean()])
+);
 
 export function employeeStateTaxesRequestValueToJSON(
   employeeStateTaxesRequestValue: EmployeeStateTaxesRequestValue,
@@ -59,16 +62,18 @@ export const Answers$outboundSchema: z.ZodType<
   Answers$Outbound,
   z.ZodTypeDef,
   Answers
-> = z.object({
-  value: z.nullable(z.union([z.string(), z.number(), z.boolean()])),
-  validFrom: z.string(),
-  validUpTo: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    validFrom: "valid_from",
-    validUpTo: "valid_up_to",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    value: z.nullable(z.union([z.string(), z.number(), z.boolean()])),
+    validFrom: z.string(),
+    validUpTo: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      validFrom: "valid_from",
+      validUpTo: "valid_up_to",
+    });
+  })
+);
 
 export function answersToJSON(answers: Answers): string {
   return JSON.stringify(Answers$outboundSchema.parse(answers));
@@ -85,10 +90,12 @@ export const Questions$outboundSchema: z.ZodType<
   Questions$Outbound,
   z.ZodTypeDef,
   Questions
-> = z.object({
-  key: z.string(),
-  answers: z.array(z.lazy(() => Answers$outboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string(),
+    answers: z.array(z.lazy(() => Answers$outboundSchema)).optional(),
+  })
+);
 
 export function questionsToJSON(questions: Questions): string {
   return JSON.stringify(Questions$outboundSchema.parse(questions));
@@ -105,10 +112,12 @@ export const States$outboundSchema: z.ZodType<
   States$Outbound,
   z.ZodTypeDef,
   States
-> = z.object({
-  state: z.string(),
-  questions: z.array(z.lazy(() => Questions$outboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: z.string(),
+    questions: z.array(z.lazy(() => Questions$outboundSchema)).optional(),
+  })
+);
 
 export function statesToJSON(states: States): string {
   return JSON.stringify(States$outboundSchema.parse(states));
@@ -124,9 +133,11 @@ export const EmployeeStateTaxesRequest$outboundSchema: z.ZodType<
   EmployeeStateTaxesRequest$Outbound,
   z.ZodTypeDef,
   EmployeeStateTaxesRequest
-> = z.object({
-  states: z.array(z.lazy(() => States$outboundSchema)),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    states: z.array(z.lazy(() => States$outboundSchema)),
+  })
+);
 
 export function employeeStateTaxesRequestToJSON(
   employeeStateTaxesRequest: EmployeeStateTaxesRequest,

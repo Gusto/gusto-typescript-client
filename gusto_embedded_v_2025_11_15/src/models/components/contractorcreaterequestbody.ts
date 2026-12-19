@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -141,13 +142,16 @@ export type ContractorCreateRequestBody = {
 /** @internal */
 export const ContractorCreateRequestBodyType$outboundSchema: z.ZodNativeEnum<
   typeof ContractorCreateRequestBodyType
-> = z.nativeEnum(ContractorCreateRequestBodyType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorCreateRequestBodyType)
+);
 
 /** @internal */
 export const ContractorCreateRequestBodyWageType$outboundSchema:
-  z.ZodNativeEnum<typeof ContractorCreateRequestBodyWageType> = z.nativeEnum(
-    ContractorCreateRequestBodyWageType,
-  );
+  z.ZodNativeEnum<typeof ContractorCreateRequestBodyWageType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ContractorCreateRequestBodyWageType)
+    );
 
 /** @internal */
 export type ContractorCreateRequestBody$Outbound = {
@@ -174,39 +178,41 @@ export const ContractorCreateRequestBody$outboundSchema: z.ZodType<
   ContractorCreateRequestBody$Outbound,
   z.ZodTypeDef,
   ContractorCreateRequestBody
-> = z.object({
-  type: ContractorCreateRequestBodyType$outboundSchema.default("Individual"),
-  wageType: ContractorCreateRequestBodyWageType$outboundSchema,
-  startDate: z.string(),
-  hourlyRate: z.string().optional(),
-  selfOnboarding: z.boolean().default(false),
-  email: z.string().optional(),
-  workEmail: z.string().optional(),
-  firstName: z.string().optional(),
-  lastName: z.string().optional(),
-  middleInitial: z.string().optional(),
-  fileNewHireReport: z.boolean().default(false),
-  workState: z.nullable(z.string()).optional(),
-  ssn: z.string().optional(),
-  businessName: z.string().optional(),
-  ein: z.string().optional(),
-  isActive: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    wageType: "wage_type",
-    startDate: "start_date",
-    hourlyRate: "hourly_rate",
-    selfOnboarding: "self_onboarding",
-    workEmail: "work_email",
-    firstName: "first_name",
-    lastName: "last_name",
-    middleInitial: "middle_initial",
-    fileNewHireReport: "file_new_hire_report",
-    workState: "work_state",
-    businessName: "business_name",
-    isActive: "is_active",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: ContractorCreateRequestBodyType$outboundSchema.default("Individual"),
+    wageType: ContractorCreateRequestBodyWageType$outboundSchema,
+    startDate: z.string(),
+    hourlyRate: z.string().optional(),
+    selfOnboarding: z.boolean().default(false),
+    email: z.string().optional(),
+    workEmail: z.string().optional(),
+    firstName: z.string().optional(),
+    lastName: z.string().optional(),
+    middleInitial: z.string().optional(),
+    fileNewHireReport: z.boolean().default(false),
+    workState: z.nullable(z.string()).optional(),
+    ssn: z.string().optional(),
+    businessName: z.string().optional(),
+    ein: z.string().optional(),
+    isActive: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      wageType: "wage_type",
+      startDate: "start_date",
+      hourlyRate: "hourly_rate",
+      selfOnboarding: "self_onboarding",
+      workEmail: "work_email",
+      firstName: "first_name",
+      lastName: "last_name",
+      middleInitial: "middle_initial",
+      fileNewHireReport: "file_new_hire_report",
+      workState: "work_state",
+      businessName: "business_name",
+      isActive: "is_active",
+    });
+  })
+);
 
 export function contractorCreateRequestBodyToJSON(
   contractorCreateRequestBody: ContractorCreateRequestBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -66,8 +66,10 @@ export type PutV1CompaniesCompanyIdBankAccountsVerifyResponse = {
 export const PutV1CompaniesCompanyIdBankAccountsVerifyHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyIdBankAccountsVerifyHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyIdBankAccountsVerifyHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyIdBankAccountsVerifyHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -85,22 +87,24 @@ export const PutV1CompaniesCompanyIdBankAccountsVerifyRequest$outboundSchema:
     PutV1CompaniesCompanyIdBankAccountsVerifyRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdBankAccountsVerifyRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyIdBankAccountsVerifyHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyId: z.string(),
-    bankAccountUuid: z.string(),
-    companyBankAccountVerifyRequest:
-      CompanyBankAccountVerifyRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      bankAccountUuid: "bank_account_uuid",
-      companyBankAccountVerifyRequest: "Company-Bank-Account-Verify-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyIdBankAccountsVerifyHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyId: z.string(),
+      bankAccountUuid: z.string(),
+      companyBankAccountVerifyRequest:
+        CompanyBankAccountVerifyRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        bankAccountUuid: "bank_account_uuid",
+        companyBankAccountVerifyRequest: "Company-Bank-Account-Verify-Request",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdBankAccountsVerifyRequestToJSON(
   putV1CompaniesCompanyIdBankAccountsVerifyRequest:
@@ -119,15 +123,17 @@ export const PutV1CompaniesCompanyIdBankAccountsVerifyResponse$inboundSchema:
     PutV1CompaniesCompanyIdBankAccountsVerifyResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Company-Bank-Account": CompanyBankAccount$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Company-Bank-Account": "companyBankAccount",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Company-Bank-Account": CompanyBankAccount$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Company-Bank-Account": "companyBankAccount",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdBankAccountsVerifyResponseFromJSON(
   jsonString: string,

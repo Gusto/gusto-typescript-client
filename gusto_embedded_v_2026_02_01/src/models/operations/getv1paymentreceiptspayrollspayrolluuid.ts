@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -64,8 +64,8 @@ export type GetV1PaymentReceiptsPayrollsPayrollUuidResponse = {
 export const GetV1PaymentReceiptsPayrollsPayrollUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1PaymentReceiptsPayrollsPayrollUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1PaymentReceiptsPayrollsPayrollUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1PaymentReceiptsPayrollsPayrollUuidHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -82,19 +82,21 @@ export const GetV1PaymentReceiptsPayrollsPayrollUuidRequest$outboundSchema:
     GetV1PaymentReceiptsPayrollsPayrollUuidRequest$Outbound,
     z.ZodTypeDef,
     GetV1PaymentReceiptsPayrollsPayrollUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1PaymentReceiptsPayrollsPayrollUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    payrollUuid: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      payrollUuid: "payroll_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1PaymentReceiptsPayrollsPayrollUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      payrollUuid: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        payrollUuid: "payroll_uuid",
+      });
+    })
+  );
 
 export function getV1PaymentReceiptsPayrollsPayrollUuidRequestToJSON(
   getV1PaymentReceiptsPayrollsPayrollUuidRequest:
@@ -113,15 +115,17 @@ export const GetV1PaymentReceiptsPayrollsPayrollUuidResponse$inboundSchema:
     GetV1PaymentReceiptsPayrollsPayrollUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Receipt": PayrollReceipt$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Receipt": "payrollReceipt",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Receipt": PayrollReceipt$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Receipt": "payrollReceipt",
+      });
+    })
+  );
 
 export function getV1PaymentReceiptsPayrollsPayrollUuidResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -43,8 +43,10 @@ export type RedebitRecoveryCaseResponse = {
 
 /** @internal */
 export const RedebitRecoveryCaseHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof RedebitRecoveryCaseHeaderXGustoAPIVersion> = z
-    .nativeEnum(RedebitRecoveryCaseHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof RedebitRecoveryCaseHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(RedebitRecoveryCaseHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type RedebitRecoveryCaseRequest$Outbound = {
@@ -57,16 +59,18 @@ export const RedebitRecoveryCaseRequest$outboundSchema: z.ZodType<
   RedebitRecoveryCaseRequest$Outbound,
   z.ZodTypeDef,
   RedebitRecoveryCaseRequest
-> = z.object({
-  xGustoAPIVersion: RedebitRecoveryCaseHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  recoveryCaseUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    recoveryCaseUuid: "recovery_case_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: RedebitRecoveryCaseHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-06-15"),
+    recoveryCaseUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      recoveryCaseUuid: "recovery_case_uuid",
+    });
+  })
+);
 
 export function redebitRecoveryCaseRequestToJSON(
   redebitRecoveryCaseRequest: RedebitRecoveryCaseRequest,
@@ -81,13 +85,15 @@ export const RedebitRecoveryCaseResponse$inboundSchema: z.ZodType<
   RedebitRecoveryCaseResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function redebitRecoveryCaseResponseFromJSON(
   jsonString: string,

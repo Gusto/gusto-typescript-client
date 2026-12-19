@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type PutV1PartnerManagedCompaniesCompanyUuidMigrateResponse = {
 export const PutV1PartnerManagedCompaniesCompanyUuidMigrateHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1PartnerManagedCompaniesCompanyUuidMigrateHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1PartnerManagedCompaniesCompanyUuidMigrateHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1PartnerManagedCompaniesCompanyUuidMigrateHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -83,21 +85,23 @@ export const PutV1PartnerManagedCompaniesCompanyUuidMigrateRequest$outboundSchem
     PutV1PartnerManagedCompaniesCompanyUuidMigrateRequest$Outbound,
     z.ZodTypeDef,
     PutV1PartnerManagedCompaniesCompanyUuidMigrateRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1PartnerManagedCompaniesCompanyUuidMigrateHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    partnerManagedCompanyMigrateRequest:
-      PartnerManagedCompanyMigrateRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1PartnerManagedCompaniesCompanyUuidMigrateHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
       partnerManagedCompanyMigrateRequest:
-        "Partner-Managed-Company-Migrate-Request",
-    });
-  });
+        PartnerManagedCompanyMigrateRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        partnerManagedCompanyMigrateRequest:
+          "Partner-Managed-Company-Migrate-Request",
+      });
+    })
+  );
 
 export function putV1PartnerManagedCompaniesCompanyUuidMigrateRequestToJSON(
   putV1PartnerManagedCompaniesCompanyUuidMigrateRequest:
@@ -116,17 +120,19 @@ export const PutV1PartnerManagedCompaniesCompanyUuidMigrateResponse$inboundSchem
     PutV1PartnerManagedCompaniesCompanyUuidMigrateResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Partner-Managed-Company-Migrate-Response":
-      PartnerManagedCompanyMigrateResponse$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Partner-Managed-Company-Migrate-Response":
-        "partnerManagedCompanyMigrateResponse",
-    });
-  });
+        PartnerManagedCompanyMigrateResponse$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Partner-Managed-Company-Migrate-Response":
+          "partnerManagedCompanyMigrateResponse",
+      });
+    })
+  );
 
 export function putV1PartnerManagedCompaniesCompanyUuidMigrateResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -295,27 +295,33 @@ export type PayrollDigestResults = {
 /** @internal */
 export const PayrollDigestResultsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollDigestResultsStatus
-> = z.nativeEnum(PayrollDigestResultsStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollDigestResultsStatus));
 
 /** @internal */
 export const PayrollDigestResultsEntityType$inboundSchema: z.ZodNativeEnum<
   typeof PayrollDigestResultsEntityType
-> = z.nativeEnum(PayrollDigestResultsEntityType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollDigestResultsEntityType)
+);
 
 /** @internal */
 export const PayrollDigestResultsResultsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollDigestResultsResultsStatus
-> = z.nativeEnum(PayrollDigestResultsResultsStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollDigestResultsResultsStatus)
+);
 
 /** @internal */
 export const PayrollDigestResultsBlockers$inboundSchema: z.ZodType<
   PayrollDigestResultsBlockers,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.string().optional(),
-  description: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string().optional(),
+    description: z.string().optional(),
+  })
+);
 
 export function payrollDigestResultsBlockersFromJSON(
   jsonString: string,
@@ -332,20 +338,24 @@ export const PayrollDigestResultsPayPeriod$inboundSchema: z.ZodType<
   PayrollDigestResultsPayPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.nullable(z.string().transform(v => new RFCDate(v))).optional(),
-  end_date: z.nullable(z.string().transform(v => new RFCDate(v))).optional(),
-  check_date: z.nullable(z.string().transform(v => new RFCDate(v))).optional(),
-  run_payroll_by: z.nullable(z.string().transform(v => new RFCDate(v)))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-    "check_date": "checkDate",
-    "run_payroll_by": "runPayrollBy",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.nullable(z.string().transform(v => new RFCDate(v)))
+      .optional(),
+    end_date: z.nullable(z.string().transform(v => new RFCDate(v))).optional(),
+    check_date: z.nullable(z.string().transform(v => new RFCDate(v)))
+      .optional(),
+    run_payroll_by: z.nullable(z.string().transform(v => new RFCDate(v)))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+      "check_date": "checkDate",
+      "run_payroll_by": "runPayrollBy",
+    });
+  })
+);
 
 export function payrollDigestResultsPayPeriodFromJSON(
   jsonString: string,
@@ -362,15 +372,17 @@ export const PaySchedule$inboundSchema: z.ZodType<
   PaySchedule,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  frequency: z.string().optional(),
-  custom_name: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "custom_name": "customName",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    frequency: z.string().optional(),
+    custom_name: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "custom_name": "customName",
+    });
+  })
+);
 
 export function payScheduleFromJSON(
   jsonString: string,
@@ -387,17 +399,19 @@ export const PayrollDigestResultsTotals$inboundSchema: z.ZodType<
   PayrollDigestResultsTotals,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  total_debit_amount: z.string().optional(),
-  net_pay: z.string().optional(),
-  total_employer_cost: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "total_debit_amount": "totalDebitAmount",
-    "net_pay": "netPay",
-    "total_employer_cost": "totalEmployerCost",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    total_debit_amount: z.string().optional(),
+    net_pay: z.string().optional(),
+    total_employer_cost: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "total_debit_amount": "totalDebitAmount",
+      "net_pay": "netPay",
+      "total_employer_cost": "totalEmployerCost",
+    });
+  })
+);
 
 export function payrollDigestResultsTotalsFromJSON(
   jsonString: string,
@@ -414,27 +428,30 @@ export const Payrolls$inboundSchema: z.ZodType<
   Payrolls,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.nullable(z.string()).optional(),
-  payroll_type: z.string().optional(),
-  display_title: z.string().optional(),
-  auto_payroll: z.boolean().optional(),
-  status: z.string().optional(),
-  pay_period: z.lazy(() => PayrollDigestResultsPayPeriod$inboundSchema)
-    .optional(),
-  pay_schedule: z.nullable(z.lazy(() => PaySchedule$inboundSchema)).optional(),
-  totals: z.nullable(z.lazy(() => PayrollDigestResultsTotals$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "payroll_type": "payrollType",
-    "display_title": "displayTitle",
-    "auto_payroll": "autoPayroll",
-    "pay_period": "payPeriod",
-    "pay_schedule": "paySchedule",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.nullable(z.string()).optional(),
+    payroll_type: z.string().optional(),
+    display_title: z.string().optional(),
+    auto_payroll: z.boolean().optional(),
+    status: z.string().optional(),
+    pay_period: z.lazy(() => PayrollDigestResultsPayPeriod$inboundSchema)
+      .optional(),
+    pay_schedule: z.nullable(z.lazy(() => PaySchedule$inboundSchema))
+      .optional(),
+    totals: z.nullable(z.lazy(() => PayrollDigestResultsTotals$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "payroll_type": "payrollType",
+      "display_title": "displayTitle",
+      "auto_payroll": "autoPayroll",
+      "pay_period": "payPeriod",
+      "pay_schedule": "paySchedule",
+    });
+  })
+);
 
 export function payrollsFromJSON(
   jsonString: string,
@@ -451,20 +468,22 @@ export const PayrollDigestResultsResults$inboundSchema: z.ZodType<
   PayrollDigestResultsResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  idx: z.number().int().optional(),
-  entity_type: PayrollDigestResultsEntityType$inboundSchema.optional(),
-  uuid: z.string().optional(),
-  name: z.string().optional(),
-  status: PayrollDigestResultsResultsStatus$inboundSchema.optional(),
-  blockers: z.array(z.lazy(() => PayrollDigestResultsBlockers$inboundSchema))
-    .optional(),
-  payrolls: z.array(z.lazy(() => Payrolls$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "entity_type": "entityType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    idx: z.number().int().optional(),
+    entity_type: PayrollDigestResultsEntityType$inboundSchema.optional(),
+    uuid: z.string().optional(),
+    name: z.string().optional(),
+    status: PayrollDigestResultsResultsStatus$inboundSchema.optional(),
+    blockers: z.array(z.lazy(() => PayrollDigestResultsBlockers$inboundSchema))
+      .optional(),
+    payrolls: z.array(z.lazy(() => Payrolls$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "entity_type": "entityType",
+    });
+  })
+);
 
 export function payrollDigestResultsResultsFromJSON(
   jsonString: string,
@@ -478,38 +497,45 @@ export function payrollDigestResultsResultsFromJSON(
 
 /** @internal */
 export const PayrollDigestResultsExclusionsEntityType$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollDigestResultsExclusionsEntityType> = z
-    .nativeEnum(PayrollDigestResultsExclusionsEntityType);
+  z.ZodNativeEnum<typeof PayrollDigestResultsExclusionsEntityType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollDigestResultsExclusionsEntityType)
+    );
 
 /** @internal */
 export const PayrollDigestResultsExclusionsStatus$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollDigestResultsExclusionsStatus> = z.nativeEnum(
-    PayrollDigestResultsExclusionsStatus,
-  );
+  z.ZodNativeEnum<typeof PayrollDigestResultsExclusionsStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollDigestResultsExclusionsStatus)
+    );
 
 /** @internal */
 export const PayrollDigestResultsCategory$inboundSchema: z.ZodNativeEnum<
   typeof PayrollDigestResultsCategory
-> = z.nativeEnum(PayrollDigestResultsCategory);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollDigestResultsCategory)
+);
 
 /** @internal */
 export const PayrollDigestResultsExclusions$inboundSchema: z.ZodType<
   PayrollDigestResultsExclusions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  idx: z.number().int().optional(),
-  entity_type: PayrollDigestResultsExclusionsEntityType$inboundSchema
-    .optional(),
-  uuid: z.string().optional(),
-  status: PayrollDigestResultsExclusionsStatus$inboundSchema.optional(),
-  category: PayrollDigestResultsCategory$inboundSchema.optional(),
-  message: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "entity_type": "entityType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    idx: z.number().int().optional(),
+    entity_type: PayrollDigestResultsExclusionsEntityType$inboundSchema
+      .optional(),
+    uuid: z.string().optional(),
+    status: PayrollDigestResultsExclusionsStatus$inboundSchema.optional(),
+    category: PayrollDigestResultsCategory$inboundSchema.optional(),
+    message: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "entity_type": "entityType",
+    });
+  })
+);
 
 export function payrollDigestResultsExclusionsFromJSON(
   jsonString: string,
@@ -526,34 +552,36 @@ export const PayrollDigestResults$inboundSchema: z.ZodType<
   PayrollDigestResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  idempotency_key: z.string(),
-  status: PayrollDigestResultsStatus$inboundSchema,
-  submitted_at: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  completed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  submitted_items: z.nullable(z.number().int()).optional(),
-  processed_items: z.number().int().optional(),
-  excluded_items: z.number().int().optional(),
-  results: z.array(z.lazy(() => PayrollDigestResultsResults$inboundSchema))
-    .optional(),
-  exclusions: z.array(
-    z.lazy(() => PayrollDigestResultsExclusions$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "idempotency_key": "idempotencyKey",
-    "submitted_at": "submittedAt",
-    "completed_at": "completedAt",
-    "submitted_items": "submittedItems",
-    "processed_items": "processedItems",
-    "excluded_items": "excludedItems",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    idempotency_key: z.string(),
+    status: PayrollDigestResultsStatus$inboundSchema,
+    submitted_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    completed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    submitted_items: z.nullable(z.number().int()).optional(),
+    processed_items: z.number().int().optional(),
+    excluded_items: z.number().int().optional(),
+    results: z.array(z.lazy(() => PayrollDigestResultsResults$inboundSchema))
+      .optional(),
+    exclusions: z.array(
+      z.lazy(() => PayrollDigestResultsExclusions$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "idempotency_key": "idempotencyKey",
+      "submitted_at": "submittedAt",
+      "completed_at": "completedAt",
+      "submitted_items": "submittedItems",
+      "processed_items": "processedItems",
+      "excluded_items": "excludedItems",
+    });
+  })
+);
 
 export function payrollDigestResultsFromJSON(
   jsonString: string,

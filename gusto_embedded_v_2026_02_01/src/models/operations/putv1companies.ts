@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Company, Company$inboundSchema } from "../components/company.js";
@@ -56,9 +56,10 @@ export type PutV1CompaniesResponse = {
 
 /** @internal */
 export const PutV1CompaniesHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1CompaniesHeaderXGustoAPIVersion> = z.nativeEnum(
-    PutV1CompaniesHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof PutV1CompaniesHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1CompaniesHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1CompaniesRequestBody$Outbound = {
@@ -70,13 +71,15 @@ export const PutV1CompaniesRequestBody$outboundSchema: z.ZodType<
   PutV1CompaniesRequestBody$Outbound,
   z.ZodTypeDef,
   PutV1CompaniesRequestBody
-> = z.object({
-  contractorOnly: z.boolean(),
-}).transform((v) => {
-  return remap$(v, {
-    contractorOnly: "contractor_only",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractorOnly: z.boolean(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractorOnly: "contractor_only",
+    });
+  })
+);
 
 export function putV1CompaniesRequestBodyToJSON(
   putV1CompaniesRequestBody: PutV1CompaniesRequestBody,
@@ -98,19 +101,20 @@ export const PutV1CompaniesRequest$outboundSchema: z.ZodType<
   PutV1CompaniesRequest$Outbound,
   z.ZodTypeDef,
   PutV1CompaniesRequest
-> = z.object({
-  xGustoAPIVersion: PutV1CompaniesHeaderXGustoAPIVersion$outboundSchema.default(
-    "2026-02-01",
-  ),
-  companyId: z.string(),
-  requestBody: z.lazy(() => PutV1CompaniesRequestBody$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PutV1CompaniesHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    companyId: z.string(),
+    requestBody: z.lazy(() => PutV1CompaniesRequestBody$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1CompaniesRequestToJSON(
   putV1CompaniesRequest: PutV1CompaniesRequest,
@@ -125,15 +129,17 @@ export const PutV1CompaniesResponse$inboundSchema: z.ZodType<
   PutV1CompaniesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Company: Company$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Company": "company",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Company: Company$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Company": "company",
+    });
+  })
+);
 
 export function putV1CompaniesResponseFromJSON(
   jsonString: string,

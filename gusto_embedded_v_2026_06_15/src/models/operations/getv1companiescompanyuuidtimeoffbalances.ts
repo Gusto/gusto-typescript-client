@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -72,8 +72,8 @@ export type GetV1CompaniesCompanyUuidTimeOffBalancesResponse = {
 export const GetV1CompaniesCompanyUuidTimeOffBalancesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyUuidTimeOffBalancesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyUuidTimeOffBalancesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyUuidTimeOffBalancesHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -92,23 +92,25 @@ export const GetV1CompaniesCompanyUuidTimeOffBalancesRequest$outboundSchema:
     GetV1CompaniesCompanyUuidTimeOffBalancesRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyUuidTimeOffBalancesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyUuidTimeOffBalancesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    employeeUuids: z.string().optional(),
-    policyUuids: z.string().optional(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      employeeUuids: "employee_uuids",
-      policyUuids: "policy_uuids",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyUuidTimeOffBalancesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      employeeUuids: z.string().optional(),
+      policyUuids: z.string().optional(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        employeeUuids: "employee_uuids",
+        policyUuids: "policy_uuids",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidTimeOffBalancesRequestToJSON(
   getV1CompaniesCompanyUuidTimeOffBalancesRequest:
@@ -127,16 +129,19 @@ export const GetV1CompaniesCompanyUuidTimeOffBalancesResponse$inboundSchema:
     GetV1CompaniesCompanyUuidTimeOffBalancesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Embedded-Time-Off-Balances": z.array(EmbeddedTimeOffBalance$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Embedded-Time-Off-Balances": "embeddedTimeOffBalances",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Embedded-Time-Off-Balances": z.array(
+        EmbeddedTimeOffBalance$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Embedded-Time-Off-Balances": "embeddedTimeOffBalances",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidTimeOffBalancesResponseFromJSON(
   jsonString: string,

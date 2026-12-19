@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -79,7 +79,9 @@ export const TaxRequirementValue$inboundSchema: z.ZodType<
   TaxRequirementValue,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), z.string(), z.number()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), z.string(), z.number()])
+);
 
 export function taxRequirementValueFromJSON(
   jsonString: string,
@@ -96,10 +98,13 @@ export const ApplicableIf$inboundSchema: z.ZodType<
   ApplicableIf,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: z.string().optional(),
-  value: z.nullable(z.union([z.boolean(), z.string(), z.number()])).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string().optional(),
+    value: z.nullable(z.union([z.boolean(), z.string(), z.number()]))
+      .optional(),
+  })
+);
 
 export function applicableIfFromJSON(
   jsonString: string,
@@ -116,23 +121,25 @@ export const TaxRequirement$inboundSchema: z.ZodType<
   TaxRequirement,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: z.string().optional(),
-  applicable_if: z.array(z.lazy(() => ApplicableIf$inboundSchema)).optional(),
-  label: z.string().optional(),
-  description: z.nullable(z.string()).optional(),
-  value: z.nullable(TaxRequirementsValue$inboundSchema).optional(),
-  metadata: TaxRequirementMetadata$inboundSchema.optional(),
-  editable: z.boolean().optional(),
-  payroll_blocking: z.boolean().optional(),
-  default_value_applied: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "applicable_if": "applicableIf",
-    "payroll_blocking": "payrollBlocking",
-    "default_value_applied": "defaultValueApplied",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string().optional(),
+    applicable_if: z.array(z.lazy(() => ApplicableIf$inboundSchema)).optional(),
+    label: z.string().optional(),
+    description: z.nullable(z.string()).optional(),
+    value: z.nullable(TaxRequirementsValue$inboundSchema).optional(),
+    metadata: TaxRequirementMetadata$inboundSchema.optional(),
+    editable: z.boolean().optional(),
+    payroll_blocking: z.boolean().optional(),
+    default_value_applied: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "applicable_if": "applicableIf",
+      "payroll_blocking": "payrollBlocking",
+      "default_value_applied": "defaultValueApplied",
+    });
+  })
+);
 
 export function taxRequirementFromJSON(
   jsonString: string,
