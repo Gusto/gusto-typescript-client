@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,7 +62,9 @@ export type GetV1EmployeesEmployeeUuidPayStubsResponse = {
 export const GetV1EmployeesEmployeeUuidPayStubsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeUuidPayStubsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1EmployeesEmployeeUuidPayStubsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1EmployeesEmployeeUuidPayStubsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1EmployeesEmployeeUuidPayStubsRequest$Outbound = {
@@ -78,19 +80,21 @@ export const GetV1EmployeesEmployeeUuidPayStubsRequest$outboundSchema:
     GetV1EmployeesEmployeeUuidPayStubsRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeUuidPayStubsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeUuidPayStubsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    employeeId: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeUuidPayStubsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      employeeId: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeUuidPayStubsRequestToJSON(
   getV1EmployeesEmployeeUuidPayStubsRequest:
@@ -106,16 +110,18 @@ export function getV1EmployeesEmployeeUuidPayStubsRequestToJSON(
 /** @internal */
 export const GetV1EmployeesEmployeeUuidPayStubsResponse$inboundSchema:
   z.ZodType<GetV1EmployeesEmployeeUuidPayStubsResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "Employee-Pay-Stubs-List": z.array(EmployeePayStubsList$inboundSchema)
-        .optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "Employee-Pay-Stubs-List": "employeePayStubsList",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "Employee-Pay-Stubs-List": z.array(EmployeePayStubsList$inboundSchema)
+          .optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "Employee-Pay-Stubs-List": "employeePayStubsList",
+        });
+      })
+    );
 
 export function getV1EmployeesEmployeeUuidPayStubsResponseFromJSON(
   jsonString: string,

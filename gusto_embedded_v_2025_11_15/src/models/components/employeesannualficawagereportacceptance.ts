@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,19 +35,21 @@ export const EmployeesAnnualFicaWageReportAcceptance$inboundSchema: z.ZodType<
   EmployeesAnnualFicaWageReportAcceptance,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  request_uuid: z.string(),
-  company_uuid: z.string(),
-  start_year: z.number().int(),
-  end_year: z.number().int(),
-}).transform((v) => {
-  return remap$(v, {
-    "request_uuid": "requestUuid",
-    "company_uuid": "companyUuid",
-    "start_year": "startYear",
-    "end_year": "endYear",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    request_uuid: z.string(),
+    company_uuid: z.string(),
+    start_year: z.number().int(),
+    end_year: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      "request_uuid": "requestUuid",
+      "company_uuid": "companyUuid",
+      "start_year": "startYear",
+      "end_year": "endYear",
+    });
+  })
+);
 
 export function employeesAnnualFicaWageReportAcceptanceFromJSON(
   jsonString: string,

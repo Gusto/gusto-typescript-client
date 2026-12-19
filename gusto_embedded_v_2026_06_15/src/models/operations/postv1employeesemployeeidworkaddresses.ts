@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -69,8 +69,8 @@ export type PostV1EmployeesEmployeeIdWorkAddressesResponse = {
 export const PostV1EmployeesEmployeeIdWorkAddressesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1EmployeesEmployeeIdWorkAddressesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1EmployeesEmployeeIdWorkAddressesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1EmployeesEmployeeIdWorkAddressesHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -85,16 +85,18 @@ export const PostV1EmployeesEmployeeIdWorkAddressesRequestBody$outboundSchema:
     PostV1EmployeesEmployeeIdWorkAddressesRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdWorkAddressesRequestBody
-  > = z.object({
-    locationUuid: z.string().optional(),
-    effectiveDate: z.instanceof(RFCDate).transform(v => v.toString())
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      locationUuid: "location_uuid",
-      effectiveDate: "effective_date",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      locationUuid: z.string().optional(),
+      effectiveDate: z.instanceof(RFCDate).transform(v => v.toString())
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        locationUuid: "location_uuid",
+        effectiveDate: "effective_date",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdWorkAddressesRequestBodyToJSON(
   postV1EmployeesEmployeeIdWorkAddressesRequestBody:
@@ -120,21 +122,23 @@ export const PostV1EmployeesEmployeeIdWorkAddressesRequest$outboundSchema:
     PostV1EmployeesEmployeeIdWorkAddressesRequest$Outbound,
     z.ZodTypeDef,
     PostV1EmployeesEmployeeIdWorkAddressesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1EmployeesEmployeeIdWorkAddressesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1EmployeesEmployeeIdWorkAddressesRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1EmployeesEmployeeIdWorkAddressesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1EmployeesEmployeeIdWorkAddressesRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdWorkAddressesRequestToJSON(
   postV1EmployeesEmployeeIdWorkAddressesRequest:
@@ -153,15 +157,17 @@ export const PostV1EmployeesEmployeeIdWorkAddressesResponse$inboundSchema:
     PostV1EmployeesEmployeeIdWorkAddressesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Work-Address": EmployeeWorkAddress$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Work-Address": "employeeWorkAddress",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Work-Address": EmployeeWorkAddress$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Work-Address": "employeeWorkAddress",
+      });
+    })
+  );
 
 export function postV1EmployeesEmployeeIdWorkAddressesResponseFromJSON(
   jsonString: string,

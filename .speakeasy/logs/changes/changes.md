@@ -1,20 +1,17 @@
 ## Typescript SDK Changes:
-* `gustoembedded.paySchedules.getAll()`: `response.[]` **Changed** (Breaking ⚠️)
-    - `autoPayrollEnablementBlockers` **Removed** (Breaking ⚠️)
-    - `autoPayroll` **Removed** (Breaking ⚠️)
-* `gustoembedded.contractors.get()`: `response` **Changed**
-    - `additionalProperties` **Added**
-    - `companyName` **Added**
-* `gustoembedded.contractors.list()`: `response.[]` **Changed**
-    - `additionalProperties` **Added**
-    - `companyName` **Added**
-* `gustoembedded.employees.get()`: `response` **Changed**
-    - `additionalProperties` **Added**
-    - `allHomeAddresses` **Added**
-    - `companyName` **Added**
-    - `currentHomeAddress` **Added**
-* `gustoembedded.employees.list()`:  `response.[].companyName` **Added**
-* `gustoembedded.payrolls.get()`:  `response.employeeCompensations[].paidTimeOff[].approvedRequestHours` **Added**
-* `gustoembedded.payrolls.update()`:  `response.employeeCompensations[].paidTimeOff[].approvedRequestHours` **Added**
-* `gustoembedded.payrolls.createOffCycle()`:  `response.employeeCompensations[].paidTimeOff[].approvedRequestHours` **Added**
-* `gustoembedded.payrolls.prepare()`:  `response.employeeCompensations[].paidTimeOff[].approvedRequestHours` **Added**
+* `gustoembedded.jobsAndCompensations.createJob()`: 
+  *  `request.jobsCreateRequestBody.treasuryTippedOccupationCodes` **Removed** (Breaking ⚠️)
+* `gustoembedded.timeTracking.putTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployees()`: **Added**
+* `gustoembedded.timeTracking.postCompaniesCompanyUuidTimeTrackingOvertimePolicies()`: **Added**
+* `gustoembedded.timeTracking.putTimeTrackingBreakPoliciesBreakPolicyUuid()`: **Added**
+* `gustoembedded.timeTracking.deleteTimeTrackingBreakPoliciesBreakPolicyUuid()`: **Added**
+* `gustoembedded.timeTracking.putTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployees()`: **Added**
+* `gustoembedded.timeTracking.getCompaniesCompanyUuidTimeTrackingBreakPolicies()`: **Added**
+* `gustoembedded.timeTracking.getCompaniesCompanyUuidTimeTrackingOvertimePolicies()`: **Added**
+* `gustoembedded.timeTracking.getTimeTrackingBreakPoliciesBreakPolicyUuid()`: **Added**
+* `gustoembedded.timeTracking.getTimeTrackingOvertimePoliciesOvertimePolicyUuid()`: **Added**
+* `gustoembedded.timeTracking.putTimeTrackingOvertimePoliciesOvertimePolicyUuid()`: **Added**
+* `gustoembedded.timeTracking.deleteTimeTrackingOvertimePoliciesOvertimePolicyUuid()`: **Added**
+* `gustoembedded.timeTracking.putTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployees()`: **Added**
+* `gustoembedded.timeTracking.postCompaniesCompanyUuidTimeTrackingBreakPolicies()`: **Added**
+* `gustoembedded.timeOffRequests.postV1CompaniesCompanyUuidTimeOffRequestsPreview()`:  `response.negativeBalanceLimitHours` **Added**

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -50,25 +50,29 @@ export type GeneralLedgerReport = {
 /** @internal */
 export const GeneralLedgerReportAggregation$inboundSchema: z.ZodNativeEnum<
   typeof GeneralLedgerReportAggregation
-> = z.nativeEnum(GeneralLedgerReportAggregation);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GeneralLedgerReportAggregation)
+);
 
 /** @internal */
 export const GeneralLedgerReport$inboundSchema: z.ZodType<
   GeneralLedgerReport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string().optional(),
-  aggregation: GeneralLedgerReportAggregation$inboundSchema.optional(),
-  integration_type: z.nullable(z.string()).optional(),
-  request_uuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "integration_type": "integrationType",
-    "request_uuid": "requestUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string().optional(),
+    aggregation: GeneralLedgerReportAggregation$inboundSchema.optional(),
+    integration_type: z.nullable(z.string()).optional(),
+    request_uuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "integration_type": "integrationType",
+      "request_uuid": "requestUuid",
+    });
+  })
+);
 
 export function generalLedgerReportFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Event, Event$inboundSchema } from "../components/event.js";
@@ -88,13 +88,15 @@ export const GetEventsSecurity$outboundSchema: z.ZodType<
   GetEventsSecurity$Outbound,
   z.ZodTypeDef,
   GetEventsSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function getEventsSecurityToJSON(
   getEventsSecurity: GetEventsSecurity,
@@ -107,11 +109,13 @@ export function getEventsSecurityToJSON(
 /** @internal */
 export const GetEventsHeaderXGustoAPIVersion$outboundSchema: z.ZodNativeEnum<
   typeof GetEventsHeaderXGustoAPIVersion
-> = z.nativeEnum(GetEventsHeaderXGustoAPIVersion);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetEventsHeaderXGustoAPIVersion)
+);
 
 /** @internal */
-export const SortOrder$outboundSchema: z.ZodNativeEnum<typeof SortOrder> = z
-  .nativeEnum(SortOrder);
+export const SortOrder$outboundSchema: z.ZodNativeEnum<typeof SortOrder> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SortOrder));
 
 /** @internal */
 export type GetEventsRequest$Outbound = {
@@ -128,24 +132,26 @@ export const GetEventsRequest$outboundSchema: z.ZodType<
   GetEventsRequest$Outbound,
   z.ZodTypeDef,
   GetEventsRequest
-> = z.object({
-  xGustoAPIVersion: GetEventsHeaderXGustoAPIVersion$outboundSchema.default(
-    "2025-06-15",
-  ),
-  startingAfterUuid: z.string().optional(),
-  resourceUuid: z.string().optional(),
-  limit: z.string().optional(),
-  eventType: z.string().optional(),
-  sortOrder: SortOrder$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    startingAfterUuid: "starting_after_uuid",
-    resourceUuid: "resource_uuid",
-    eventType: "event_type",
-    sortOrder: "sort_order",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetEventsHeaderXGustoAPIVersion$outboundSchema.default(
+      "2025-06-15",
+    ),
+    startingAfterUuid: z.string().optional(),
+    resourceUuid: z.string().optional(),
+    limit: z.string().optional(),
+    eventType: z.string().optional(),
+    sortOrder: SortOrder$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      startingAfterUuid: "starting_after_uuid",
+      resourceUuid: "resource_uuid",
+      eventType: "event_type",
+      sortOrder: "sort_order",
+    });
+  })
+);
 
 export function getEventsRequestToJSON(
   getEventsRequest: GetEventsRequest,
@@ -160,15 +166,17 @@ export const GetEventsResponse$inboundSchema: z.ZodType<
   GetEventsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Event-List": z.array(Event$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Event-List": "eventList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Event-List": z.array(Event$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Event-List": "eventList",
+    });
+  })
+);
 
 export function getEventsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -125,24 +125,30 @@ export type PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsResponse = {
 export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
 export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentMethod$outboundSchema:
   z.ZodNativeEnum<
     typeof PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentMethod
-  > = z.nativeEnum(
-    PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentMethod,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentMethod,
+    )
   );
 
 /** @internal */
 export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentStatus$outboundSchema:
   z.ZodNativeEnum<
     typeof PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentStatus
-  > = z.nativeEnum(
-    PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentStatus,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentStatus,
+    )
   );
 
 /** @internal */
@@ -159,21 +165,23 @@ export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsDisbursement
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsDisbursements$Outbound,
     z.ZodTypeDef,
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsDisbursements
-  > = z.object({
-    employeeUuid: z.string(),
-    paymentMethod:
-      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentMethod$outboundSchema
-        .optional(),
-    paymentStatus:
-      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentStatus$outboundSchema
-        .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      employeeUuid: "employee_uuid",
-      paymentMethod: "payment_method",
-      paymentStatus: "payment_status",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employeeUuid: z.string(),
+      paymentMethod:
+        PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentMethod$outboundSchema
+          .optional(),
+      paymentStatus:
+        PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsPaymentStatus$outboundSchema
+          .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        employeeUuid: "employee_uuid",
+        paymentMethod: "payment_method",
+        paymentStatus: "payment_status",
+      });
+    })
+  );
 
 export function patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsDisbursementsToJSON(
   patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsDisbursements:
@@ -201,13 +209,13 @@ export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBody$
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBody$Outbound,
     z.ZodTypeDef,
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBody
-  > = z.object({
-    disbursements: z.array(
-      z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      disbursements: z.array(z.lazy(() =>
         PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsDisbursements$outboundSchema
-      ),
-    ),
-  });
+      )),
+    })
+  );
 
 export function patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBodyToJSON(
   patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBody:
@@ -238,22 +246,24 @@ export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequest$outb
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequest$Outbound,
     z.ZodTypeDef,
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    id: z.string(),
-    requestBody: z.lazy(() =>
-      PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBody$outboundSchema
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      id: z.string(),
+      requestBody: z.lazy(() =>
+        PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestBody$outboundSchema
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequestToJSON(
   patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsRequest:
@@ -271,16 +281,18 @@ export const PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsResponse$inb
     PatchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Partner-Disbursements": PayrollPartnerDisbursements$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Partner-Disbursements": "payrollPartnerDisbursements",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Partner-Disbursements": PayrollPartnerDisbursements$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Partner-Disbursements": "payrollPartnerDisbursements",
+      });
+    })
+  );
 
 export function patchV1CompaniesCompanyIdPayrollsIdPartnerDisbursementsResponseFromJSON(
   jsonString: string,

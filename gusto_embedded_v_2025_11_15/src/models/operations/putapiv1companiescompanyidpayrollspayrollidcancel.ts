@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -61,8 +61,10 @@ export type PutApiV1CompaniesCompanyIdPayrollsPayrollIdCancelResponse = {
 export const PutApiv1CompaniesCompanyIdPayrollsPayrollIdCancelHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutApiv1CompaniesCompanyIdPayrollsPayrollIdCancelHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutApiv1CompaniesCompanyIdPayrollsPayrollIdCancelHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutApiv1CompaniesCompanyIdPayrollsPayrollIdCancelHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -79,19 +81,21 @@ export const PutApiV1CompaniesCompanyIdPayrollsPayrollIdCancelRequest$outboundSc
     PutApiV1CompaniesCompanyIdPayrollsPayrollIdCancelRequest$Outbound,
     z.ZodTypeDef,
     PutApiV1CompaniesCompanyIdPayrollsPayrollIdCancelRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutApiv1CompaniesCompanyIdPayrollsPayrollIdCancelHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    payrollId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payrollId: "payroll_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutApiv1CompaniesCompanyIdPayrollsPayrollIdCancelHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      payrollId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payrollId: "payroll_id",
+      });
+    })
+  );
 
 export function putApiV1CompaniesCompanyIdPayrollsPayrollIdCancelRequestToJSON(
   putApiV1CompaniesCompanyIdPayrollsPayrollIdCancelRequest:
@@ -109,15 +113,17 @@ export const PutApiV1CompaniesCompanyIdPayrollsPayrollIdCancelResponse$inboundSc
     PutApiV1CompaniesCompanyIdPayrollsPayrollIdCancelResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Unprocessed-Payroll": UnprocessedPayroll$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Unprocessed-Payroll": "unprocessedPayroll",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Unprocessed-Payroll": UnprocessedPayroll$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Unprocessed-Payroll": "unprocessedPayroll",
+      });
+    })
+  );
 
 export function putApiV1CompaniesCompanyIdPayrollsPayrollIdCancelResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -105,27 +105,31 @@ export type ContractorPaymentGroup = {
 /** @internal */
 export const ContractorPaymentGroupStatus$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentGroupStatus
-> = z.nativeEnum(ContractorPaymentGroupStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorPaymentGroupStatus)
+);
 
 /** @internal */
 export const ContractorPaymentGroupTotals$inboundSchema: z.ZodType<
   ContractorPaymentGroupTotals,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.string().optional(),
-  debit_amount: z.string().optional(),
-  wage_amount: z.string().optional(),
-  reimbursement_amount: z.string().optional(),
-  check_amount: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "debit_amount": "debitAmount",
-    "wage_amount": "wageAmount",
-    "reimbursement_amount": "reimbursementAmount",
-    "check_amount": "checkAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.string().optional(),
+    debit_amount: z.string().optional(),
+    wage_amount: z.string().optional(),
+    reimbursement_amount: z.string().optional(),
+    check_amount: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "debit_amount": "debitAmount",
+      "wage_amount": "wageAmount",
+      "reimbursement_amount": "reimbursementAmount",
+      "check_amount": "checkAmount",
+    });
+  })
+);
 
 export function contractorPaymentGroupTotalsFromJSON(
   jsonString: string,
@@ -142,32 +146,34 @@ export const ContractorPaymentGroup$inboundSchema: z.ZodType<
   ContractorPaymentGroup,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  check_date: z.string().optional(),
-  debit_date: z.string().optional(),
-  status: ContractorPaymentGroupStatus$inboundSchema.optional(),
-  creation_token: z.nullable(z.string()).optional(),
-  partner_owned_disbursement: z.nullable(z.boolean()).optional(),
-  submission_blockers: z.array(PayrollSubmissionBlockerType$inboundSchema)
-    .optional(),
-  credit_blockers: z.array(PayrollCreditBlockerType$inboundSchema).optional(),
-  totals: z.lazy(() => ContractorPaymentGroupTotals$inboundSchema).optional(),
-  contractor_payments: z.array(ContractorPaymentForGroup$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "check_date": "checkDate",
-    "debit_date": "debitDate",
-    "creation_token": "creationToken",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-    "submission_blockers": "submissionBlockers",
-    "credit_blockers": "creditBlockers",
-    "contractor_payments": "contractorPayments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    check_date: z.string().optional(),
+    debit_date: z.string().optional(),
+    status: ContractorPaymentGroupStatus$inboundSchema.optional(),
+    creation_token: z.nullable(z.string()).optional(),
+    partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+    submission_blockers: z.array(PayrollSubmissionBlockerType$inboundSchema)
+      .optional(),
+    credit_blockers: z.array(PayrollCreditBlockerType$inboundSchema).optional(),
+    totals: z.lazy(() => ContractorPaymentGroupTotals$inboundSchema).optional(),
+    contractor_payments: z.array(ContractorPaymentForGroup$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "check_date": "checkDate",
+      "debit_date": "debitDate",
+      "creation_token": "creationToken",
+      "partner_owned_disbursement": "partnerOwnedDisbursement",
+      "submission_blockers": "submissionBlockers",
+      "credit_blockers": "creditBlockers",
+      "contractor_payments": "contractorPayments",
+    });
+  })
+);
 
 export function contractorPaymentGroupFromJSON(
   jsonString: string,

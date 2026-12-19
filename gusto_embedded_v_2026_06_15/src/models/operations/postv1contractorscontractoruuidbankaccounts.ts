@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -64,8 +64,10 @@ export type PostV1ContractorsContractorUuidBankAccountsResponse = {
 export const PostV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -82,21 +84,23 @@ export const PostV1ContractorsContractorUuidBankAccountsRequest$outboundSchema:
     PostV1ContractorsContractorUuidBankAccountsRequest$Outbound,
     z.ZodTypeDef,
     PostV1ContractorsContractorUuidBankAccountsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    contractorUuid: z.string(),
-    contractorBankAccountCreateRequestBody:
-      ContractorBankAccountCreateRequestBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      contractorUuid: z.string(),
       contractorBankAccountCreateRequestBody:
-        "Contractor-Bank-Account-Create-Request-Body",
-    });
-  });
+        ContractorBankAccountCreateRequestBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+        contractorBankAccountCreateRequestBody:
+          "Contractor-Bank-Account-Create-Request-Body",
+      });
+    })
+  );
 
 export function postV1ContractorsContractorUuidBankAccountsRequestToJSON(
   postV1ContractorsContractorUuidBankAccountsRequest:
@@ -115,15 +119,17 @@ export const PostV1ContractorsContractorUuidBankAccountsResponse$inboundSchema:
     PostV1ContractorsContractorUuidBankAccountsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Bank-Account": ContractorBankAccount$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Bank-Account": "contractorBankAccount",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Bank-Account": ContractorBankAccount$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Bank-Account": "contractorBankAccount",
+      });
+    })
+  );
 
 export function postV1ContractorsContractorUuidBankAccountsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -74,7 +74,7 @@ export type GetAchTransactionsResponse = {
 /** @internal */
 export const XGustoAPIVersion$outboundSchema: z.ZodNativeEnum<
   typeof XGustoAPIVersion
-> = z.nativeEnum(XGustoAPIVersion);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(XGustoAPIVersion));
 
 /** @internal */
 export type GetAchTransactionsRequest$Outbound = {
@@ -93,25 +93,27 @@ export const GetAchTransactionsRequest$outboundSchema: z.ZodType<
   GetAchTransactionsRequest$Outbound,
   z.ZodTypeDef,
   GetAchTransactionsRequest
-> = z.object({
-  xGustoAPIVersion: XGustoAPIVersion$outboundSchema.default("2026-06-15"),
-  companyUuid: z.string(),
-  contractorPaymentUuid: z.string().optional(),
-  payrollUuid: z.string().optional(),
-  transactionType: z.string().optional(),
-  paymentDirection: z.string().optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    contractorPaymentUuid: "contractor_payment_uuid",
-    payrollUuid: "payroll_uuid",
-    transactionType: "transaction_type",
-    paymentDirection: "payment_direction",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: XGustoAPIVersion$outboundSchema.default("2026-06-15"),
+    companyUuid: z.string(),
+    contractorPaymentUuid: z.string().optional(),
+    payrollUuid: z.string().optional(),
+    transactionType: z.string().optional(),
+    paymentDirection: z.string().optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      contractorPaymentUuid: "contractor_payment_uuid",
+      payrollUuid: "payroll_uuid",
+      transactionType: "transaction_type",
+      paymentDirection: "payment_direction",
+    });
+  })
+);
 
 export function getAchTransactionsRequestToJSON(
   getAchTransactionsRequest: GetAchTransactionsRequest,
@@ -126,15 +128,17 @@ export const GetAchTransactionsResponse$inboundSchema: z.ZodType<
   GetAchTransactionsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Ach-Transaction-List": z.array(AchTransaction$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Ach-Transaction-List": "achTransactionList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Ach-Transaction-List": z.array(AchTransaction$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Ach-Transaction-List": "achTransactionList",
+    });
+  })
+);
 
 export function getAchTransactionsResponseFromJSON(
   jsonString: string,

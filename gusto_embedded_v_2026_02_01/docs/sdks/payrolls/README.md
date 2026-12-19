@@ -982,7 +982,7 @@ This calculation is asynchronous and a successful request responds with a 202 HT
 
 If the company is blocked from running payroll due to issues like incomplete setup, missing information or other compliance issues, the response will be 422 Unprocessable Entity with a categorization of the blockers as described in the error responses.
 
-scope: `payrolls:run`
+scope: `payrolls:write`
 
 ### Example Usage
 
@@ -1076,9 +1076,9 @@ import {
 
 ## getBlockers
 
-Returns a list of reasons that prevent the company from running payrolls. See the [Payroll Blockers guide](doc:payroll-blockers) for a complete list of reasons. The list is empty if there are no payroll blockers.
+Returns a list of reasons that prevent the company from running payrolls. See the [Payroll Blockers guide](https://docs.gusto.com/embedded-payroll/docs/payroll-blockers) for a complete list of reasons. The list is empty if there are no payroll blockers.
 
-scope: `payrolls:run`
+scope: `payrolls:read`
 
 ### Example Usage
 

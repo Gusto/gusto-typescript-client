@@ -61,6 +61,7 @@ import { TaxPayments } from "./taxpayments.js";
 import { TaxRequirements } from "./taxrequirements.js";
 import { TimeOffPolicies } from "./timeoffpolicies.js";
 import { TimeOffRequests } from "./timeoffrequests.js";
+import { TimeTracking } from "./timetracking.js";
 import { TreasuryTippedOccupationCodes } from "./treasurytippedoccupationcodes.js";
 import { Webhooks } from "./webhooks.js";
 import { WireInRequests } from "./wireinrequests.js";
@@ -375,6 +376,11 @@ export class GustoEmbedded extends ClientSDK {
   private _timeOffRequests?: TimeOffRequests;
   get timeOffRequests(): TimeOffRequests {
     return (this._timeOffRequests ??= new TimeOffRequests(this._options));
+  }
+
+  private _timeTracking?: TimeTracking;
+  get timeTracking(): TimeTracking {
+    return (this._timeTracking ??= new TimeTracking(this._options));
   }
 
   private _introspection?: Introspection;

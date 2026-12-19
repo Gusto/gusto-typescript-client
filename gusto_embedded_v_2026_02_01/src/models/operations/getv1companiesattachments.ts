@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type GetV1CompaniesAttachmentsResponse = {
 
 /** @internal */
 export const GetV1CompaniesAttachmentsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompaniesAttachmentsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompaniesAttachmentsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompaniesAttachmentsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompaniesAttachmentsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompaniesAttachmentsRequest$Outbound = {
@@ -67,18 +69,20 @@ export const GetV1CompaniesAttachmentsRequest$outboundSchema: z.ZodType<
   GetV1CompaniesAttachmentsRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompaniesAttachmentsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompaniesAttachmentsHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-  companyId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompaniesAttachmentsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-02-01",
+      ),
+    companyId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+    });
+  })
+);
 
 export function getV1CompaniesAttachmentsRequestToJSON(
   getV1CompaniesAttachmentsRequest: GetV1CompaniesAttachmentsRequest,
@@ -95,15 +99,17 @@ export const GetV1CompaniesAttachmentsResponse$inboundSchema: z.ZodType<
   GetV1CompaniesAttachmentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Company-Attachments": z.array(CompanyAttachment$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Company-Attachments": "companyAttachments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Company-Attachments": z.array(CompanyAttachment$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Company-Attachments": "companyAttachments",
+    });
+  })
+);
 
 export function getV1CompaniesAttachmentsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -26,16 +26,18 @@ export const TaxRequirementsState$inboundSchema: z.ZodType<
   TaxRequirementsState,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string().optional(),
-  state: z.string().optional(),
-  requirement_sets: z.array(TaxRequirementSet$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "requirement_sets": "requirementSets",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string().optional(),
+    state: z.string().optional(),
+    requirement_sets: z.array(TaxRequirementSet$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "requirement_sets": "requirementSets",
+    });
+  })
+);
 
 export function taxRequirementsStateFromJSON(
   jsonString: string,

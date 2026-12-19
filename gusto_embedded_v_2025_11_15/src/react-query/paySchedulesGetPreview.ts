@@ -138,6 +138,10 @@ export function setPaySchedulesGetPreviewData(
       anchorEndOfPayPeriod: RFCDate;
       day1?: number | undefined;
       day2?: number | undefined;
+      firstPayPeriodPayDay?: number | undefined;
+      secondPayPeriodPayDay?: number | undefined;
+      firstPayPeriodEndDay?: number | undefined;
+      secondPayPeriodEndDay?: number | undefined;
       endDate?: RFCDate | undefined;
       payScheduleUuid?: string | undefined;
     },
@@ -163,6 +167,10 @@ export function invalidatePaySchedulesGetPreview(
         anchorEndOfPayPeriod: RFCDate;
         day1?: number | undefined;
         day2?: number | undefined;
+        firstPayPeriodPayDay?: number | undefined;
+        secondPayPeriodPayDay?: number | undefined;
+        firstPayPeriodEndDay?: number | undefined;
+        secondPayPeriodEndDay?: number | undefined;
         endDate?: RFCDate | undefined;
         payScheduleUuid?: string | undefined;
       },

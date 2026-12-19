@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -51,15 +51,17 @@ export const EmployeeCheckNumberMapping$inboundSchema: z.ZodType<
   EmployeeCheckNumberMapping,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  check_number: z.number().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "check_number": "checkNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    check_number: z.number().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "check_number": "checkNumber",
+    });
+  })
+);
 
 export function employeeCheckNumberMappingFromJSON(
   jsonString: string,
@@ -76,24 +78,26 @@ export const PayrollCheck$inboundSchema: z.ZodType<
   PayrollCheck,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string().optional(),
-  printing_format: z.string().optional(),
-  starting_check_number: z.nullable(z.number().int()).optional(),
-  request_uuid: z.string().optional(),
-  status: z.string().optional(),
-  employee_check_number_mapping: z.array(
-    z.lazy(() => EmployeeCheckNumberMapping$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "printing_format": "printingFormat",
-    "starting_check_number": "startingCheckNumber",
-    "request_uuid": "requestUuid",
-    "employee_check_number_mapping": "employeeCheckNumberMapping",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string().optional(),
+    printing_format: z.string().optional(),
+    starting_check_number: z.nullable(z.number().int()).optional(),
+    request_uuid: z.string().optional(),
+    status: z.string().optional(),
+    employee_check_number_mapping: z.array(
+      z.lazy(() => EmployeeCheckNumberMapping$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "printing_format": "printingFormat",
+      "starting_check_number": "startingCheckNumber",
+      "request_uuid": "requestUuid",
+      "employee_check_number_mapping": "employeeCheckNumberMapping",
+    });
+  })
+);
 
 export function payrollCheckFromJSON(
   jsonString: string,

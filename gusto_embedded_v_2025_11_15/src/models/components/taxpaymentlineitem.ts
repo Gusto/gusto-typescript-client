@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -31,16 +31,18 @@ export const TaxPaymentLineItem$inboundSchema: z.ZodType<
   TaxPaymentLineItem,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string(),
-  unique_tax_id: z.string(),
-  amount: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "unique_tax_id": "uniqueTaxId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string(),
+    unique_tax_id: z.string(),
+    amount: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "unique_tax_id": "uniqueTaxId",
+    });
+  })
+);
 
 export function taxPaymentLineItemFromJSON(
   jsonString: string,

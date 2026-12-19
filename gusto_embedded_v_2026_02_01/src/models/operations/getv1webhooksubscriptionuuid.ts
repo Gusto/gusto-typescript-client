@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,13 +65,15 @@ export const GetV1WebhookSubscriptionUuidSecurity$outboundSchema: z.ZodType<
   GetV1WebhookSubscriptionUuidSecurity$Outbound,
   z.ZodTypeDef,
   GetV1WebhookSubscriptionUuidSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function getV1WebhookSubscriptionUuidSecurityToJSON(
   getV1WebhookSubscriptionUuidSecurity: GetV1WebhookSubscriptionUuidSecurity,
@@ -85,8 +87,10 @@ export function getV1WebhookSubscriptionUuidSecurityToJSON(
 
 /** @internal */
 export const GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1WebhookSubscriptionUuidRequest$Outbound = {
@@ -99,18 +103,20 @@ export const GetV1WebhookSubscriptionUuidRequest$outboundSchema: z.ZodType<
   GetV1WebhookSubscriptionUuidRequest$Outbound,
   z.ZodTypeDef,
   GetV1WebhookSubscriptionUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-  webhookSubscriptionUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    webhookSubscriptionUuid: "webhook_subscription_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1WebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-02-01",
+      ),
+    webhookSubscriptionUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      webhookSubscriptionUuid: "webhook_subscription_uuid",
+    });
+  })
+);
 
 export function getV1WebhookSubscriptionUuidRequestToJSON(
   getV1WebhookSubscriptionUuidRequest: GetV1WebhookSubscriptionUuidRequest,
@@ -127,15 +133,17 @@ export const GetV1WebhookSubscriptionUuidResponse$inboundSchema: z.ZodType<
   GetV1WebhookSubscriptionUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Webhook-Subscription": WebhookSubscription$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Webhook-Subscription": "webhookSubscription",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Webhook-Subscription": WebhookSubscription$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Webhook-Subscription": "webhookSubscription",
+    });
+  })
+);
 
 export function getV1WebhookSubscriptionUuidResponseFromJSON(
   jsonString: string,

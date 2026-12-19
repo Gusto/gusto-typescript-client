@@ -61,6 +61,7 @@ import { TaxPayments } from "./taxpayments.lazy.js";
 import { TaxRequirements } from "./taxrequirements.lazy.js";
 import { TimeOffPolicies } from "./timeoffpolicies.lazy.js";
 import { TimeOffRequests } from "./timeoffrequests.lazy.js";
+import { TimeTracking } from "./timetracking.lazy.js";
 import { TreasuryTippedOccupationCodes } from "./treasurytippedoccupationcodes.lazy.js";
 import { Webhooks } from "./webhooks.lazy.js";
 import { WireInRequests } from "./wireinrequests.lazy.js";
@@ -375,6 +376,11 @@ export class GustoEmbedded extends ClientSDK {
   private _timeOffRequests?: TimeOffRequests;
   get timeOffRequests(): TimeOffRequests {
     return (this._timeOffRequests ??= new TimeOffRequests(this._options));
+  }
+
+  private _timeTracking?: TimeTracking;
+  get timeTracking(): TimeTracking {
+    return (this._timeTracking ??= new TimeTracking(this._options));
   }
 
   private _introspection?: Introspection;

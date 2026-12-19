@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   EmployeeBenefitForCompanyBenefit,
   EmployeeBenefitForCompanyBenefit$Outbound,
@@ -27,13 +28,15 @@ export const EmployeeBenefitBulkUpdateRequest$outboundSchema: z.ZodType<
   EmployeeBenefitBulkUpdateRequest$Outbound,
   z.ZodTypeDef,
   EmployeeBenefitBulkUpdateRequest
-> = z.object({
-  employeeBenefits: z.array(EmployeeBenefitForCompanyBenefit$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    employeeBenefits: "employee_benefits",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employeeBenefits: z.array(EmployeeBenefitForCompanyBenefit$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      employeeBenefits: "employee_benefits",
+    });
+  })
+);
 
 export function employeeBenefitBulkUpdateRequestToJSON(
   employeeBenefitBulkUpdateRequest: EmployeeBenefitBulkUpdateRequest,

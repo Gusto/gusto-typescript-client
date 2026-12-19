@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -38,14 +38,16 @@ export const TaxSuggestions$inboundSchema: z.ZodType<
   TaxSuggestions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  tax_id: z.number().int().optional(),
-  amount: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "tax_id": "taxId",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    tax_id: z.number().int().optional(),
+    amount: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "tax_id": "taxId",
+    });
+  })
+);
 
 export function taxSuggestionsFromJSON(
   jsonString: string,
@@ -62,16 +64,18 @@ export const ExternalPayrollTaxSuggestions$inboundSchema: z.ZodType<
   ExternalPayrollTaxSuggestions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  tax_suggestions: z.array(z.lazy(() => TaxSuggestions$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "tax_suggestions": "taxSuggestions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    tax_suggestions: z.array(z.lazy(() => TaxSuggestions$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "tax_suggestions": "taxSuggestions",
+    });
+  })
+);
 
 export function externalPayrollTaxSuggestionsFromJSON(
   jsonString: string,

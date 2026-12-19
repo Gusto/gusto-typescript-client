@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRes
 export const PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -83,19 +85,21 @@ export const PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRe
     PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRequest$Outbound,
     z.ZodTypeDef,
     PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    payrollUuid: z.string(),
-    printablePayrollChecksBody: PrintablePayrollChecksBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      payrollUuid: "payroll_uuid",
-      printablePayrollChecksBody: "Printable-Payroll-Checks-Body",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      payrollUuid: z.string(),
+      printablePayrollChecksBody: PrintablePayrollChecksBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        payrollUuid: "payroll_uuid",
+        printablePayrollChecksBody: "Printable-Payroll-Checks-Body",
+      });
+    })
+  );
 
 export function postV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRequestToJSON(
   postV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRequest:
@@ -115,15 +119,17 @@ export const PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksRe
     PostV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Check": PayrollCheck$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Check": "payrollCheck",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Check": PayrollCheck$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Check": "payrollCheck",
+      });
+    })
+  );
 
 export function postV1PayrollsPayrollUuidGeneratedDocumentsPrintablePayrollChecksResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,7 +56,9 @@ export type GetV1EmployeesEmployeeIdPaymentMethodResponse = {
 export const GetV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1EmployeesEmployeeIdPaymentMethodRequest$Outbound = {
@@ -70,17 +72,19 @@ export const GetV1EmployeesEmployeeIdPaymentMethodRequest$outboundSchema:
     GetV1EmployeesEmployeeIdPaymentMethodRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeIdPaymentMethodRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdPaymentMethodRequestToJSON(
   getV1EmployeesEmployeeIdPaymentMethodRequest:
@@ -99,15 +103,17 @@ export const GetV1EmployeesEmployeeIdPaymentMethodResponse$inboundSchema:
     GetV1EmployeesEmployeeIdPaymentMethodResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Payment-Method": EmployeePaymentMethod$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Payment-Method": "employeePaymentMethod",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Payment-Method": EmployeePaymentMethod$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Payment-Method": "employeePaymentMethod",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdPaymentMethodResponseFromJSON(
   jsonString: string,

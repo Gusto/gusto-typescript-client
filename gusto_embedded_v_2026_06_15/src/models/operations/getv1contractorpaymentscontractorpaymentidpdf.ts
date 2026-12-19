@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -49,8 +49,10 @@ export type GetV1ContractorPaymentsContractorPaymentIdPdfResponse = {
 export const GetV1ContractorPaymentsContractorPaymentIdPdfHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorPaymentsContractorPaymentIdPdfHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorPaymentsContractorPaymentIdPdfHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1ContractorPaymentsContractorPaymentIdPdfHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -65,17 +67,19 @@ export const GetV1ContractorPaymentsContractorPaymentIdPdfRequest$outboundSchema
     GetV1ContractorPaymentsContractorPaymentIdPdfRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorPaymentsContractorPaymentIdPdfRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorPaymentsContractorPaymentIdPdfHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    contractorPaymentId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorPaymentId: "contractor_payment_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorPaymentsContractorPaymentIdPdfHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      contractorPaymentId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorPaymentId: "contractor_payment_id",
+      });
+    })
+  );
 
 export function getV1ContractorPaymentsContractorPaymentIdPdfRequestToJSON(
   getV1ContractorPaymentsContractorPaymentIdPdfRequest:
@@ -94,13 +98,15 @@ export const GetV1ContractorPaymentsContractorPaymentIdPdfResponse$inboundSchema
     GetV1ContractorPaymentsContractorPaymentIdPdfResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function getV1ContractorPaymentsContractorPaymentIdPdfResponseFromJSON(
   jsonString: string,

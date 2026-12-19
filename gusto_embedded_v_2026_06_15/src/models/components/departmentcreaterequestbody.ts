@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type DepartmentCreateRequestBody = {
   /**
@@ -21,9 +22,11 @@ export const DepartmentCreateRequestBody$outboundSchema: z.ZodType<
   DepartmentCreateRequestBody$Outbound,
   z.ZodTypeDef,
   DepartmentCreateRequestBody
-> = z.object({
-  title: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string(),
+  })
+);
 
 export function departmentCreateRequestBodyToJSON(
   departmentCreateRequestBody: DepartmentCreateRequestBody,

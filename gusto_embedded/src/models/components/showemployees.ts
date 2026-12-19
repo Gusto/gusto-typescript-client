@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
@@ -252,21 +253,25 @@ export type ShowEmployees = {
 /** @internal */
 export const ShowEmployeesOnboardingStatus$inboundSchema: z.ZodNativeEnum<
   typeof ShowEmployeesOnboardingStatus
-> = z.nativeEnum(ShowEmployeesOnboardingStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ShowEmployeesOnboardingStatus)
+);
 
 /** @internal */
 export const ShowEmployeesOnboardingDocumentsConfig$inboundSchema: z.ZodType<
   ShowEmployeesOnboardingDocumentsConfig,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.nullable(z.string()).optional(),
-  i9_document: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "i9_document": "i9Document",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.nullable(z.string()).optional(),
+    i9_document: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "i9_document": "i9Document",
+    });
+  })
+);
 
 export function showEmployeesOnboardingDocumentsConfigFromJSON(
   jsonString: string,
@@ -282,40 +287,43 @@ export function showEmployeesOnboardingDocumentsConfigFromJSON(
 /** @internal */
 export const ShowEmployeesPaymentMethod$inboundSchema: z.ZodNativeEnum<
   typeof ShowEmployeesPaymentMethod
-> = z.nativeEnum(ShowEmployeesPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ShowEmployeesPaymentMethod));
 
 /** @internal */
 export const ShowEmployeesCurrentEmploymentStatus$inboundSchema:
-  z.ZodNativeEnum<typeof ShowEmployeesCurrentEmploymentStatus> = z.nativeEnum(
-    ShowEmployeesCurrentEmploymentStatus,
-  );
+  z.ZodNativeEnum<typeof ShowEmployeesCurrentEmploymentStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ShowEmployeesCurrentEmploymentStatus)
+    );
 
 /** @internal */
 export const ShowEmployeesStatus$inboundSchema: z.ZodNativeEnum<
   typeof ShowEmployeesStatus
-> = z.nativeEnum(ShowEmployeesStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ShowEmployeesStatus));
 
 /** @internal */
 export const ShowEmployeesMemberPortalInvitationStatus$inboundSchema: z.ZodType<
   ShowEmployeesMemberPortalInvitationStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  status: ShowEmployeesStatus$inboundSchema.optional(),
-  token_expired: z.nullable(z.boolean()).optional(),
-  welcome_email_sent_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  last_password_resent_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "token_expired": "tokenExpired",
-    "welcome_email_sent_at": "welcomeEmailSentAt",
-    "last_password_resent_at": "lastPasswordResentAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: ShowEmployeesStatus$inboundSchema.optional(),
+    token_expired: z.nullable(z.boolean()).optional(),
+    welcome_email_sent_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    last_password_resent_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "token_expired": "tokenExpired",
+      "welcome_email_sent_at": "welcomeEmailSentAt",
+      "last_password_resent_at": "lastPasswordResentAt",
+    });
+  })
+);
 
 export function showEmployeesMemberPortalInvitationStatusFromJSON(
   jsonString: string,
@@ -338,89 +346,91 @@ export const ShowEmployees$inboundSchema: z.ZodType<
   ShowEmployees,
   z.ZodTypeDef,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    uuid: z.string(),
-    first_name: z.string(),
-    middle_initial: z.nullable(z.string()).optional(),
-    last_name: z.string(),
-    email: z.nullable(z.string()).optional(),
-    company_uuid: z.string().optional(),
-    manager_uuid: z.nullable(z.string()).optional(),
-    version: z.string().optional(),
-    department: z.nullable(z.string()).optional(),
-    terminated: z.boolean().optional(),
-    two_percent_shareholder: z.nullable(z.boolean()).optional(),
-    work_email: z.nullable(z.string()).optional(),
-    onboarded: z.boolean().optional(),
-    onboarding_status: z.nullable(ShowEmployeesOnboardingStatus$inboundSchema)
-      .optional(),
-    onboarding_documents_config: z.lazy(() =>
-      ShowEmployeesOnboardingDocumentsConfig$inboundSchema
-    ).optional(),
-    jobs: z.array(Job$inboundSchema).optional(),
-    eligible_paid_time_off: z.array(PaidTimeOff$inboundSchema).optional(),
-    terminations: z.array(Termination$inboundSchema).optional(),
-    garnishments: z.array(Garnishment$inboundSchema).optional(),
-    custom_fields: z.array(EmployeeCustomField$inboundSchema).optional(),
-    date_of_birth: z.nullable(z.string()).optional(),
-    has_ssn: z.boolean().optional(),
-    ssn: z.string().optional(),
-    phone: z.nullable(z.string()).optional(),
-    preferred_first_name: z.nullable(z.string()).optional(),
-    payment_method: ShowEmployeesPaymentMethod$inboundSchema.default("Check"),
-    current_employment_status: z.nullable(
-      ShowEmployeesCurrentEmploymentStatus$inboundSchema,
-    ).optional(),
-    historical: z.boolean().optional(),
-    employee_code: z.string().optional(),
-    department_uuid: z.nullable(z.string()).optional(),
-    title: z.string().optional(),
-    hired_at: z.string().transform(v => new RFCDate(v)).optional(),
-    hidden_ssn: z.string().optional(),
-    flsa_status: FlsaStatusType$inboundSchema.optional(),
-    applicable_tax_ids: z.array(z.number()).optional(),
-    member_portal_invitation_status: z.nullable(
-      z.lazy(() => ShowEmployeesMemberPortalInvitationStatus$inboundSchema),
-    ).optional(),
-    partner_portal_invitation_sent: z.nullable(z.boolean()).optional(),
-    company_name: z.string().optional(),
-    current_home_address: EmployeeHomeAddress$inboundSchema.optional(),
-    all_home_addresses: z.array(EmployeeHomeAddress$inboundSchema).optional(),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "first_name": "firstName",
-    "middle_initial": "middleInitial",
-    "last_name": "lastName",
-    "company_uuid": "companyUuid",
-    "manager_uuid": "managerUuid",
-    "two_percent_shareholder": "twoPercentShareholder",
-    "work_email": "workEmail",
-    "onboarding_status": "onboardingStatus",
-    "onboarding_documents_config": "onboardingDocumentsConfig",
-    "eligible_paid_time_off": "eligiblePaidTimeOff",
-    "custom_fields": "customFields",
-    "date_of_birth": "dateOfBirth",
-    "has_ssn": "hasSsn",
-    "preferred_first_name": "preferredFirstName",
-    "payment_method": "paymentMethod",
-    "current_employment_status": "currentEmploymentStatus",
-    "employee_code": "employeeCode",
-    "department_uuid": "departmentUuid",
-    "hired_at": "hiredAt",
-    "hidden_ssn": "hiddenSsn",
-    "flsa_status": "flsaStatus",
-    "applicable_tax_ids": "applicableTaxIds",
-    "member_portal_invitation_status": "memberPortalInvitationStatus",
-    "partner_portal_invitation_sent": "partnerPortalInvitationSent",
-    "company_name": "companyName",
-    "current_home_address": "currentHomeAddress",
-    "all_home_addresses": "allHomeAddresses",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      uuid: z.string(),
+      first_name: z.string(),
+      middle_initial: z.nullable(z.string()).optional(),
+      last_name: z.string(),
+      email: z.nullable(z.string()).optional(),
+      company_uuid: z.string().optional(),
+      manager_uuid: z.nullable(z.string()).optional(),
+      version: z.string().optional(),
+      department: z.nullable(z.string()).optional(),
+      terminated: z.boolean().optional(),
+      two_percent_shareholder: z.nullable(z.boolean()).optional(),
+      work_email: z.nullable(z.string()).optional(),
+      onboarded: z.boolean().optional(),
+      onboarding_status: z.nullable(ShowEmployeesOnboardingStatus$inboundSchema)
+        .optional(),
+      onboarding_documents_config: z.lazy(() =>
+        ShowEmployeesOnboardingDocumentsConfig$inboundSchema
+      ).optional(),
+      jobs: z.array(Job$inboundSchema).optional(),
+      eligible_paid_time_off: z.array(PaidTimeOff$inboundSchema).optional(),
+      terminations: z.array(Termination$inboundSchema).optional(),
+      garnishments: z.array(Garnishment$inboundSchema).optional(),
+      custom_fields: z.array(EmployeeCustomField$inboundSchema).optional(),
+      date_of_birth: z.nullable(z.string()).optional(),
+      has_ssn: z.boolean().optional(),
+      ssn: z.string().optional(),
+      phone: z.nullable(z.string()).optional(),
+      preferred_first_name: z.nullable(z.string()).optional(),
+      payment_method: ShowEmployeesPaymentMethod$inboundSchema.default("Check"),
+      current_employment_status: z.nullable(
+        ShowEmployeesCurrentEmploymentStatus$inboundSchema,
+      ).optional(),
+      historical: z.boolean().optional(),
+      employee_code: z.string().optional(),
+      department_uuid: z.nullable(z.string()).optional(),
+      title: z.string().optional(),
+      hired_at: z.string().transform(v => new RFCDate(v)).optional(),
+      hidden_ssn: z.string().optional(),
+      flsa_status: FlsaStatusType$inboundSchema.optional(),
+      applicable_tax_ids: z.array(z.number()).optional(),
+      member_portal_invitation_status: z.nullable(
+        z.lazy(() => ShowEmployeesMemberPortalInvitationStatus$inboundSchema),
+      ).optional(),
+      partner_portal_invitation_sent: z.nullable(z.boolean()).optional(),
+      company_name: z.string().optional(),
+      current_home_address: EmployeeHomeAddress$inboundSchema.optional(),
+      all_home_addresses: z.array(EmployeeHomeAddress$inboundSchema).optional(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "first_name": "firstName",
+      "middle_initial": "middleInitial",
+      "last_name": "lastName",
+      "company_uuid": "companyUuid",
+      "manager_uuid": "managerUuid",
+      "two_percent_shareholder": "twoPercentShareholder",
+      "work_email": "workEmail",
+      "onboarding_status": "onboardingStatus",
+      "onboarding_documents_config": "onboardingDocumentsConfig",
+      "eligible_paid_time_off": "eligiblePaidTimeOff",
+      "custom_fields": "customFields",
+      "date_of_birth": "dateOfBirth",
+      "has_ssn": "hasSsn",
+      "preferred_first_name": "preferredFirstName",
+      "payment_method": "paymentMethod",
+      "current_employment_status": "currentEmploymentStatus",
+      "employee_code": "employeeCode",
+      "department_uuid": "departmentUuid",
+      "hired_at": "hiredAt",
+      "hidden_ssn": "hiddenSsn",
+      "flsa_status": "flsaStatus",
+      "applicable_tax_ids": "applicableTaxIds",
+      "member_portal_invitation_status": "memberPortalInvitationStatus",
+      "partner_portal_invitation_sent": "partnerPortalInvitationSent",
+      "company_name": "companyName",
+      "current_home_address": "currentHomeAddress",
+      "all_home_addresses": "allHomeAddresses",
+    });
+  })
+);
 
 export function showEmployeesFromJSON(
   jsonString: string,

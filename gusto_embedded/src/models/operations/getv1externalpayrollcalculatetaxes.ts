@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type GetV1ExternalPayrollCalculateTaxesResponse = {
 export const GetV1ExternalPayrollCalculateTaxesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ExternalPayrollCalculateTaxesHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1ExternalPayrollCalculateTaxesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1ExternalPayrollCalculateTaxesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1ExternalPayrollCalculateTaxesRequest$Outbound = {
@@ -75,19 +77,21 @@ export const GetV1ExternalPayrollCalculateTaxesRequest$outboundSchema:
     GetV1ExternalPayrollCalculateTaxesRequest$Outbound,
     z.ZodTypeDef,
     GetV1ExternalPayrollCalculateTaxesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ExternalPayrollCalculateTaxesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyUuid: z.string(),
-    externalPayrollId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      externalPayrollId: "external_payroll_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ExternalPayrollCalculateTaxesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyUuid: z.string(),
+      externalPayrollId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        externalPayrollId: "external_payroll_id",
+      });
+    })
+  );
 
 export function getV1ExternalPayrollCalculateTaxesRequestToJSON(
   getV1ExternalPayrollCalculateTaxesRequest:
@@ -103,17 +107,19 @@ export function getV1ExternalPayrollCalculateTaxesRequestToJSON(
 /** @internal */
 export const GetV1ExternalPayrollCalculateTaxesResponse$inboundSchema:
   z.ZodType<GetV1ExternalPayrollCalculateTaxesResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "External-Payroll-Tax-Suggestions": z.array(
-        ExternalPayrollTaxSuggestions$inboundSchema,
-      ).optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "External-Payroll-Tax-Suggestions": "externalPayrollTaxSuggestions",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "External-Payroll-Tax-Suggestions": z.array(
+          ExternalPayrollTaxSuggestions$inboundSchema,
+        ).optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "External-Payroll-Tax-Suggestions": "externalPayrollTaxSuggestions",
+        });
+      })
+    );
 
 export function getV1ExternalPayrollCalculateTaxesResponseFromJSON(
   jsonString: string,

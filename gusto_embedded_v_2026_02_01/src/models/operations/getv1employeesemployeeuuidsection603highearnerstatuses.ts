@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,8 +59,10 @@ export type GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesResponse = {
 export const GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -76,17 +78,19 @@ export const GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesRequest$outbo
     GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    employeeUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeUuid: "employee_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      employeeUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeUuid: "employee_uuid",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeUuidSection603HighEarnerStatusesRequestToJSON(
   getV1EmployeesEmployeeUuidSection603HighEarnerStatusesRequest:
@@ -104,18 +108,20 @@ export const GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesResponse$inbo
     GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Section603-High-Earner-Status-List": z.array(
-      EmployeeSection603HighEarnerStatus$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Section603-High-Earner-Status-List":
-        "employeeSection603HighEarnerStatusList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Section603-High-Earner-Status-List": z.array(
+        EmployeeSection603HighEarnerStatus$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Section603-High-Earner-Status-List":
+          "employeeSection603HighEarnerStatusList",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeUuidSection603HighEarnerStatusesResponseFromJSON(
   jsonString: string,

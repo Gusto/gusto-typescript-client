@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,21 +40,23 @@ export const PayrollReversal$inboundSchema: z.ZodType<
   PayrollReversal,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  reversed_payroll_uuid: z.string().optional(),
-  reversal_payroll_uuid: z.nullable(z.string()).optional(),
-  reason: z.string().optional(),
-  approved_at: z.nullable(z.string()).optional(),
-  category: z.nullable(z.string()).optional(),
-  reversed_employee_uuids: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "reversed_payroll_uuid": "reversedPayrollUuid",
-    "reversal_payroll_uuid": "reversalPayrollUuid",
-    "approved_at": "approvedAt",
-    "reversed_employee_uuids": "reversedEmployeeUuids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    reversed_payroll_uuid: z.string().optional(),
+    reversal_payroll_uuid: z.nullable(z.string()).optional(),
+    reason: z.string().optional(),
+    approved_at: z.nullable(z.string()).optional(),
+    category: z.nullable(z.string()).optional(),
+    reversed_employee_uuids: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "reversed_payroll_uuid": "reversedPayrollUuid",
+      "reversal_payroll_uuid": "reversalPayrollUuid",
+      "approved_at": "approvedAt",
+      "reversed_employee_uuids": "reversedEmployeeUuids",
+    });
+  })
+);
 
 export function payrollReversalFromJSON(
   jsonString: string,

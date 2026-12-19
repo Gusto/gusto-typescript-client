@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetWireInRequestsWireInRequestUuidResponse = {
 export const GetWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetWireInRequestsWireInRequestUuidRequest$Outbound = {
@@ -68,17 +70,19 @@ export const GetWireInRequestsWireInRequestUuidRequest$outboundSchema:
     GetWireInRequestsWireInRequestUuidRequest$Outbound,
     z.ZodTypeDef,
     GetWireInRequestsWireInRequestUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    wireInRequestUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      wireInRequestUuid: "wire_in_request_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      wireInRequestUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        wireInRequestUuid: "wire_in_request_uuid",
+      });
+    })
+  );
 
 export function getWireInRequestsWireInRequestUuidRequestToJSON(
   getWireInRequestsWireInRequestUuidRequest:
@@ -94,15 +98,17 @@ export function getWireInRequestsWireInRequestUuidRequestToJSON(
 /** @internal */
 export const GetWireInRequestsWireInRequestUuidResponse$inboundSchema:
   z.ZodType<GetWireInRequestsWireInRequestUuidResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "Wire-In-Request": WireInRequest$inboundSchema.optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "Wire-In-Request": "wireInRequest",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "Wire-In-Request": WireInRequest$inboundSchema.optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "Wire-In-Request": "wireInRequest",
+        });
+      })
+    );
 
 export function getWireInRequestsWireInRequestUuidResponseFromJSON(
   jsonString: string,

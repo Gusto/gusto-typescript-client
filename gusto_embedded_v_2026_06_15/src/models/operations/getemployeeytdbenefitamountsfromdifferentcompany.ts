@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -63,8 +63,10 @@ export type GetEmployeeYtdBenefitAmountsFromDifferentCompanyResponse = {
 export const GetEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -80,19 +82,21 @@ export const GetEmployeeYtdBenefitAmountsFromDifferentCompanyRequest$outboundSch
     GetEmployeeYtdBenefitAmountsFromDifferentCompanyRequest$Outbound,
     z.ZodTypeDef,
     GetEmployeeYtdBenefitAmountsFromDifferentCompanyRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-    taxYear: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      taxYear: "tax_year",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetEmployeeYtdBenefitAmountsFromDifferentCompanyHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
+      taxYear: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        taxYear: "tax_year",
+      });
+    })
+  );
 
 export function getEmployeeYtdBenefitAmountsFromDifferentCompanyRequestToJSON(
   getEmployeeYtdBenefitAmountsFromDifferentCompanyRequest:
@@ -110,18 +114,20 @@ export const GetEmployeeYtdBenefitAmountsFromDifferentCompanyResponse$inboundSch
     GetEmployeeYtdBenefitAmountsFromDifferentCompanyResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Ytd-Benefit-Amounts-From-Different-Companies": z.array(
-      YtdBenefitAmountsFromDifferentCompany$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Ytd-Benefit-Amounts-From-Different-Companies":
-        "ytdBenefitAmountsFromDifferentCompanies",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Ytd-Benefit-Amounts-From-Different-Companies": z.array(
+        YtdBenefitAmountsFromDifferentCompany$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Ytd-Benefit-Amounts-From-Different-Companies":
+          "ytdBenefitAmountsFromDifferentCompanies",
+      });
+    })
+  );
 
 export function getEmployeeYtdBenefitAmountsFromDifferentCompanyResponseFromJSON(
   jsonString: string,

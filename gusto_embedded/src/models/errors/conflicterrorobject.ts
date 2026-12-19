@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { GustoEmbeddedError } from "./gustoembeddederror.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
@@ -68,15 +68,17 @@ export const ConflictErrorObjectErrors$inboundSchema: z.ZodType<
   ConflictErrorObjectErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string(),
-  category: z.string(),
-  message: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string(),
+    category: z.string(),
+    message: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function conflictErrorObjectErrorsFromJSON(
   jsonString: string,
@@ -93,16 +95,20 @@ export const ConflictErrorObject$inboundSchema: z.ZodType<
   ConflictErrorObject,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  errors: z.array(z.lazy(() => ConflictErrorObjectErrors$inboundSchema)),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new ConflictErrorObject(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    errors: z.array(z.lazy(() => ConflictErrorObjectErrors$inboundSchema)),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new ConflictErrorObject(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

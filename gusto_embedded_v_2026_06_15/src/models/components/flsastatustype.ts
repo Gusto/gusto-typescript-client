@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -24,7 +25,7 @@ export type FlsaStatusType = ClosedEnum<typeof FlsaStatusType>;
 /** @internal */
 export const FlsaStatusType$inboundSchema: z.ZodNativeEnum<
   typeof FlsaStatusType
-> = z.nativeEnum(FlsaStatusType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FlsaStatusType));
 /** @internal */
 export const FlsaStatusType$outboundSchema: z.ZodNativeEnum<
   typeof FlsaStatusType

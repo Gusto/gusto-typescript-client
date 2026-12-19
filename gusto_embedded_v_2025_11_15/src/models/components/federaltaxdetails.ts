@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -157,25 +157,27 @@ export type FederalTaxDetails = {
 
 /** @internal */
 export const TaxPayerType$inboundSchema: z.ZodNativeEnum<typeof TaxPayerType> =
-  z.nativeEnum(TaxPayerType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TaxPayerType));
 
 /** @internal */
-export const FilingForm$inboundSchema: z.ZodNativeEnum<typeof FilingForm> = z
-  .nativeEnum(FilingForm);
+export const FilingForm$inboundSchema: z.ZodNativeEnum<typeof FilingForm> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FilingForm));
 
 /** @internal */
 export const FederalTaxDetailsStatus$inboundSchema: z.ZodNativeEnum<
   typeof FederalTaxDetailsStatus
-> = z.nativeEnum(FederalTaxDetailsStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FederalTaxDetailsStatus));
 
 /** @internal */
 export const EinVerification$inboundSchema: z.ZodType<
   EinVerification,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  status: FederalTaxDetailsStatus$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: FederalTaxDetailsStatus$inboundSchema.optional(),
+  })
+);
 
 export function einVerificationFromJSON(
   jsonString: string,
@@ -192,30 +194,32 @@ export const FederalTaxDetails$inboundSchema: z.ZodType<
   FederalTaxDetails,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string().optional(),
-  tax_payer_type: z.nullable(TaxPayerType$inboundSchema).optional(),
-  taxable_as_scorp: z.boolean().optional(),
-  filing_form: FilingForm$inboundSchema.optional(),
-  has_ein: z.boolean().optional(),
-  ein_verified: z.boolean().optional(),
-  ein_verification: z.lazy(() => EinVerification$inboundSchema).optional(),
-  legal_name: z.string().optional(),
-  effective_date: z.string().optional(),
-  deposit_schedule: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "tax_payer_type": "taxPayerType",
-    "taxable_as_scorp": "taxableAsScorp",
-    "filing_form": "filingForm",
-    "has_ein": "hasEin",
-    "ein_verified": "einVerified",
-    "ein_verification": "einVerification",
-    "legal_name": "legalName",
-    "effective_date": "effectiveDate",
-    "deposit_schedule": "depositSchedule",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string().optional(),
+    tax_payer_type: z.nullable(TaxPayerType$inboundSchema).optional(),
+    taxable_as_scorp: z.boolean().optional(),
+    filing_form: FilingForm$inboundSchema.optional(),
+    has_ein: z.boolean().optional(),
+    ein_verified: z.boolean().optional(),
+    ein_verification: z.lazy(() => EinVerification$inboundSchema).optional(),
+    legal_name: z.string().optional(),
+    effective_date: z.string().optional(),
+    deposit_schedule: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "tax_payer_type": "taxPayerType",
+      "taxable_as_scorp": "taxableAsScorp",
+      "filing_form": "filingForm",
+      "has_ein": "hasEin",
+      "ein_verified": "einVerified",
+      "ein_verification": "einVerification",
+      "legal_name": "legalName",
+      "effective_date": "effectiveDate",
+      "deposit_schedule": "depositSchedule",
+    });
+  })
+);
 
 export function federalTaxDetailsFromJSON(
   jsonString: string,

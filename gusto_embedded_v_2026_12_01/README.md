@@ -668,6 +668,22 @@ run();
 * [putV1TimeOffRequestsTimeOffRequestUuidApprove](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuidapprove) - Approve a time off request
 * [putV1TimeOffRequestsTimeOffRequestUuidDecline](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuiddecline) - Decline a time off request
 
+### [TimeTracking](docs/sdks/timetracking/README.md)
+
+* [getCompaniesCompanyUuidTimeTrackingBreakPolicies](docs/sdks/timetracking/README.md#getcompaniescompanyuuidtimetrackingbreakpolicies) - Get all break policies for a company
+* [postCompaniesCompanyUuidTimeTrackingBreakPolicies](docs/sdks/timetracking/README.md#postcompaniescompanyuuidtimetrackingbreakpolicies) - Create a break policy
+* [getTimeTrackingBreakPoliciesBreakPolicyUuid](docs/sdks/timetracking/README.md#gettimetrackingbreakpoliciesbreakpolicyuuid) - Get a break policy
+* [putTimeTrackingBreakPoliciesBreakPolicyUuid](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuid) - Update a break policy
+* [deleteTimeTrackingBreakPoliciesBreakPolicyUuid](docs/sdks/timetracking/README.md#deletetimetrackingbreakpoliciesbreakpolicyuuid) - Delete a break policy
+* [putTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployees](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuidassignemployees) - Assign employees to a break policy
+* [putTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployees](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployees) - Remove employees from a break policy
+* [getCompaniesCompanyUuidTimeTrackingOvertimePolicies](docs/sdks/timetracking/README.md#getcompaniescompanyuuidtimetrackingovertimepolicies) - Get all overtime policies for a company
+* [postCompaniesCompanyUuidTimeTrackingOvertimePolicies](docs/sdks/timetracking/README.md#postcompaniescompanyuuidtimetrackingovertimepolicies) - Create an overtime policy
+* [getTimeTrackingOvertimePoliciesOvertimePolicyUuid](docs/sdks/timetracking/README.md#gettimetrackingovertimepoliciesovertimepolicyuuid) - Get an overtime policy
+* [putTimeTrackingOvertimePoliciesOvertimePolicyUuid](docs/sdks/timetracking/README.md#puttimetrackingovertimepoliciesovertimepolicyuuid) - Update an overtime policy
+* [deleteTimeTrackingOvertimePoliciesOvertimePolicyUuid](docs/sdks/timetracking/README.md#deletetimetrackingovertimepoliciesovertimepolicyuuid) - Delete an overtime policy
+* [putTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployees](docs/sdks/timetracking/README.md#puttimetrackingovertimepoliciesovertimepolicyuuidassignemployees) - Assign employees to an overtime policy
+
 ### [TimeOffPolicies](docs/sdks/timeoffpolicies/README.md)
 
 * [calculateAccruingTimeOffHours](docs/sdks/timeoffpolicies/README.md#calculateaccruingtimeoffhours) - Calculate accruing time off hours
@@ -1027,6 +1043,19 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`timeOffRequestsPostV1CompaniesCompanyUuidTimeOffRequestsPreview`](docs/sdks/timeoffrequests/README.md#postv1companiescompanyuuidtimeoffrequestspreview) - Preview a time off request
 - [`timeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidApprove`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuidapprove) - Approve a time off request
 - [`timeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidDecline`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuiddecline) - Decline a time off request
+- [`timeTrackingDeleteTimeTrackingBreakPoliciesBreakPolicyUuid`](docs/sdks/timetracking/README.md#deletetimetrackingbreakpoliciesbreakpolicyuuid) - Delete a break policy
+- [`timeTrackingDeleteTimeTrackingOvertimePoliciesOvertimePolicyUuid`](docs/sdks/timetracking/README.md#deletetimetrackingovertimepoliciesovertimepolicyuuid) - Delete an overtime policy
+- [`timeTrackingGetCompaniesCompanyUuidTimeTrackingBreakPolicies`](docs/sdks/timetracking/README.md#getcompaniescompanyuuidtimetrackingbreakpolicies) - Get all break policies for a company
+- [`timeTrackingGetCompaniesCompanyUuidTimeTrackingOvertimePolicies`](docs/sdks/timetracking/README.md#getcompaniescompanyuuidtimetrackingovertimepolicies) - Get all overtime policies for a company
+- [`timeTrackingGetTimeTrackingBreakPoliciesBreakPolicyUuid`](docs/sdks/timetracking/README.md#gettimetrackingbreakpoliciesbreakpolicyuuid) - Get a break policy
+- [`timeTrackingGetTimeTrackingOvertimePoliciesOvertimePolicyUuid`](docs/sdks/timetracking/README.md#gettimetrackingovertimepoliciesovertimepolicyuuid) - Get an overtime policy
+- [`timeTrackingPostCompaniesCompanyUuidTimeTrackingBreakPolicies`](docs/sdks/timetracking/README.md#postcompaniescompanyuuidtimetrackingbreakpolicies) - Create a break policy
+- [`timeTrackingPostCompaniesCompanyUuidTimeTrackingOvertimePolicies`](docs/sdks/timetracking/README.md#postcompaniescompanyuuidtimetrackingovertimepolicies) - Create an overtime policy
+- [`timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuid`](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuid) - Update a break policy
+- [`timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployees`](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuidassignemployees) - Assign employees to a break policy
+- [`timeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployees`](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployees) - Remove employees from a break policy
+- [`timeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuid`](docs/sdks/timetracking/README.md#puttimetrackingovertimepoliciesovertimepolicyuuid) - Update an overtime policy
+- [`timeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployees`](docs/sdks/timetracking/README.md#puttimetrackingovertimepoliciesovertimepolicyuuidassignemployees) - Assign employees to an overtime policy
 - [`treasuryTippedOccupationCodesGetCompaniesCompanyUuidTreasuryTippedOccupationCodes`](docs/sdks/treasurytippedoccupationcodes/README.md#getcompaniescompanyuuidtreasurytippedoccupationcodes) - Get Treasury Tipped Occupation Codes
 - [`webhooksCreateSubscription`](docs/sdks/webhooks/README.md#createsubscription) - Create a webhook subscription
 - [`webhooksDeleteSubscription`](docs/sdks/webhooks/README.md#deletesubscription) - Delete a webhook subscription
@@ -1375,6 +1404,19 @@ To learn about this feature and how to get started, check
 - [`useTimeOffRequestsPostV1CompaniesCompanyUuidTimeOffRequestsPreviewMutation`](docs/sdks/timeoffrequests/README.md#postv1companiescompanyuuidtimeoffrequestspreview) - Preview a time off request
 - [`useTimeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidApproveMutation`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuidapprove) - Approve a time off request
 - [`useTimeOffRequestsPutV1TimeOffRequestsTimeOffRequestUuidDeclineMutation`](docs/sdks/timeoffrequests/README.md#putv1timeoffrequeststimeoffrequestuuiddecline) - Decline a time off request
+- [`useTimeTrackingDeleteTimeTrackingBreakPoliciesBreakPolicyUuidMutation`](docs/sdks/timetracking/README.md#deletetimetrackingbreakpoliciesbreakpolicyuuid) - Delete a break policy
+- [`useTimeTrackingDeleteTimeTrackingOvertimePoliciesOvertimePolicyUuidMutation`](docs/sdks/timetracking/README.md#deletetimetrackingovertimepoliciesovertimepolicyuuid) - Delete an overtime policy
+- [`useTimeTrackingGetCompaniesCompanyUuidTimeTrackingBreakPolicies`](docs/sdks/timetracking/README.md#getcompaniescompanyuuidtimetrackingbreakpolicies) - Get all break policies for a company
+- [`useTimeTrackingGetCompaniesCompanyUuidTimeTrackingOvertimePolicies`](docs/sdks/timetracking/README.md#getcompaniescompanyuuidtimetrackingovertimepolicies) - Get all overtime policies for a company
+- [`useTimeTrackingGetTimeTrackingBreakPoliciesBreakPolicyUuid`](docs/sdks/timetracking/README.md#gettimetrackingbreakpoliciesbreakpolicyuuid) - Get a break policy
+- [`useTimeTrackingGetTimeTrackingOvertimePoliciesOvertimePolicyUuid`](docs/sdks/timetracking/README.md#gettimetrackingovertimepoliciesovertimepolicyuuid) - Get an overtime policy
+- [`useTimeTrackingPostCompaniesCompanyUuidTimeTrackingBreakPoliciesMutation`](docs/sdks/timetracking/README.md#postcompaniescompanyuuidtimetrackingbreakpolicies) - Create a break policy
+- [`useTimeTrackingPostCompaniesCompanyUuidTimeTrackingOvertimePoliciesMutation`](docs/sdks/timetracking/README.md#postcompaniescompanyuuidtimetrackingovertimepolicies) - Create an overtime policy
+- [`useTimeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidAssignEmployeesMutation`](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuidassignemployees) - Assign employees to a break policy
+- [`useTimeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidMutation`](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuid) - Update a break policy
+- [`useTimeTrackingPutTimeTrackingBreakPoliciesBreakPolicyUuidRemoveEmployeesMutation`](docs/sdks/timetracking/README.md#puttimetrackingbreakpoliciesbreakpolicyuuidremoveemployees) - Remove employees from a break policy
+- [`useTimeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuidAssignEmployeesMutation`](docs/sdks/timetracking/README.md#puttimetrackingovertimepoliciesovertimepolicyuuidassignemployees) - Assign employees to an overtime policy
+- [`useTimeTrackingPutTimeTrackingOvertimePoliciesOvertimePolicyUuidMutation`](docs/sdks/timetracking/README.md#puttimetrackingovertimepoliciesovertimepolicyuuid) - Update an overtime policy
 - [`useTreasuryTippedOccupationCodesGetCompaniesCompanyUuidTreasuryTippedOccupationCodes`](docs/sdks/treasurytippedoccupationcodes/README.md#getcompaniescompanyuuidtreasurytippedoccupationcodes) - Get Treasury Tipped Occupation Codes
 - [`useWebhooksCreateSubscriptionMutation`](docs/sdks/webhooks/README.md#createsubscription) - Create a webhook subscription
 - [`useWebhooksDeleteSubscriptionMutation`](docs/sdks/webhooks/README.md#deletesubscription) - Delete a webhook subscription
@@ -1566,13 +1608,13 @@ run();
 
 
 **Inherit from [`GustoEmbeddedError`](./src/models/errors/gustoembeddederror.ts)**:
-* [`UnprocessableEntityError`](./src/models/errors/unprocessableentityerror.ts): Unprocessable Entity    This may happen when the body of your request contains errors such as `invalid_attribute_value`, or the request fails due to an `invalid_operation`. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Applicable to 177 of 322 methods.*
-* [`ConflictErrorObject`](./src/models/errors/conflicterrorobject.ts): Conflict    This may happen when the resource version provided does not match the current version — retrieve the latest version and retry — or when the request conflicts with another in-progress operation on the same resource. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Status code `409`. Applicable to 7 of 322 methods.*
-* [`ForbiddenErrorObject`](./src/models/errors/forbiddenerrorobject.ts): Forbidden    The targeted company has been archived because its EIN was reassigned to a replacement company. Use the replacement company referenced in the error metadata. Status code `403`. Applicable to 1 of 322 methods.*
-* [`PayrollBatchConflictError`](./src/models/errors/payrollbatchconflicterror.ts): Error response when a payroll cancellation idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 322 methods.*
-* [`PayrollDigestConflictError`](./src/models/errors/payrolldigestconflicterror.ts): Error response when a payroll digest idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 322 methods.*
-* [`PeopleBatchConflictError`](./src/models/errors/peoplebatchconflicterror.ts): Error response when a people batch idempotency key conflict occurs. Status code `409`. Applicable to 1 of 322 methods.*
-* [`PayrollBlockersError`](./src/models/errors/payrollblockerserror.ts): Payroll Blockers Error  For detailed information, see the [Payroll Blockers guide](https://docs.gusto.com/embedded-payroll/docs/payroll-blockers). Status code `422`. Applicable to 1 of 322 methods.*
+* [`UnprocessableEntityError`](./src/models/errors/unprocessableentityerror.ts): Unprocessable Entity    This may happen when the body of your request contains errors such as `invalid_attribute_value`, or the request fails due to an `invalid_operation`. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Applicable to 190 of 335 methods.*
+* [`ConflictErrorObject`](./src/models/errors/conflicterrorobject.ts): Conflict    This may happen when the resource version provided does not match the current version — retrieve the latest version and retry — or when the request conflicts with another in-progress operation on the same resource. See the [Errors Categories](https://docs.gusto.com/embedded-payroll/docs/error-categories) guide for more details. Status code `409`. Applicable to 16 of 335 methods.*
+* [`ForbiddenErrorObject`](./src/models/errors/forbiddenerrorobject.ts): Forbidden    The targeted company has been archived because its EIN was reassigned to a replacement company. Use the replacement company referenced in the error metadata. Status code `403`. Applicable to 1 of 335 methods.*
+* [`PayrollBatchConflictError`](./src/models/errors/payrollbatchconflicterror.ts): Error response when a payroll cancellation idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 335 methods.*
+* [`PayrollDigestConflictError`](./src/models/errors/payrolldigestconflicterror.ts): Error response when a payroll digest idempotency key has already been used by the same partner. Status code `409`. Applicable to 1 of 335 methods.*
+* [`PeopleBatchConflictError`](./src/models/errors/peoplebatchconflicterror.ts): Error response when a people batch idempotency key conflict occurs. Status code `409`. Applicable to 1 of 335 methods.*
+* [`PayrollBlockersError`](./src/models/errors/payrollblockerserror.ts): Payroll Blockers Error  For detailed information, see the [Payroll Blockers guide](https://docs.gusto.com/embedded-payroll/docs/payroll-blockers). Status code `422`. Applicable to 1 of 335 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

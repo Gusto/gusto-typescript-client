@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -46,7 +46,9 @@ export type DeleteV1EmployeesEmployeeIdRehireResponse = {
 export const DeleteV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion
-  > = z.nativeEnum(DeleteV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type DeleteV1EmployeesEmployeeIdRehireRequest$Outbound = {
@@ -59,17 +61,19 @@ export const DeleteV1EmployeesEmployeeIdRehireRequest$outboundSchema: z.ZodType<
   DeleteV1EmployeesEmployeeIdRehireRequest$Outbound,
   z.ZodTypeDef,
   DeleteV1EmployeesEmployeeIdRehireRequest
-> = z.object({
-  xGustoAPIVersion:
-    DeleteV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  employeeId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    employeeId: "employee_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      DeleteV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    employeeId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      employeeId: "employee_id",
+    });
+  })
+);
 
 export function deleteV1EmployeesEmployeeIdRehireRequestToJSON(
   deleteV1EmployeesEmployeeIdRehireRequest:
@@ -87,13 +91,15 @@ export const DeleteV1EmployeesEmployeeIdRehireResponse$inboundSchema: z.ZodType<
   DeleteV1EmployeesEmployeeIdRehireResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function deleteV1EmployeesEmployeeIdRehireResponseFromJSON(
   jsonString: string,

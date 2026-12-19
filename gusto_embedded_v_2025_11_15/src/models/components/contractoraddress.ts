@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { WarningObject, WarningObject$inboundSchema } from "./warningobject.js";
@@ -39,24 +39,26 @@ export const ContractorAddress$inboundSchema: z.ZodType<
   ContractorAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contractor_uuid: z.string().optional(),
-  street_1: z.nullable(z.string()).optional(),
-  street_2: z.nullable(z.string()).optional(),
-  city: z.nullable(z.string()).optional(),
-  state: z.nullable(z.string()).optional(),
-  zip: z.nullable(z.string()).optional(),
-  country: z.nullable(z.string().default("USA")),
-  active: z.boolean().optional(),
-  version: z.string().optional(),
-  warnings: z.array(WarningObject$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_uuid": "contractorUuid",
-    "street_1": "street1",
-    "street_2": "street2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractor_uuid: z.string().optional(),
+    street_1: z.nullable(z.string()).optional(),
+    street_2: z.nullable(z.string()).optional(),
+    city: z.nullable(z.string()).optional(),
+    state: z.nullable(z.string()).optional(),
+    zip: z.nullable(z.string()).optional(),
+    country: z.nullable(z.string().default("USA")),
+    active: z.boolean().optional(),
+    version: z.string().optional(),
+    warnings: z.array(WarningObject$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_uuid": "contractorUuid",
+      "street_1": "street1",
+      "street_2": "street2",
+    });
+  })
+);
 
 export function contractorAddressFromJSON(
   jsonString: string,
