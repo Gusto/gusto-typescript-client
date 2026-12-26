@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -87,13 +87,17 @@ export type GetV1JobsJobIdCompensationsResponse = {
 
 /** @internal */
 export const GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export const GetV1JobsJobIdCompensationsQueryParamInclude$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1JobsJobIdCompensationsQueryParamInclude> = z
-    .nativeEnum(GetV1JobsJobIdCompensationsQueryParamInclude);
+  z.ZodNativeEnum<typeof GetV1JobsJobIdCompensationsQueryParamInclude> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1JobsJobIdCompensationsQueryParamInclude)
+    );
 
 /** @internal */
 export type GetV1JobsJobIdCompensationsRequest$Outbound = {
@@ -109,22 +113,24 @@ export const GetV1JobsJobIdCompensationsRequest$outboundSchema: z.ZodType<
   GetV1JobsJobIdCompensationsRequest$Outbound,
   z.ZodTypeDef,
   GetV1JobsJobIdCompensationsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  jobId: z.string(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-  include: GetV1JobsJobIdCompensationsQueryParamInclude$outboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    jobId: "job_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1JobsJobIdCompensationsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    jobId: z.string(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+    include: GetV1JobsJobIdCompensationsQueryParamInclude$outboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      jobId: "job_id",
+    });
+  })
+);
 
 export function getV1JobsJobIdCompensationsRequestToJSON(
   getV1JobsJobIdCompensationsRequest: GetV1JobsJobIdCompensationsRequest,
@@ -141,15 +147,17 @@ export const GetV1JobsJobIdCompensationsResponse$inboundSchema: z.ZodType<
   GetV1JobsJobIdCompensationsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Compensations: z.array(Compensation$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Compensations": "compensations",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Compensations: z.array(Compensation$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Compensations": "compensations",
+    });
+  })
+);
 
 export function getV1JobsJobIdCompensationsResponseFromJSON(
   jsonString: string,

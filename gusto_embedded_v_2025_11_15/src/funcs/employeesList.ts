@@ -8,9 +8,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import { GustoEmbeddedError } from "../models/errors/gustoembeddederror.js";
 import {
   ConnectionError,
@@ -41,6 +40,8 @@ import { Result } from "../types/fp.js";
  * Get all of the employees, onboarding, active and terminated, for a given company.
  *
  * Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
+ *
+ * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
  *
  * scope: `employees:read`
  *
@@ -110,7 +111,14 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/v1/companies/{company_id}/employees")(pathParams);
+  const pathResult = encodePath(
+    "/v1/companies/{company_id}/employees",
+    pathParams,
+  );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const query = queryJoin(
     encodeFormQuery({
@@ -118,6 +126,7 @@ async function $do(
       "uuids": payload.uuids,
     }, { explode: false }),
     encodeFormQuery({
+      "flsa_status": payload.flsa_status,
       "location_uuid": payload.location_uuid,
       "onboarded": payload.onboarded,
       "onboarded_active": payload.onboarded_active,

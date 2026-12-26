@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -41,6 +44,16 @@ export const GetV1CompaniesCompanyIdEmployeesQueryParamInclude = {
 export type GetV1CompaniesCompanyIdEmployeesQueryParamInclude = ClosedEnum<
   typeof GetV1CompaniesCompanyIdEmployeesQueryParamInclude
 >;
+
+export const QueryParamFlsaStatus = {
+  Exempt: "Exempt",
+  Nonexempt: "Nonexempt",
+  SalariedNonexempt: "Salaried Nonexempt",
+  Owner: "Owner",
+  CommissionOnlyExempt: "Commission Only Exempt",
+  CommissionOnlyNonexempt: "Commission Only Nonexempt",
+} as const;
+export type QueryParamFlsaStatus = ClosedEnum<typeof QueryParamFlsaStatus>;
 
 export type GetV1CompaniesCompanyIdEmployeesRequest = {
   /**
@@ -92,6 +105,10 @@ export type GetV1CompaniesCompanyIdEmployeesRequest = {
    */
   terminatedToday?: boolean | undefined;
   /**
+   * Filters employees whose current compensation has any of the given FLSA statuses. Send each value with the bracketed name (e.g. `flsa_status[]=Nonexempt&flsa_status[]=Salaried Nonexempt`). Requires `compensations:read` scope.
+   */
+  flsaStatus?: Array<QueryParamFlsaStatus> | undefined;
+  /**
    * Optional subset of employees to fetch.
    */
   uuids?: Array<string> | undefined;
@@ -117,12 +134,21 @@ export type GetV1CompaniesCompanyIdEmployeesResponse = {
 export const GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const GetV1CompaniesCompanyIdEmployeesQueryParamInclude$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompaniesCompanyIdEmployeesQueryParamInclude> = z
-    .nativeEnum(GetV1CompaniesCompanyIdEmployeesQueryParamInclude);
+  z.ZodNativeEnum<typeof GetV1CompaniesCompanyIdEmployeesQueryParamInclude> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompaniesCompanyIdEmployeesQueryParamInclude)
+    );
+
+/** @internal */
+export const QueryParamFlsaStatus$outboundSchema: z.ZodNativeEnum<
+  typeof QueryParamFlsaStatus
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamFlsaStatus));
 
 /** @internal */
 export type GetV1CompaniesCompanyIdEmployeesRequest$Outbound = {
@@ -137,6 +163,7 @@ export type GetV1CompaniesCompanyIdEmployeesRequest$Outbound = {
   onboarded_active?: boolean | undefined;
   terminated?: boolean | undefined;
   terminated_today?: boolean | undefined;
+  flsa_status?: Array<string> | undefined;
   uuids?: Array<string> | undefined;
   page?: number | undefined;
   per?: number | undefined;
@@ -147,37 +174,49 @@ export const GetV1CompaniesCompanyIdEmployeesRequest$outboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdEmployeesRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompaniesCompanyIdEmployeesRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-06-15"),
-  companyId: z.string(),
-  locationUuid: z.string().optional(),
-  payrollUuid: z.string().optional(),
-  searchTerm: z.string().optional(),
-  sortBy: z.string().optional(),
-  include: z.array(
-    GetV1CompaniesCompanyIdEmployeesQueryParamInclude$outboundSchema,
-  ).optional(),
-  onboarded: z.boolean().optional(),
-  onboardedActive: z.boolean().optional(),
-  terminated: z.boolean().optional(),
-  terminatedToday: z.boolean().optional(),
-  uuids: z.array(z.string()).optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    locationUuid: "location_uuid",
-    payrollUuid: "payroll_uuid",
-    searchTerm: "search_term",
-    sortBy: "sort_by",
-    onboardedActive: "onboarded_active",
-    terminatedToday: "terminated_today",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-06-15"),
+    companyId: z.string(),
+    locationUuid: z.string().optional(),
+    payrollUuid: z.string().optional(),
+    searchTerm: z.string().optional(),
+    sortBy: z.string().refine(
+      matchesPattern$(
+        "^(created_at|name|onboarding_status)(:(asc|desc))?(,(created_at|name|onboarding_status)(:(asc|desc))?)*$",
+      ),
+      {
+        message:
+          "Value must match pattern ^(created_at|name|onboarding_status)(:(asc|desc))?(,(created_at|name|onboarding_status)(:(asc|desc))?)*$",
+      },
+    ).optional(),
+    include: z.array(
+      GetV1CompaniesCompanyIdEmployeesQueryParamInclude$outboundSchema,
+    ).optional(),
+    onboarded: z.boolean().optional(),
+    onboardedActive: z.boolean().optional(),
+    terminated: z.boolean().optional(),
+    terminatedToday: z.boolean().optional(),
+    flsaStatus: z.array(QueryParamFlsaStatus$outboundSchema).optional(),
+    uuids: z.array(z.string()).optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      locationUuid: "location_uuid",
+      payrollUuid: "payroll_uuid",
+      searchTerm: "search_term",
+      sortBy: "sort_by",
+      onboardedActive: "onboarded_active",
+      terminatedToday: "terminated_today",
+      flsaStatus: "flsa_status",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdEmployeesRequestToJSON(
   getV1CompaniesCompanyIdEmployeesRequest:
@@ -195,15 +234,17 @@ export const GetV1CompaniesCompanyIdEmployeesResponse$inboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdEmployeesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Show-Employees": z.array(ShowEmployees$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Show-Employees": "showEmployees",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Show-Employees": z.array(ShowEmployees$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Show-Employees": "showEmployees",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdEmployeesResponseFromJSON(
   jsonString: string,

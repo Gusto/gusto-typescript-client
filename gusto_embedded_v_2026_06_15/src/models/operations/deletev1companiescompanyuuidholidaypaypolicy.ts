@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -49,8 +49,10 @@ export type DeleteV1CompaniesCompanyUuidHolidayPayPolicyResponse = {
 export const DeleteV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -65,17 +67,19 @@ export const DeleteV1CompaniesCompanyUuidHolidayPayPolicyRequest$outboundSchema:
     DeleteV1CompaniesCompanyUuidHolidayPayPolicyRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1CompaniesCompanyUuidHolidayPayPolicyRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function deleteV1CompaniesCompanyUuidHolidayPayPolicyRequestToJSON(
   deleteV1CompaniesCompanyUuidHolidayPayPolicyRequest:
@@ -94,13 +98,15 @@ export const DeleteV1CompaniesCompanyUuidHolidayPayPolicyResponse$inboundSchema:
     DeleteV1CompaniesCompanyUuidHolidayPayPolicyResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1CompaniesCompanyUuidHolidayPayPolicyResponseFromJSON(
   jsonString: string,

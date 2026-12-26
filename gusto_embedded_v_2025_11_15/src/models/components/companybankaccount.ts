@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -145,55 +145,57 @@ export type CompanyBankAccount = {
 };
 
 /** @internal */
-export const AccountType$inboundSchema: z.ZodNativeEnum<typeof AccountType> = z
-  .nativeEnum(AccountType);
+export const AccountType$inboundSchema: z.ZodNativeEnum<typeof AccountType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccountType));
 
 /** @internal */
 export const VerificationStatus$inboundSchema: z.ZodNativeEnum<
   typeof VerificationStatus
-> = z.nativeEnum(VerificationStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(VerificationStatus));
 
 /** @internal */
 export const VerificationType$inboundSchema: z.ZodNativeEnum<
   typeof VerificationType
-> = z.nativeEnum(VerificationType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(VerificationType));
 
 /** @internal */
-export const PlaidStatus$inboundSchema: z.ZodNativeEnum<typeof PlaidStatus> = z
-  .nativeEnum(PlaidStatus);
+export const PlaidStatus$inboundSchema: z.ZodNativeEnum<typeof PlaidStatus> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PlaidStatus));
 
 /** @internal */
 export const CompanyBankAccount$inboundSchema: z.ZodType<
   CompanyBankAccount,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string().optional(),
-  account_type: AccountType$inboundSchema.optional(),
-  routing_number: z.string().optional(),
-  hidden_account_number: z.string().optional(),
-  verification_status: VerificationStatus$inboundSchema.optional(),
-  verification_type: VerificationType$inboundSchema.optional(),
-  plaid_status: z.nullable(PlaidStatus$inboundSchema).optional(),
-  last_cached_balance: z.nullable(z.string()).optional(),
-  balance_fetched_date: z.nullable(z.string()).optional(),
-  name: z.string().optional(),
-  reverse_wire_enabled: z.nullable(z.boolean()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "account_type": "accountType",
-    "routing_number": "routingNumber",
-    "hidden_account_number": "hiddenAccountNumber",
-    "verification_status": "verificationStatus",
-    "verification_type": "verificationType",
-    "plaid_status": "plaidStatus",
-    "last_cached_balance": "lastCachedBalance",
-    "balance_fetched_date": "balanceFetchedDate",
-    "reverse_wire_enabled": "reverseWireEnabled",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string().optional(),
+    account_type: AccountType$inboundSchema.optional(),
+    routing_number: z.string().optional(),
+    hidden_account_number: z.string().optional(),
+    verification_status: VerificationStatus$inboundSchema.optional(),
+    verification_type: VerificationType$inboundSchema.optional(),
+    plaid_status: z.nullable(PlaidStatus$inboundSchema).optional(),
+    last_cached_balance: z.nullable(z.string()).optional(),
+    balance_fetched_date: z.nullable(z.string()).optional(),
+    name: z.string().optional(),
+    reverse_wire_enabled: z.nullable(z.boolean()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "account_type": "accountType",
+      "routing_number": "routingNumber",
+      "hidden_account_number": "hiddenAccountNumber",
+      "verification_status": "verificationStatus",
+      "verification_type": "verificationType",
+      "plaid_status": "plaidStatus",
+      "last_cached_balance": "lastCachedBalance",
+      "balance_fetched_date": "balanceFetchedDate",
+      "reverse_wire_enabled": "reverseWireEnabled",
+    });
+  })
+);
 
 export function companyBankAccountFromJSON(
   jsonString: string,

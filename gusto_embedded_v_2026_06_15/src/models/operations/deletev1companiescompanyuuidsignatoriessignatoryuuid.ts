@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponse = {
 export const DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -71,19 +73,21 @@ export const DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest$outboun
     DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    signatoryUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      signatoryUuid: "signatory_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      signatoryUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        signatoryUuid: "signatory_uuid",
+      });
+    })
+  );
 
 export function deleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequestToJSON(
   deleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest:
@@ -101,13 +105,15 @@ export const DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponse$inboun
     DeleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponseFromJSON(
   jsonString: string,

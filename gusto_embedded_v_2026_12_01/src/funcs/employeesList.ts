@@ -41,6 +41,8 @@ import { Result } from "../types/fp.js";
  *
  * Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
  *
+ * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+ *
  * scope: `employees:read`
  *
  * If set, this operation will use {@link Security.companyAccessAuth} from the global security.
@@ -124,6 +126,7 @@ async function $do(
       "uuids": payload.uuids,
     }, { explode: false }),
     encodeFormQuery({
+      "flsa_status": payload.flsa_status,
       "location_uuid": payload.location_uuid,
       "onboarded": payload.onboarded,
       "onboarded_active": payload.onboarded_active,

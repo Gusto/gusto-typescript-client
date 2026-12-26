@@ -16,6 +16,7 @@ import {
   GetV1CompaniesCompanyIdEmployeesQueryParamInclude,
   GetV1CompaniesCompanyIdEmployeesRequest,
   GetV1CompaniesCompanyIdEmployeesResponse,
+  QueryParamFlsaStatus,
 } from "../models/operations/getv1companiescompanyidemployees.js";
 import { unwrapAsync } from "../types/fp.js";
 export type EmployeesListQueryData = GetV1CompaniesCompanyIdEmployeesResponse;
@@ -55,6 +56,7 @@ export function buildEmployeesListQuery(
       onboardedActive: request.onboardedActive,
       terminated: request.terminated,
       terminatedToday: request.terminatedToday,
+      flsaStatus: request.flsaStatus,
       uuids: request.uuids,
       page: request.page,
       per: request.per,
@@ -99,6 +101,7 @@ export function queryKeyEmployeesList(
     onboardedActive?: boolean | undefined;
     terminated?: boolean | undefined;
     terminatedToday?: boolean | undefined;
+    flsaStatus?: Array<QueryParamFlsaStatus> | undefined;
     uuids?: Array<string> | undefined;
     page?: number | undefined;
     per?: number | undefined;

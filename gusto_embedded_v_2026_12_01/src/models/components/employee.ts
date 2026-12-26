@@ -168,6 +168,9 @@ export type Employee = {
   jobs?: Array<Job> | undefined;
   eligiblePaidTimeOff?: Array<PaidTimeOff> | undefined;
   terminations?: Array<Termination> | undefined;
+  /**
+   * The employee's garnishments, including child support. Only returned when the `garnishments:read` scope is included.
+   */
   garnishments?: Array<Garnishment> | undefined;
   /**
    * Custom fields are only included for the employee if the include param has the custom_fields value set

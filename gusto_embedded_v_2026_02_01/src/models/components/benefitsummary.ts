@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -109,15 +109,17 @@ export const BenefitSummaryPayPeriod$inboundSchema: z.ZodType<
   BenefitSummaryPayPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.nullable(z.string()).optional(),
-  end_date: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.nullable(z.string()).optional(),
+    end_date: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+    });
+  })
+);
 
 export function benefitSummaryPayPeriodFromJSON(
   jsonString: string,
@@ -134,27 +136,29 @@ export const PayrollBenefits$inboundSchema: z.ZodType<
   PayrollBenefits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string().optional(),
-  payroll_type: z.string().optional(),
-  check_date: z.string().optional(),
-  gross_pay: z.string().optional(),
-  imputed_pay: z.string().optional(),
-  company_benefit_deduction: z.string().optional(),
-  company_benefit_contribution: z.string().optional(),
-  pay_period: z.lazy(() => BenefitSummaryPayPeriod$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "payroll_type": "payrollType",
-    "check_date": "checkDate",
-    "gross_pay": "grossPay",
-    "imputed_pay": "imputedPay",
-    "company_benefit_deduction": "companyBenefitDeduction",
-    "company_benefit_contribution": "companyBenefitContribution",
-    "pay_period": "payPeriod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string().optional(),
+    payroll_type: z.string().optional(),
+    check_date: z.string().optional(),
+    gross_pay: z.string().optional(),
+    imputed_pay: z.string().optional(),
+    company_benefit_deduction: z.string().optional(),
+    company_benefit_contribution: z.string().optional(),
+    pay_period: z.lazy(() => BenefitSummaryPayPeriod$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "payroll_type": "payrollType",
+      "check_date": "checkDate",
+      "gross_pay": "grossPay",
+      "imputed_pay": "imputedPay",
+      "company_benefit_deduction": "companyBenefitDeduction",
+      "company_benefit_contribution": "companyBenefitContribution",
+      "pay_period": "payPeriod",
+    });
+  })
+);
 
 export function payrollBenefitsFromJSON(
   jsonString: string,
@@ -171,27 +175,29 @@ export const Employees$inboundSchema: z.ZodType<
   Employees,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  company_benefit_deduction: z.string().optional(),
-  company_benefit_contribution: z.string().optional(),
-  benefit_deduction: z.string().optional(),
-  benefit_contribution: z.string().optional(),
-  gross_pay: z.string().optional(),
-  imputed_pay: z.string().optional(),
-  payroll_benefits: z.array(z.lazy(() => PayrollBenefits$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_benefit_deduction": "companyBenefitDeduction",
-    "company_benefit_contribution": "companyBenefitContribution",
-    "benefit_deduction": "benefitDeduction",
-    "benefit_contribution": "benefitContribution",
-    "gross_pay": "grossPay",
-    "imputed_pay": "imputedPay",
-    "payroll_benefits": "payrollBenefits",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    company_benefit_deduction: z.string().optional(),
+    company_benefit_contribution: z.string().optional(),
+    benefit_deduction: z.string().optional(),
+    benefit_contribution: z.string().optional(),
+    gross_pay: z.string().optional(),
+    imputed_pay: z.string().optional(),
+    payroll_benefits: z.array(z.lazy(() => PayrollBenefits$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_benefit_deduction": "companyBenefitDeduction",
+      "company_benefit_contribution": "companyBenefitContribution",
+      "benefit_deduction": "benefitDeduction",
+      "benefit_contribution": "benefitContribution",
+      "gross_pay": "grossPay",
+      "imputed_pay": "imputedPay",
+      "payroll_benefits": "payrollBenefits",
+    });
+  })
+);
 
 export function employeesFromJSON(
   jsonString: string,
@@ -208,21 +214,23 @@ export const BenefitSummary$inboundSchema: z.ZodType<
   BenefitSummary,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.string().optional(),
-  end_date: z.string().optional(),
-  description: z.string().optional(),
-  company_benefit_deduction: z.string().optional(),
-  company_benefit_contribution: z.string().optional(),
-  employees: z.array(z.lazy(() => Employees$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-    "company_benefit_deduction": "companyBenefitDeduction",
-    "company_benefit_contribution": "companyBenefitContribution",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().optional(),
+    end_date: z.string().optional(),
+    description: z.string().optional(),
+    company_benefit_deduction: z.string().optional(),
+    company_benefit_contribution: z.string().optional(),
+    employees: z.array(z.lazy(() => Employees$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+      "company_benefit_deduction": "companyBenefitDeduction",
+      "company_benefit_contribution": "companyBenefitContribution",
+    });
+  })
+);
 
 export function benefitSummaryFromJSON(
   jsonString: string,

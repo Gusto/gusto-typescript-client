@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -63,8 +63,10 @@ export type PostPayrollsPayrollUuidReportsGeneralLedgerResponse = {
 export const PostPayrollsPayrollUuidReportsGeneralLedgerHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostPayrollsPayrollUuidReportsGeneralLedgerHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostPayrollsPayrollUuidReportsGeneralLedgerHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostPayrollsPayrollUuidReportsGeneralLedgerHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -80,19 +82,21 @@ export const PostPayrollsPayrollUuidReportsGeneralLedgerRequest$outboundSchema:
     PostPayrollsPayrollUuidReportsGeneralLedgerRequest$Outbound,
     z.ZodTypeDef,
     PostPayrollsPayrollUuidReportsGeneralLedgerRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostPayrollsPayrollUuidReportsGeneralLedgerHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    payrollUuid: z.string(),
-    generalLedgerReportBody: GeneralLedgerReportBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      payrollUuid: "payroll_uuid",
-      generalLedgerReportBody: "General-Ledger-Report-Body",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostPayrollsPayrollUuidReportsGeneralLedgerHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      payrollUuid: z.string(),
+      generalLedgerReportBody: GeneralLedgerReportBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        payrollUuid: "payroll_uuid",
+        generalLedgerReportBody: "General-Ledger-Report-Body",
+      });
+    })
+  );
 
 export function postPayrollsPayrollUuidReportsGeneralLedgerRequestToJSON(
   postPayrollsPayrollUuidReportsGeneralLedgerRequest:
@@ -111,15 +115,17 @@ export const PostPayrollsPayrollUuidReportsGeneralLedgerResponse$inboundSchema:
     PostPayrollsPayrollUuidReportsGeneralLedgerResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "General-Ledger-Report": GeneralLedgerReport$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "General-Ledger-Report": "generalLedgerReport",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "General-Ledger-Report": GeneralLedgerReport$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "General-Ledger-Report": "generalLedgerReport",
+      });
+    })
+  );
 
 export function postPayrollsPayrollUuidReportsGeneralLedgerResponseFromJSON(
   jsonString: string,

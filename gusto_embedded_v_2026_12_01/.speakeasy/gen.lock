@@ -1,26 +1,26 @@
 lockVersion: 2.0.0
 id: a659351f-cfad-4755-93a5-2e88dde93fec
 management:
-  docChecksum: bf71ed5178cd3579e2447c6233f9817b
+  docChecksum: 2eba0391cc21ed258814172e309587c8
   docVersion: "2026-12-01"
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.0.1
-  configChecksum: 19f52f86295b2d75ef67898b2ce5284e
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.0.2
+  configChecksum: facceaa6792e94b97590b64c7192ef87
   repoURL: https://github.com/Gusto/gusto-typescript-client.git
   repoSubDirectory: gusto_embedded_v_2026_12_01
   installationURL: https://github.com/Gusto/gusto-typescript-client
   published: true
 persistentEdits:
-  generation_id: 0af2ee4e-4301-40b0-b4d2-5169dff6105e
-  pristine_commit_hash: 23e58c55c0f848adb0c738c20f11f1e715648495
-  pristine_tree_hash: ddce8e1e922aacd95b0b38b11f211c892d6e7c1a
+  generation_id: e0db67dd-8c24-4116-8d9a-99765209006d
+  pristine_commit_hash: e3e37506a702d0d25f0d9ad0ed01c45d2756503e
+  pristine_tree_hash: 3e3f5000ab7513c08a783cc74cc28588cf1da06e
 features:
   typescript:
     additionalDependencies: 0.1.0
     additionalProperties: 0.1.4
     constsAndDefaults: 0.1.14
-    core: 3.31.15
+    core: 3.31.16
     defaultEnabledRetries: 0.1.0
     deprecations: 2.81.1
     devContainers: 2.90.1
@@ -95,8 +95,8 @@ trackedFiles:
     pristine_git_object: 2ba961ad7fa08d919bd579b762f5f166d9ff20b9
   docs/models/components/achtransaction.md:
     id: 3393fb1c3678
-    last_write_checksum: sha1:8ee84c3b77bd0150e5f8787a9d3b0da85a6a17f4
-    pristine_git_object: d58fd4087b9c59609ac9f274e7a8bf2d52b18960
+    last_write_checksum: sha1:09964bbf84763b6a569fb8f44fa1bf85469b010d
+    pristine_git_object: 9454d0f1b8f206906f02c2795d96aec045c1618b
   docs/models/components/action.md:
     id: 4c3e678208a3
     last_write_checksum: sha1:76f5928c77f5cddfd39cf77a3606e655b7ee78c2
@@ -447,8 +447,8 @@ trackedFiles:
     pristine_git_object: cee6cc5b41e516b2c7e50bb0eab450bca49d71e7
   docs/models/components/compensation.md:
     id: 436a56a68163
-    last_write_checksum: sha1:ef7bb7b711ce6fb89060dfe4aa9fe30f2d0e9cf8
-    pristine_git_object: 38f45b450dcc12c7ef1ea0f0a5313d1038fc78fe
+    last_write_checksum: sha1:b4bc6c44d3e52a471dcb94ef3b4c472ddf93db83
+    pristine_git_object: 0f2ab18f1a1817f4f8566db89c87535ae1269f5e
   docs/models/components/compensations.md:
     id: b151625454b3
     last_write_checksum: sha1:b508b085b57059e80bef290fbc60f2fefbbd3095
@@ -1031,16 +1031,16 @@ trackedFiles:
     pristine_git_object: 4155eb55fdf4c78e7596a9cebd3ecfb6bdea417a
   docs/models/components/embeddedtimeoffrequestpreview.md:
     id: 21cd672e13c4
-    last_write_checksum: sha1:90e56b3d1b21c78b057bd854a3a53ec2fdd7c2e1
-    pristine_git_object: 9de3e3ec23fd3297cc2752ad4937521914977cdb
+    last_write_checksum: sha1:fbad2ca91347eed42ecd772d488ff798760eca42
+    pristine_git_object: 54d0427a115e6a4f140de3b1c305416c4225a790
   docs/models/components/embeddedtimeoffrequeststatus.md:
     id: 3944d768546e
     last_write_checksum: sha1:8771a15cf8d01e3d73e1f6f298bea691b4c08afc
     pristine_git_object: d75a05c7107e74e5324dafc9de512da65864d7b3
   docs/models/components/employee.md:
     id: 6738b6fa85c5
-    last_write_checksum: sha1:e9a6ae401e46ead3d1d762701893dd95ea776af2
-    pristine_git_object: ce99259f654f85a977734959d58dc3380be4c0a4
+    last_write_checksum: sha1:ebe48b72ee834b59622812bd3840f18034c7cd27
+    pristine_git_object: 01552f197a7757a1131b913e0925a19f6a4c4f2d
   docs/models/components/employeeaddress.md:
     id: e8df5e8b47d2
     last_write_checksum: sha1:8c4bc9c28ae42dabb457350221dfb60a982121d5
@@ -1307,8 +1307,8 @@ trackedFiles:
     pristine_git_object: 4e4a8428d11aced66177e3b9ca14e347dd0f84a4
   docs/models/components/employeeshow.md:
     id: 34389394f8a6
-    last_write_checksum: sha1:5f21124288ea65365473f17e64722cc08de9207f
-    pristine_git_object: 8ee456d4cea6bd6efcab43e93eb8a5358a429265
+    last_write_checksum: sha1:4ae7b867ad78e74e3acd0f76efcfee98aa2f5f54
+    pristine_git_object: 097e10f23c67329de8b659c504924bd746f14057
   docs/models/components/employeeshowmemberportalinvitationstatus.md:
     id: 66f01037467e
     last_write_checksum: sha1:d8c5045fcccaad399d4b203a84a40c5b792065f7
@@ -1487,16 +1487,16 @@ trackedFiles:
     pristine_git_object: d83da381365057e292fde26cafaa4e60ef2aaf97
   docs/models/components/federaltaxdetails.md:
     id: e922794f7ad7
-    last_write_checksum: sha1:9cce0ad8d9c8a03be63fc05ebd83cc2157f6ffa9
-    pristine_git_object: cf1596f37463ce581bb383d00147e59abb995345
+    last_write_checksum: sha1:57c776d43ead58664583e427e3a08010fc6b793a
+    pristine_git_object: 886e3c496733a73caf00e43b40e7a89f69956a23
   docs/models/components/federaltaxdetailsstatus.md:
     id: aefaebba6e58
     last_write_checksum: sha1:be0c7a8c0be5f18de4d64942b25c416bb623bc8d
     pristine_git_object: df10c3074f1e7ce0ecff7c89e0b7fdb3a1917db8
   docs/models/components/federaltaxdetailsupdate.md:
     id: f94bb85f542c
-    last_write_checksum: sha1:c555a22874bfb08b77d2a7d0d218f33882e03126
-    pristine_git_object: 1b52abf8ea27271c204c9a0595af346a66b2db06
+    last_write_checksum: sha1:1c6acd14b1f8d272966b059c1d5f41e1524a1a9c
+    pristine_git_object: 06406fbad54dc1e20320a75b373ae47d7d55eb33
   docs/models/components/federaltaxdetailsupdatefilingform.md:
     id: 60eba6fcef69
     last_write_checksum: sha1:7473414e7c762666c82949a5730baa7baad8c7bf
@@ -1787,16 +1787,12 @@ trackedFiles:
     pristine_git_object: 5121a2b278e85dc637af0e6574bbec88f2681f78
   docs/models/components/jobscreaterequestbody.md:
     id: af4c2b4f96c0
-    last_write_checksum: sha1:fdc0c6da3fe81dd8e56a83027e52f140d084c2f8
-    pristine_git_object: 2771b6bd3eccccf5afddfd223038dbc06bd8738e
-  docs/models/components/jobscreaterequestbodytreasurytippedoccupationcodes.md:
-    id: a5c2cacaa015
-    last_write_checksum: sha1:522af09bd18d03fdb6234230510cb3719fb0978f
-    pristine_git_object: 33ba5cc3e23a788c04a94375e0ec4fa9df274c1a
+    last_write_checksum: sha1:7a4f479f6d82a72022deebffeff6a933ad611dd6
+    pristine_git_object: c3ec675e800b17429a5ad8701d365874e7eb2107
   docs/models/components/jobsupdaterequestbody.md:
     id: c6a467a6aa0d
-    last_write_checksum: sha1:306e1c9393694c4e5e157b705664abb3d01d371c
-    pristine_git_object: ea40c02229cce6fdce71940600aac8af657f1a86
+    last_write_checksum: sha1:ae402768ff2e8bf9ab48b9b0a67f2a789f15de6a
+    pristine_git_object: 4d64fdc7c65e904bf8d1e539d5042d6069dea59c
   docs/models/components/jobsupdaterequestbodytreasurytippedoccupationcodes.md:
     id: f148226d6fef
     last_write_checksum: sha1:68b1821eef645290fc5b554ff61f47269b690f68
@@ -2931,8 +2927,8 @@ trackedFiles:
     pristine_git_object: 68605c91623a95e01deef9010a75d77b3c484e6a
   docs/models/components/showemployees.md:
     id: d92ad1a8052e
-    last_write_checksum: sha1:7451fc12570c84e2bf555b121cf9dfc3fe241052
-    pristine_git_object: eda40e606eb24159ec8a7827e892caa560cd6b82
+    last_write_checksum: sha1:696cb4b9471bf7195338d6e3b85cb28df70d2d28
+    pristine_git_object: 63ae33682f4e285c1e0592e8c9c399e31057af37
   docs/models/components/showemployeescurrentemploymentstatus.md:
     id: 328e49403565
     last_write_checksum: sha1:e1029cf7a33a091ebca3ad09ecc159004d11ded7
@@ -3385,6 +3381,14 @@ trackedFiles:
     id: df28cd38b774
     last_write_checksum: sha1:cea4f7792afd87034de98123e42dd99a71732467
     pristine_git_object: 58fb0c9e8e9d8711fe32d7a9fd3d5e6850f532d2
+  docs/models/errors/serviceunavailableerrorobject.md:
+    id: 0bdf69b21a5a
+    last_write_checksum: sha1:d6b8db7172f3d1b1320941dd7c207de0b9295898
+    pristine_git_object: d2490129b5b14f004c6c32eeea7b297aeb498c70
+  docs/models/errors/serviceunavailableerrorobjecterrors.md:
+    id: 11202b3c165e
+    last_write_checksum: sha1:e005af6142c465e87544bd204e0f7e3adb6f2b0e
+    pristine_git_object: cc43d149fd76f8e6fc1136a3eb00929900fc8149
   docs/models/errors/unprocessableentityerror.md:
     id: f8a246afadd4
     last_write_checksum: sha1:8e250c2e17cba9653ec94a41de2d4b472d9613d6
@@ -4307,8 +4311,8 @@ trackedFiles:
     pristine_git_object: 90cfd510af823dbbdb58c33b0824a4e449e03085
   docs/models/operations/getv1companiescompanyidemployeesrequest.md:
     id: 3f6e2af9ecc8
-    last_write_checksum: sha1:35b29f12e51f2159ec086170fc2cd1f4fc4bf3d1
-    pristine_git_object: 66663a72faee765349cfcd501d92a8ddd427f8ea
+    last_write_checksum: sha1:027bf7d8a049d20058507299ad57b9124784a5a0
+    pristine_git_object: 2187d65199cac8084bcad4f6e265a6f2ea1aaac9
   docs/models/operations/getv1companiescompanyidemployeesresponse.md:
     id: 462817ea6ccf
     last_write_checksum: sha1:337a063f197c6dd6d239423502c90fdbe87adce4
@@ -6219,8 +6223,8 @@ trackedFiles:
     pristine_git_object: bc7f6b2ac006527feb76e890113833b149043b0d
   docs/models/operations/postv1companiescompanyidpeoplebatchesjob.md:
     id: fe09556fe66c
-    last_write_checksum: sha1:86c76fe6d92cd43b37fef815cbdf9209fb89bd4e
-    pristine_git_object: d304926d2574e20006069b66b15610abe764de3a
+    last_write_checksum: sha1:05123527e01d7eea26004125ba237c9c2aa731f4
+    pristine_git_object: d82610031bf7919a7afe9b8b720b32db4dcead97
   docs/models/operations/postv1companiescompanyidpeoplebatchesrequest.md:
     id: 6b97085b3eef
     last_write_checksum: sha1:2b7c1504804fa55ff6505ea089224477dc0e19b3
@@ -6951,8 +6955,8 @@ trackedFiles:
     pristine_git_object: a7c2948133dc15090956ce889a552ec041c3215e
   docs/models/operations/putv1companiescompanyidfederaltaxdetailsrequest.md:
     id: dd41ebef6e91
-    last_write_checksum: sha1:20e0c2e4df40275b2daf4aaefd987fb215b3dacc
-    pristine_git_object: c2c200375aa8d4896ce38ec11b64b6926ff8f39e
+    last_write_checksum: sha1:20f7ad84c11a48538b98ca48aa48affa0786f574
+    pristine_git_object: 0d2000347e4809de360b1b6472057b40b90277b7
   docs/models/operations/putv1companiescompanyidfederaltaxdetailsresponse.md:
     id: cc184ba41098
     last_write_checksum: sha1:3e63ec195cce8b91c28d6c583cdc3388e0aac8da
@@ -7865,6 +7869,10 @@ trackedFiles:
     id: f89556afffdb
     last_write_checksum: sha1:394cc6191059c751f3721cbbb0e05ab40d64d3bc
     pristine_git_object: abe4fa4d78ddca3ec36411c93f7430dd6321a8f8
+  docs/models/operations/queryparamflsastatus.md:
+    id: 5291b35bfccb
+    last_write_checksum: sha1:f4ba5117b619738f90dae3ab179a1c3631f34b50
+    pristine_git_object: f0b66f124c2ec5690a3da6a4514b7dabb3546a41
   docs/models/operations/queryparaminclude.md:
     id: fabe1221b74a
     last_write_checksum: sha1:5f1d1d7a0943833e5a75659a4718ebb4732d84d3
@@ -8075,8 +8083,8 @@ trackedFiles:
     pristine_git_object: 24a2c592d9eac209d42fc633ad8136423563d1b1
   docs/sdks/employees/README.md:
     id: 3adbd327ce9d
-    last_write_checksum: sha1:27b62b34e7ae1899268d71cefbe2ba52c6c9d0ff
-    pristine_git_object: 8291f696edbb3245903d1f6eaf79e998d5794c35
+    last_write_checksum: sha1:298716f85259c946e6eb1d80683a6070673f6c9b
+    pristine_git_object: d6bac13c269ea2f28d916754fab71d218941be22
   docs/sdks/employeetaxsetup/README.md:
     id: 65804e377e2e
     last_write_checksum: sha1:fdd0e68616c1d2e4b49c222c43479812f2d28af0
@@ -8091,8 +8099,8 @@ trackedFiles:
     pristine_git_object: 5e2395706a04d1647964dddac9aedcbbbe5e4545
   docs/sdks/federaltaxdetails/README.md:
     id: d3272089b17e
-    last_write_checksum: sha1:9da503530dd5759aea2eb37159cea9ca093683f1
-    pristine_git_object: 4e7b956073e9275adbc1e7195f741e11e4062bcd
+    last_write_checksum: sha1:6f414fed918ff055d713811aea1ca37de6e38704
+    pristine_git_object: 9137c3fdb9ef4aa8bbe2f338a316d505730e3de0
   docs/sdks/flows/README.md:
     id: 1e486772e924
     last_write_checksum: sha1:06813a5becdc61fc55cfb7d6f19132595f4be98c
@@ -8107,8 +8115,8 @@ trackedFiles:
     pristine_git_object: 7962e5d847a4edbb451098f2b5c4a850215f7793
   docs/sdks/historicalemployees/README.md:
     id: 38adbb7622ee
-    last_write_checksum: sha1:23b3c3bf18ad8547dc784e305dd63498bbdb7d69
-    pristine_git_object: 5ef9e9c1ee1fa7bdb1b7607bd1701112952c90dd
+    last_write_checksum: sha1:8df0b224ce8fed278e51403c61ca4e9514551148
+    pristine_git_object: 70249fe5e5217b7471678d89d45282cbf3774de0
   docs/sdks/holidaypaypolicies/README.md:
     id: c837724d7856
     last_write_checksum: sha1:eafc012807f47bce057a672e62c2d9d1372927ac
@@ -8119,8 +8127,8 @@ trackedFiles:
     pristine_git_object: cb808d301fb24892137f75de549fbb285527c226
   docs/sdks/industryselection/README.md:
     id: 6633a8a37ae7
-    last_write_checksum: sha1:ccabbf3c256138429de6af588baf30cba283f1c2
-    pristine_git_object: fe2bd7f1a78917488866897de79260794c16a007
+    last_write_checksum: sha1:16388d80e561743e802eb8a68356ef8f65754a37
+    pristine_git_object: d6937b15b75d33ba90f6279b35a493d8d31d2ac6
   docs/sdks/informationrequests/README.md:
     id: e176ae9536c5
     last_write_checksum: sha1:7dd0ba882d33b445947b80d1346e2e8a3f2f17ad
@@ -8259,12 +8267,12 @@ trackedFiles:
     pristine_git_object: d46cf001aebf2d88ca7076a6fa1287267b09f151
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:0f5310c4495a534baa8224fc59d50c95e4203175
-    pristine_git_object: dc640f010bb74c1ee4385fc981e190f946e18280
+    last_write_checksum: sha1:6fdc6715a2b55499c5366df76c44367fbc817595
+    pristine_git_object: e843d93c1d00a2ffb1b1ed22cf9605cc77d04495
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:0e8da047dd8cfeb3f833ef0ac1ea3458cc2bb0a0
-    pristine_git_object: ec9a999e8f0208f9fd0a9d5f014a68e5564281b8
+    last_write_checksum: sha1:72096bb9a5e18aec673816b3864f6ef1d80a076c
+    pristine_git_object: e8d0bff27c9b260c3c1db9a737847ecd4045494c
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:3a89ce46214a969ac38e8f08dfbe693a1a2416f7
@@ -8855,20 +8863,20 @@ trackedFiles:
     pristine_git_object: f0d2a69962ee35f32134bcbc4dd23f70002c18ec
   src/funcs/employeesCreate.ts:
     id: 478c0cc97896
-    last_write_checksum: sha1:6db12a3cc788e1178c1f6cb7d406a36ea0938154
-    pristine_git_object: 20778ae06f503c83ca4202506b6da0ffa79f7782
+    last_write_checksum: sha1:4c678e335a07ff21422bea6b19d563e573aa5a14
+    pristine_git_object: 11270cc27307d67b53c209d4749b6096df93ac97
   src/funcs/employeesCreateHistorical.ts:
     id: e544eff86f23
-    last_write_checksum: sha1:b89a4b307ff899a7b9a5d327b690b72761a2c62d
-    pristine_git_object: 5fc6697c8c3e0d1061cfedee1d808301670e56f9
+    last_write_checksum: sha1:160f0d7e3c495ea40d4e416f7052b5b4ea14fc29
+    pristine_git_object: 1897e43d9937eef0db8b44246dac129d5c7e91bd
   src/funcs/employeesDelete.ts:
     id: e416fab6092c
     last_write_checksum: sha1:d3090f2743e7ed38fb3dc9a916ca92962efe6fc8
     pristine_git_object: 646e1a44e9b49fb600a55ff9411060ef7eba7798
   src/funcs/employeesGet.ts:
     id: acad85ad9c5e
-    last_write_checksum: sha1:1a20bfb08e12bbf605c0e58011700c0c18d34096
-    pristine_git_object: 405e6b9d0694f150b8bb4ad2535770e745bfbce7
+    last_write_checksum: sha1:93c4c4b2736652946d71b6fc9acc493bfd7d232c
+    pristine_git_object: 85ff519e279cc17769ea58a0bfaed30fbbe2c470
   src/funcs/employeesGetCustomFields.ts:
     id: 5c2e4185d13b
     last_write_checksum: sha1:421a7642469ef9d3faa31d85410f0760973c522d
@@ -8887,12 +8895,12 @@ trackedFiles:
     pristine_git_object: f6c2859fbf50f59d162aa6134303b72e02c30e43
   src/funcs/employeesList.ts:
     id: 7b33e17dba84
-    last_write_checksum: sha1:a74734b8a435b6434a4169ab45656eb972af23b7
-    pristine_git_object: fa48391246431e133d8c02edb4e59368e69d999c
+    last_write_checksum: sha1:c5cfd68341e584266896107ceb78d57e380e12ee
+    pristine_git_object: 11df7a24136838911befa8f3dfb0fb5b07d049b2
   src/funcs/employeesUpdate.ts:
     id: a8d9f57430e5
-    last_write_checksum: sha1:baa44f1ce76dbd0278f4309bcfd25b47292f1e67
-    pristine_git_object: 1e5ea9ab66adaa1219c7da07d74f2da92c1d01ed
+    last_write_checksum: sha1:aa3360a75a7fb41b7df3105bd351085346ea2e07
+    pristine_git_object: 430384617a3094a17aa932e6ece29fed9a672431
   src/funcs/employeesUpdateOnboardingDocumentsConfig.ts:
     id: aec86b1aa4a5
     last_write_checksum: sha1:2e32077f67457e7afe7e6728ac604c16021f72cb
@@ -8979,8 +8987,8 @@ trackedFiles:
     pristine_git_object: 7ae719b0e8a318b7ef7d3b1bb1145d10b5e0747b
   src/funcs/historicalEmployeesUpdate.ts:
     id: b7b8f3169417
-    last_write_checksum: sha1:d6a8a84731e98c806e9ad503f6b86efb1910009e
-    pristine_git_object: 37d3252a48b365d5474431e1468e027ea903c50a
+    last_write_checksum: sha1:1ccbce1660387ab7ab8783098a4ffae3a6b60762
+    pristine_git_object: a8971b9d8a99ff4b2d4f697fa08decf3ce2cf863
   src/funcs/holidayPayPoliciesAddEmployees.ts:
     id: 6cc0f9e04cf6
     last_write_checksum: sha1:9338239ef2b348f59245fa9b78a8b2fb064eb995
@@ -9043,8 +9051,8 @@ trackedFiles:
     pristine_git_object: 9e24150a126ac42702d3eaf623f154e6b78550e1
   src/funcs/industrySelectionUpdate.ts:
     id: a7e0927090de
-    last_write_checksum: sha1:507b277c764dd5bb8410ec7b2469049e42c13aa5
-    pristine_git_object: fd129560f995487f365f010f0085fdd65c5db276
+    last_write_checksum: sha1:7d604a4c78040bba5db17220ff9f1515a41ee3a6
+    pristine_git_object: 9515536e49aa9e930f8315ecac4c9ffde7e63a9e
   src/funcs/informationRequestsGetInformationRequests.ts:
     id: 0d18583f7635
     last_write_checksum: sha1:d3dc0c6e3bfa072d82b17b8258fbb00dbb875d13
@@ -9575,8 +9583,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:37688597b66f00a3a9edf9e7e2c6e23cbb401e77
-    pristine_git_object: c82e0d3b7b91a11c07930ba790811d120227379e
+    last_write_checksum: sha1:67668fc74f2184df9a8872cca74e31cc59066593
+    pristine_git_object: 0abd223f1c0960500f3fc4dcfb434d3438487778
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -9627,8 +9635,8 @@ trackedFiles:
     pristine_git_object: 61cf6241a92af930d9b852235f347ea81ec28cc5
   src/models/components/achtransaction.ts:
     id: a59b15f37dcd
-    last_write_checksum: sha1:d1dfad64588eb95b7b3c032be42990ac75ca87b9
-    pristine_git_object: 6206ca8d426015e4bad94f9ac3a56f7872dc41ca
+    last_write_checksum: sha1:5037fa801b53e40ae81b7d70e3aca0dfa99464de
+    pristine_git_object: 3747d928ec1a0765d5a54544805d093461f8b184
   src/models/components/admin.ts:
     id: ea9beaf4f612
     last_write_checksum: sha1:ee59210d6d131ab27a26e51547223aa9be65314a
@@ -9759,8 +9767,8 @@ trackedFiles:
     pristine_git_object: 6a317e69f069b9a08c4306dc72259711c97b0bef
   src/models/components/compensation.ts:
     id: 66fe467bab50
-    last_write_checksum: sha1:2e32cbd62231049ff43e14ad97f70ab3ed94f5fa
-    pristine_git_object: 658946bf3bf21ed52efaaae78e78f304f77aa989
+    last_write_checksum: sha1:ef15d4c821f4659f1a3484da206e0ac83cc2de52
+    pristine_git_object: ec5f9d5a456d414ed8caa98aeb5d09736f5c2011
   src/models/components/compensationsrequestbody.ts:
     id: 8910cc6944b6
     last_write_checksum: sha1:8e5e3f3fff1a766a4d0751476c7498fe788a125c
@@ -9803,8 +9811,8 @@ trackedFiles:
     pristine_git_object: 875365944aaf6130d441d8d21f20ea8ad08e2750
   src/models/components/contractorpayment.ts:
     id: 9cc1e6d2e457
-    last_write_checksum: sha1:826f126be1c955e221442aa93f585a5a93aafc08
-    pristine_git_object: cbd345daf850b56a1e5748f77323cd87b73dcb1a
+    last_write_checksum: sha1:22b2ad1211f665ede063c8613b6bd8bff30e8919
+    pristine_git_object: 45c26e896d3dd39aef7102adfb310b59f17ea448
   src/models/components/contractorpaymentbody.ts:
     id: 19d2caebfa92
     last_write_checksum: sha1:4d85897302f3a1367a3339639a24712a166fc1b7
@@ -9815,8 +9823,8 @@ trackedFiles:
     pristine_git_object: 1820565d813b80df2ba4cf69b822d48522c4221f
   src/models/components/contractorpaymentforgroup.ts:
     id: 38e17f0e5bdd
-    last_write_checksum: sha1:c04c1f8a0a1f71668caddd8458da3bff43243ca1
-    pristine_git_object: 2318aea91c4b613328167b02d7d60eaecf3b4a94
+    last_write_checksum: sha1:f617650e7c324f8c2381ccd702d21b0e911c2b8a
+    pristine_git_object: bb21534b0cb5d67575b6b478c02094469cda5837
   src/models/components/contractorpaymentforgrouppreview.ts:
     id: bee86f0c53e2
     last_write_checksum: sha1:1f29d69b1e1bbb07d3e36ca5b92bf6ceb33288dd
@@ -9827,8 +9835,8 @@ trackedFiles:
     pristine_git_object: 606085de99bf9b75430d28df339dc1857b06ed34
   src/models/components/contractorpaymentgroupcheck.ts:
     id: 554373c93fe0
-    last_write_checksum: sha1:87c36602197f5d6855b02ad8c0957acb8ac16c3c
-    pristine_git_object: c497c200742a1517ba814c1180c63e24c00bd9dc
+    last_write_checksum: sha1:6fc0cf0cde72dbf0a6b8eb6750cf05a1d7446365
+    pristine_git_object: 8ca3083c5ebcff76b75973954ab62d1d7fd614d9
   src/models/components/contractorpaymentgrouppartnerdisbursements.ts:
     id: 5489476ed959
     last_write_checksum: sha1:5a86c267049baaa8d60d8af8e88ceed22af35cdd
@@ -9851,16 +9859,16 @@ trackedFiles:
     pristine_git_object: 58ea3bf2f11d4ef35b9bbba72b47d8169bd6df62
   src/models/components/contractorpaymentreceipt.ts:
     id: af4b75a15134
-    last_write_checksum: sha1:1263fa385d4e1064aa0023fb6d58a88c82263a11
-    pristine_git_object: 413cae255dec445b0d76cc5e18b5a29f09a6b92f
+    last_write_checksum: sha1:361f7e492d1a56c532cef908307e7fe16bfa2608
+    pristine_git_object: 1e05b887b427c7a2765e9969ad7966d89629462f
   src/models/components/contractorpaymentsummary.ts:
     id: acd96d8f9604
     last_write_checksum: sha1:aa256ca99635b13818a6938d0738d8b87d1f4777
     pristine_git_object: 0910d2963cca941a5cb0f624e233baa24d237b8b
   src/models/components/contractorpaymentsummarybydates.ts:
     id: ad61c56708e7
-    last_write_checksum: sha1:583c4e57003e4aab75a39c98ddaddd71cca4abe9
-    pristine_git_object: dfd4b0f25113694e47acc3c8dae0de35c8589e78
+    last_write_checksum: sha1:6a95d27d89f43813e0d514fd9c3f481cfb8f8405
+    pristine_git_object: 1c6830a21357f49f7991d19bd150bd600fdb854b
   src/models/components/contractorshow.ts:
     id: 4f3ed78da4c5
     last_write_checksum: sha1:89025a0b8647ed7ffd09038b6af48eb9da42a0b0
@@ -9959,12 +9967,12 @@ trackedFiles:
     pristine_git_object: ed2d602c071a88b9ff64a16105613eabf76e8d85
   src/models/components/embeddedtimeoffrequestpreview.ts:
     id: 811a5b086e17
-    last_write_checksum: sha1:70d39fbf3b44bac164ca10855905cca64a172059
-    pristine_git_object: 2afa328c4e6ef6a88278aad2378ab7f4c10728ed
+    last_write_checksum: sha1:625cdd66d43356df24b1deffc2afa83a2b914df3
+    pristine_git_object: 1daf6d93138b578a6b682da8da0c9382aa0840ae
   src/models/components/employee.ts:
     id: a35431351ad0
-    last_write_checksum: sha1:8194595cade1fdcbec8579928b7ca11ffb76880c
-    pristine_git_object: d78c20cb0bde18ecd1664ead021ca4dacbb0eb6b
+    last_write_checksum: sha1:2b3c3be96ed848d6a1d75916e7f542e03d22166d
+    pristine_git_object: 153e4d3a4f0f26c9d16f7940764fb8dc64a31c1e
   src/models/components/employeeaddress.ts:
     id: 732a54532aa0
     last_write_checksum: sha1:fbf670304b8361d5e3df082c3c6839adb3705b1c
@@ -10067,8 +10075,8 @@ trackedFiles:
     pristine_git_object: e2b48651d2626cd33ca1f0f5560869618abda1b4
   src/models/components/employeeshow.ts:
     id: 57dd3d336c71
-    last_write_checksum: sha1:2604218359dbc97a8bc8ab182ca7f21927c3f7d8
-    pristine_git_object: eb1ad549c7197c3bc95ea69978e47793021f6903
+    last_write_checksum: sha1:5a1d069df6fd80de281a08834304ff8ec5da7af8
+    pristine_git_object: cf7f547ab9bd51e774decb9ea5030b8f58eb30e2
   src/models/components/employeestatetaxanswer.ts:
     id: 237def783dc9
     last_write_checksum: sha1:bf71e2c23372bab62001b27604984f242f0f778e
@@ -10127,12 +10135,12 @@ trackedFiles:
     pristine_git_object: 107a84b57ccf46da3bd78ae9753b00ef663b1dd1
   src/models/components/federaltaxdetails.ts:
     id: a4cf8ed1bdc9
-    last_write_checksum: sha1:999ac8c11cf6a31f086fe2c6d781572e883a3d0e
-    pristine_git_object: c0375d49473ad64fd11bc1c0234ee799901b18f5
+    last_write_checksum: sha1:7eafc0f11c8939bff8beae60415f6d8f2ac9fd60
+    pristine_git_object: ab6dde7ba3a612d5a5e7def1fb8ddafda5c0c713
   src/models/components/federaltaxdetailsupdate.ts:
     id: 09f4056197f1
-    last_write_checksum: sha1:75dc4ef26003458401b5ceb6488c7b8c3aa5806d
-    pristine_git_object: adcb8191c4235eea104d08b53780778160d6bdf8
+    last_write_checksum: sha1:e277dd85eb5e174903aca41a207b7a3eddaafa53
+    pristine_git_object: ce71aecac8b4c86a5c007623dd6c0539fea57485
   src/models/components/flow.ts:
     id: c5c4275f8869
     last_write_checksum: sha1:1707b0d1fa6146d89d65e5ce2f8ef5a81d00d6fc
@@ -10235,12 +10243,12 @@ trackedFiles:
     pristine_git_object: ff14ee00dfae9d7e4d182dae53619d7a1dc9d21e
   src/models/components/jobscreaterequestbody.ts:
     id: 5ca7217fd478
-    last_write_checksum: sha1:e5c39ed18417451a752fba81af4d1a9e5668519e
-    pristine_git_object: 2ac946548aec2289fb398c03c519798689fdb341
+    last_write_checksum: sha1:780548f39be8661582e907847fe049c33f7e3d9e
+    pristine_git_object: d20eccdd7e26bc593b71bc8db6cebcd93083df1f
   src/models/components/jobsupdaterequestbody.ts:
     id: 450c8e62d2e1
-    last_write_checksum: sha1:58483c6f027c1af4901ca58adf7bbb9ead880a96
-    pristine_git_object: e9264395479e6511d72f9ec89015cd427bb69110
+    last_write_checksum: sha1:ce08485ac03c46bc91c1b7fd6a4ae451227840d2
+    pristine_git_object: 74c604de02924e172e62a8413a69f8878d07d060
   src/models/components/location.ts:
     id: 47c90487a25b
     last_write_checksum: sha1:99978a20b84e21de255ace1539bcb788adb7a9cb
@@ -10579,8 +10587,8 @@ trackedFiles:
     pristine_git_object: 465ad4a8746fae6af208f321dbb6a82dc6c5d210
   src/models/components/showemployees.ts:
     id: 4e7c87b36836
-    last_write_checksum: sha1:5698b400c5544a46ae33370093d9deddc3fcaf75
-    pristine_git_object: 8ac01ea2be43cdc74edf3933ec687f08931205c6
+    last_write_checksum: sha1:34b0b2aef9a9f9d688be88c855c3eb78f4f140d0
+    pristine_git_object: 6af7c31dfcdd4e3a7af4e53a6e5a7d714bd63643
   src/models/components/signatory.ts:
     id: 33ff71f4b2da
     last_write_checksum: sha1:227abce88fd11d21b355677b6e5b96cf38f41183
@@ -10765,6 +10773,10 @@ trackedFiles:
     id: fb6b2b49c445
     last_write_checksum: sha1:a69da17627bcc32b820544608f3400423ea53f26
     pristine_git_object: 6826e1208a5d7b7d310535d18909646522bf0fbd
+  src/models/errors/serviceunavailableerrorobject.ts:
+    id: 1ab34a4a0a21
+    last_write_checksum: sha1:416d03ab93112ae21f86c93639b989b2002b365b
+    pristine_git_object: 2f03d9211ef85d805bfa31ae6870d7a3e1c8dcb9
   src/models/errors/unprocessableentityerror.ts:
     id: 1bb2493cc712
     last_write_checksum: sha1:09cacc229243f3a329c7d0bbae34d7411e3f89a6
@@ -11039,8 +11051,8 @@ trackedFiles:
     pristine_git_object: 42c1acd9a47f8f11034dd102483484c422f6fb99
   src/models/operations/getv1companiescompanyidemployees.ts:
     id: 48465d10d61d
-    last_write_checksum: sha1:25f6684ecedade5f532368f9d01f57afb398aa8e
-    pristine_git_object: 5d17bf1fefb9c81e7ea31901438383f656c2383b
+    last_write_checksum: sha1:36405c67fe99c837ce7badb704b57bad5df3e216
+    pristine_git_object: e87d76fa46f783e410af6cd112a6caa14c19d41d
   src/models/operations/getv1companiescompanyidemployeespaymentdetails.ts:
     id: f37023b9083e
     last_write_checksum: sha1:831773ede0fd0fb63924decc017f2f35a5681e22
@@ -11599,8 +11611,8 @@ trackedFiles:
     pristine_git_object: 1ecc991b277a2adc7b6d6d9f512a3019004834ae
   src/models/operations/postv1companiescompanyidpeoplebatches.ts:
     id: 87d9a5bcdb58
-    last_write_checksum: sha1:dc5633b56c3817302e25afae188a840b50335e79
-    pristine_git_object: 05cd815b7d3ddb3446eed0254011d56f3abd4e41
+    last_write_checksum: sha1:5a9fb5299b926ad0202607e23a7b90c3135ccb8d
+    pristine_git_object: 839199fc3a5430f8bfefb1eabce8eaf7bf6d57ea
   src/models/operations/postv1companiescompanyidreportsemployeesannualficawage.ts:
     id: 2f448b25e890
     last_write_checksum: sha1:9e58eeb46602c1e9aa53b623ab7e6ade205d41e1
@@ -12923,12 +12935,12 @@ trackedFiles:
     pristine_git_object: d48990d697780c162a02c04a12760a53bb240a9d
   src/react-query/employeesCreate.ts:
     id: 38a4809b300a
-    last_write_checksum: sha1:01053fe3180fb998a91520d557424c404ba8ff7c
-    pristine_git_object: d518d80d14f21ffa32576cd19de6dba9272ae6c9
+    last_write_checksum: sha1:706f3a25fa746bc1f3f78e330f162241821f652c
+    pristine_git_object: c3230c1847fab232e9336a1c455169c6107eb9c1
   src/react-query/employeesCreateHistorical.ts:
     id: 6f85cf1d546c
-    last_write_checksum: sha1:7da5a2712dba1a4d4b9d416273e3c18280d032c0
-    pristine_git_object: 25a87694a0db353cbbdc7512b5f78763b01d3666
+    last_write_checksum: sha1:bce5d03d22f96f62d0a00f34bcf4e1924517feee
+    pristine_git_object: f1d3fce7ac47b6624ecf1052a9b4eb5b6c185d81
   src/react-query/employeesDelete.ts:
     id: 95c28692f4dd
     last_write_checksum: sha1:e392edf9fd6748fd7fe61d828a45dd372647afdc
@@ -12939,8 +12951,8 @@ trackedFiles:
     pristine_git_object: ae94d58475e32f21fa13282f9a74c73e55433110
   src/react-query/employeesGet.ts:
     id: 100eda495c25
-    last_write_checksum: sha1:4a1ef0d00562d44fc7c7665253f47de7275a786a
-    pristine_git_object: 5647d00c70510438390dc1e24e2513f57ab733b3
+    last_write_checksum: sha1:f0689e6f2949718a7f109979b2da9bcd7d34dadb
+    pristine_git_object: 4584b4bc969e9f65b211880ebe2a493771716f59
   src/react-query/employeesGetCustomFields.core.ts:
     id: b9c3538e6324
     last_write_checksum: sha1:a79c279f7490f2135c44b1bd0ce210467006114a
@@ -12975,16 +12987,16 @@ trackedFiles:
     pristine_git_object: 9fab9abcb21935dc9c1dcdd82f3d630b501609fa
   src/react-query/employeesList.core.ts:
     id: 0f8064e86958
-    last_write_checksum: sha1:d935bf5c1488489c43da9c2ec543a78f937826d2
-    pristine_git_object: a8cdc1e2da95a9dd5d148057503b897f5661b455
+    last_write_checksum: sha1:95310b8deeb8668e6c7e09872ca2a3640a8f1c73
+    pristine_git_object: cc10c934c165cc81d1190643e1fb01314f05ff86
   src/react-query/employeesList.ts:
     id: 60714fca8252
-    last_write_checksum: sha1:833c87777f0bf883b021e8f25a64ec94b83f6836
-    pristine_git_object: 00b2df065337016adc33a73c80bb81c4631e3ada
+    last_write_checksum: sha1:4dc0c0f7ed095b8e67600a3858ec6c88c96c7c2f
+    pristine_git_object: 5d037f03ee56818507726aad3a75f88eed3bb67a
   src/react-query/employeesUpdate.ts:
     id: 984c0930b6f0
-    last_write_checksum: sha1:638634048710f7779272e6d808afed9e7cae597d
-    pristine_git_object: 0fc51169b8cf59c65d87ee192c6f70ad9652a1ed
+    last_write_checksum: sha1:bdc5158cc6eddc86ac720578cf51dceffc820939
+    pristine_git_object: 9f88838ae842c3fd8fddbd6fc51dc454a3ffff5b
   src/react-query/employeesUpdateOnboardingDocumentsConfig.ts:
     id: a7f88076bd9f
     last_write_checksum: sha1:39d8310713d7c0bdc447f6464f9046df6bc377bd
@@ -13111,8 +13123,8 @@ trackedFiles:
     pristine_git_object: 840f2fe10a57307dc45f220e191b19c919abb69d
   src/react-query/historicalEmployeesUpdate.ts:
     id: 7352d17d630b
-    last_write_checksum: sha1:bfe71d902c3be79dc72cfcdfc98f014b464a7392
-    pristine_git_object: bf7aa07119cc4aedb6aea233f5c22e19cd5fa6e6
+    last_write_checksum: sha1:9cd5b8110b8da8c460ac2a118a5929a2d3b7e1f1
+    pristine_git_object: e6fdf08fc0334bb3f6e10f30c27acc9779e0c925
   src/react-query/holidayPayPoliciesAddEmployees.ts:
     id: b9973f55fdf2
     last_write_checksum: sha1:1d10e67c91c3c4277bbd0ed0b14601093a83c275
@@ -13203,8 +13215,8 @@ trackedFiles:
     pristine_git_object: 34455c7e192529a8bf49c546a6a11eb1804c8ba3
   src/react-query/industrySelectionUpdate.ts:
     id: f362e19c5d34
-    last_write_checksum: sha1:e457eb5fe1e3a7582f7e4736bfa100041e743e62
-    pristine_git_object: c175dba37391a03e185db165072fd6c43864352f
+    last_write_checksum: sha1:fcb116746b4eaf546aca815a1963b96f31a9fb07
+    pristine_git_object: 3b010d1c993b49acbd11de028f3ba9123a36f9b2
   src/react-query/informationRequestsGetInformationRequests.core.ts:
     id: cbe9bf177303
     last_write_checksum: sha1:8f25f672c3e83aa8439baae24d79ce1d7811ef86
@@ -14139,12 +14151,12 @@ trackedFiles:
     pristine_git_object: afd1b596f085cbdbdb3ed4906e4ae6182039d628
   src/sdk/employees.lazy.ts:
     id: ae6955a04b42
-    last_write_checksum: sha1:893939e9a5242c85debc65fdfa5bbc7423cf330b
-    pristine_git_object: 7a25cd215515a48aa609f60c36b26a44021c7d67
+    last_write_checksum: sha1:a25d7b1071bd2d7ba01c3377c794164fca06d71f
+    pristine_git_object: e35bbd41bfc3a4c59b6ca8b1b17682ce0d4b8a36
   src/sdk/employees.ts:
     id: c13a0923df24
-    last_write_checksum: sha1:008cdfa25bd068a92caccfa3b1819f7b7914f088
-    pristine_git_object: 366843e9ac2e360e2ca6116ab2f0363adc2c61ef
+    last_write_checksum: sha1:bc26c35e42b2466c6b9fa5a0986a2fdc2e2119e9
+    pristine_git_object: 0e8bc96d30263d64d77425fb50c2bdc33fa513d9
   src/sdk/employeetaxsetup.lazy.ts:
     id: f11e329639df
     last_write_checksum: sha1:49461606e3d8679eed8c05882160d227aaab937b
@@ -14203,12 +14215,12 @@ trackedFiles:
     pristine_git_object: b158082fcb698a84a656ceabda7864dbcdc0a484
   src/sdk/historicalemployees.lazy.ts:
     id: 6d48344f45e9
-    last_write_checksum: sha1:d3dfa994cb072db68d1b20a0e025913b6053c73e
-    pristine_git_object: 741ba28b5c26d746259de65f18ea0b6adde4562b
+    last_write_checksum: sha1:85887bc8b7967cb5495fb8a4fdba62ffdcad3480
+    pristine_git_object: fd7a897923446dcfca9bb5522778e66b7b3bd0ff
   src/sdk/historicalemployees.ts:
     id: b19d6cf4e6cb
-    last_write_checksum: sha1:6008b3a06d27c7e54f7e2dd76f43745cc503c8a3
-    pristine_git_object: f701477e46d199b8293fa59a5b126840a1b9c820
+    last_write_checksum: sha1:95ef9e207ca4ac8cde778a06534b84e9fb881235
+    pristine_git_object: e56d89cb076ad63bc241d3a057d9be08d44d359c
   src/sdk/holidaypaypolicies.lazy.ts:
     id: b6f769214d7c
     last_write_checksum: sha1:eb97e6dde9adee1b03055259eebf0362934565ed
@@ -15253,6 +15265,8 @@ examples:
           application/json: {"errors": []}
         "422":
           application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
+        "503":
+          application/json: {"errors": []}
   get-company-notifications:
     speakeasy-default-get-company-notifications:
       parameters:
@@ -15367,7 +15381,7 @@ examples:
         header:
           X-Gusto-API-Version: "2026-12-01"
       requestBody:
-        application/json: {"version": "6cb95e00540706ca48d4577b3c839fbe", "legal_name": "Acme Corp.", "ein": "123456789", "tax_payer_type": "LLP", "filing_form": "944", "taxable_as_scorp": false}
+        application/json: {"version": "6cb95e00540706ca48d4577b3c839fbe", "legal_name": "Acme Corp.", "ein": "123456789", "tax_payer_type": "LLP", "filing_form": "944", "taxable_as_scorp": false, "ssa_employer_pin": "S-123456-7"}
       responses:
         "200":
           application/json: {}
@@ -18735,7 +18749,7 @@ examples:
         application/json: {"employee_uuid": "<id>", "policy_uuid": "<id>", "start_date": "<value>", "end_date": "<value>", "days": {"key": "<value>", "key1": "<value>", "key2": "<value>"}}
       responses:
         "200":
-          application/json: {"balance_hours": "64.0", "this_request_hours": "16.0", "other_requested_hours": "0.0", "remaining_balance_hours": "48.0", "allow_negative_balance": false, "unlimited": false}
+          application/json: {"balance_hours": "64.0", "this_request_hours": "16.0", "other_requested_hours": "0.0", "remaining_balance_hours": "48.0", "allow_negative_balance": false, "negative_balance_limit_hours": 8, "unlimited": false}
         "404":
           application/json: {"errors": [{"error_key": "<value>", "category": "<value>"}]}
   get-v1-time_off-requests-time_off_request_uuid:
@@ -18956,3 +18970,4 @@ examples:
           application/json: [{}]
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Typescript SDK Changes:\n* `gustoembedded.contractorPaymentGroups.get()`:  `response.contractorPayments[].contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPayments.getReceipt()`:  `response.contractorPayments[]` **Changed** (Breaking ⚠️)\n* `gustoembedded.historicalEmployees.update()`:  `response.jobs[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.employees.createHistorical()`:  `response.jobs[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.getCompensations()`:  `response.[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.createCompensation()`:  `response.title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.getCompensation()`:  `response.title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.updateCompensation()`:  `response.title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.getJob()`:  `response.compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.update()`:  `response.compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.getJobs()`:  `response.[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.jobsAndCompensations.createJob()`: \n  *  `request.jobsCreateRequestBody` **Changed** (Breaking ⚠️)\n  *  `response.compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPaymentGroups.fund()`:  `response.contractorPayments[].contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPaymentGroups.create()`:  `response.contractorPayments[].contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.employees.create()`:  `response.jobs[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPayments.list()`:  `response` **Changed** (Breaking ⚠️)\n* `gustoembedded.employees.list()`: \n  *  `request.flsaStatus` **Added**\n  *  `response.[].jobs[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPayments.create()`:  `response.contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPayments.get()`:  `response.contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPaymentGroups.postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks()`:  `response.contractorCheckNumberMapping[].contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.contractorPayments.fund()`:  `response.contractorUuid` **Changed** (Breaking ⚠️)\n* `gustoembedded.employees.get()`:  `response.jobs[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.employees.update()`:  `response.jobs[].compensations[].title` **Changed** (Breaking ⚠️)\n* `gustoembedded.achTransactions.getAll()`:  `response.[].achTraceIdentifier` **Added**\n* `gustoembedded.industrySelection.update()`:  `error.status[503]` **Added**\n* `gustoembedded.federalTaxDetails.update()`: \n  *  `request.federalTaxDetailsUpdate.ssaEmployerPin` **Added**\n  *  `response` **Changed**\n* `gustoembedded.federalTaxDetails.get()`:  `response` **Changed**\n* `gustoembedded.peopleBatches.postV1CompaniesCompanyIdPeopleBatches()`: \n  *  `request.requestBody.batch[].job.title` **Changed**\n* `gustoembedded.timeOffRequests.postV1CompaniesCompanyUuidTimeOffRequestsPreview()`:  `response.negativeBalanceLimitHours` **Added**\n"

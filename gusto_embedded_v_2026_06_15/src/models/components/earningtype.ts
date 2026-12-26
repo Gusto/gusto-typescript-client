@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -77,24 +77,26 @@ export type EarningType = {
 /** @internal */
 export const EarningTypeCategory$inboundSchema: z.ZodNativeEnum<
   typeof EarningTypeCategory
-> = z.nativeEnum(EarningTypeCategory);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EarningTypeCategory));
 
 /** @internal */
 export const EarningType$inboundSchema: z.ZodType<
   EarningType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  uuid: z.string(),
-  active: z.boolean().optional(),
-  category: EarningTypeCategory$inboundSchema.optional(),
-  included_in_overtime_pay: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "included_in_overtime_pay": "includedInOvertimePay",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    uuid: z.string(),
+    active: z.boolean().optional(),
+    category: EarningTypeCategory$inboundSchema.optional(),
+    included_in_overtime_pay: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "included_in_overtime_pay": "includedInOvertimePay",
+    });
+  })
+);
 
 export function earningTypeFromJSON(
   jsonString: string,

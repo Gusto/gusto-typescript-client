@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -123,18 +124,25 @@ export type FederalTaxDetailsUpdate = {
    * Whether the company is taxed as an S-Corporation
    */
   taxableAsScorp?: boolean | undefined;
+  /**
+   * The company's SSA Employer Signature PIN, in the format `S-123456-7`. Can only be set after the company has finished onboarding. Omit to leave the stored PIN unchanged.
+   */
+  ssaEmployerPin?: string | undefined;
 };
 
 /** @internal */
 export const FederalTaxDetailsUpdateTaxPayerType$outboundSchema:
-  z.ZodNativeEnum<typeof FederalTaxDetailsUpdateTaxPayerType> = z.nativeEnum(
-    FederalTaxDetailsUpdateTaxPayerType,
-  );
+  z.ZodNativeEnum<typeof FederalTaxDetailsUpdateTaxPayerType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(FederalTaxDetailsUpdateTaxPayerType)
+    );
 
 /** @internal */
 export const FederalTaxDetailsUpdateFilingForm$outboundSchema: z.ZodNativeEnum<
   typeof FederalTaxDetailsUpdateFilingForm
-> = z.nativeEnum(FederalTaxDetailsUpdateFilingForm);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(FederalTaxDetailsUpdateFilingForm)
+);
 
 /** @internal */
 export type FederalTaxDetailsUpdate$Outbound = {
@@ -144,6 +152,7 @@ export type FederalTaxDetailsUpdate$Outbound = {
   tax_payer_type?: string | undefined;
   filing_form?: string | undefined;
   taxable_as_scorp?: boolean | undefined;
+  ssa_employer_pin?: string | undefined;
 };
 
 /** @internal */
@@ -151,21 +160,25 @@ export const FederalTaxDetailsUpdate$outboundSchema: z.ZodType<
   FederalTaxDetailsUpdate$Outbound,
   z.ZodTypeDef,
   FederalTaxDetailsUpdate
-> = z.object({
-  version: z.string(),
-  legalName: z.string().optional(),
-  ein: z.string().optional(),
-  taxPayerType: FederalTaxDetailsUpdateTaxPayerType$outboundSchema.optional(),
-  filingForm: FederalTaxDetailsUpdateFilingForm$outboundSchema.optional(),
-  taxableAsScorp: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    legalName: "legal_name",
-    taxPayerType: "tax_payer_type",
-    filingForm: "filing_form",
-    taxableAsScorp: "taxable_as_scorp",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    legalName: z.string().optional(),
+    ein: z.string().optional(),
+    taxPayerType: FederalTaxDetailsUpdateTaxPayerType$outboundSchema.optional(),
+    filingForm: FederalTaxDetailsUpdateFilingForm$outboundSchema.optional(),
+    taxableAsScorp: z.boolean().optional(),
+    ssaEmployerPin: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      legalName: "legal_name",
+      taxPayerType: "tax_payer_type",
+      filingForm: "filing_form",
+      taxableAsScorp: "taxable_as_scorp",
+      ssaEmployerPin: "ssa_employer_pin",
+    });
+  })
+);
 
 export function federalTaxDetailsUpdateToJSON(
   federalTaxDetailsUpdate: FederalTaxDetailsUpdate,

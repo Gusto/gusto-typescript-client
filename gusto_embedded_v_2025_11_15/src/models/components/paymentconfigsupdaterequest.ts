@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -27,7 +28,7 @@ export type PaymentConfigsUpdateRequestPaymentConfigs = {
    */
   paymentSpeed?: PaymentConfigsUpdateRequestPaymentSpeed | undefined;
   /**
-   * Payment limit for 1-day or 2-day payroll (in dollars).
+   * Payment limit for 1-day or 2-day payroll (in dollars). Applies to the 24-hour aggregate of all payments; a payment that exceeds it moves to 4-day.
    */
   fastPaymentLimit?: number | null | undefined;
   /**
@@ -45,8 +46,10 @@ export type PaymentConfigsUpdateRequest = {
 
 /** @internal */
 export const PaymentConfigsUpdateRequestPaymentSpeed$outboundSchema:
-  z.ZodNativeEnum<typeof PaymentConfigsUpdateRequestPaymentSpeed> = z
-    .nativeEnum(PaymentConfigsUpdateRequestPaymentSpeed);
+  z.ZodNativeEnum<typeof PaymentConfigsUpdateRequestPaymentSpeed> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PaymentConfigsUpdateRequestPaymentSpeed)
+    );
 
 /** @internal */
 export type PaymentConfigsUpdateRequestPaymentConfigs$Outbound = {
@@ -61,18 +64,20 @@ export const PaymentConfigsUpdateRequestPaymentConfigs$outboundSchema:
     PaymentConfigsUpdateRequestPaymentConfigs$Outbound,
     z.ZodTypeDef,
     PaymentConfigsUpdateRequestPaymentConfigs
-  > = z.object({
-    paymentSpeed: PaymentConfigsUpdateRequestPaymentSpeed$outboundSchema
-      .optional(),
-    fastPaymentLimit: z.nullable(z.number()).optional(),
-    partnerOwnedDisbursement: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      paymentSpeed: "payment_speed",
-      fastPaymentLimit: "fast_payment_limit",
-      partnerOwnedDisbursement: "partner_owned_disbursement",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      paymentSpeed: PaymentConfigsUpdateRequestPaymentSpeed$outboundSchema
+        .optional(),
+      fastPaymentLimit: z.nullable(z.number()).optional(),
+      partnerOwnedDisbursement: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        paymentSpeed: "payment_speed",
+        fastPaymentLimit: "fast_payment_limit",
+        partnerOwnedDisbursement: "partner_owned_disbursement",
+      });
+    })
+  );
 
 export function paymentConfigsUpdateRequestPaymentConfigsToJSON(
   paymentConfigsUpdateRequestPaymentConfigs:
@@ -97,15 +102,17 @@ export const PaymentConfigsUpdateRequest$outboundSchema: z.ZodType<
   PaymentConfigsUpdateRequest$Outbound,
   z.ZodTypeDef,
   PaymentConfigsUpdateRequest
-> = z.object({
-  paymentConfigs: z.lazy(() =>
-    PaymentConfigsUpdateRequestPaymentConfigs$outboundSchema
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    paymentConfigs: "payment_configs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    paymentConfigs: z.lazy(() =>
+      PaymentConfigsUpdateRequestPaymentConfigs$outboundSchema
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      paymentConfigs: "payment_configs",
+    });
+  })
+);
 
 export function paymentConfigsUpdateRequestToJSON(
   paymentConfigsUpdateRequest: PaymentConfigsUpdateRequest,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -171,24 +171,25 @@ export type PeopleBatchResults = {
 /** @internal */
 export const PeopleBatchResultsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PeopleBatchResultsStatus
-> = z.nativeEnum(PeopleBatchResultsStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PeopleBatchResultsStatus));
 
 /** @internal */
-export const Role$inboundSchema: z.ZodNativeEnum<typeof Role> = z.nativeEnum(
-  Role,
-);
+export const Role$inboundSchema: z.ZodNativeEnum<typeof Role> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Role));
 
 /** @internal */
 export const PeopleBatchResultsResultsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PeopleBatchResultsResultsStatus
-> = z.nativeEnum(PeopleBatchResultsResultsStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PeopleBatchResultsResultsStatus)
+);
 
 /** @internal */
 export const PeopleBatchResultsResultsErrors$inboundSchema: z.ZodType<
   PeopleBatchResultsResultsErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function peopleBatchResultsResultsErrorsFromJSON(
   jsonString: string,
@@ -205,18 +206,20 @@ export const PeopleBatchResultsErrors$inboundSchema: z.ZodType<
   PeopleBatchResultsErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: z.string().optional(),
-  message: z.nullable(z.string()).optional(),
-  errors: z.nullable(
-    z.array(z.lazy(() => PeopleBatchResultsResultsErrors$inboundSchema)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: z.string().optional(),
+    message: z.nullable(z.string()).optional(),
+    errors: z.nullable(
+      z.array(z.lazy(() => PeopleBatchResultsResultsErrors$inboundSchema)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function peopleBatchResultsErrorsFromJSON(
   jsonString: string,
@@ -233,22 +236,24 @@ export const PeopleBatchResultsResults$inboundSchema: z.ZodType<
   PeopleBatchResultsResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  external_id: z.string().optional(),
-  role: Role$inboundSchema.optional(),
-  status: PeopleBatchResultsResultsStatus$inboundSchema.optional(),
-  idx: z.number().int().optional(),
-  uuid: z.string().optional(),
-  employee_uuid: z.string().optional(),
-  errors: z.nullable(
-    z.array(z.lazy(() => PeopleBatchResultsErrors$inboundSchema)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "external_id": "externalId",
-    "employee_uuid": "employeeUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    external_id: z.string().optional(),
+    role: Role$inboundSchema.optional(),
+    status: PeopleBatchResultsResultsStatus$inboundSchema.optional(),
+    idx: z.number().int().optional(),
+    uuid: z.string().optional(),
+    employee_uuid: z.string().optional(),
+    errors: z.nullable(
+      z.array(z.lazy(() => PeopleBatchResultsErrors$inboundSchema)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "external_id": "externalId",
+      "employee_uuid": "employeeUuid",
+    });
+  })
+);
 
 export function peopleBatchResultsResultsFromJSON(
   jsonString: string,
@@ -265,17 +270,19 @@ export const PeopleBatchResultsExclusions$inboundSchema: z.ZodType<
   PeopleBatchResultsExclusions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  external_id: z.string().optional(),
-  category: z.string().optional(),
-  message: z.string().optional(),
-  item_count: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "external_id": "externalId",
-    "item_count": "itemCount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    external_id: z.string().optional(),
+    category: z.string().optional(),
+    message: z.string().optional(),
+    item_count: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "external_id": "externalId",
+      "item_count": "itemCount",
+    });
+  })
+);
 
 export function peopleBatchResultsExclusionsFromJSON(
   jsonString: string,
@@ -292,34 +299,36 @@ export const PeopleBatchResults$inboundSchema: z.ZodType<
   PeopleBatchResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  idempotency_key: z.string(),
-  status: PeopleBatchResultsStatus$inboundSchema,
-  submitted_at: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ).optional(),
-  completed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  submitted_items: z.nullable(z.number().int()).optional(),
-  processed_items: z.number().int().optional(),
-  excluded_items: z.number().int().optional(),
-  results: z.array(z.lazy(() => PeopleBatchResultsResults$inboundSchema))
-    .optional(),
-  exclusions: z.nullable(
-    z.array(z.lazy(() => PeopleBatchResultsExclusions$inboundSchema)),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "idempotency_key": "idempotencyKey",
-    "submitted_at": "submittedAt",
-    "completed_at": "completedAt",
-    "submitted_items": "submittedItems",
-    "processed_items": "processedItems",
-    "excluded_items": "excludedItems",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    idempotency_key: z.string(),
+    status: PeopleBatchResultsStatus$inboundSchema,
+    submitted_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    completed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    submitted_items: z.nullable(z.number().int()).optional(),
+    processed_items: z.number().int().optional(),
+    excluded_items: z.number().int().optional(),
+    results: z.array(z.lazy(() => PeopleBatchResultsResults$inboundSchema))
+      .optional(),
+    exclusions: z.nullable(
+      z.array(z.lazy(() => PeopleBatchResultsExclusions$inboundSchema)),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "idempotency_key": "idempotencyKey",
+      "submitted_at": "submittedAt",
+      "completed_at": "completedAt",
+      "submitted_items": "submittedItems",
+      "processed_items": "processedItems",
+      "excluded_items": "excludedItems",
+    });
+  })
+);
 
 export function peopleBatchResultsFromJSON(
   jsonString: string,

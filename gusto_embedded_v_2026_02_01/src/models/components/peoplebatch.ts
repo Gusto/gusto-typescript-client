@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -48,24 +48,26 @@ export type PeopleBatch = {
 /** @internal */
 export const PeopleBatchStatus$inboundSchema: z.ZodNativeEnum<
   typeof PeopleBatchStatus
-> = z.nativeEnum(PeopleBatchStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PeopleBatchStatus));
 
 /** @internal */
 export const PeopleBatch$inboundSchema: z.ZodType<
   PeopleBatch,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  idempotency_key: z.string(),
-  status: PeopleBatchStatus$inboundSchema,
-  batch_action: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "idempotency_key": "idempotencyKey",
-    "batch_action": "batchAction",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    idempotency_key: z.string(),
+    status: PeopleBatchStatus$inboundSchema,
+    batch_action: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "idempotency_key": "idempotencyKey",
+      "batch_action": "batchAction",
+    });
+  })
+);
 
 export function peopleBatchFromJSON(
   jsonString: string,

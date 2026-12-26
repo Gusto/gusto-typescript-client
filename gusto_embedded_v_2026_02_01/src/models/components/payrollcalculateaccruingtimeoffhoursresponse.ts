@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -34,14 +34,16 @@ export const HoursEarned$inboundSchema: z.ZodType<
   HoursEarned,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  time_off_policy_uuid: z.string().optional(),
-  hours: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "time_off_policy_uuid": "timeOffPolicyUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    time_off_policy_uuid: z.string().optional(),
+    hours: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "time_off_policy_uuid": "timeOffPolicyUuid",
+    });
+  })
+);
 
 export function hoursEarnedFromJSON(
   jsonString: string,
@@ -59,13 +61,15 @@ export const PayrollCalculateAccruingTimeOffHoursResponse$inboundSchema:
     PayrollCalculateAccruingTimeOffHoursResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    hours_earned: z.array(z.lazy(() => HoursEarned$inboundSchema)),
-  }).transform((v) => {
-    return remap$(v, {
-      "hours_earned": "hoursEarned",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      hours_earned: z.array(z.lazy(() => HoursEarned$inboundSchema)),
+    }).transform((v) => {
+      return remap$(v, {
+        "hours_earned": "hoursEarned",
+      });
+    })
+  );
 
 export function payrollCalculateAccruingTimeOffHoursResponseFromJSON(
   jsonString: string,

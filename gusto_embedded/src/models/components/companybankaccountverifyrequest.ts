@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for verifying a company bank account with the two micro-deposit amounts.
@@ -30,15 +31,17 @@ export const CompanyBankAccountVerifyRequest$outboundSchema: z.ZodType<
   CompanyBankAccountVerifyRequest$Outbound,
   z.ZodTypeDef,
   CompanyBankAccountVerifyRequest
-> = z.object({
-  deposit1: z.number(),
-  deposit2: z.number(),
-}).transform((v) => {
-  return remap$(v, {
-    deposit1: "deposit_1",
-    deposit2: "deposit_2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    deposit1: z.number(),
+    deposit2: z.number(),
+  }).transform((v) => {
+    return remap$(v, {
+      deposit1: "deposit_1",
+      deposit2: "deposit_2",
+    });
+  })
+);
 
 export function companyBankAccountVerifyRequestToJSON(
   companyBankAccountVerifyRequest: CompanyBankAccountVerifyRequest,

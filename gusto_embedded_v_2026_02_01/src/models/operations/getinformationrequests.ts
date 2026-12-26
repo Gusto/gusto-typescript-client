@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -55,8 +58,10 @@ export type GetInformationRequestsResponse = {
 
 /** @internal */
 export const GetInformationRequestsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetInformationRequestsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetInformationRequestsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetInformationRequestsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetInformationRequestsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetInformationRequestsRequest$Outbound = {
@@ -70,18 +75,30 @@ export const GetInformationRequestsRequest$outboundSchema: z.ZodType<
   GetInformationRequestsRequest$Outbound,
   z.ZodTypeDef,
   GetInformationRequestsRequest
-> = z.object({
-  xGustoAPIVersion: GetInformationRequestsHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  companyUuid: z.string(),
-  sortBy: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    sortBy: "sort_by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetInformationRequestsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-02-01",
+      ),
+    companyUuid: z.string(),
+    sortBy: z.string().refine(
+      matchesPattern$(
+        "^(payroll_blocker|status|type)(:(asc|desc))?(,(payroll_blocker|status|type)(:(asc|desc))?)*$",
+      ),
+      {
+        message:
+          "Value must match pattern ^(payroll_blocker|status|type)(:(asc|desc))?(,(payroll_blocker|status|type)(:(asc|desc))?)*$",
+      },
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      sortBy: "sort_by",
+    });
+  })
+);
 
 export function getInformationRequestsRequestToJSON(
   getInformationRequestsRequest: GetInformationRequestsRequest,
@@ -98,15 +115,18 @@ export const GetInformationRequestsResponse$inboundSchema: z.ZodType<
   GetInformationRequestsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Information-Requests": z.array(InformationRequest$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Information-Requests": "informationRequests",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Information-Requests": z.array(InformationRequest$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Information-Requests": "informationRequests",
+    });
+  })
+);
 
 export function getInformationRequestsResponseFromJSON(
   jsonString: string,

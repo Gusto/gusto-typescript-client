@@ -22,6 +22,7 @@ import {
 import { NotFoundErrorObject } from "../models/errors/notfounderrorobject.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
+import { ServiceUnavailableErrorObject } from "../models/errors/serviceunavailableerrorobject.js";
 import { UnprocessableEntityError } from "../models/errors/unprocessableentityerror.js";
 import {
   PutV1CompanyIndustryRequest,
@@ -41,6 +42,7 @@ export type IndustrySelectionUpdateMutationData = PutV1CompanyIndustryResponse;
 export type IndustrySelectionUpdateMutationError =
   | NotFoundErrorObject
   | UnprocessableEntityError
+  | ServiceUnavailableErrorObject
   | GustoEmbeddedError
   | ResponseValidationError
   | ConnectionError

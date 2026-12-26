@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -94,33 +94,35 @@ export type InformationRequest = {
 /** @internal */
 export const InformationRequestType$inboundSchema: z.ZodNativeEnum<
   typeof InformationRequestType
-> = z.nativeEnum(InformationRequestType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(InformationRequestType));
 
 /** @internal */
 export const InformationRequestStatus$inboundSchema: z.ZodNativeEnum<
   typeof InformationRequestStatus
-> = z.nativeEnum(InformationRequestStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(InformationRequestStatus));
 
 /** @internal */
 export const ResponseType$inboundSchema: z.ZodNativeEnum<typeof ResponseType> =
-  z.nativeEnum(ResponseType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ResponseType));
 
 /** @internal */
 export const RequiredQuestions$inboundSchema: z.ZodType<
   RequiredQuestions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  question_uuid: z.string(),
-  question_text: z.string(),
-  response_type: ResponseType$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "question_uuid": "questionUuid",
-    "question_text": "questionText",
-    "response_type": "responseType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    question_uuid: z.string(),
+    question_text: z.string(),
+    response_type: ResponseType$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "question_uuid": "questionUuid",
+      "question_text": "questionText",
+      "response_type": "responseType",
+    });
+  })
+);
 
 export function requiredQuestionsFromJSON(
   jsonString: string,
@@ -137,21 +139,23 @@ export const InformationRequest$inboundSchema: z.ZodType<
   InformationRequest,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  type: z.nullable(InformationRequestType$inboundSchema).optional(),
-  status: InformationRequestStatus$inboundSchema.optional(),
-  blocking_payroll: z.boolean().optional(),
-  required_questions: z.array(z.lazy(() => RequiredQuestions$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "blocking_payroll": "blockingPayroll",
-    "required_questions": "requiredQuestions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    type: z.nullable(InformationRequestType$inboundSchema).optional(),
+    status: InformationRequestStatus$inboundSchema.optional(),
+    blocking_payroll: z.boolean().optional(),
+    required_questions: z.array(z.lazy(() => RequiredQuestions$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "blocking_payroll": "blockingPayroll",
+      "required_questions": "requiredQuestions",
+    });
+  })
+);
 
 export function informationRequestFromJSON(
   jsonString: string,

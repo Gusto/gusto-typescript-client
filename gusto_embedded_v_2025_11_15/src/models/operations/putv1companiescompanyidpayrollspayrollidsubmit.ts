@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -68,8 +68,10 @@ export type PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitResponse = {
 export const PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -86,15 +88,17 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBody$outboundS
     PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBody
-  > = z.object({
-    submissionBlockers: z.array(
-      PayrollSubmissionBlockerRequestType$outboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      submissionBlockers: "submission_blockers",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      submissionBlockers: z.array(
+        PayrollSubmissionBlockerRequestType$outboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        submissionBlockers: "submission_blockers",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBodyToJSON(
   putV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBody:
@@ -122,23 +126,25 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequest$outboundSchem
     PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    payrollId: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBody$outboundSchema
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payrollId: "payroll_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      payrollId: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestBody$outboundSchema
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payrollId: "payroll_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequestToJSON(
   putV1CompaniesCompanyIdPayrollsPayrollIdSubmitRequest:
@@ -157,13 +163,15 @@ export const PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitResponse$inboundSchem
     PutV1CompaniesCompanyIdPayrollsPayrollIdSubmitResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdPayrollsPayrollIdSubmitResponseFromJSON(
   jsonString: string,

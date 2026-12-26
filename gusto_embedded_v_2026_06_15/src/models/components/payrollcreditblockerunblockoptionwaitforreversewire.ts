@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -31,7 +31,7 @@ export const PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata$inbound
     PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({});
+  > = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function payrollCreditBlockerUnblockOptionWaitForReverseWireMetadataFromJSON(
   jsonString: string,
@@ -54,18 +54,20 @@ export const PayrollCreditBlockerUnblockOptionWaitForReverseWire$inboundSchema:
     PayrollCreditBlockerUnblockOptionWaitForReverseWire,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    unblock_type: z.literal("wait_for_reverse_wire"),
-    check_date: z.string(),
-    metadata: z.lazy(() =>
-      PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata$inboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "unblock_type": "unblockType",
-      "check_date": "checkDate",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      unblock_type: z.literal("wait_for_reverse_wire"),
+      check_date: z.string(),
+      metadata: z.lazy(() =>
+        PayrollCreditBlockerUnblockOptionWaitForReverseWireMetadata$inboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "unblock_type": "unblockType",
+        "check_date": "checkDate",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionWaitForReverseWireFromJSON(
   jsonString: string,

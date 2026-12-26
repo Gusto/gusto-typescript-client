@@ -1,11 +1,11 @@
-# JobsCreateRequestBodyTreasuryTippedOccupationCodes
+# JobsUpdateRequestBodyTreasuryTippedOccupationCodes
 
 ## Example Usage
 
 ```typescript
-import { JobsCreateRequestBodyTreasuryTippedOccupationCodes } from "@gusto/embedded-api-v-2026-12-01/models/components/jobscreaterequestbody.js";
+import { JobsUpdateRequestBodyTreasuryTippedOccupationCodes } from "@gusto/embedded-api-v-2025-11-15/models/components/jobsupdaterequestbody.js";
 
-let value: JobsCreateRequestBodyTreasuryTippedOccupationCodes = {
+let value: JobsUpdateRequestBodyTreasuryTippedOccupationCodes = {
   code: "<value>",
 };
 ```

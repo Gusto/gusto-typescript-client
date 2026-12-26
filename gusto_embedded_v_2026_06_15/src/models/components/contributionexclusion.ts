@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -31,16 +31,18 @@ export const ContributionExclusion$inboundSchema: z.ZodType<
   ContributionExclusion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contribution_uuid: z.string(),
-  contribution_type: z.string(),
-  excluded: z.boolean(),
-}).transform((v) => {
-  return remap$(v, {
-    "contribution_uuid": "contributionUuid",
-    "contribution_type": "contributionType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contribution_uuid: z.string(),
+    contribution_type: z.string(),
+    excluded: z.boolean(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contribution_uuid": "contributionUuid",
+      "contribution_type": "contributionType",
+    });
+  })
+);
 /** @internal */
 export type ContributionExclusion$Outbound = {
   contribution_uuid: string;
@@ -53,16 +55,18 @@ export const ContributionExclusion$outboundSchema: z.ZodType<
   ContributionExclusion$Outbound,
   z.ZodTypeDef,
   ContributionExclusion
-> = z.object({
-  contributionUuid: z.string(),
-  contributionType: z.string(),
-  excluded: z.boolean(),
-}).transform((v) => {
-  return remap$(v, {
-    contributionUuid: "contribution_uuid",
-    contributionType: "contribution_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contributionUuid: z.string(),
+    contributionType: z.string(),
+    excluded: z.boolean(),
+  }).transform((v) => {
+    return remap$(v, {
+      contributionUuid: "contribution_uuid",
+      contributionType: "contribution_type",
+    });
+  })
+);
 
 export function contributionExclusionToJSON(
   contributionExclusion: ContributionExclusion,

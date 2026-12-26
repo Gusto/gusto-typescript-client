@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -47,16 +47,17 @@ export type PutV1JobsJobIdRequest = {
 export type PutV1JobsJobIdResponse = {
   httpMeta: HTTPMetadata;
   /**
-   * successful blank title on a non-primary active job
+   * successful - clear treasury tipped occupation code
    */
   job?: Job | undefined;
 };
 
 /** @internal */
 export const PutV1JobsJobIdHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1JobsJobIdHeaderXGustoAPIVersion> = z.nativeEnum(
-    PutV1JobsJobIdHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof PutV1JobsJobIdHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1JobsJobIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1JobsJobIdRequest$Outbound = {
@@ -70,19 +71,20 @@ export const PutV1JobsJobIdRequest$outboundSchema: z.ZodType<
   PutV1JobsJobIdRequest$Outbound,
   z.ZodTypeDef,
   PutV1JobsJobIdRequest
-> = z.object({
-  xGustoAPIVersion: PutV1JobsJobIdHeaderXGustoAPIVersion$outboundSchema.default(
-    "2026-02-01",
-  ),
-  jobId: z.string(),
-  jobsUpdateRequestBody: JobsUpdateRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    jobId: "job_id",
-    jobsUpdateRequestBody: "Jobs-Update-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PutV1JobsJobIdHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    jobId: z.string(),
+    jobsUpdateRequestBody: JobsUpdateRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      jobId: "job_id",
+      jobsUpdateRequestBody: "Jobs-Update-Request-Body",
+    });
+  })
+);
 
 export function putV1JobsJobIdRequestToJSON(
   putV1JobsJobIdRequest: PutV1JobsJobIdRequest,
@@ -97,15 +99,17 @@ export const PutV1JobsJobIdResponse$inboundSchema: z.ZodType<
   PutV1JobsJobIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Job: Job$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Job": "job",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Job: Job$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Job": "job",
+    });
+  })
+);
 
 export function putV1JobsJobIdResponseFromJSON(
   jsonString: string,

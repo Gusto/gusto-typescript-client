@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -47,21 +47,23 @@ export const Termination$inboundSchema: z.ZodType<
   Termination,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  version: z.string().optional(),
-  employee_uuid: z.string().optional(),
-  active: z.boolean().optional(),
-  cancelable: z.boolean().optional(),
-  effective_date: z.string().optional(),
-  run_termination_payroll: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "effective_date": "effectiveDate",
-    "run_termination_payroll": "runTerminationPayroll",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    version: z.string().optional(),
+    employee_uuid: z.string().optional(),
+    active: z.boolean().optional(),
+    cancelable: z.boolean().optional(),
+    effective_date: z.string().optional(),
+    run_termination_payroll: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "effective_date": "effectiveDate",
+      "run_termination_payroll": "runTerminationPayroll",
+    });
+  })
+);
 
 export function terminationFromJSON(
   jsonString: string,

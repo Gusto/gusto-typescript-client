@@ -89,3 +89,13 @@ Based on:
 - [typescript v0.3.2] gusto_embedded_v_2026_06_15
 ### Releases
 - [NPM v0.3.2] https://www.npmjs.com/package/@gusto/embedded-api-v-2026-06-15/v/0.3.2 - gusto_embedded_v_2026_06_15
+
+## 2026-12-26 00:38:52
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v0.0.2] gusto_embedded_v_2026_12_01
+### Releases
+- [NPM v0.0.2] https://www.npmjs.com/package/@gusto/embedded-api-v-2026-12-01/v/0.0.2 - gusto_embedded_v_2026_12_01

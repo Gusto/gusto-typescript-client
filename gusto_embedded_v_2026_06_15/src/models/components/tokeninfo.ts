@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -101,10 +101,12 @@ export const Resource$inboundSchema: z.ZodType<
   Resource,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.string().optional(),
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string().optional(),
+    uuid: z.string().optional(),
+  })
+);
 
 export function resourceFromJSON(
   jsonString: string,
@@ -119,17 +121,19 @@ export function resourceFromJSON(
 /** @internal */
 export const TokenInfoType$inboundSchema: z.ZodNativeEnum<
   typeof TokenInfoType
-> = z.nativeEnum(TokenInfoType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TokenInfoType));
 
 /** @internal */
 export const ResourceOwner$inboundSchema: z.ZodType<
   ResourceOwner,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: TokenInfoType$inboundSchema.optional(),
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: TokenInfoType$inboundSchema.optional(),
+    uuid: z.string().optional(),
+  })
+);
 
 export function resourceOwnerFromJSON(
   jsonString: string,
@@ -146,16 +150,18 @@ export const TokenInfo$inboundSchema: z.ZodType<
   TokenInfo,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  scope: z.string().optional(),
-  resource: z.nullable(z.lazy(() => Resource$inboundSchema)).optional(),
-  resource_owner: z.nullable(z.lazy(() => ResourceOwner$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "resource_owner": "resourceOwner",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    scope: z.string().optional(),
+    resource: z.nullable(z.lazy(() => Resource$inboundSchema)).optional(),
+    resource_owner: z.nullable(z.lazy(() => ResourceOwner$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "resource_owner": "resourceOwner",
+    });
+  })
+);
 
 export function tokenInfoFromJSON(
   jsonString: string,

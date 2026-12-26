@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -64,8 +64,8 @@ export type GetCompaniesCompanyUuidWireInRequestUuidResponse = {
 export const GetCompaniesCompanyUuidWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetCompaniesCompanyUuidWireInRequestUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetCompaniesCompanyUuidWireInRequestUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetCompaniesCompanyUuidWireInRequestUuidHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -82,19 +82,21 @@ export const GetCompaniesCompanyUuidWireInRequestUuidRequest$outboundSchema:
     GetCompaniesCompanyUuidWireInRequestUuidRequest$Outbound,
     z.ZodTypeDef,
     GetCompaniesCompanyUuidWireInRequestUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetCompaniesCompanyUuidWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetCompaniesCompanyUuidWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidWireInRequestUuidRequestToJSON(
   getCompaniesCompanyUuidWireInRequestUuidRequest:
@@ -113,15 +115,17 @@ export const GetCompaniesCompanyUuidWireInRequestUuidResponse$inboundSchema:
     GetCompaniesCompanyUuidWireInRequestUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Wire-In-Request-List": z.array(WireInRequest$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Wire-In-Request-List": "wireInRequestList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Wire-In-Request-List": z.array(WireInRequest$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Wire-In-Request-List": "wireInRequestList",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidWireInRequestUuidResponseFromJSON(
   jsonString: string,

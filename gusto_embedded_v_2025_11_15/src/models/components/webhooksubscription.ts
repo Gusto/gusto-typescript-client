@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,6 +43,7 @@ export const SubscriptionTypes = {
   PaySchedule: "PaySchedule",
   Signatory: "Signatory",
   TimeOffRequest: "TimeOffRequest",
+  TimeSheetsBatch: "TimeSheetsBatch",
 } as const;
 export type SubscriptionTypes = ClosedEnum<typeof SubscriptionTypes>;
 
@@ -71,28 +72,30 @@ export type WebhookSubscription = {
 /** @internal */
 export const WebhookSubscriptionStatus$inboundSchema: z.ZodNativeEnum<
   typeof WebhookSubscriptionStatus
-> = z.nativeEnum(WebhookSubscriptionStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(WebhookSubscriptionStatus));
 
 /** @internal */
 export const SubscriptionTypes$inboundSchema: z.ZodNativeEnum<
   typeof SubscriptionTypes
-> = z.nativeEnum(SubscriptionTypes);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SubscriptionTypes));
 
 /** @internal */
 export const WebhookSubscription$inboundSchema: z.ZodType<
   WebhookSubscription,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  url: z.string().optional(),
-  status: WebhookSubscriptionStatus$inboundSchema.optional(),
-  subscription_types: z.array(SubscriptionTypes$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "subscription_types": "subscriptionTypes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    url: z.string().optional(),
+    status: WebhookSubscriptionStatus$inboundSchema.optional(),
+    subscription_types: z.array(SubscriptionTypes$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "subscription_types": "subscriptionTypes",
+    });
+  })
+);
 
 export function webhookSubscriptionFromJSON(
   jsonString: string,

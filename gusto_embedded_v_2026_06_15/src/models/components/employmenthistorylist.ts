@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -54,31 +54,34 @@ export type EmploymentHistoryList = {
 
 /** @internal */
 export const EmploymentHistoryListEmploymentStatus$inboundSchema:
-  z.ZodNativeEnum<typeof EmploymentHistoryListEmploymentStatus> = z.nativeEnum(
-    EmploymentHistoryListEmploymentStatus,
-  );
+  z.ZodNativeEnum<typeof EmploymentHistoryListEmploymentStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(EmploymentHistoryListEmploymentStatus)
+    );
 
 /** @internal */
 export const EmploymentHistoryList$inboundSchema: z.ZodType<
   EmploymentHistoryList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  hire_date: z.string().optional(),
-  termination_date: z.nullable(z.string()).optional(),
-  file_new_hire_report: z.boolean().optional(),
-  two_percent_shareholder: z.boolean().optional(),
-  employment_status: EmploymentHistoryListEmploymentStatus$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "hire_date": "hireDate",
-    "termination_date": "terminationDate",
-    "file_new_hire_report": "fileNewHireReport",
-    "two_percent_shareholder": "twoPercentShareholder",
-    "employment_status": "employmentStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hire_date: z.string().optional(),
+    termination_date: z.nullable(z.string()).optional(),
+    file_new_hire_report: z.boolean().optional(),
+    two_percent_shareholder: z.boolean().optional(),
+    employment_status: EmploymentHistoryListEmploymentStatus$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "hire_date": "hireDate",
+      "termination_date": "terminationDate",
+      "file_new_hire_report": "fileNewHireReport",
+      "two_percent_shareholder": "twoPercentShareholder",
+      "employment_status": "employmentStatus",
+    });
+  })
+);
 
 export function employmentHistoryListFromJSON(
   jsonString: string,

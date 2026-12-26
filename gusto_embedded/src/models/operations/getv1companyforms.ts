@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form, Form$inboundSchema } from "../components/form.js";
@@ -60,8 +63,10 @@ export type GetV1CompanyFormsResponse = {
 
 /** @internal */
 export const GetV1CompanyFormsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompanyFormsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompanyFormsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompanyFormsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompanyFormsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompanyFormsRequest$Outbound = {
@@ -77,20 +82,30 @@ export const GetV1CompanyFormsRequest$outboundSchema: z.ZodType<
   GetV1CompanyFormsRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompanyFormsRequest
-> = z.object({
-  xGustoAPIVersion: GetV1CompanyFormsHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  companyId: z.string(),
-  sortBy: z.string().optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    sortBy: "sort_by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1CompanyFormsHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    companyId: z.string(),
+    sortBy: z.string().refine(
+      matchesPattern$(
+        "^(created_at|name|year|quarter|draft|document_content_type)(:(asc|desc))?(,(created_at|name|year|quarter|draft|document_content_type)(:(asc|desc))?)*$",
+      ),
+      {
+        message:
+          "Value must match pattern ^(created_at|name|year|quarter|draft|document_content_type)(:(asc|desc))?(,(created_at|name|year|quarter|draft|document_content_type)(:(asc|desc))?)*$",
+      },
+    ).optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      sortBy: "sort_by",
+    });
+  })
+);
 
 export function getV1CompanyFormsRequestToJSON(
   getV1CompanyFormsRequest: GetV1CompanyFormsRequest,
@@ -105,15 +120,17 @@ export const GetV1CompanyFormsResponse$inboundSchema: z.ZodType<
   GetV1CompanyFormsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Forms: z.array(Form$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Forms": "forms",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Forms: z.array(Form$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Forms": "forms",
+    });
+  })
+);
 
 export function getV1CompanyFormsResponseFromJSON(
   jsonString: string,

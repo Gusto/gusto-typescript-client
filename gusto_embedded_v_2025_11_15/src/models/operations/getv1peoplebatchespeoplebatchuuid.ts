@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetV1PeopleBatchesPeopleBatchUuidResponse = {
 export const GetV1PeopleBatchesPeopleBatchUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1PeopleBatchesPeopleBatchUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1PeopleBatchesPeopleBatchUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1PeopleBatchesPeopleBatchUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1PeopleBatchesPeopleBatchUuidRequest$Outbound = {
@@ -67,17 +69,19 @@ export const GetV1PeopleBatchesPeopleBatchUuidRequest$outboundSchema: z.ZodType<
   GetV1PeopleBatchesPeopleBatchUuidRequest$Outbound,
   z.ZodTypeDef,
   GetV1PeopleBatchesPeopleBatchUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1PeopleBatchesPeopleBatchUuidHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  peopleBatchUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    peopleBatchUuid: "people_batch_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1PeopleBatchesPeopleBatchUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    peopleBatchUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      peopleBatchUuid: "people_batch_uuid",
+    });
+  })
+);
 
 export function getV1PeopleBatchesPeopleBatchUuidRequestToJSON(
   getV1PeopleBatchesPeopleBatchUuidRequest:
@@ -95,15 +99,17 @@ export const GetV1PeopleBatchesPeopleBatchUuidResponse$inboundSchema: z.ZodType<
   GetV1PeopleBatchesPeopleBatchUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "People-Batch-Results": PeopleBatchResults$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "People-Batch-Results": "peopleBatchResults",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "People-Batch-Results": PeopleBatchResults$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "People-Batch-Results": "peopleBatchResults",
+    });
+  })
+);
 
 export function getV1PeopleBatchesPeopleBatchUuidResponseFromJSON(
   jsonString: string,

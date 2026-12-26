@@ -55,6 +55,10 @@ export function buildPaySchedulesGetPreviewQuery(
       anchorEndOfPayPeriod: request.anchorEndOfPayPeriod,
       day1: request.day1,
       day2: request.day2,
+      firstPayPeriodPayDay: request.firstPayPeriodPayDay,
+      secondPayPeriodPayDay: request.secondPayPeriodPayDay,
+      firstPayPeriodEndDay: request.firstPayPeriodEndDay,
+      secondPayPeriodEndDay: request.secondPayPeriodEndDay,
       endDate: request.endDate,
       payScheduleUuid: request.payScheduleUuid,
     }),
@@ -92,6 +96,10 @@ export function queryKeyPaySchedulesGetPreview(
     anchorEndOfPayPeriod: RFCDate;
     day1?: number | undefined;
     day2?: number | undefined;
+    firstPayPeriodPayDay?: number | undefined;
+    secondPayPeriodPayDay?: number | undefined;
+    firstPayPeriodEndDay?: number | undefined;
+    secondPayPeriodEndDay?: number | undefined;
     endDate?: RFCDate | undefined;
     payScheduleUuid?: string | undefined;
   },

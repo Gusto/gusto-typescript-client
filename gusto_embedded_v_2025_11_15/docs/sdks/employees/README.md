@@ -346,6 +346,8 @@ Get an employee.
 
 Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:read`
 
 ### Example Usage
@@ -449,6 +451,10 @@ import {
 ## update
 
 Update an employee.
+
+Note: An employee-resource access token cannot change the SSN of an employee who has finished onboarding. A request with a different `ssn` returns 422 on `ssn` and saves nothing. Use a company-resource access token to change an onboarded employee's SSN.
+
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:write`
 
@@ -662,6 +668,8 @@ Get all of the employees, onboarding, active and terminated, for a given company
 
 Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:read`
 
 ### Example Usage
@@ -767,6 +775,8 @@ import {
 ## create
 
 Create an employee.
+
+        Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:manage`
 
@@ -1208,6 +1218,8 @@ import {
 ## createHistorical
 
 Create a historical employee, an employee that was previously dismissed from the company in the current year.
+
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
 
 scope: `employees:manage`
 

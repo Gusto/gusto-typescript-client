@@ -12,6 +12,7 @@
 * [delete](#delete) - Cancel a contractor payment group
 * [getV1ContractorPaymentGroupsIdPartnerDisbursements](#getv1contractorpaymentgroupsidpartnerdisbursements) - Get partner disbursements for a contractor payment group
 * [patchV1ContractorPaymentGroupsIdPartnerDisbursements](#patchv1contractorpaymentgroupsidpartnerdisbursements) - Update partner disbursements for a contractor payment group
+* [postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks](#postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecks) - Generate printable contractor payment checks (pdf)
 
 ## preview
 
@@ -1405,6 +1406,108 @@ import {
 ### Response
 
 **Promise\<[operations.PatchV1ContractorPaymentGroupsIdPartnerDisbursementsResponse](../../models/operations/patchv1contractorpaymentgroupsidpartnerdisbursementsresponse.md)\>**
+
+### Errors
+
+| Error Type                      | Status Code                     | Content Type                    |
+| ------------------------------- | ------------------------------- | ------------------------------- |
+| errors.NotFoundErrorObject      | 404                             | application/json                |
+| errors.UnprocessableEntityError | 422                             | application/json                |
+| errors.APIError                 | 4XX, 5XX                        | \*/\*                           |
+
+## postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks
+
+This endpoint initiates the generation of contractor checks for the contractor payment group specified by contractor_payment_group_uuid. A generation status and corresponding request_uuid will be returned. Use the generated document GET endpoint with document_type: `printable_contractor_payment_checks` and request_uuid to poll the check generation process and retrieve the generated check URL upon completion.
+
+scope: `generated_documents:write`
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="post-v1-contractor_payment_groups-contractor_payment_group_uuid-generated_documents-printable_contractor_payment_checks" method="post" path="/v1/contractor_payment_groups/{contractor_payment_group_uuid}/generated_documents/printable_contractor_payment_checks" -->
+```typescript
+import { GustoEmbedded } from "@gusto/embedded-api";
+
+const gustoEmbedded = new GustoEmbedded({
+  companyAccessAuth: process.env["GUSTOEMBEDDED_COMPANY_ACCESS_AUTH"] ?? "",
+});
+
+async function run() {
+  const result = await gustoEmbedded.contractorPaymentGroups.postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks({
+    contractorPaymentGroupUuid: "<id>",
+    printableContractorPaymentChecksBody: {
+      printingFormat: "top",
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { GustoEmbeddedCore } from "@gusto/embedded-api/core.js";
+import {
+  contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks,
+} from "@gusto/embedded-api/funcs/contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks.js";
+
+// Use `GustoEmbeddedCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const gustoEmbedded = new GustoEmbeddedCore({
+  companyAccessAuth: process.env["GUSTOEMBEDDED_COMPANY_ACCESS_AUTH"] ?? "",
+});
+
+async function run() {
+  const res = await contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks(gustoEmbedded, {
+    contractorPaymentGroupUuid: "<id>",
+    printableContractorPaymentChecksBody: {
+      printingFormat: "top",
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks failed:", res.error);
+  }
+}
+
+run();
+```
+
+### React hooks and utilities
+
+This method can be used in React components through the following hooks and
+associated utilities.
+
+> Check out [this guide][hook-guide] for information about each of the utilities
+> below and how to get started using React hooks.
+
+[hook-guide]: ../../../REACT_QUERY.md
+
+```tsx
+import {
+  // Mutation hook for triggering the API call.
+  useContractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksMutation
+} from "@gusto/embedded-api/react-query/contractorPaymentGroupsPostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks.js";
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                                  | Type                                                                                                                                                                                                                                                                       | Required                                                                                                                                                                                                                                                                   | Description                                                                                                                                                                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `request`                                                                                                                                                                                                                                                                  | [operations.PostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksRequest](../../models/operations/postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecksrequest.md) | :heavy_check_mark:                                                                                                                                                                                                                                                         | The request object to use for the request.                                                                                                                                                                                                                                 |
+| `options`                                                                                                                                                                                                                                                                  | RequestOptions                                                                                                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                                                                         | Used to set various options for making HTTP requests.                                                                                                                                                                                                                      |
+| `options.fetchOptions`                                                                                                                                                                                                                                                     | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                                                                                                                    | :heavy_minus_sign:                                                                                                                                                                                                                                                         | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed.                                                                                             |
+| `options.retries`                                                                                                                                                                                                                                                          | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                         | Enables retrying HTTP requests under certain failure conditions.                                                                                                                                                                                                           |
+
+### Response
+
+**Promise\<[operations.PostV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecksResponse](../../models/operations/postv1contractorpaymentgroupscontractorpaymentgroupuuidgenerateddocumentsprintablecontractorpaymentchecksresponse.md)\>**
 
 ### Errors
 

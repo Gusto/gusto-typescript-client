@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -56,24 +56,26 @@ export const Form1099$inboundSchema: z.ZodType<
   Form1099,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  name: z.string().optional(),
-  title: z.string().optional(),
-  description: z.string().optional(),
-  draft: z.boolean().optional(),
-  year: z.nullable(z.number().int()).optional(),
-  quarter: z.nullable(z.number().int()).optional(),
-  requires_signing: z.boolean().optional(),
-  document_content_type: z.nullable(z.string()).optional(),
-  contractor_uuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "requires_signing": "requiresSigning",
-    "document_content_type": "documentContentType",
-    "contractor_uuid": "contractorUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    name: z.string().optional(),
+    title: z.string().optional(),
+    description: z.string().optional(),
+    draft: z.boolean().optional(),
+    year: z.nullable(z.number().int()).optional(),
+    quarter: z.nullable(z.number().int()).optional(),
+    requires_signing: z.boolean().optional(),
+    document_content_type: z.nullable(z.string()).optional(),
+    contractor_uuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "requires_signing": "requiresSigning",
+      "document_content_type": "documentContentType",
+      "contractor_uuid": "contractorUuid",
+    });
+  })
+);
 
 export function form1099FromJSON(
   jsonString: string,

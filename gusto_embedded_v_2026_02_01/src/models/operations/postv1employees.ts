@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -71,9 +71,10 @@ export type PostV1EmployeesResponse = {
 
 /** @internal */
 export const PostV1EmployeesHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1EmployeesHeaderXGustoAPIVersion> = z.nativeEnum(
-    PostV1EmployeesHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof PostV1EmployeesHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1EmployeesHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostV1EmployeesRequestBody$Outbound = {
@@ -93,27 +94,29 @@ export const PostV1EmployeesRequestBody$outboundSchema: z.ZodType<
   PostV1EmployeesRequestBody$Outbound,
   z.ZodTypeDef,
   PostV1EmployeesRequestBody
-> = z.object({
-  firstName: z.string(),
-  middleInitial: z.string().optional(),
-  lastName: z.string(),
-  email: z.nullable(z.string()).optional(),
-  workEmail: z.string().optional(),
-  dateOfBirth: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  ssn: z.string().optional(),
-  preferredFirstName: z.string().optional(),
-  selfOnboarding: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    middleInitial: "middle_initial",
-    lastName: "last_name",
-    workEmail: "work_email",
-    dateOfBirth: "date_of_birth",
-    preferredFirstName: "preferred_first_name",
-    selfOnboarding: "self_onboarding",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstName: z.string(),
+    middleInitial: z.string().optional(),
+    lastName: z.string(),
+    email: z.nullable(z.string()).optional(),
+    workEmail: z.string().optional(),
+    dateOfBirth: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    ssn: z.string().optional(),
+    preferredFirstName: z.string().optional(),
+    selfOnboarding: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      middleInitial: "middle_initial",
+      lastName: "last_name",
+      workEmail: "work_email",
+      dateOfBirth: "date_of_birth",
+      preferredFirstName: "preferred_first_name",
+      selfOnboarding: "self_onboarding",
+    });
+  })
+);
 
 export function postV1EmployeesRequestBodyToJSON(
   postV1EmployeesRequestBody: PostV1EmployeesRequestBody,
@@ -135,19 +138,21 @@ export const PostV1EmployeesRequest$outboundSchema: z.ZodType<
   PostV1EmployeesRequest$Outbound,
   z.ZodTypeDef,
   PostV1EmployeesRequest
-> = z.object({
-  xGustoAPIVersion: PostV1EmployeesHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  companyId: z.string(),
-  requestBody: z.lazy(() => PostV1EmployeesRequestBody$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PostV1EmployeesHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    companyId: z.string(),
+    requestBody: z.lazy(() => PostV1EmployeesRequestBody$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function postV1EmployeesRequestToJSON(
   postV1EmployeesRequest: PostV1EmployeesRequest,
@@ -162,15 +167,17 @@ export const PostV1EmployeesResponse$inboundSchema: z.ZodType<
   PostV1EmployeesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Employee: Employee$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Employee": "employee",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Employee: Employee$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Employee": "employee",
+    });
+  })
+);
 
 export function postV1EmployeesResponseFromJSON(
   jsonString: string,
