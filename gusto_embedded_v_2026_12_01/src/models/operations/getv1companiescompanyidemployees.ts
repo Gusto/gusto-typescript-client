@@ -45,6 +45,16 @@ export type GetV1CompaniesCompanyIdEmployeesQueryParamInclude = ClosedEnum<
   typeof GetV1CompaniesCompanyIdEmployeesQueryParamInclude
 >;
 
+export const QueryParamFlsaStatus = {
+  Exempt: "Exempt",
+  Nonexempt: "Nonexempt",
+  SalariedNonexempt: "Salaried Nonexempt",
+  Owner: "Owner",
+  CommissionOnlyExempt: "Commission Only Exempt",
+  CommissionOnlyNonexempt: "Commission Only Nonexempt",
+} as const;
+export type QueryParamFlsaStatus = ClosedEnum<typeof QueryParamFlsaStatus>;
+
 export type GetV1CompaniesCompanyIdEmployeesRequest = {
   /**
    * Determines the date-based API version associated with your API call. If none is provided, your application's [minimum API version](https://docs.gusto.com/embedded-payroll/docs/api-versioning#minimum-api-version) is used.
@@ -95,6 +105,10 @@ export type GetV1CompaniesCompanyIdEmployeesRequest = {
    */
   terminatedToday?: boolean | undefined;
   /**
+   * Filters employees whose current compensation has any of the given FLSA statuses. Send each value with the bracketed name (e.g. `flsa_status[]=Nonexempt&flsa_status[]=Salaried Nonexempt`). Requires `compensations:read` scope.
+   */
+  flsaStatus?: Array<QueryParamFlsaStatus> | undefined;
+  /**
    * Optional subset of employees to fetch.
    */
   uuids?: Array<string> | undefined;
@@ -132,6 +146,11 @@ export const GetV1CompaniesCompanyIdEmployeesQueryParamInclude$outboundSchema:
     );
 
 /** @internal */
+export const QueryParamFlsaStatus$outboundSchema: z.ZodNativeEnum<
+  typeof QueryParamFlsaStatus
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamFlsaStatus));
+
+/** @internal */
 export type GetV1CompaniesCompanyIdEmployeesRequest$Outbound = {
   "X-Gusto-API-Version": string;
   company_id: string;
@@ -144,6 +163,7 @@ export type GetV1CompaniesCompanyIdEmployeesRequest$Outbound = {
   onboarded_active?: boolean | undefined;
   terminated?: boolean | undefined;
   terminated_today?: boolean | undefined;
+  flsa_status?: Array<string> | undefined;
   uuids?: Array<string> | undefined;
   page?: number | undefined;
   per?: number | undefined;
@@ -179,6 +199,7 @@ export const GetV1CompaniesCompanyIdEmployeesRequest$outboundSchema: z.ZodType<
     onboardedActive: z.boolean().optional(),
     terminated: z.boolean().optional(),
     terminatedToday: z.boolean().optional(),
+    flsaStatus: z.array(QueryParamFlsaStatus$outboundSchema).optional(),
     uuids: z.array(z.string()).optional(),
     page: z.number().int().optional(),
     per: z.number().int().optional(),
@@ -192,6 +213,7 @@ export const GetV1CompaniesCompanyIdEmployeesRequest$outboundSchema: z.ZodType<
       sortBy: "sort_by",
       onboardedActive: "onboarded_active",
       terminatedToday: "terminated_today",
+      flsaStatus: "flsa_status",
     });
   })
 );

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PostPayrollsGrossUpPayrollUuidResponse = {
 /** @internal */
 export const PostPayrollsGrossUpPayrollUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof PostPayrollsGrossUpPayrollUuidHeaderXGustoAPIVersion> =
-    z.nativeEnum(PostPayrollsGrossUpPayrollUuidHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostPayrollsGrossUpPayrollUuidHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostPayrollsGrossUpPayrollUuidRequest$Outbound = {
@@ -74,20 +76,21 @@ export const PostPayrollsGrossUpPayrollUuidRequest$outboundSchema: z.ZodType<
   PostPayrollsGrossUpPayrollUuidRequest$Outbound,
   z.ZodTypeDef,
   PostPayrollsGrossUpPayrollUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostPayrollsGrossUpPayrollUuidHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  payrollUuid: z.string(),
-  payrollGrossUpRequest: PayrollGrossUpRequest$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    payrollUuid: "payroll_uuid",
-    payrollGrossUpRequest: "Payroll-Gross-Up-Request",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostPayrollsGrossUpPayrollUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-06-15"),
+    payrollUuid: z.string(),
+    payrollGrossUpRequest: PayrollGrossUpRequest$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      payrollUuid: "payroll_uuid",
+      payrollGrossUpRequest: "Payroll-Gross-Up-Request",
+    });
+  })
+);
 
 export function postPayrollsGrossUpPayrollUuidRequestToJSON(
   postPayrollsGrossUpPayrollUuidRequest: PostPayrollsGrossUpPayrollUuidRequest,
@@ -104,15 +107,18 @@ export const PostPayrollsGrossUpPayrollUuidResponse$inboundSchema: z.ZodType<
   PostPayrollsGrossUpPayrollUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Payroll-Gross-Up-Response": PayrollGrossUpResponse$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Payroll-Gross-Up-Response": "payrollGrossUpResponse",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Payroll-Gross-Up-Response": PayrollGrossUpResponse$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Payroll-Gross-Up-Response": "payrollGrossUpResponse",
+    });
+  })
+);
 
 export function postPayrollsGrossUpPayrollUuidResponseFromJSON(
   jsonString: string,

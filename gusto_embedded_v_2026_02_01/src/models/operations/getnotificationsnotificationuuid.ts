@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -55,7 +55,9 @@ export type GetNotificationsNotificationUuidResponse = {
 export const GetNotificationsNotificationUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetNotificationsNotificationUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetNotificationsNotificationUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetNotificationsNotificationUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetNotificationsNotificationUuidRequest$Outbound = {
@@ -68,17 +70,19 @@ export const GetNotificationsNotificationUuidRequest$outboundSchema: z.ZodType<
   GetNotificationsNotificationUuidRequest$Outbound,
   z.ZodTypeDef,
   GetNotificationsNotificationUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetNotificationsNotificationUuidHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-02-01"),
-  notificationUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    notificationUuid: "notification_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetNotificationsNotificationUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-02-01"),
+    notificationUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      notificationUuid: "notification_uuid",
+    });
+  })
+);
 
 export function getNotificationsNotificationUuidRequestToJSON(
   getNotificationsNotificationUuidRequest:
@@ -96,15 +100,17 @@ export const GetNotificationsNotificationUuidResponse$inboundSchema: z.ZodType<
   GetNotificationsNotificationUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Notification: Notification$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Notification": "notification",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Notification: Notification$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Notification": "notification",
+    });
+  })
+);
 
 export function getNotificationsNotificationUuidResponseFromJSON(
   jsonString: string,

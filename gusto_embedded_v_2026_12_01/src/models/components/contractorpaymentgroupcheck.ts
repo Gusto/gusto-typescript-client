@@ -12,7 +12,7 @@ export type ContractorCheckNumberMapping = {
   /**
    * The UUID for a contractor
    */
-  contractorUuid?: string | undefined;
+  contractorUuid?: string | null | undefined;
   /**
    * The UUID for the contractor payment
    */
@@ -59,7 +59,7 @@ export const ContractorCheckNumberMapping$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    contractor_uuid: z.string().optional(),
+    contractor_uuid: z.nullable(z.string()).optional(),
     contractor_payment_uuid: z.string().optional(),
     check_number: z.number().optional(),
   }).transform((v) => {

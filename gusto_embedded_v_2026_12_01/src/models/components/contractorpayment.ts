@@ -64,7 +64,7 @@ export type ContractorPayment = {
   /**
    * The UUID of the contractor.
    */
-  contractorUuid?: string | undefined;
+  contractorUuid?: string | null | undefined;
   /**
    * The bonus amount in the payment.
    */
@@ -144,7 +144,7 @@ export const ContractorPayment$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     uuid: z.string(),
-    contractor_uuid: z.string().optional(),
+    contractor_uuid: z.nullable(z.string()).optional(),
     bonus: z.string().optional(),
     date: z.string().optional(),
     hours: z.string().optional(),

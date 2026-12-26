@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,7 +62,9 @@ export type GetV1EmployeesEmployeeIdCustomFieldsResponse = {
 export const GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1EmployeesEmployeeIdCustomFieldsRequest$Outbound = {
@@ -78,19 +80,21 @@ export const GetV1EmployeesEmployeeIdCustomFieldsRequest$outboundSchema:
     GetV1EmployeesEmployeeIdCustomFieldsRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeIdCustomFieldsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    employeeId: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeIdCustomFieldsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      employeeId: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdCustomFieldsRequestToJSON(
   getV1EmployeesEmployeeIdCustomFieldsRequest:
@@ -109,16 +113,18 @@ export const GetV1EmployeesEmployeeIdCustomFieldsResponse$inboundSchema:
     GetV1EmployeesEmployeeIdCustomFieldsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Custom-Field-List": EmployeeCustomFieldList$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Custom-Field-List": "employeeCustomFieldList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Custom-Field-List": EmployeeCustomFieldList$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Custom-Field-List": "employeeCustomFieldList",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdCustomFieldsResponseFromJSON(
   jsonString: string,

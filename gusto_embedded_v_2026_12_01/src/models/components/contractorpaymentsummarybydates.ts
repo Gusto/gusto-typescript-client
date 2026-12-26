@@ -30,7 +30,7 @@ export type ContractorPaymentSummaryByDatesContractorPayments = {
   /**
    * The UUID of the contractor.
    */
-  contractorUuid?: string | undefined;
+  contractorUuid?: string | null | undefined;
   /**
    * The payment check date.
    */
@@ -96,7 +96,7 @@ export const ContractorPaymentSummaryByDatesContractorPayments$inboundSchema:
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      contractor_uuid: z.string().optional(),
+      contractor_uuid: z.nullable(z.string()).optional(),
       check_date: z.string().optional(),
       reimbursement_total: z.string().optional(),
       wage_total: z.string().optional(),

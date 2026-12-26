@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,8 +60,10 @@ export type GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessResponse =
 export const GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -77,17 +79,19 @@ export const GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessRequest$ou
     GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessRequest$Outbound,
     z.ZodTypeDef,
     GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getV1PartnerManagedCompaniesCompanyUuidMigrationReadinessRequestToJSON(
   getV1PartnerManagedCompaniesCompanyUuidMigrationReadinessRequest:
@@ -105,17 +109,20 @@ export const GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessResponse$i
     GetV1PartnerManagedCompaniesCompanyUuidMigrationReadinessResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Partner-Managed-Company-Migration-Readiness-Response":
-      PartnerManagedCompanyMigrationReadinessResponse$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Partner-Managed-Company-Migration-Readiness-Response":
-        "partnerManagedCompanyMigrationReadinessResponse",
-    });
-  });
+        PartnerManagedCompanyMigrationReadinessResponse$inboundSchema
+          .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Partner-Managed-Company-Migration-Readiness-Response":
+          "partnerManagedCompanyMigrationReadinessResponse",
+      });
+    })
+  );
 
 export function getV1PartnerManagedCompaniesCompanyUuidMigrationReadinessResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form1099, Form1099$inboundSchema } from "../components/form1099.js";
@@ -60,8 +60,10 @@ export type PostV1SandboxGenerate1099Response = {
 
 /** @internal */
 export const PostV1SandboxGenerate1099HeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1SandboxGenerate1099HeaderXGustoAPIVersion> = z
-    .nativeEnum(PostV1SandboxGenerate1099HeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PostV1SandboxGenerate1099HeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1SandboxGenerate1099HeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostV1SandboxGenerate1099RequestBody$Outbound = {
@@ -74,14 +76,16 @@ export const PostV1SandboxGenerate1099RequestBody$outboundSchema: z.ZodType<
   PostV1SandboxGenerate1099RequestBody$Outbound,
   z.ZodTypeDef,
   PostV1SandboxGenerate1099RequestBody
-> = z.object({
-  contractorId: z.string(),
-  year: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    contractorId: "contractor_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractorId: z.string(),
+    year: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      contractorId: "contractor_id",
+    });
+  })
+);
 
 export function postV1SandboxGenerate1099RequestBodyToJSON(
   postV1SandboxGenerate1099RequestBody: PostV1SandboxGenerate1099RequestBody,
@@ -104,20 +108,22 @@ export const PostV1SandboxGenerate1099Request$outboundSchema: z.ZodType<
   PostV1SandboxGenerate1099Request$Outbound,
   z.ZodTypeDef,
   PostV1SandboxGenerate1099Request
-> = z.object({
-  xGustoAPIVersion:
-    PostV1SandboxGenerate1099HeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-06-15",
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1SandboxGenerate1099HeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    requestBody: z.lazy(() =>
+      PostV1SandboxGenerate1099RequestBody$outboundSchema
     ),
-  requestBody: z.lazy(() =>
-    PostV1SandboxGenerate1099RequestBody$outboundSchema
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    requestBody: "RequestBody",
-  });
-});
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function postV1SandboxGenerate1099RequestToJSON(
   postV1SandboxGenerate1099Request: PostV1SandboxGenerate1099Request,
@@ -134,15 +140,17 @@ export const PostV1SandboxGenerate1099Response$inboundSchema: z.ZodType<
   PostV1SandboxGenerate1099Response,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Form_1099: Form1099$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form_1099": "form1099",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Form_1099: Form1099$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form_1099": "form1099",
+    });
+  })
+);
 
 export function postV1SandboxGenerate1099ResponseFromJSON(
   jsonString: string,

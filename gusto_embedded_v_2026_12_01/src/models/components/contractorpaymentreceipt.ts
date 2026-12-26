@@ -40,7 +40,7 @@ export type ContractorPaymentReceiptContractorPayments = {
   /**
    * The UUID of the contractor.
    */
-  contractorUuid?: string | undefined;
+  contractorUuid?: string | null | undefined;
   /**
    * The first name of the contractor. Applies when `contractor_type` is `Individual`.
    */
@@ -60,7 +60,7 @@ export type ContractorPaymentReceiptContractorPayments = {
    *
    * `Individual` `Business`
    */
-  contractorType?: string | undefined;
+  contractorType?: string | null | undefined;
   /**
    * The payment method.
    */
@@ -199,11 +199,11 @@ export const ContractorPaymentReceiptContractorPayments$inboundSchema:
   z.ZodType<ContractorPaymentReceiptContractorPayments, z.ZodTypeDef, unknown> =
     /* @__PURE__ */ lazySchema$(() =>
       z.object({
-        contractor_uuid: z.string().optional(),
+        contractor_uuid: z.nullable(z.string()).optional(),
         contractor_first_name: z.string().optional(),
         contractor_last_name: z.string().optional(),
         contractor_business_name: z.string().optional(),
-        contractor_type: z.string().optional(),
+        contractor_type: z.nullable(z.string()).optional(),
         payment_method: ContractorPaymentReceiptPaymentMethod$inboundSchema
           .optional(),
         wage: z.string().optional(),

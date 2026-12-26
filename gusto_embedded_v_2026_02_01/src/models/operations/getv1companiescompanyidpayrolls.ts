@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -146,31 +146,35 @@ export type GetV1CompaniesCompanyIdPayrollsResponse = {
 export const GetV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const ProcessingStatuses$outboundSchema: z.ZodNativeEnum<
   typeof ProcessingStatuses
-> = z.nativeEnum(ProcessingStatuses);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ProcessingStatuses));
 
 /** @internal */
 export const QueryParamPayrollTypes$outboundSchema: z.ZodNativeEnum<
   typeof QueryParamPayrollTypes
-> = z.nativeEnum(QueryParamPayrollTypes);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamPayrollTypes));
 
 /** @internal */
 export const GetV1CompaniesCompanyIdPayrollsQueryParamInclude$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompaniesCompanyIdPayrollsQueryParamInclude> = z
-    .nativeEnum(GetV1CompaniesCompanyIdPayrollsQueryParamInclude);
+  z.ZodNativeEnum<typeof GetV1CompaniesCompanyIdPayrollsQueryParamInclude> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompaniesCompanyIdPayrollsQueryParamInclude)
+    );
 
 /** @internal */
 export const DateFilterBy$outboundSchema: z.ZodNativeEnum<typeof DateFilterBy> =
-  z.nativeEnum(DateFilterBy);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DateFilterBy));
 
 /** @internal */
 export const QueryParamSortOrder$outboundSchema: z.ZodNativeEnum<
   typeof QueryParamSortOrder
-> = z.nativeEnum(QueryParamSortOrder);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamSortOrder));
 
 /** @internal */
 export type GetV1CompaniesCompanyIdPayrollsRequest$Outbound = {
@@ -194,37 +198,39 @@ export const GetV1CompaniesCompanyIdPayrollsRequest$outboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdPayrollsRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompaniesCompanyIdPayrollsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-02-01"),
-  companyId: z.string(),
-  processingStatuses: z.array(ProcessingStatuses$outboundSchema).optional(),
-  payrollTypes: z.array(QueryParamPayrollTypes$outboundSchema).optional(),
-  processed: z.boolean().optional(),
-  includeOffCycle: z.boolean().optional(),
-  include: z.array(
-    GetV1CompaniesCompanyIdPayrollsQueryParamInclude$outboundSchema,
-  ).optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().optional(),
-  dateFilterBy: DateFilterBy$outboundSchema.optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-  sortOrder: QueryParamSortOrder$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    processingStatuses: "processing_statuses",
-    payrollTypes: "payroll_types",
-    includeOffCycle: "include_off_cycle",
-    startDate: "start_date",
-    endDate: "end_date",
-    dateFilterBy: "date_filter_by",
-    sortOrder: "sort_order",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompaniesCompanyIdPayrollsHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-02-01"),
+    companyId: z.string(),
+    processingStatuses: z.array(ProcessingStatuses$outboundSchema).optional(),
+    payrollTypes: z.array(QueryParamPayrollTypes$outboundSchema).optional(),
+    processed: z.boolean().optional(),
+    includeOffCycle: z.boolean().optional(),
+    include: z.array(
+      GetV1CompaniesCompanyIdPayrollsQueryParamInclude$outboundSchema,
+    ).optional(),
+    startDate: z.string().optional(),
+    endDate: z.string().optional(),
+    dateFilterBy: DateFilterBy$outboundSchema.optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+    sortOrder: QueryParamSortOrder$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      processingStatuses: "processing_statuses",
+      payrollTypes: "payroll_types",
+      includeOffCycle: "include_off_cycle",
+      startDate: "start_date",
+      endDate: "end_date",
+      dateFilterBy: "date_filter_by",
+      sortOrder: "sort_order",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdPayrollsRequestToJSON(
   getV1CompaniesCompanyIdPayrollsRequest:
@@ -242,15 +248,17 @@ export const GetV1CompaniesCompanyIdPayrollsResponse$inboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdPayrollsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Payroll-List": z.array(Payroll$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Payroll-List": "payrollList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Payroll-List": z.array(Payroll$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Payroll-List": "payrollList",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdPayrollsResponseFromJSON(
   jsonString: string,

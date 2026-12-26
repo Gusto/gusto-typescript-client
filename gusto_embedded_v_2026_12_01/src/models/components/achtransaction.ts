@@ -113,6 +113,10 @@ export type AchTransaction = {
    * The description of the ACH transaction. Can be used to identify the ACH transaction on the recipient's bank statement.
    */
   description?: string | undefined;
+  /**
+   * The ACH trace number of the transaction, which can be used to reconcile it against bank records.
+   */
+  achTraceIdentifier?: string | null | undefined;
 };
 
 /** @internal */
@@ -156,6 +160,7 @@ export const AchTransaction$inboundSchema: z.ZodType<
     payment_date: z.string().optional(),
     amount: z.string().optional(),
     description: z.string().optional(),
+    ach_trace_identifier: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "company_uuid": "companyUuid",
@@ -169,6 +174,7 @@ export const AchTransaction$inboundSchema: z.ZodType<
       "payment_direction": "paymentDirection",
       "payment_event_check_date": "paymentEventCheckDate",
       "payment_date": "paymentDate",
+      "ach_trace_identifier": "achTraceIdentifier",
     });
   })
 );

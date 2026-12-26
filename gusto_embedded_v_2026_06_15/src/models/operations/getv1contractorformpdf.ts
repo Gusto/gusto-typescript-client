@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { FormPdf, FormPdf$inboundSchema } from "../components/formpdf.js";
@@ -52,8 +52,10 @@ export type GetV1ContractorFormPdfResponse = {
 
 /** @internal */
 export const GetV1ContractorFormPdfHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1ContractorFormPdfHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1ContractorFormPdfHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1ContractorFormPdfHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1ContractorFormPdfHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1ContractorFormPdfRequest$Outbound = {
@@ -67,18 +69,22 @@ export const GetV1ContractorFormPdfRequest$outboundSchema: z.ZodType<
   GetV1ContractorFormPdfRequest$Outbound,
   z.ZodTypeDef,
   GetV1ContractorFormPdfRequest
-> = z.object({
-  xGustoAPIVersion: GetV1ContractorFormPdfHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  contractorUuid: z.string(),
-  formId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    contractorUuid: "contractor_uuid",
-    formId: "form_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1ContractorFormPdfHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    contractorUuid: z.string(),
+    formId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      contractorUuid: "contractor_uuid",
+      formId: "form_id",
+    });
+  })
+);
 
 export function getV1ContractorFormPdfRequestToJSON(
   getV1ContractorFormPdfRequest: GetV1ContractorFormPdfRequest,
@@ -95,15 +101,17 @@ export const GetV1ContractorFormPdfResponse$inboundSchema: z.ZodType<
   GetV1ContractorFormPdfResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Form-Pdf": FormPdf$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form-Pdf": "formPdf",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Form-Pdf": FormPdf$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form-Pdf": "formPdf",
+    });
+  })
+);
 
 export function getV1ContractorFormPdfResponseFromJSON(
   jsonString: string,

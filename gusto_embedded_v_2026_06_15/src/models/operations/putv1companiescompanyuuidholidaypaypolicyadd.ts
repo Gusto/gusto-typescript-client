@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -73,8 +73,10 @@ export type PutV1CompaniesCompanyUuidHolidayPayPolicyAddResponse = {
 export const PutV1CompaniesCompanyUuidHolidayPayPolicyAddHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyUuidHolidayPayPolicyAddHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyUuidHolidayPayPolicyAddHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyUuidHolidayPayPolicyAddHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -87,9 +89,11 @@ export const Employees$outboundSchema: z.ZodType<
   Employees$Outbound,
   z.ZodTypeDef,
   Employees
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function employeesToJSON(employees: Employees): string {
   return JSON.stringify(Employees$outboundSchema.parse(employees));
@@ -107,10 +111,12 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBody$outboundSch
     PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBody
-  > = z.object({
-    version: z.string(),
-    employees: z.array(z.lazy(() => Employees$outboundSchema)),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string(),
+      employees: z.array(z.lazy(() => Employees$outboundSchema)),
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBodyToJSON(
   putV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBody:
@@ -135,21 +141,23 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequest$outboundSchema:
     PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyUuidHolidayPayPolicyAddHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyUuidHolidayPayPolicyAddHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1CompaniesCompanyUuidHolidayPayPolicyAddRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyAddRequestToJSON(
   putV1CompaniesCompanyUuidHolidayPayPolicyAddRequest:
@@ -168,15 +176,17 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyAddResponse$inboundSchema:
     PutV1CompaniesCompanyUuidHolidayPayPolicyAddResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Holiday-Pay-Policy": HolidayPayPolicy$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Holiday-Pay-Policy": "holidayPayPolicy",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Holiday-Pay-Policy": HolidayPayPolicy$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Holiday-Pay-Policy": "holidayPayPolicy",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyAddResponseFromJSON(
   jsonString: string,

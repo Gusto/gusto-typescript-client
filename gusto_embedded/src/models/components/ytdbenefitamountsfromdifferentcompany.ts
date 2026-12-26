@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,18 +35,20 @@ export const YtdBenefitAmountsFromDifferentCompany$inboundSchema: z.ZodType<
   YtdBenefitAmountsFromDifferentCompany,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  benefit_type: z.number().int(),
-  ytd_employee_deduction_amount: z.string(),
-  ytd_company_contribution_amount: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "benefit_type": "benefitType",
-    "ytd_employee_deduction_amount": "ytdEmployeeDeductionAmount",
-    "ytd_company_contribution_amount": "ytdCompanyContributionAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    benefit_type: z.number().int(),
+    ytd_employee_deduction_amount: z.string(),
+    ytd_company_contribution_amount: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "benefit_type": "benefitType",
+      "ytd_employee_deduction_amount": "ytdEmployeeDeductionAmount",
+      "ytd_company_contribution_amount": "ytdCompanyContributionAmount",
+    });
+  })
+);
 
 export function ytdBenefitAmountsFromDifferentCompanyFromJSON(
   jsonString: string,

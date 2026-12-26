@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -43,17 +43,19 @@ export const CompanyCustomField$inboundSchema: z.ZodType<
   CompanyCustomField,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  name: z.string(),
-  type: CustomFieldType$inboundSchema,
-  description: z.nullable(z.string()).optional(),
-  selection_options: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "selection_options": "selectionOptions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    name: z.string(),
+    type: CustomFieldType$inboundSchema,
+    description: z.nullable(z.string()).optional(),
+    selection_options: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "selection_options": "selectionOptions",
+    });
+  })
+);
 
 export function companyCustomFieldFromJSON(
   jsonString: string,

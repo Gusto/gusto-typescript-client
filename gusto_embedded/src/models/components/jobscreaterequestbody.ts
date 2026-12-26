@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for creating a job.
@@ -12,7 +13,7 @@ export type JobsCreateRequestBody = {
   /**
    * The job title.
    */
-  title: string | null;
+  title?: string | null | undefined;
   /**
    * The date when the employee was hired or rehired for the job.
    */
@@ -33,7 +34,7 @@ export type JobsCreateRequestBody = {
 
 /** @internal */
 export type JobsCreateRequestBody$Outbound = {
-  title: string | null;
+  title?: string | null | undefined;
   hire_date: string;
   two_percent_shareholder?: boolean | undefined;
   state_wc_covered?: boolean | null | undefined;
@@ -45,20 +46,22 @@ export const JobsCreateRequestBody$outboundSchema: z.ZodType<
   JobsCreateRequestBody$Outbound,
   z.ZodTypeDef,
   JobsCreateRequestBody
-> = z.object({
-  title: z.nullable(z.string()),
-  hireDate: z.string(),
-  twoPercentShareholder: z.boolean().optional(),
-  stateWcCovered: z.nullable(z.boolean()).optional(),
-  stateWcClassCode: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    hireDate: "hire_date",
-    twoPercentShareholder: "two_percent_shareholder",
-    stateWcCovered: "state_wc_covered",
-    stateWcClassCode: "state_wc_class_code",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.nullable(z.string()).optional(),
+    hireDate: z.string(),
+    twoPercentShareholder: z.boolean().optional(),
+    stateWcCovered: z.nullable(z.boolean()).optional(),
+    stateWcClassCode: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      hireDate: "hire_date",
+      twoPercentShareholder: "two_percent_shareholder",
+      stateWcCovered: "state_wc_covered",
+      stateWcClassCode: "state_wc_class_code",
+    });
+  })
+);
 
 export function jobsCreateRequestBodyToJSON(
   jobsCreateRequestBody: JobsCreateRequestBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { FormPdf, FormPdf$inboundSchema } from "../components/formpdf.js";
@@ -48,8 +48,10 @@ export type GetV1CompanyFormPdfResponse = {
 
 /** @internal */
 export const GetV1CompanyFormPdfHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompanyFormPdfHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompanyFormPdfHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompanyFormPdfHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompanyFormPdfHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompanyFormPdfRequest$Outbound = {
@@ -62,16 +64,18 @@ export const GetV1CompanyFormPdfRequest$outboundSchema: z.ZodType<
   GetV1CompanyFormPdfRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompanyFormPdfRequest
-> = z.object({
-  xGustoAPIVersion: GetV1CompanyFormPdfHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  formId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    formId: "form_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1CompanyFormPdfHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-11-15"),
+    formId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      formId: "form_id",
+    });
+  })
+);
 
 export function getV1CompanyFormPdfRequestToJSON(
   getV1CompanyFormPdfRequest: GetV1CompanyFormPdfRequest,
@@ -86,15 +90,17 @@ export const GetV1CompanyFormPdfResponse$inboundSchema: z.ZodType<
   GetV1CompanyFormPdfResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Form-Pdf": FormPdf$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form-Pdf": "formPdf",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Form-Pdf": FormPdf$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form-Pdf": "formPdf",
+    });
+  })
+);
 
 export function getV1CompanyFormPdfResponseFromJSON(
   jsonString: string,

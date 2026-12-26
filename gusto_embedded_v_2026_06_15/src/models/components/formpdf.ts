@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -25,16 +25,18 @@ export type FormPdf = {
 
 /** @internal */
 export const FormPdf$inboundSchema: z.ZodType<FormPdf, z.ZodTypeDef, unknown> =
-  z.object({
-    uuid: z.string(),
-    document_url: z.nullable(z.string()).optional(),
-    document_content_type: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "document_url": "documentUrl",
-      "document_content_type": "documentContentType",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string(),
+      document_url: z.nullable(z.string()).optional(),
+      document_content_type: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "document_url": "documentUrl",
+        "document_content_type": "documentContentType",
+      });
+    })
+  );
 
 export function formPdfFromJSON(
   jsonString: string,

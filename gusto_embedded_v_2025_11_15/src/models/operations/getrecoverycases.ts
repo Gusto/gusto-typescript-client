@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,9 +59,10 @@ export type GetRecoveryCasesResponse = {
 
 /** @internal */
 export const GetRecoveryCasesHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetRecoveryCasesHeaderXGustoAPIVersion> = z.nativeEnum(
-    GetRecoveryCasesHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof GetRecoveryCasesHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetRecoveryCasesHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetRecoveryCasesRequest$Outbound = {
@@ -76,18 +77,20 @@ export const GetRecoveryCasesRequest$outboundSchema: z.ZodType<
   GetRecoveryCasesRequest$Outbound,
   z.ZodTypeDef,
   GetRecoveryCasesRequest
-> = z.object({
-  xGustoAPIVersion: GetRecoveryCasesHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  companyUuid: z.string(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetRecoveryCasesHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-11-15"),
+    companyUuid: z.string(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+    });
+  })
+);
 
 export function getRecoveryCasesRequestToJSON(
   getRecoveryCasesRequest: GetRecoveryCasesRequest,
@@ -102,15 +105,17 @@ export const GetRecoveryCasesResponse$inboundSchema: z.ZodType<
   GetRecoveryCasesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Recovery-Cases": z.array(RecoveryCase$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Recovery-Cases": "recoveryCases",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Recovery-Cases": z.array(RecoveryCase$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Recovery-Cases": "recoveryCases",
+    });
+  })
+);
 
 export function getRecoveryCasesResponseFromJSON(
   jsonString: string,

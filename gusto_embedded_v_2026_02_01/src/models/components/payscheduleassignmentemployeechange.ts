@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -48,24 +48,26 @@ export const PayScheduleAssignmentEmployeeChange$inboundSchema: z.ZodType<
   PayScheduleAssignmentEmployeeChange,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  first_name: z.string().optional(),
-  last_name: z.string().optional(),
-  pay_frequency: z.string().optional(),
-  first_pay_period: PayScheduleAssignmentPayPeriod$inboundSchema.optional(),
-  transition_pay_period: PayScheduleAssignmentTransitionPayPeriod$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "pay_frequency": "payFrequency",
-    "first_pay_period": "firstPayPeriod",
-    "transition_pay_period": "transitionPayPeriod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    first_name: z.string().optional(),
+    last_name: z.string().optional(),
+    pay_frequency: z.string().optional(),
+    first_pay_period: PayScheduleAssignmentPayPeriod$inboundSchema.optional(),
+    transition_pay_period:
+      PayScheduleAssignmentTransitionPayPeriod$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "pay_frequency": "payFrequency",
+      "first_pay_period": "firstPayPeriod",
+      "transition_pay_period": "transitionPayPeriod",
+    });
+  })
+);
 
 export function payScheduleAssignmentEmployeeChangeFromJSON(
   jsonString: string,

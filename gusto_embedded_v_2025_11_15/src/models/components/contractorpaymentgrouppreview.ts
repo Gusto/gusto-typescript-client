@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -105,24 +105,28 @@ export type ContractorPaymentGroupPreview = {
 /** @internal */
 export const ContractorPaymentGroupPreviewStatus$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentGroupPreviewStatus
-> = z.nativeEnum(ContractorPaymentGroupPreviewStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorPaymentGroupPreviewStatus)
+);
 
 /** @internal */
-export const Totals$inboundSchema: z.ZodType<Totals, z.ZodTypeDef, unknown> = z
-  .object({
-    amount: z.string().optional(),
-    debit_amount: z.string().optional(),
-    wage_amount: z.string().optional(),
-    reimbursement_amount: z.string().optional(),
-    check_amount: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "debit_amount": "debitAmount",
-      "wage_amount": "wageAmount",
-      "reimbursement_amount": "reimbursementAmount",
-      "check_amount": "checkAmount",
-    });
-  });
+export const Totals$inboundSchema: z.ZodType<Totals, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      amount: z.string().optional(),
+      debit_amount: z.string().optional(),
+      wage_amount: z.string().optional(),
+      reimbursement_amount: z.string().optional(),
+      check_amount: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "debit_amount": "debitAmount",
+        "wage_amount": "wageAmount",
+        "reimbursement_amount": "reimbursementAmount",
+        "check_amount": "checkAmount",
+      });
+    })
+  );
 
 export function totalsFromJSON(
   jsonString: string,
@@ -139,32 +143,34 @@ export const ContractorPaymentGroupPreview$inboundSchema: z.ZodType<
   ContractorPaymentGroupPreview,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.nullable(z.string()).optional(),
-  company_uuid: z.string().optional(),
-  check_date: z.string().optional(),
-  debit_date: z.string().optional(),
-  status: ContractorPaymentGroupPreviewStatus$inboundSchema.optional(),
-  creation_token: z.nullable(z.string()).optional(),
-  partner_owned_disbursement: z.nullable(z.boolean()).optional(),
-  submission_blockers: z.array(PayrollSubmissionBlockerType$inboundSchema)
-    .optional(),
-  credit_blockers: z.array(PayrollCreditBlockerType$inboundSchema).optional(),
-  totals: z.lazy(() => Totals$inboundSchema).optional(),
-  contractor_payments: z.array(ContractorPaymentForGroupPreview$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "check_date": "checkDate",
-    "debit_date": "debitDate",
-    "creation_token": "creationToken",
-    "partner_owned_disbursement": "partnerOwnedDisbursement",
-    "submission_blockers": "submissionBlockers",
-    "credit_blockers": "creditBlockers",
-    "contractor_payments": "contractorPayments",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.nullable(z.string()).optional(),
+    company_uuid: z.string().optional(),
+    check_date: z.string().optional(),
+    debit_date: z.string().optional(),
+    status: ContractorPaymentGroupPreviewStatus$inboundSchema.optional(),
+    creation_token: z.nullable(z.string()).optional(),
+    partner_owned_disbursement: z.nullable(z.boolean()).optional(),
+    submission_blockers: z.array(PayrollSubmissionBlockerType$inboundSchema)
+      .optional(),
+    credit_blockers: z.array(PayrollCreditBlockerType$inboundSchema).optional(),
+    totals: z.lazy(() => Totals$inboundSchema).optional(),
+    contractor_payments: z.array(ContractorPaymentForGroupPreview$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "check_date": "checkDate",
+      "debit_date": "debitDate",
+      "creation_token": "creationToken",
+      "partner_owned_disbursement": "partnerOwnedDisbursement",
+      "submission_blockers": "submissionBlockers",
+      "credit_blockers": "creditBlockers",
+      "contractor_payments": "contractorPayments",
+    });
+  })
+);
 
 export function contractorPaymentGroupPreviewFromJSON(
   jsonString: string,

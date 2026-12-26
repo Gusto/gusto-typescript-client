@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -61,8 +61,10 @@ export type GetCompaniesCompanyUuidReportTemplatesReportTypeResponse = {
 export const GetCompaniesCompanyUuidReportTemplatesReportTypeHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetCompaniesCompanyUuidReportTemplatesReportTypeHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetCompaniesCompanyUuidReportTemplatesReportTypeHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetCompaniesCompanyUuidReportTemplatesReportTypeHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -78,19 +80,21 @@ export const GetCompaniesCompanyUuidReportTemplatesReportTypeRequest$outboundSch
     GetCompaniesCompanyUuidReportTemplatesReportTypeRequest$Outbound,
     z.ZodTypeDef,
     GetCompaniesCompanyUuidReportTemplatesReportTypeRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetCompaniesCompanyUuidReportTemplatesReportTypeHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-    reportType: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      reportType: "report_type",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetCompaniesCompanyUuidReportTemplatesReportTypeHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+      reportType: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        reportType: "report_type",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidReportTemplatesReportTypeRequestToJSON(
   getCompaniesCompanyUuidReportTemplatesReportTypeRequest:
@@ -108,15 +112,17 @@ export const GetCompaniesCompanyUuidReportTemplatesReportTypeResponse$inboundSch
     GetCompaniesCompanyUuidReportTemplatesReportTypeResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Report-Template": ReportTemplate$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Report-Template": "reportTemplate",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Report-Template": ReportTemplate$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Report-Template": "reportTemplate",
+      });
+    })
+  );
 
 export function getCompaniesCompanyUuidReportTemplatesReportTypeResponseFromJSON(
   jsonString: string,

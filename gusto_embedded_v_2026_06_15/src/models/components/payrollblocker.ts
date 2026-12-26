@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -56,17 +56,19 @@ export type PayrollBlocker = {
 
 /** @internal */
 export const Key$inboundSchema: z.ZodType<Key, z.ZodTypeDef, unknown> =
-  openEnums.inboundSchema(Key);
+  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Key));
 
 /** @internal */
 export const PayrollBlocker$inboundSchema: z.ZodType<
   PayrollBlocker,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: Key$inboundSchema,
-  message: z.string(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: Key$inboundSchema,
+    message: z.string(),
+  })
+);
 
 export function payrollBlockerFromJSON(
   jsonString: string,

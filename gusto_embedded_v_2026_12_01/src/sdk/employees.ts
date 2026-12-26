@@ -138,6 +138,8 @@ export class Employees extends ClientSDK {
    *
    * Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
    *
+   * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+   *
    * scope: `employees:read`
    */
   async get(
@@ -156,6 +158,10 @@ export class Employees extends ClientSDK {
    *
    * @remarks
    * Update an employee.
+   *
+   * Note: An employee-resource access token cannot change the SSN of an employee who has finished onboarding. A request with a different `ssn` returns 422 on `ssn` and saves nothing. Use a company-resource access token to change an onboarded employee's SSN.
+   *
+   * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
    *
    * scope: `employees:write`
    */
@@ -199,6 +205,8 @@ export class Employees extends ClientSDK {
    *
    * Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
    *
+   * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+   *
    * scope: `employees:read`
    */
   async list(
@@ -217,6 +225,8 @@ export class Employees extends ClientSDK {
    *
    * @remarks
    * Create an employee.
+   *
+   *         Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
    *
    * scope: `employees:manage`
    */
@@ -342,6 +352,8 @@ export class Employees extends ClientSDK {
    *
    * @remarks
    * Create a historical employee, an employee that was previously dismissed from the company in the current year.
+   *
+   * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
    *
    * scope: `employees:manage`
    */

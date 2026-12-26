@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form, Form$inboundSchema } from "../components/form.js";
@@ -132,8 +132,10 @@ export type PutV1EmployeeFormSignResponse = {
 
 /** @internal */
 export const PutV1EmployeeFormSignHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1EmployeeFormSignHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1EmployeeFormSignHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1EmployeeFormSignHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1EmployeeFormSignHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1EmployeeFormSignRequestBody$Outbound = {
@@ -183,84 +185,86 @@ export const PutV1EmployeeFormSignRequestBody$outboundSchema: z.ZodType<
   PutV1EmployeeFormSignRequestBody$Outbound,
   z.ZodTypeDef,
   PutV1EmployeeFormSignRequestBody
-> = z.object({
-  signatureText: z.string(),
-  agree: z.boolean(),
-  signedByIpAddress: z.string().optional(),
-  preparer: z.boolean().optional(),
-  preparerFirstName: z.string().optional(),
-  preparerLastName: z.string().optional(),
-  preparerStreet1: z.string().optional(),
-  preparerStreet2: z.string().optional(),
-  preparerCity: z.string().optional(),
-  preparerState: z.string().optional(),
-  preparerZip: z.string().optional(),
-  preparerAgree: z.string().optional(),
-  preparer2: z.boolean().optional(),
-  preparer2FirstName: z.string().optional(),
-  preparer2LastName: z.string().optional(),
-  preparer2Street1: z.string().optional(),
-  preparer2Street2: z.string().optional(),
-  preparer2City: z.string().optional(),
-  preparer2State: z.string().optional(),
-  preparer2Zip: z.string().optional(),
-  preparer2Agree: z.string().optional(),
-  preparer3: z.boolean().optional(),
-  preparer3FirstName: z.string().optional(),
-  preparer3LastName: z.string().optional(),
-  preparer3Street1: z.string().optional(),
-  preparer3Street2: z.string().optional(),
-  preparer3City: z.string().optional(),
-  preparer3State: z.string().optional(),
-  preparer3Zip: z.string().optional(),
-  preparer3Agree: z.string().optional(),
-  preparer4: z.boolean().optional(),
-  preparer4FirstName: z.string().optional(),
-  preparer4LastName: z.string().optional(),
-  preparer4Street1: z.string().optional(),
-  preparer4Street2: z.string().optional(),
-  preparer4City: z.string().optional(),
-  preparer4State: z.string().optional(),
-  preparer4Zip: z.string().optional(),
-  preparer4Agree: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    signatureText: "signature_text",
-    signedByIpAddress: "signed_by_ip_address",
-    preparerFirstName: "preparer_first_name",
-    preparerLastName: "preparer_last_name",
-    preparerStreet1: "preparer_street_1",
-    preparerStreet2: "preparer_street_2",
-    preparerCity: "preparer_city",
-    preparerState: "preparer_state",
-    preparerZip: "preparer_zip",
-    preparerAgree: "preparer_agree",
-    preparer2FirstName: "preparer2_first_name",
-    preparer2LastName: "preparer2_last_name",
-    preparer2Street1: "preparer2_street_1",
-    preparer2Street2: "preparer2_street_2",
-    preparer2City: "preparer2_city",
-    preparer2State: "preparer2_state",
-    preparer2Zip: "preparer2_zip",
-    preparer2Agree: "preparer2_agree",
-    preparer3FirstName: "preparer3_first_name",
-    preparer3LastName: "preparer3_last_name",
-    preparer3Street1: "preparer3_street_1",
-    preparer3Street2: "preparer3_street_2",
-    preparer3City: "preparer3_city",
-    preparer3State: "preparer3_state",
-    preparer3Zip: "preparer3_zip",
-    preparer3Agree: "preparer3_agree",
-    preparer4FirstName: "preparer4_first_name",
-    preparer4LastName: "preparer4_last_name",
-    preparer4Street1: "preparer4_street_1",
-    preparer4Street2: "preparer4_street_2",
-    preparer4City: "preparer4_city",
-    preparer4State: "preparer4_state",
-    preparer4Zip: "preparer4_zip",
-    preparer4Agree: "preparer4_agree",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    signatureText: z.string(),
+    agree: z.boolean(),
+    signedByIpAddress: z.string().optional(),
+    preparer: z.boolean().optional(),
+    preparerFirstName: z.string().optional(),
+    preparerLastName: z.string().optional(),
+    preparerStreet1: z.string().optional(),
+    preparerStreet2: z.string().optional(),
+    preparerCity: z.string().optional(),
+    preparerState: z.string().optional(),
+    preparerZip: z.string().optional(),
+    preparerAgree: z.string().optional(),
+    preparer2: z.boolean().optional(),
+    preparer2FirstName: z.string().optional(),
+    preparer2LastName: z.string().optional(),
+    preparer2Street1: z.string().optional(),
+    preparer2Street2: z.string().optional(),
+    preparer2City: z.string().optional(),
+    preparer2State: z.string().optional(),
+    preparer2Zip: z.string().optional(),
+    preparer2Agree: z.string().optional(),
+    preparer3: z.boolean().optional(),
+    preparer3FirstName: z.string().optional(),
+    preparer3LastName: z.string().optional(),
+    preparer3Street1: z.string().optional(),
+    preparer3Street2: z.string().optional(),
+    preparer3City: z.string().optional(),
+    preparer3State: z.string().optional(),
+    preparer3Zip: z.string().optional(),
+    preparer3Agree: z.string().optional(),
+    preparer4: z.boolean().optional(),
+    preparer4FirstName: z.string().optional(),
+    preparer4LastName: z.string().optional(),
+    preparer4Street1: z.string().optional(),
+    preparer4Street2: z.string().optional(),
+    preparer4City: z.string().optional(),
+    preparer4State: z.string().optional(),
+    preparer4Zip: z.string().optional(),
+    preparer4Agree: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      signatureText: "signature_text",
+      signedByIpAddress: "signed_by_ip_address",
+      preparerFirstName: "preparer_first_name",
+      preparerLastName: "preparer_last_name",
+      preparerStreet1: "preparer_street_1",
+      preparerStreet2: "preparer_street_2",
+      preparerCity: "preparer_city",
+      preparerState: "preparer_state",
+      preparerZip: "preparer_zip",
+      preparerAgree: "preparer_agree",
+      preparer2FirstName: "preparer2_first_name",
+      preparer2LastName: "preparer2_last_name",
+      preparer2Street1: "preparer2_street_1",
+      preparer2Street2: "preparer2_street_2",
+      preparer2City: "preparer2_city",
+      preparer2State: "preparer2_state",
+      preparer2Zip: "preparer2_zip",
+      preparer2Agree: "preparer2_agree",
+      preparer3FirstName: "preparer3_first_name",
+      preparer3LastName: "preparer3_last_name",
+      preparer3Street1: "preparer3_street_1",
+      preparer3Street2: "preparer3_street_2",
+      preparer3City: "preparer3_city",
+      preparer3State: "preparer3_state",
+      preparer3Zip: "preparer3_zip",
+      preparer3Agree: "preparer3_agree",
+      preparer4FirstName: "preparer4_first_name",
+      preparer4LastName: "preparer4_last_name",
+      preparer4Street1: "preparer4_street_1",
+      preparer4Street2: "preparer4_street_2",
+      preparer4City: "preparer4_city",
+      preparer4State: "preparer4_state",
+      preparer4Zip: "preparer4_zip",
+      preparer4Agree: "preparer4_agree",
+    });
+  })
+);
 
 export function putV1EmployeeFormSignRequestBodyToJSON(
   putV1EmployeeFormSignRequestBody: PutV1EmployeeFormSignRequestBody,
@@ -286,22 +290,24 @@ export const PutV1EmployeeFormSignRequest$outboundSchema: z.ZodType<
   PutV1EmployeeFormSignRequest$Outbound,
   z.ZodTypeDef,
   PutV1EmployeeFormSignRequest
-> = z.object({
-  xGustoAPIVersion: PutV1EmployeeFormSignHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  employeeId: z.string(),
-  formId: z.string(),
-  xGustoClientIp: z.string().optional(),
-  requestBody: z.lazy(() => PutV1EmployeeFormSignRequestBody$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    employeeId: "employee_id",
-    formId: "form_id",
-    xGustoClientIp: "x-gusto-client-ip",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PutV1EmployeeFormSignHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    employeeId: z.string(),
+    formId: z.string(),
+    xGustoClientIp: z.string().optional(),
+    requestBody: z.lazy(() => PutV1EmployeeFormSignRequestBody$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      employeeId: "employee_id",
+      formId: "form_id",
+      xGustoClientIp: "x-gusto-client-ip",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1EmployeeFormSignRequestToJSON(
   putV1EmployeeFormSignRequest: PutV1EmployeeFormSignRequest,
@@ -318,15 +324,17 @@ export const PutV1EmployeeFormSignResponse$inboundSchema: z.ZodType<
   PutV1EmployeeFormSignResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Form: Form$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form": "form",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Form: Form$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form": "form",
+    });
+  })
+);
 
 export function putV1EmployeeFormSignResponseFromJSON(
   jsonString: string,

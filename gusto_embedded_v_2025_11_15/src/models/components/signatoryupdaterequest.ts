@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
 export type SignatoryUpdateRequestHomeAddress = {
@@ -51,19 +52,21 @@ export const SignatoryUpdateRequestHomeAddress$outboundSchema: z.ZodType<
   SignatoryUpdateRequestHomeAddress$Outbound,
   z.ZodTypeDef,
   SignatoryUpdateRequestHomeAddress
-> = z.object({
-  street1: z.string().optional(),
-  street2: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    street1: "street_1",
-    street2: "street_2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street1: z.string().optional(),
+    street2: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      street1: "street_1",
+      street2: "street_2",
+    });
+  })
+);
 
 export function signatoryUpdateRequestHomeAddressToJSON(
   signatoryUpdateRequestHomeAddress: SignatoryUpdateRequestHomeAddress,
@@ -93,25 +96,27 @@ export const SignatoryUpdateRequest$outboundSchema: z.ZodType<
   SignatoryUpdateRequest$Outbound,
   z.ZodTypeDef,
   SignatoryUpdateRequest
-> = z.object({
-  version: z.string(),
-  firstName: z.string().optional(),
-  middleInitial: z.string().optional(),
-  lastName: z.string().optional(),
-  title: z.string().optional(),
-  phone: z.string().optional(),
-  birthday: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  ssn: z.string().optional(),
-  homeAddress: z.lazy(() => SignatoryUpdateRequestHomeAddress$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    middleInitial: "middle_initial",
-    lastName: "last_name",
-    homeAddress: "home_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    firstName: z.string().optional(),
+    middleInitial: z.string().optional(),
+    lastName: z.string().optional(),
+    title: z.string().optional(),
+    phone: z.string().optional(),
+    birthday: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    ssn: z.string().optional(),
+    homeAddress: z.lazy(() => SignatoryUpdateRequestHomeAddress$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      middleInitial: "middle_initial",
+      lastName: "last_name",
+      homeAddress: "home_address",
+    });
+  })
+);
 
 export function signatoryUpdateRequestToJSON(
   signatoryUpdateRequest: SignatoryUpdateRequest,

@@ -152,7 +152,7 @@ export type PostV1CompaniesCompanyIdPeopleBatchesJob = {
   /**
    * Job title
    */
-  title: string;
+  title?: string | undefined;
   /**
    * The date when the employee was hired or rehired for the job.
    */
@@ -524,7 +524,7 @@ export function postV1CompaniesCompanyIdPeopleBatchesWorkAddressToJSON(
 
 /** @internal */
 export type PostV1CompaniesCompanyIdPeopleBatchesJob$Outbound = {
-  title: string;
+  title?: string | undefined;
   hire_date: string;
   two_percent_shareholder?: boolean | undefined;
   state_wc_covered?: boolean | null | undefined;
@@ -538,7 +538,7 @@ export const PostV1CompaniesCompanyIdPeopleBatchesJob$outboundSchema: z.ZodType<
   PostV1CompaniesCompanyIdPeopleBatchesJob
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    title: z.string(),
+    title: z.string().optional(),
     hireDate: z.instanceof(RFCDate).transform(v => v.toString()),
     twoPercentShareholder: z.boolean().optional(),
     stateWcCovered: z.nullable(z.boolean()).optional(),

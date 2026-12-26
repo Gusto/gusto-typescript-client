@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Employee, Employee$inboundSchema } from "../components/employee.js";
@@ -56,8 +56,10 @@ export type PostV1HistoricalEmployeesResponse = {
 
 /** @internal */
 export const PostV1HistoricalEmployeesHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1HistoricalEmployeesHeaderXGustoAPIVersion> = z
-    .nativeEnum(PostV1HistoricalEmployeesHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PostV1HistoricalEmployeesHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1HistoricalEmployeesHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostV1HistoricalEmployeesRequest$Outbound = {
@@ -71,20 +73,22 @@ export const PostV1HistoricalEmployeesRequest$outboundSchema: z.ZodType<
   PostV1HistoricalEmployeesRequest$Outbound,
   z.ZodTypeDef,
   PostV1HistoricalEmployeesRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1HistoricalEmployeesHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  companyUuid: z.string(),
-  historicalEmployeeBody: HistoricalEmployeeBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    historicalEmployeeBody: "Historical-Employee-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1HistoricalEmployeesHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    companyUuid: z.string(),
+    historicalEmployeeBody: HistoricalEmployeeBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      historicalEmployeeBody: "Historical-Employee-Body",
+    });
+  })
+);
 
 export function postV1HistoricalEmployeesRequestToJSON(
   postV1HistoricalEmployeesRequest: PostV1HistoricalEmployeesRequest,
@@ -101,15 +105,17 @@ export const PostV1HistoricalEmployeesResponse$inboundSchema: z.ZodType<
   PostV1HistoricalEmployeesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Employee: Employee$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Employee": "employee",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Employee: Employee$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Employee": "employee",
+    });
+  })
+);
 
 export function postV1HistoricalEmployeesResponseFromJSON(
   jsonString: string,

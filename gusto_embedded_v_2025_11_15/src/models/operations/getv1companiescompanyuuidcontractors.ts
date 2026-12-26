@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -100,13 +103,17 @@ export type GetV1CompaniesCompanyUuidContractorsResponse = {
 export const GetV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const GetV1CompaniesCompanyUuidContractorsQueryParamInclude$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyUuidContractorsQueryParamInclude
-  > = z.nativeEnum(GetV1CompaniesCompanyUuidContractorsQueryParamInclude);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyUuidContractorsQueryParamInclude)
+  );
 
 /** @internal */
 export type GetV1CompaniesCompanyUuidContractorsRequest$Outbound = {
@@ -129,32 +136,42 @@ export const GetV1CompaniesCompanyUuidContractorsRequest$outboundSchema:
     GetV1CompaniesCompanyUuidContractorsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyUuidContractorsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-    searchTerm: z.string().optional(),
-    sortBy: z.string().optional(),
-    onboarded: z.boolean().optional(),
-    onboardedActive: z.boolean().optional(),
-    terminated: z.boolean().optional(),
-    terminatedToday: z.boolean().optional(),
-    include: z.array(
-      GetV1CompaniesCompanyUuidContractorsQueryParamInclude$outboundSchema,
-    ).optional(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      searchTerm: "search_term",
-      sortBy: "sort_by",
-      onboardedActive: "onboarded_active",
-      terminatedToday: "terminated_today",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+      searchTerm: z.string().optional(),
+      sortBy: z.string().refine(
+        matchesPattern$(
+          "^(created_at|type|onboarding_status|name)(:(asc|desc))?(,(created_at|type|onboarding_status|name)(:(asc|desc))?)*$",
+        ),
+        {
+          message:
+            "Value must match pattern ^(created_at|type|onboarding_status|name)(:(asc|desc))?(,(created_at|type|onboarding_status|name)(:(asc|desc))?)*$",
+        },
+      ).optional(),
+      onboarded: z.boolean().optional(),
+      onboardedActive: z.boolean().optional(),
+      terminated: z.boolean().optional(),
+      terminatedToday: z.boolean().optional(),
+      include: z.array(
+        GetV1CompaniesCompanyUuidContractorsQueryParamInclude$outboundSchema,
+      ).optional(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        searchTerm: "search_term",
+        sortBy: "sort_by",
+        onboardedActive: "onboarded_active",
+        terminatedToday: "terminated_today",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidContractorsRequestToJSON(
   getV1CompaniesCompanyUuidContractorsRequest:
@@ -173,15 +190,17 @@ export const GetV1CompaniesCompanyUuidContractorsResponse$inboundSchema:
     GetV1CompaniesCompanyUuidContractorsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Show-Contractors": z.array(ContractorShow$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Show-Contractors": "showContractors",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Show-Contractors": z.array(ContractorShow$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Show-Contractors": "showContractors",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidContractorsResponseFromJSON(
   jsonString: string,

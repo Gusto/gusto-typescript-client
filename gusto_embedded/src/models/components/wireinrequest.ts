@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -112,54 +112,56 @@ export type WireInRequest = {
 /** @internal */
 export const WireInRequestStatus$inboundSchema: z.ZodNativeEnum<
   typeof WireInRequestStatus
-> = z.nativeEnum(WireInRequestStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(WireInRequestStatus));
 
 /** @internal */
-export const PaymentType$inboundSchema: z.ZodNativeEnum<typeof PaymentType> = z
-  .nativeEnum(PaymentType);
+export const PaymentType$inboundSchema: z.ZodNativeEnum<typeof PaymentType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentType));
 
 /** @internal */
 export const WireInRequest$inboundSchema: z.ZodType<
   WireInRequest,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  status: WireInRequestStatus$inboundSchema.optional(),
-  origination_bank: z.string().optional(),
-  origination_bank_address: z.string().optional(),
-  recipient_name: z.string().optional(),
-  recipient_address: z.string().optional(),
-  recipient_account_number: z.string().optional(),
-  recipient_routing_number: z.string().optional(),
-  additional_notes: z.nullable(z.string()).optional(),
-  bank_name: z.nullable(z.string()).optional(),
-  date_sent: z.nullable(z.string()).optional(),
-  unique_tracking_code: z.string().optional(),
-  payment_type: PaymentType$inboundSchema.optional(),
-  payment_uuid: z.string().optional(),
-  amount_sent: z.nullable(z.string()).optional(),
-  requested_amount: z.string().optional(),
-  wire_in_deadline: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "origination_bank": "originationBank",
-    "origination_bank_address": "originationBankAddress",
-    "recipient_name": "recipientName",
-    "recipient_address": "recipientAddress",
-    "recipient_account_number": "recipientAccountNumber",
-    "recipient_routing_number": "recipientRoutingNumber",
-    "additional_notes": "additionalNotes",
-    "bank_name": "bankName",
-    "date_sent": "dateSent",
-    "unique_tracking_code": "uniqueTrackingCode",
-    "payment_type": "paymentType",
-    "payment_uuid": "paymentUuid",
-    "amount_sent": "amountSent",
-    "requested_amount": "requestedAmount",
-    "wire_in_deadline": "wireInDeadline",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    status: WireInRequestStatus$inboundSchema.optional(),
+    origination_bank: z.string().optional(),
+    origination_bank_address: z.string().optional(),
+    recipient_name: z.string().optional(),
+    recipient_address: z.string().optional(),
+    recipient_account_number: z.string().optional(),
+    recipient_routing_number: z.string().optional(),
+    additional_notes: z.nullable(z.string()).optional(),
+    bank_name: z.nullable(z.string()).optional(),
+    date_sent: z.nullable(z.string()).optional(),
+    unique_tracking_code: z.string().optional(),
+    payment_type: PaymentType$inboundSchema.optional(),
+    payment_uuid: z.string().optional(),
+    amount_sent: z.nullable(z.string()).optional(),
+    requested_amount: z.string().optional(),
+    wire_in_deadline: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "origination_bank": "originationBank",
+      "origination_bank_address": "originationBankAddress",
+      "recipient_name": "recipientName",
+      "recipient_address": "recipientAddress",
+      "recipient_account_number": "recipientAccountNumber",
+      "recipient_routing_number": "recipientRoutingNumber",
+      "additional_notes": "additionalNotes",
+      "bank_name": "bankName",
+      "date_sent": "dateSent",
+      "unique_tracking_code": "uniqueTrackingCode",
+      "payment_type": "paymentType",
+      "payment_uuid": "paymentUuid",
+      "amount_sent": "amountSent",
+      "requested_amount": "requestedAmount",
+      "wire_in_deadline": "wireInDeadline",
+    });
+  })
+);
 
 export function wireInRequestFromJSON(
   jsonString: string,

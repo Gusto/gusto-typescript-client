@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,8 +54,10 @@ export type PostV1CompanyFlowsResponse = {
 
 /** @internal */
 export const PostV1CompanyFlowsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1CompanyFlowsHeaderXGustoAPIVersion> = z
-    .nativeEnum(PostV1CompanyFlowsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PostV1CompanyFlowsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1CompanyFlowsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostV1CompanyFlowsRequest$Outbound = {
@@ -69,18 +71,20 @@ export const PostV1CompanyFlowsRequest$outboundSchema: z.ZodType<
   PostV1CompanyFlowsRequest$Outbound,
   z.ZodTypeDef,
   PostV1CompanyFlowsRequest
-> = z.object({
-  xGustoAPIVersion: PostV1CompanyFlowsHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  companyUuid: z.string(),
-  createFlowRequest: CreateFlowRequest$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    createFlowRequest: "Create-Flow-Request",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PostV1CompanyFlowsHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    companyUuid: z.string(),
+    createFlowRequest: CreateFlowRequest$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      createFlowRequest: "Create-Flow-Request",
+    });
+  })
+);
 
 export function postV1CompanyFlowsRequestToJSON(
   postV1CompanyFlowsRequest: PostV1CompanyFlowsRequest,
@@ -95,15 +99,17 @@ export const PostV1CompanyFlowsResponse$inboundSchema: z.ZodType<
   PostV1CompanyFlowsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Flow: Flow$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Flow": "flow",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Flow: Flow$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Flow": "flow",
+    });
+  })
+);
 
 export function postV1CompanyFlowsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1CompaniesCompanyIdPaySchedulesAssignmentsResponse = {
 export const GetV1CompaniesCompanyIdPaySchedulesAssignmentsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPaySchedulesAssignmentsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdPaySchedulesAssignmentsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdPaySchedulesAssignmentsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -73,17 +75,19 @@ export const GetV1CompaniesCompanyIdPaySchedulesAssignmentsRequest$outboundSchem
     GetV1CompaniesCompanyIdPaySchedulesAssignmentsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdPaySchedulesAssignmentsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdPaySchedulesAssignmentsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdPaySchedulesAssignmentsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPaySchedulesAssignmentsRequestToJSON(
   getV1CompaniesCompanyIdPaySchedulesAssignmentsRequest:
@@ -102,15 +106,17 @@ export const GetV1CompaniesCompanyIdPaySchedulesAssignmentsResponse$inboundSchem
     GetV1CompaniesCompanyIdPaySchedulesAssignmentsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Pay-Schedule-Assignment": PayScheduleAssignment$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Pay-Schedule-Assignment": "payScheduleAssignment",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Pay-Schedule-Assignment": PayScheduleAssignment$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Pay-Schedule-Assignment": "payScheduleAssignment",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPaySchedulesAssignmentsResponseFromJSON(
   jsonString: string,

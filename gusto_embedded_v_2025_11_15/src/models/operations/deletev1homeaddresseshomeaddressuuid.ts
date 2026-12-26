@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -46,7 +46,9 @@ export type DeleteV1HomeAddressesHomeAddressUuidResponse = {
 export const DeleteV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(DeleteV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type DeleteV1HomeAddressesHomeAddressUuidRequest$Outbound = {
@@ -60,17 +62,19 @@ export const DeleteV1HomeAddressesHomeAddressUuidRequest$outboundSchema:
     DeleteV1HomeAddressesHomeAddressUuidRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1HomeAddressesHomeAddressUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    homeAddressUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      homeAddressUuid: "home_address_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1HomeAddressesHomeAddressUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      homeAddressUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        homeAddressUuid: "home_address_uuid",
+      });
+    })
+  );
 
 export function deleteV1HomeAddressesHomeAddressUuidRequestToJSON(
   deleteV1HomeAddressesHomeAddressUuidRequest:
@@ -89,13 +93,15 @@ export const DeleteV1HomeAddressesHomeAddressUuidResponse$inboundSchema:
     DeleteV1HomeAddressesHomeAddressUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1HomeAddressesHomeAddressUuidResponseFromJSON(
   jsonString: string,

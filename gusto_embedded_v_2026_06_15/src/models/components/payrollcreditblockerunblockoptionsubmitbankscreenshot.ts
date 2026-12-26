@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -40,15 +40,17 @@ export const PayrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadata$inbou
     PayrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    information_request_uuid: z.string(),
-    bank_account_last_four_digits: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "information_request_uuid": "informationRequestUuid",
-      "bank_account_last_four_digits": "bankAccountLastFourDigits",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      information_request_uuid: z.string(),
+      bank_account_last_four_digits: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "information_request_uuid": "informationRequestUuid",
+        "bank_account_last_four_digits": "bankAccountLastFourDigits",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadataFromJSON(
   jsonString: string,
@@ -71,18 +73,20 @@ export const PayrollCreditBlockerUnblockOptionSubmitBankScreenshot$inboundSchema
     PayrollCreditBlockerUnblockOptionSubmitBankScreenshot,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    unblock_type: z.literal("submit_bank_screenshot"),
-    check_date: z.string(),
-    metadata: z.lazy(() =>
-      PayrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadata$inboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      "unblock_type": "unblockType",
-      "check_date": "checkDate",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      unblock_type: z.literal("submit_bank_screenshot"),
+      check_date: z.string(),
+      metadata: z.lazy(() =>
+        PayrollCreditBlockerUnblockOptionSubmitBankScreenshotMetadata$inboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        "unblock_type": "unblockType",
+        "check_date": "checkDate",
+      });
+    })
+  );
 
 export function payrollCreditBlockerUnblockOptionSubmitBankScreenshotFromJSON(
   jsonString: string,

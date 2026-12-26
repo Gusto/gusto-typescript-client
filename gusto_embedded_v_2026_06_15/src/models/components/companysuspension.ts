@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -87,17 +87,19 @@ export type CompanySuspension = {
 /** @internal */
 export const ReconcileTaxMethod$inboundSchema: z.ZodNativeEnum<
   typeof ReconcileTaxMethod
-> = z.nativeEnum(ReconcileTaxMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ReconcileTaxMethod));
 
 /** @internal */
 export const TaxRefunds$inboundSchema: z.ZodType<
   TaxRefunds,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.string().optional(),
-  description: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.string().optional(),
+    description: z.string().optional(),
+  })
+);
 
 export function taxRefundsFromJSON(
   jsonString: string,
@@ -114,28 +116,30 @@ export const CompanySuspension$inboundSchema: z.ZodType<
   CompanySuspension,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  effective_date: z.string().optional(),
-  leaving_for: z.nullable(z.string()).optional(),
-  reason: z.string().optional(),
-  reconcile_tax_method: ReconcileTaxMethod$inboundSchema.optional(),
-  file_quarterly_forms: z.boolean().optional(),
-  file_yearly_forms: z.boolean().optional(),
-  comments: z.nullable(z.string()).optional(),
-  tax_refunds: z.array(z.lazy(() => TaxRefunds$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "effective_date": "effectiveDate",
-    "leaving_for": "leavingFor",
-    "reconcile_tax_method": "reconcileTaxMethod",
-    "file_quarterly_forms": "fileQuarterlyForms",
-    "file_yearly_forms": "fileYearlyForms",
-    "tax_refunds": "taxRefunds",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    effective_date: z.string().optional(),
+    leaving_for: z.nullable(z.string()).optional(),
+    reason: z.string().optional(),
+    reconcile_tax_method: ReconcileTaxMethod$inboundSchema.optional(),
+    file_quarterly_forms: z.boolean().optional(),
+    file_yearly_forms: z.boolean().optional(),
+    comments: z.nullable(z.string()).optional(),
+    tax_refunds: z.array(z.lazy(() => TaxRefunds$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "effective_date": "effectiveDate",
+      "leaving_for": "leavingFor",
+      "reconcile_tax_method": "reconcileTaxMethod",
+      "file_quarterly_forms": "fileQuarterlyForms",
+      "file_yearly_forms": "fileYearlyForms",
+      "tax_refunds": "taxRefunds",
+    });
+  })
+);
 
 export function companySuspensionFromJSON(
   jsonString: string,

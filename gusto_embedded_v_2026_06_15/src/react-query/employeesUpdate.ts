@@ -56,6 +56,10 @@ export type EmployeesUpdateMutationError =
  * @remarks
  * Update an employee.
  *
+ * Note: An employee-resource access token cannot change the SSN of an employee who has finished onboarding. A request with a different `ssn` returns 422 on `ssn` and saves nothing. Use a company-resource access token to change an onboarded employee's SSN.
+ *
+ * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+ *
  * scope: `employees:write`
  */
 export function useEmployeesUpdateMutation(

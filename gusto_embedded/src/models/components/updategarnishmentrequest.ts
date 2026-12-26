@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import {
   GarnishmentChildSupport,
@@ -33,7 +34,7 @@ export type UpdateGarnishmentRequest = {
    */
   active?: boolean | undefined;
   /**
-   * The amount of the garnishment. Either a percentage or a fixed dollar amount. Represented as a float, e.g. "8.00".
+   * The amount of the garnishment. Either a percentage or a fixed dollar amount. Represented as a float, e.g. "8.00". Child-support percentages cannot exceed 65; applicable federal or state rules may require a lower limit.
    */
   amount?: string | undefined;
   /**
@@ -41,7 +42,7 @@ export type UpdateGarnishmentRequest = {
    */
   description?: string | undefined;
   /**
-   * Whether the garnishment is court ordered.
+   * Whether the garnishment is court ordered. Must remain true for specific garnishment types other than other_garnishment.
    */
   courtOrdered?: boolean | undefined;
   /**
@@ -49,7 +50,7 @@ export type UpdateGarnishmentRequest = {
    */
   garnishmentType?: UpdateGarnishmentRequestGarnishmentType | null | undefined;
   /**
-   * The number of times to apply the garnishment. Ignored if recurring is true.
+   * The number of times to apply the garnishment. Must be a positive integer when creating or changing a non-recurring count. Updates may echo an unchanged legacy zero. Ignored if recurring is true; use recurring rather than a negative count for indefinite deductions.
    */
   times?: number | null | undefined;
   /**
@@ -84,8 +85,10 @@ export type UpdateGarnishmentRequest = {
 
 /** @internal */
 export const UpdateGarnishmentRequestGarnishmentType$outboundSchema:
-  z.ZodNativeEnum<typeof UpdateGarnishmentRequestGarnishmentType> = z
-    .nativeEnum(UpdateGarnishmentRequestGarnishmentType);
+  z.ZodNativeEnum<typeof UpdateGarnishmentRequestGarnishmentType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(UpdateGarnishmentRequestGarnishmentType)
+    );
 
 /** @internal */
 export type UpdateGarnishmentRequest$Outbound = {
@@ -109,33 +112,35 @@ export const UpdateGarnishmentRequest$outboundSchema: z.ZodType<
   UpdateGarnishmentRequest$Outbound,
   z.ZodTypeDef,
   UpdateGarnishmentRequest
-> = z.object({
-  active: z.boolean().default(true),
-  amount: z.string().optional(),
-  description: z.string().optional(),
-  courtOrdered: z.boolean().optional(),
-  garnishmentType: z.nullable(
-    UpdateGarnishmentRequestGarnishmentType$outboundSchema,
-  ).optional(),
-  times: z.nullable(z.number().int()).default(null),
-  recurring: z.boolean().default(false),
-  annualMaximum: z.nullable(z.string()).default(null),
-  payPeriodMaximum: z.nullable(z.string()).default(null),
-  deductAsPercentage: z.boolean().default(false),
-  totalAmount: z.nullable(z.string()).optional(),
-  childSupport: z.nullable(GarnishmentChildSupport$outboundSchema).optional(),
-  version: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    courtOrdered: "court_ordered",
-    garnishmentType: "garnishment_type",
-    annualMaximum: "annual_maximum",
-    payPeriodMaximum: "pay_period_maximum",
-    deductAsPercentage: "deduct_as_percentage",
-    totalAmount: "total_amount",
-    childSupport: "child_support",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active: z.boolean().default(true),
+    amount: z.string().optional(),
+    description: z.string().optional(),
+    courtOrdered: z.boolean().optional(),
+    garnishmentType: z.nullable(
+      UpdateGarnishmentRequestGarnishmentType$outboundSchema,
+    ).optional(),
+    times: z.nullable(z.number().int()).default(null),
+    recurring: z.boolean().default(false),
+    annualMaximum: z.nullable(z.string()).default(null),
+    payPeriodMaximum: z.nullable(z.string()).default(null),
+    deductAsPercentage: z.boolean().default(false),
+    totalAmount: z.nullable(z.string()).optional(),
+    childSupport: z.nullable(GarnishmentChildSupport$outboundSchema).optional(),
+    version: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      courtOrdered: "court_ordered",
+      garnishmentType: "garnishment_type",
+      annualMaximum: "annual_maximum",
+      payPeriodMaximum: "pay_period_maximum",
+      deductAsPercentage: "deduct_as_percentage",
+      totalAmount: "total_amount",
+      childSupport: "child_support",
+    });
+  })
+);
 
 export function updateGarnishmentRequestToJSON(
   updateGarnishmentRequest: UpdateGarnishmentRequest,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 export const CompanyBenefitCreateRequestCatchUpType = {
@@ -43,9 +44,10 @@ export type CompanyBenefitCreateRequest = {
 
 /** @internal */
 export const CompanyBenefitCreateRequestCatchUpType$outboundSchema:
-  z.ZodNativeEnum<typeof CompanyBenefitCreateRequestCatchUpType> = z.nativeEnum(
-    CompanyBenefitCreateRequestCatchUpType,
-  );
+  z.ZodNativeEnum<typeof CompanyBenefitCreateRequestCatchUpType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompanyBenefitCreateRequestCatchUpType)
+    );
 
 /** @internal */
 export type CompanyBenefitCreateRequest$Outbound = {
@@ -62,22 +64,25 @@ export const CompanyBenefitCreateRequest$outboundSchema: z.ZodType<
   CompanyBenefitCreateRequest$Outbound,
   z.ZodTypeDef,
   CompanyBenefitCreateRequest
-> = z.object({
-  benefitType: z.number().int().optional(),
-  active: z.boolean().default(true),
-  description: z.string(),
-  responsibleForEmployerTaxes: z.boolean().optional(),
-  responsibleForEmployeeW2: z.boolean().optional(),
-  catchUpType: z.nullable(CompanyBenefitCreateRequestCatchUpType$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    benefitType: "benefit_type",
-    responsibleForEmployerTaxes: "responsible_for_employer_taxes",
-    responsibleForEmployeeW2: "responsible_for_employee_w2",
-    catchUpType: "catch_up_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    benefitType: z.number().int().optional(),
+    active: z.boolean().default(true),
+    description: z.string(),
+    responsibleForEmployerTaxes: z.boolean().optional(),
+    responsibleForEmployeeW2: z.boolean().optional(),
+    catchUpType: z.nullable(
+      CompanyBenefitCreateRequestCatchUpType$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      benefitType: "benefit_type",
+      responsibleForEmployerTaxes: "responsible_for_employer_taxes",
+      responsibleForEmployeeW2: "responsible_for_employee_w2",
+      catchUpType: "catch_up_type",
+    });
+  })
+);
 
 export function companyBenefitCreateRequestToJSON(
   companyBenefitCreateRequest: CompanyBenefitCreateRequest,

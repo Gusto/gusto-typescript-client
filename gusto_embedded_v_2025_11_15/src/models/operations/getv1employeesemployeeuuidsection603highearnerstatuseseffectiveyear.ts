@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearR
 export const GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -83,19 +85,21 @@ export const GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYear
     GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeUuid: z.string(),
-    effectiveYear: z.number().int(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeUuid: "employee_uuid",
-      effectiveYear: "effective_year",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeUuid: z.string(),
+      effectiveYear: z.number().int(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeUuid: "employee_uuid",
+        effectiveYear: "effective_year",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearRequestToJSON(
   getV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearRequest:
@@ -115,17 +119,19 @@ export const GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYear
     GetV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Section603-High-Earner-Status":
-      EmployeeSection603HighEarnerStatus$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Employee-Section603-High-Earner-Status":
-        "employeeSection603HighEarnerStatus",
-    });
-  });
+        EmployeeSection603HighEarnerStatus$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Section603-High-Earner-Status":
+          "employeeSection603HighEarnerStatus",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeUuidSection603HighEarnerStatusesEffectiveYearResponseFromJSON(
   jsonString: string,

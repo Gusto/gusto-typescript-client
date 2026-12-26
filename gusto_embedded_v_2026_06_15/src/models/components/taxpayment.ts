@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -34,6 +34,10 @@ export type TaxPayment = {
    */
   jurisdiction: string | null;
   /**
+   * Unique identifier of the primary tax filing this payment is for. Null when the payment has no primary filing.
+   */
+  taxFilingUuid: string | null;
+  /**
    * The start date of the period this payment covers. Null for legacy tax payments where the period start was never recorded.
    */
   periodStart: RFCDate | null;
@@ -48,7 +52,7 @@ export type TaxPayment = {
   /**
    * The date Gusto submitted this payment to the tax agency. It is null until submitted, and also if the payment is returned or cancelled after being sent. It is not guaranteed to stay set once populated.
    */
-  paymentSentOn?: RFCDate | null | undefined;
+  paymentSentOn: RFCDate | null;
   /**
    * Total amount owed for this tax payment. Can be negative for corrections, refunds, or credits.
    */
@@ -68,31 +72,34 @@ export const TaxPayment$inboundSchema: z.ZodType<
   TaxPayment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string(),
-  agency_name: z.nullable(z.string()),
-  jurisdiction: z.nullable(z.string()),
-  period_start: z.nullable(z.string().transform(v => new RFCDate(v))),
-  period_end: z.string().transform(v => new RFCDate(v)),
-  due_date: z.nullable(z.string().transform(v => new RFCDate(v))),
-  payment_sent_on: z.nullable(z.string().transform(v => new RFCDate(v)))
-    .optional(),
-  amount: z.string(),
-  amount_paid: z.string(),
-  line_items: z.array(TaxPaymentLineItem$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "agency_name": "agencyName",
-    "period_start": "periodStart",
-    "period_end": "periodEnd",
-    "due_date": "dueDate",
-    "payment_sent_on": "paymentSentOn",
-    "amount_paid": "amountPaid",
-    "line_items": "lineItems",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string(),
+    agency_name: z.nullable(z.string()),
+    jurisdiction: z.nullable(z.string()),
+    tax_filing_uuid: z.nullable(z.string()),
+    period_start: z.nullable(z.string().transform(v => new RFCDate(v))),
+    period_end: z.string().transform(v => new RFCDate(v)),
+    due_date: z.nullable(z.string().transform(v => new RFCDate(v))),
+    payment_sent_on: z.nullable(z.string().transform(v => new RFCDate(v))),
+    amount: z.string(),
+    amount_paid: z.string(),
+    line_items: z.array(TaxPaymentLineItem$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "agency_name": "agencyName",
+      "tax_filing_uuid": "taxFilingUuid",
+      "period_start": "periodStart",
+      "period_end": "periodEnd",
+      "due_date": "dueDate",
+      "payment_sent_on": "paymentSentOn",
+      "amount_paid": "amountPaid",
+      "line_items": "lineItems",
+    });
+  })
+);
 
 export function taxPaymentFromJSON(
   jsonString: string,

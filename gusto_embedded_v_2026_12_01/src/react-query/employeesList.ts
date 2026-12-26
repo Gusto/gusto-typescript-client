@@ -25,6 +25,7 @@ import {
   GetV1CompaniesCompanyIdEmployeesHeaderXGustoAPIVersion,
   GetV1CompaniesCompanyIdEmployeesQueryParamInclude,
   GetV1CompaniesCompanyIdEmployeesRequest,
+  QueryParamFlsaStatus,
 } from "../models/operations/getv1companiescompanyidemployees.js";
 import { useGustoEmbeddedContext } from "./_context.js";
 import {
@@ -64,6 +65,8 @@ export type EmployeesListQueryError =
  *
  * Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
  *
+ * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+ *
  * scope: `employees:read`
  */
 export function useEmployeesList(
@@ -88,6 +91,8 @@ export function useEmployeesList(
  * Get all of the employees, onboarding, active and terminated, for a given company.
  *
  * Note: Compensation data (pay rate, payment unit, and related fields) represents sensitive employee pay information. When retrieving employee job data, these fields (`rate`, `payment_unit`, `current_compensation_uuid`, `compensations`) are only returned when the `compensations:read` scope is included. This allows you to access employee and job metadata without exposing pay rates.
+ *
+ * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
  *
  * scope: `employees:read`
  */
@@ -128,6 +133,7 @@ export function setEmployeesListData(
       onboardedActive?: boolean | undefined;
       terminated?: boolean | undefined;
       terminatedToday?: boolean | undefined;
+      flsaStatus?: Array<QueryParamFlsaStatus> | undefined;
       uuids?: Array<string> | undefined;
       page?: number | undefined;
       per?: number | undefined;
@@ -160,6 +166,7 @@ export function invalidateEmployeesList(
         onboardedActive?: boolean | undefined;
         terminated?: boolean | undefined;
         terminatedToday?: boolean | undefined;
+        flsaStatus?: Array<QueryParamFlsaStatus> | undefined;
         uuids?: Array<string> | undefined;
         page?: number | undefined;
         per?: number | undefined;

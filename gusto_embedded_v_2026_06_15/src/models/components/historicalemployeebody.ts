@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
 /**
@@ -146,13 +147,15 @@ export const WorkAddress$outboundSchema: z.ZodType<
   WorkAddress$Outbound,
   z.ZodTypeDef,
   WorkAddress
-> = z.object({
-  locationUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    locationUuid: "location_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    locationUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      locationUuid: "location_uuid",
+    });
+  })
+);
 
 export function workAddressToJSON(workAddress: WorkAddress): string {
   return JSON.stringify(WorkAddress$outboundSchema.parse(workAddress));
@@ -172,18 +175,20 @@ export const HomeAddress$outboundSchema: z.ZodType<
   HomeAddress$Outbound,
   z.ZodTypeDef,
   HomeAddress
-> = z.object({
-  street1: z.string(),
-  street2: z.nullable(z.string()).optional(),
-  city: z.string(),
-  state: z.string(),
-  zip: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    street1: "street_1",
-    street2: "street_2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street1: z.string(),
+    street2: z.nullable(z.string()).optional(),
+    city: z.string(),
+    state: z.string(),
+    zip: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      street1: "street_1",
+      street2: "street_2",
+    });
+  })
+);
 
 export function homeAddressToJSON(homeAddress: HomeAddress): string {
   return JSON.stringify(HomeAddress$outboundSchema.parse(homeAddress));
@@ -199,13 +204,15 @@ export const HistoricalEmployeeBodyTermination$outboundSchema: z.ZodType<
   HistoricalEmployeeBodyTermination$Outbound,
   z.ZodTypeDef,
   HistoricalEmployeeBodyTermination
-> = z.object({
-  effectiveDate: z.instanceof(RFCDate).transform(v => v.toString()),
-}).transform((v) => {
-  return remap$(v, {
-    effectiveDate: "effective_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    effectiveDate: z.instanceof(RFCDate).transform(v => v.toString()),
+  }).transform((v) => {
+    return remap$(v, {
+      effectiveDate: "effective_date",
+    });
+  })
+);
 
 export function historicalEmployeeBodyTerminationToJSON(
   historicalEmployeeBodyTermination: HistoricalEmployeeBodyTermination,
@@ -227,13 +234,15 @@ export const HistoricalEmployeeBodyJob$outboundSchema: z.ZodType<
   HistoricalEmployeeBodyJob$Outbound,
   z.ZodTypeDef,
   HistoricalEmployeeBodyJob
-> = z.object({
-  hireDate: z.instanceof(RFCDate).transform(v => v.toString()),
-}).transform((v) => {
-  return remap$(v, {
-    hireDate: "hire_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    hireDate: z.instanceof(RFCDate).transform(v => v.toString()),
+  }).transform((v) => {
+    return remap$(v, {
+      hireDate: "hire_date",
+    });
+  })
+);
 
 export function historicalEmployeeBodyJobToJSON(
   historicalEmployeeBodyJob: HistoricalEmployeeBodyJob,
@@ -254,15 +263,17 @@ export const EmployeeStateTaxes$outboundSchema: z.ZodType<
   EmployeeStateTaxes$Outbound,
   z.ZodTypeDef,
   EmployeeStateTaxes
-> = z.object({
-  wcCovered: z.boolean().optional(),
-  wcClassCode: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    wcCovered: "wc_covered",
-    wcClassCode: "wc_class_code",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    wcCovered: z.boolean().optional(),
+    wcClassCode: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      wcCovered: "wc_covered",
+      wcClassCode: "wc_class_code",
+    });
+  })
+);
 
 export function employeeStateTaxesToJSON(
   employeeStateTaxes: EmployeeStateTaxes,
@@ -293,32 +304,34 @@ export const HistoricalEmployeeBody$outboundSchema: z.ZodType<
   HistoricalEmployeeBody$Outbound,
   z.ZodTypeDef,
   HistoricalEmployeeBody
-> = z.object({
-  firstName: z.string(),
-  middleInitial: z.string().optional(),
-  lastName: z.string(),
-  preferredFirstName: z.string().optional(),
-  dateOfBirth: z.instanceof(RFCDate).transform(v => v.toString()),
-  ssn: z.string(),
-  workAddress: z.lazy(() => WorkAddress$outboundSchema),
-  homeAddress: z.lazy(() => HomeAddress$outboundSchema),
-  termination: z.lazy(() => HistoricalEmployeeBodyTermination$outboundSchema),
-  email: z.string().optional(),
-  job: z.lazy(() => HistoricalEmployeeBodyJob$outboundSchema),
-  employeeStateTaxes: z.lazy(() => EmployeeStateTaxes$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    middleInitial: "middle_initial",
-    lastName: "last_name",
-    preferredFirstName: "preferred_first_name",
-    dateOfBirth: "date_of_birth",
-    workAddress: "work_address",
-    homeAddress: "home_address",
-    employeeStateTaxes: "employee_state_taxes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstName: z.string(),
+    middleInitial: z.string().optional(),
+    lastName: z.string(),
+    preferredFirstName: z.string().optional(),
+    dateOfBirth: z.instanceof(RFCDate).transform(v => v.toString()),
+    ssn: z.string(),
+    workAddress: z.lazy(() => WorkAddress$outboundSchema),
+    homeAddress: z.lazy(() => HomeAddress$outboundSchema),
+    termination: z.lazy(() => HistoricalEmployeeBodyTermination$outboundSchema),
+    email: z.string().optional(),
+    job: z.lazy(() => HistoricalEmployeeBodyJob$outboundSchema),
+    employeeStateTaxes: z.lazy(() => EmployeeStateTaxes$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      middleInitial: "middle_initial",
+      lastName: "last_name",
+      preferredFirstName: "preferred_first_name",
+      dateOfBirth: "date_of_birth",
+      workAddress: "work_address",
+      homeAddress: "home_address",
+      employeeStateTaxes: "employee_state_taxes",
+    });
+  })
+);
 
 export function historicalEmployeeBodyToJSON(
   historicalEmployeeBody: HistoricalEmployeeBody,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -47,7 +47,9 @@ export type DeleteV1RecurringReimbursementsResponse = {
 export const DeleteV1RecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1RecurringReimbursementsHeaderXGustoAPIVersion
-  > = z.nativeEnum(DeleteV1RecurringReimbursementsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1RecurringReimbursementsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type DeleteV1RecurringReimbursementsRequest$Outbound = {
@@ -60,16 +62,18 @@ export const DeleteV1RecurringReimbursementsRequest$outboundSchema: z.ZodType<
   DeleteV1RecurringReimbursementsRequest$Outbound,
   z.ZodTypeDef,
   DeleteV1RecurringReimbursementsRequest
-> = z.object({
-  xGustoAPIVersion:
-    DeleteV1RecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  id: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      DeleteV1RecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    id: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+    });
+  })
+);
 
 export function deleteV1RecurringReimbursementsRequestToJSON(
   deleteV1RecurringReimbursementsRequest:
@@ -87,13 +91,15 @@ export const DeleteV1RecurringReimbursementsResponse$inboundSchema: z.ZodType<
   DeleteV1RecurringReimbursementsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function deleteV1RecurringReimbursementsResponseFromJSON(
   jsonString: string,
