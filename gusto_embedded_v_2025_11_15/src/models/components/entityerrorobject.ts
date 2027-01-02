@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -49,10 +49,12 @@ export const Metadata$inboundSchema: z.ZodType<
   Metadata,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  MetadataWithMultipleEntities$inboundSchema,
-  MetadataWithOneEntity$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    MetadataWithMultipleEntities$inboundSchema,
+    MetadataWithOneEntity$inboundSchema,
+  ])
+);
 
 export function metadataFromJSON(
   jsonString: string,
@@ -69,20 +71,22 @@ export const EntityErrorObject$inboundSchema: z.ZodType<
   EntityErrorObject,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string(),
-  category: z.string(),
-  message: z.string().optional(),
-  metadata: z.union([
-    MetadataWithMultipleEntities$inboundSchema,
-    MetadataWithOneEntity$inboundSchema,
-  ]).optional(),
-  errors: z.array(z.lazy(() => EntityErrorObject$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string(),
+    category: z.string(),
+    message: z.string().optional(),
+    metadata: z.union([
+      MetadataWithMultipleEntities$inboundSchema,
+      MetadataWithOneEntity$inboundSchema,
+    ]).optional(),
+    errors: z.array(z.lazy(() => EntityErrorObject$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function entityErrorObjectFromJSON(
   jsonString: string,

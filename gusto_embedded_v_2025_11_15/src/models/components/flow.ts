@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -15,10 +15,12 @@ export type Flow = {
 };
 
 /** @internal */
-export const Flow$inboundSchema: z.ZodType<Flow, z.ZodTypeDef, unknown> = z
-  .object({
-    url: z.string().optional(),
-  });
+export const Flow$inboundSchema: z.ZodType<Flow, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      url: z.string().optional(),
+    })
+  );
 
 export function flowFromJSON(
   jsonString: string,

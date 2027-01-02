@@ -4,11 +4,23 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { Compensation, Compensation$inboundSchema } from "./compensation.js";
 import { Location, Location$inboundSchema } from "./location.js";
+
+export type TreasuryTippedOccupationCodes = {
+  /**
+   * One of the valid TTOC code strings (e.g., "101"). Null on a future entry means the code is scheduled to be cleared on that date.
+   */
+  code?: string | null | undefined;
+  /**
+   * The date this code takes effect, in ISO 8601 format (YYYY-MM-DD).
+   */
+  effectiveDate?: RFCDate | undefined;
+};
 
 /**
  * The representation of a job in Gusto.
@@ -62,6 +74,14 @@ export type Job = {
    * The risk class code for workers' compensation in Washington state. Please visit [Washington state's Risk Class page](https://www.lni.wa.gov/insurance/rates-risk-classes/risk-classes-for-workers-compensation/risk-class-lookup#/) to learn more.
    */
   stateWcClassCode?: string | null | undefined;
+  /**
+   * The Treasury Tipped Occupation Codes (TTOC) for this job, earliest first. Each entry has an effective_date. The first entry is in effect today only if its effective_date is today or earlier. Every other entry is scheduled to take effect on its future effective_date. The list is empty when the job has no current or scheduled code.
+   *
+   * @remarks
+   */
+  treasuryTippedOccupationCodes?:
+    | Array<TreasuryTippedOccupationCodes>
+    | undefined;
   compensations?: Array<Compensation> | undefined;
   /**
    * The uuid of the employee's work location.
@@ -74,35 +94,67 @@ export type Job = {
 };
 
 /** @internal */
-export const Job$inboundSchema: z.ZodType<Job, z.ZodTypeDef, unknown> = z
-  .object({
-    uuid: z.string(),
-    version: z.string().optional(),
-    employee_uuid: z.string().optional(),
-    hire_date: z.string().optional(),
-    title: z.nullable(z.string()).default(null),
-    primary: z.boolean().optional(),
-    rate: z.string().optional(),
-    payment_unit: z.nullable(z.string()).optional(),
-    current_compensation_uuid: z.nullable(z.string()).optional(),
-    two_percent_shareholder: z.boolean().optional(),
-    state_wc_covered: z.nullable(z.boolean()).optional(),
-    state_wc_class_code: z.nullable(z.string()).optional(),
-    compensations: z.array(Compensation$inboundSchema).optional(),
-    location_uuid: z.string().optional(),
-    location: Location$inboundSchema.optional(),
+export const TreasuryTippedOccupationCodes$inboundSchema: z.ZodType<
+  TreasuryTippedOccupationCodes,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.nullable(z.string()).optional(),
+    effective_date: z.string().transform(v => new RFCDate(v)).optional(),
   }).transform((v) => {
     return remap$(v, {
-      "employee_uuid": "employeeUuid",
-      "hire_date": "hireDate",
-      "payment_unit": "paymentUnit",
-      "current_compensation_uuid": "currentCompensationUuid",
-      "two_percent_shareholder": "twoPercentShareholder",
-      "state_wc_covered": "stateWcCovered",
-      "state_wc_class_code": "stateWcClassCode",
-      "location_uuid": "locationUuid",
+      "effective_date": "effectiveDate",
     });
-  });
+  })
+);
+
+export function treasuryTippedOccupationCodesFromJSON(
+  jsonString: string,
+): SafeParseResult<TreasuryTippedOccupationCodes, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TreasuryTippedOccupationCodes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TreasuryTippedOccupationCodes' from JSON`,
+  );
+}
+
+/** @internal */
+export const Job$inboundSchema: z.ZodType<Job, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string(),
+      version: z.string().optional(),
+      employee_uuid: z.string().optional(),
+      hire_date: z.string().optional(),
+      title: z.nullable(z.string()).default(null),
+      primary: z.boolean().optional(),
+      rate: z.string().optional(),
+      payment_unit: z.nullable(z.string()).optional(),
+      current_compensation_uuid: z.nullable(z.string()).optional(),
+      two_percent_shareholder: z.boolean().optional(),
+      state_wc_covered: z.nullable(z.boolean()).optional(),
+      state_wc_class_code: z.nullable(z.string()).optional(),
+      treasury_tipped_occupation_codes: z.array(
+        z.lazy(() => TreasuryTippedOccupationCodes$inboundSchema),
+      ).optional(),
+      compensations: z.array(Compensation$inboundSchema).optional(),
+      location_uuid: z.string().optional(),
+      location: Location$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "employee_uuid": "employeeUuid",
+        "hire_date": "hireDate",
+        "payment_unit": "paymentUnit",
+        "current_compensation_uuid": "currentCompensationUuid",
+        "two_percent_shareholder": "twoPercentShareholder",
+        "state_wc_covered": "stateWcCovered",
+        "state_wc_class_code": "stateWcClassCode",
+        "treasury_tipped_occupation_codes": "treasuryTippedOccupationCodes",
+        "location_uuid": "locationUuid",
+      });
+    })
+  );
 
 export function jobFromJSON(
   jsonString: string,

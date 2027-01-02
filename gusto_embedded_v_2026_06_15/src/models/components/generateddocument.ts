@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,23 +43,25 @@ export type GeneratedDocument = {
 /** @internal */
 export const GeneratedDocumentStatus$inboundSchema: z.ZodNativeEnum<
   typeof GeneratedDocumentStatus
-> = z.nativeEnum(GeneratedDocumentStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GeneratedDocumentStatus));
 
 /** @internal */
 export const GeneratedDocument$inboundSchema: z.ZodType<
   GeneratedDocument,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  request_uuid: z.string().optional(),
-  status: GeneratedDocumentStatus$inboundSchema.optional(),
-  document_urls: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "request_uuid": "requestUuid",
-    "document_urls": "documentUrls",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    request_uuid: z.string().optional(),
+    status: GeneratedDocumentStatus$inboundSchema.optional(),
+    document_urls: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "request_uuid": "requestUuid",
+      "document_urls": "documentUrls",
+    });
+  })
+);
 
 export function generatedDocumentFromJSON(
   jsonString: string,

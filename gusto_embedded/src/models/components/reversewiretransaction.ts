@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -109,48 +109,54 @@ export type ReverseWireTransaction = {
 /** @internal */
 export const ReverseWireTransactionStatus$inboundSchema: z.ZodNativeEnum<
   typeof ReverseWireTransactionStatus
-> = z.nativeEnum(ReverseWireTransactionStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ReverseWireTransactionStatus)
+);
 
 /** @internal */
 export const ReverseWireTransactionPaymentDirection$inboundSchema:
-  z.ZodNativeEnum<typeof ReverseWireTransactionPaymentDirection> = z.nativeEnum(
-    ReverseWireTransactionPaymentDirection,
-  );
+  z.ZodNativeEnum<typeof ReverseWireTransactionPaymentDirection> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ReverseWireTransactionPaymentDirection)
+    );
 
 /** @internal */
 export const ReverseWireTransactionPaymentEventType$inboundSchema:
-  z.ZodNativeEnum<typeof ReverseWireTransactionPaymentEventType> = z.nativeEnum(
-    ReverseWireTransactionPaymentEventType,
-  );
+  z.ZodNativeEnum<typeof ReverseWireTransactionPaymentEventType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ReverseWireTransactionPaymentEventType)
+    );
 
 /** @internal */
 export const ReverseWireTransaction$inboundSchema: z.ZodType<
   ReverseWireTransaction,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string(),
-  amount: z.string(),
-  status: ReverseWireTransactionStatus$inboundSchema,
-  payment_direction: ReverseWireTransactionPaymentDirection$inboundSchema,
-  bank_name: z.nullable(z.string()).optional(),
-  payment_event_type: z.nullable(
-    ReverseWireTransactionPaymentEventType$inboundSchema,
-  ).optional(),
-  payment_event_uuid: z.nullable(z.string()).optional(),
-  payment_event_check_date: z.nullable(z.string()).optional(),
-  created_at: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "payment_direction": "paymentDirection",
-    "bank_name": "bankName",
-    "payment_event_type": "paymentEventType",
-    "payment_event_uuid": "paymentEventUuid",
-    "payment_event_check_date": "paymentEventCheckDate",
-    "created_at": "createdAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string(),
+    amount: z.string(),
+    status: ReverseWireTransactionStatus$inboundSchema,
+    payment_direction: ReverseWireTransactionPaymentDirection$inboundSchema,
+    bank_name: z.nullable(z.string()).optional(),
+    payment_event_type: z.nullable(
+      ReverseWireTransactionPaymentEventType$inboundSchema,
+    ).optional(),
+    payment_event_uuid: z.nullable(z.string()).optional(),
+    payment_event_check_date: z.nullable(z.string()).optional(),
+    created_at: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "payment_direction": "paymentDirection",
+      "bank_name": "bankName",
+      "payment_event_type": "paymentEventType",
+      "payment_event_uuid": "paymentEventUuid",
+      "payment_event_check_date": "paymentEventCheckDate",
+      "created_at": "createdAt",
+    });
+  })
+);
 
 export function reverseWireTransactionFromJSON(
   jsonString: string,

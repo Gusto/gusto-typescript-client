@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for calculating gross up amount
@@ -30,15 +31,17 @@ export const PayrollGrossUpRequest$outboundSchema: z.ZodType<
   PayrollGrossUpRequest$Outbound,
   z.ZodTypeDef,
   PayrollGrossUpRequest
-> = z.object({
-  employeeUuid: z.string(),
-  netPay: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    employeeUuid: "employee_uuid",
-    netPay: "net_pay",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employeeUuid: z.string(),
+    netPay: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      employeeUuid: "employee_uuid",
+      netPay: "net_pay",
+    });
+  })
+);
 
 export function payrollGrossUpRequestToJSON(
   payrollGrossUpRequest: PayrollGrossUpRequest,

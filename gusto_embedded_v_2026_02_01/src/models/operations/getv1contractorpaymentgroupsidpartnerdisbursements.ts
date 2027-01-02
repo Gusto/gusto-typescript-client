@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,8 +59,10 @@ export type GetV1ContractorPaymentGroupsIdPartnerDisbursementsResponse = {
 export const GetV1ContractorPaymentGroupsIdPartnerDisbursementsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorPaymentGroupsIdPartnerDisbursementsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorPaymentGroupsIdPartnerDisbursementsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1ContractorPaymentGroupsIdPartnerDisbursementsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -76,16 +78,18 @@ export const GetV1ContractorPaymentGroupsIdPartnerDisbursementsRequest$outboundS
     GetV1ContractorPaymentGroupsIdPartnerDisbursementsRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorPaymentGroupsIdPartnerDisbursementsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorPaymentGroupsIdPartnerDisbursementsHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    id: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorPaymentGroupsIdPartnerDisbursementsHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      id: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+      });
+    })
+  );
 
 export function getV1ContractorPaymentGroupsIdPartnerDisbursementsRequestToJSON(
   getV1ContractorPaymentGroupsIdPartnerDisbursementsRequest:
@@ -103,17 +107,19 @@ export const GetV1ContractorPaymentGroupsIdPartnerDisbursementsResponse$inboundS
     GetV1ContractorPaymentGroupsIdPartnerDisbursementsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Payment-Group-Partner-Disbursements":
-      ContractorPaymentGroupPartnerDisbursements$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Contractor-Payment-Group-Partner-Disbursements":
-        "contractorPaymentGroupPartnerDisbursements",
-    });
-  });
+        ContractorPaymentGroupPartnerDisbursements$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Payment-Group-Partner-Disbursements":
+          "contractorPaymentGroupPartnerDisbursements",
+      });
+    })
+  );
 
 export function getV1ContractorPaymentGroupsIdPartnerDisbursementsResponseFromJSON(
   jsonString: string,

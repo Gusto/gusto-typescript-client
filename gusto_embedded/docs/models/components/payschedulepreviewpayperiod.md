@@ -9,10 +9,10 @@ import { PaySchedulePreviewPayPeriod } from "@gusto/embedded-api/models/componen
 import { RFCDate } from "@gusto/embedded-api/types/rfcdate.js";
 
 let value: PaySchedulePreviewPayPeriod = {
-  checkDate: new RFCDate("2024-09-27"),
-  startDate: new RFCDate("2024-02-26"),
-  runPayrollBy: new RFCDate("2024-06-30"),
-  endDate: new RFCDate("2025-04-26"),
+  checkDate: new RFCDate("2025-09-28"),
+  startDate: new RFCDate("2025-02-26"),
+  runPayrollBy: new RFCDate("2025-07-01"),
+  endDate: new RFCDate("2026-04-27"),
 };
 ```
 

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -87,8 +87,10 @@ export type PartnerManagedCompanyMigrateResponse = {
 
 /** @internal */
 export const PartnerManagedCompanyMigrateResponseCategory$inboundSchema:
-  z.ZodNativeEnum<typeof PartnerManagedCompanyMigrateResponseCategory> = z
-    .nativeEnum(PartnerManagedCompanyMigrateResponseCategory);
+  z.ZodNativeEnum<typeof PartnerManagedCompanyMigrateResponseCategory> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PartnerManagedCompanyMigrateResponseCategory)
+    );
 
 /** @internal */
 export const PartnerManagedCompanyMigrateResponseMetadata$inboundSchema:
@@ -96,9 +98,11 @@ export const PartnerManagedCompanyMigrateResponseMetadata$inboundSchema:
     PartnerManagedCompanyMigrateResponseMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    key: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      key: z.string().optional(),
+    })
+  );
 
 export function partnerManagedCompanyMigrateResponseMetadataFromJSON(
   jsonString: string,
@@ -117,20 +121,22 @@ export function partnerManagedCompanyMigrateResponseMetadataFromJSON(
 }
 
 /** @internal */
-export const Errors$inboundSchema: z.ZodType<Errors, z.ZodTypeDef, unknown> = z
-  .object({
-    error_key: z.string().optional(),
-    category: PartnerManagedCompanyMigrateResponseCategory$inboundSchema
-      .optional(),
-    message: z.string().optional(),
-    metadata: z.lazy(() =>
-      PartnerManagedCompanyMigrateResponseMetadata$inboundSchema
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "error_key": "errorKey",
-    });
-  });
+export const Errors$inboundSchema: z.ZodType<Errors, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error_key: z.string().optional(),
+      category: PartnerManagedCompanyMigrateResponseCategory$inboundSchema
+        .optional(),
+      message: z.string().optional(),
+      metadata: z.lazy(() =>
+        PartnerManagedCompanyMigrateResponseMetadata$inboundSchema
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "error_key": "errorKey",
+      });
+    })
+  );
 
 export function errorsFromJSON(
   jsonString: string,
@@ -145,7 +151,9 @@ export function errorsFromJSON(
 /** @internal */
 export const PartnerManagedCompanyMigrateResponseWarningsCategory$inboundSchema:
   z.ZodNativeEnum<typeof PartnerManagedCompanyMigrateResponseWarningsCategory> =
-    z.nativeEnum(PartnerManagedCompanyMigrateResponseWarningsCategory);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PartnerManagedCompanyMigrateResponseWarningsCategory)
+    );
 
 /** @internal */
 export const PartnerManagedCompanyMigrateResponseWarningsMetadata$inboundSchema:
@@ -153,9 +161,11 @@ export const PartnerManagedCompanyMigrateResponseWarningsMetadata$inboundSchema:
     PartnerManagedCompanyMigrateResponseWarningsMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    key: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      key: z.string().optional(),
+    })
+  );
 
 export function partnerManagedCompanyMigrateResponseWarningsMetadataFromJSON(
   jsonString: string,
@@ -178,19 +188,21 @@ export const Warnings$inboundSchema: z.ZodType<
   Warnings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: PartnerManagedCompanyMigrateResponseWarningsCategory$inboundSchema
-    .optional(),
-  message: z.string().optional(),
-  metadata: z.lazy(() =>
-    PartnerManagedCompanyMigrateResponseWarningsMetadata$inboundSchema
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: PartnerManagedCompanyMigrateResponseWarningsCategory$inboundSchema
+      .optional(),
+    message: z.string().optional(),
+    metadata: z.lazy(() =>
+      PartnerManagedCompanyMigrateResponseWarningsMetadata$inboundSchema
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function warningsFromJSON(
   jsonString: string,
@@ -207,17 +219,19 @@ export const PartnerManagedCompanyMigrateResponse$inboundSchema: z.ZodType<
   PartnerManagedCompanyMigrateResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string().optional(),
-  migration_status: z.boolean().optional(),
-  errors: z.array(z.lazy(() => Errors$inboundSchema)).optional(),
-  warnings: z.array(z.lazy(() => Warnings$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "migration_status": "migrationStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string().optional(),
+    migration_status: z.boolean().optional(),
+    errors: z.array(z.lazy(() => Errors$inboundSchema)).optional(),
+    warnings: z.array(z.lazy(() => Warnings$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "migration_status": "migrationStatus",
+    });
+  })
+);
 
 export function partnerManagedCompanyMigrateResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,19 +32,21 @@ export const CreateReport$inboundSchema: z.ZodType<
   CreateReport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  request_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  custom_name: z.nullable(z.string()).optional(),
-  file_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "request_uuid": "requestUuid",
-    "company_uuid": "companyUuid",
-    "custom_name": "customName",
-    "file_type": "fileType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    request_uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    custom_name: z.nullable(z.string()).optional(),
+    file_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "request_uuid": "requestUuid",
+      "company_uuid": "companyUuid",
+      "custom_name": "customName",
+      "file_type": "fileType",
+    });
+  })
+);
 
 export function createReportFromJSON(
   jsonString: string,

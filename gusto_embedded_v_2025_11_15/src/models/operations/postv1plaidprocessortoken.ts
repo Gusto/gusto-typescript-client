@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -55,8 +55,10 @@ export type PostV1PlaidProcessorTokenResponse = {
 
 /** @internal */
 export const PostV1PlaidProcessorTokenHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostV1PlaidProcessorTokenHeaderXGustoAPIVersion> = z
-    .nativeEnum(PostV1PlaidProcessorTokenHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PostV1PlaidProcessorTokenHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostV1PlaidProcessorTokenHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostV1PlaidProcessorTokenRequest$Outbound = {
@@ -69,18 +71,20 @@ export const PostV1PlaidProcessorTokenRequest$outboundSchema: z.ZodType<
   PostV1PlaidProcessorTokenRequest$Outbound,
   z.ZodTypeDef,
   PostV1PlaidProcessorTokenRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1PlaidProcessorTokenHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
-    ),
-  plaidProcessorTokenRequest: PlaidProcessorTokenRequest$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    plaidProcessorTokenRequest: "Plaid-Processor-Token-Request",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1PlaidProcessorTokenHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    plaidProcessorTokenRequest: PlaidProcessorTokenRequest$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      plaidProcessorTokenRequest: "Plaid-Processor-Token-Request",
+    });
+  })
+);
 
 export function postV1PlaidProcessorTokenRequestToJSON(
   postV1PlaidProcessorTokenRequest: PostV1PlaidProcessorTokenRequest,
@@ -97,15 +101,17 @@ export const PostV1PlaidProcessorTokenResponse$inboundSchema: z.ZodType<
   PostV1PlaidProcessorTokenResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Company-Bank-Account": CompanyBankAccount$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Company-Bank-Account": "companyBankAccount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Company-Bank-Account": CompanyBankAccount$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Company-Bank-Account": "companyBankAccount",
+    });
+  })
+);
 
 export function postV1PlaidProcessorTokenResponseFromJSON(
   jsonString: string,

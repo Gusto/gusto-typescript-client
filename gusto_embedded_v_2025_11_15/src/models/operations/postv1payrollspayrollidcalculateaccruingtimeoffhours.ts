@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -71,8 +71,10 @@ export type PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursResponse = {
 export const PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -92,23 +94,25 @@ export const PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursRequest$outboun
     PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursRequest$Outbound,
     z.ZodTypeDef,
     PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    payrollId: z.string(),
-    employeeId: z.string(),
-    payrollCalculateAccruingTimeOffHoursRequest:
-      PayrollCalculateAccruingTimeOffHoursRequest$outboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      payrollId: "payroll_id",
-      employeeId: "employee_id",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      payrollId: z.string(),
+      employeeId: z.string(),
       payrollCalculateAccruingTimeOffHoursRequest:
-        "Payroll-Calculate-Accruing-Time-Off-Hours-Request",
-    });
-  });
+        PayrollCalculateAccruingTimeOffHoursRequest$outboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        payrollId: "payroll_id",
+        employeeId: "employee_id",
+        payrollCalculateAccruingTimeOffHoursRequest:
+          "Payroll-Calculate-Accruing-Time-Off-Hours-Request",
+      });
+    })
+  );
 
 export function postV1PayrollsPayrollIdCalculateAccruingTimeOffHoursRequestToJSON(
   postV1PayrollsPayrollIdCalculateAccruingTimeOffHoursRequest:
@@ -126,17 +130,19 @@ export const PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursResponse$inboun
     PostV1PayrollsPayrollIdCalculateAccruingTimeOffHoursResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Calculate-Accruing-Time-Off-Hours-Response":
-      PayrollCalculateAccruingTimeOffHoursResponse$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Payroll-Calculate-Accruing-Time-Off-Hours-Response":
-        "payrollCalculateAccruingTimeOffHoursResponse",
-    });
-  });
+        PayrollCalculateAccruingTimeOffHoursResponse$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Calculate-Accruing-Time-Off-Hours-Response":
+          "payrollCalculateAccruingTimeOffHoursResponse",
+      });
+    })
+  );
 
 export function postV1PayrollsPayrollIdCalculateAccruingTimeOffHoursResponseFromJSON(
   jsonString: string,

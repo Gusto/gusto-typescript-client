@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
 /**
@@ -72,19 +73,21 @@ export const SignatoryCreateRequestHomeAddress$outboundSchema: z.ZodType<
   SignatoryCreateRequestHomeAddress$Outbound,
   z.ZodTypeDef,
   SignatoryCreateRequestHomeAddress
-> = z.object({
-  street1: z.string(),
-  street2: z.string().optional(),
-  city: z.string(),
-  state: z.string(),
-  zip: z.string(),
-  country: z.string().default("USA"),
-}).transform((v) => {
-  return remap$(v, {
-    street1: "street_1",
-    street2: "street_2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street1: z.string(),
+    street2: z.string().optional(),
+    city: z.string(),
+    state: z.string(),
+    zip: z.string(),
+    country: z.string().default("USA"),
+  }).transform((v) => {
+    return remap$(v, {
+      street1: "street_1",
+      street2: "street_2",
+    });
+  })
+);
 
 export function signatoryCreateRequestHomeAddressToJSON(
   signatoryCreateRequestHomeAddress: SignatoryCreateRequestHomeAddress,
@@ -114,24 +117,26 @@ export const SignatoryCreateRequest$outboundSchema: z.ZodType<
   SignatoryCreateRequest$Outbound,
   z.ZodTypeDef,
   SignatoryCreateRequest
-> = z.object({
-  firstName: z.string(),
-  middleInitial: z.string().optional(),
-  lastName: z.string(),
-  title: z.string(),
-  phone: z.string(),
-  birthday: z.instanceof(RFCDate).transform(v => v.toString()),
-  email: z.string(),
-  ssn: z.string(),
-  homeAddress: z.lazy(() => SignatoryCreateRequestHomeAddress$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    middleInitial: "middle_initial",
-    lastName: "last_name",
-    homeAddress: "home_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstName: z.string(),
+    middleInitial: z.string().optional(),
+    lastName: z.string(),
+    title: z.string(),
+    phone: z.string(),
+    birthday: z.instanceof(RFCDate).transform(v => v.toString()),
+    email: z.string(),
+    ssn: z.string(),
+    homeAddress: z.lazy(() => SignatoryCreateRequestHomeAddress$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      middleInitial: "middle_initial",
+      lastName: "last_name",
+      homeAddress: "home_address",
+    });
+  })
+);
 
 export function signatoryCreateRequestToJSON(
   signatoryCreateRequest: SignatoryCreateRequest,

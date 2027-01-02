@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -115,16 +115,20 @@ export type PutV1EmployeesEmployeeIdPaymentMethodResponse = {
 export const PutV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const PutV1EmployeesEmployeeIdPaymentMethodType$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1EmployeesEmployeeIdPaymentMethodType> = z
-    .nativeEnum(PutV1EmployeesEmployeeIdPaymentMethodType);
+  z.ZodNativeEnum<typeof PutV1EmployeesEmployeeIdPaymentMethodType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1EmployeesEmployeeIdPaymentMethodType)
+    );
 
 /** @internal */
-export const SplitBy$outboundSchema: z.ZodNativeEnum<typeof SplitBy> = z
-  .nativeEnum(SplitBy);
+export const SplitBy$outboundSchema: z.ZodNativeEnum<typeof SplitBy> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SplitBy));
 
 /** @internal */
 export type Splits$Outbound = {
@@ -139,16 +143,18 @@ export const Splits$outboundSchema: z.ZodType<
   Splits$Outbound,
   z.ZodTypeDef,
   Splits
-> = z.object({
-  uuid: z.string().optional(),
-  name: z.string().optional(),
-  priority: z.number().int().optional(),
-  splitAmount: z.nullable(z.number()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    splitAmount: "split_amount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    name: z.string().optional(),
+    priority: z.number().int().optional(),
+    splitAmount: z.nullable(z.number()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      splitAmount: "split_amount",
+    });
+  })
+);
 
 export function splitsToJSON(splits: Splits): string {
   return JSON.stringify(Splits$outboundSchema.parse(splits));
@@ -168,16 +174,19 @@ export const PutV1EmployeesEmployeeIdPaymentMethodRequestBody$outboundSchema:
     PutV1EmployeesEmployeeIdPaymentMethodRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdPaymentMethodRequestBody
-  > = z.object({
-    version: z.string(),
-    type: PutV1EmployeesEmployeeIdPaymentMethodType$outboundSchema,
-    splitBy: z.nullable(SplitBy$outboundSchema).optional(),
-    splits: z.nullable(z.array(z.lazy(() => Splits$outboundSchema))).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      splitBy: "split_by",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string(),
+      type: PutV1EmployeesEmployeeIdPaymentMethodType$outboundSchema,
+      splitBy: z.nullable(SplitBy$outboundSchema).optional(),
+      splits: z.nullable(z.array(z.lazy(() => Splits$outboundSchema)))
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        splitBy: "split_by",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdPaymentMethodRequestBodyToJSON(
   putV1EmployeesEmployeeIdPaymentMethodRequestBody:
@@ -203,21 +212,23 @@ export const PutV1EmployeesEmployeeIdPaymentMethodRequest$outboundSchema:
     PutV1EmployeesEmployeeIdPaymentMethodRequest$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdPaymentMethodRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeId: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1EmployeesEmployeeIdPaymentMethodRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1EmployeesEmployeeIdPaymentMethodHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeId: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1EmployeesEmployeeIdPaymentMethodRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdPaymentMethodRequestToJSON(
   putV1EmployeesEmployeeIdPaymentMethodRequest:
@@ -236,15 +247,17 @@ export const PutV1EmployeesEmployeeIdPaymentMethodResponse$inboundSchema:
     PutV1EmployeesEmployeeIdPaymentMethodResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Payment-Method": EmployeePaymentMethod$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Payment-Method": "employeePaymentMethod",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Payment-Method": EmployeePaymentMethod$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Payment-Method": "employeePaymentMethod",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdPaymentMethodResponseFromJSON(
   jsonString: string,

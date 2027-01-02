@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,8 @@ export type GetV1CompaniesCompanyIdFederalTaxDetailsResponse = {
 export const GetV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -72,17 +72,19 @@ export const GetV1CompaniesCompanyIdFederalTaxDetailsRequest$outboundSchema:
     GetV1CompaniesCompanyIdFederalTaxDetailsRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdFederalTaxDetailsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdFederalTaxDetailsRequestToJSON(
   getV1CompaniesCompanyIdFederalTaxDetailsRequest:
@@ -101,15 +103,17 @@ export const GetV1CompaniesCompanyIdFederalTaxDetailsResponse$inboundSchema:
     GetV1CompaniesCompanyIdFederalTaxDetailsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Federal-Tax-Details": FederalTaxDetails$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Federal-Tax-Details": "federalTaxDetails",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Federal-Tax-Details": FederalTaxDetails$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Federal-Tax-Details": "federalTaxDetails",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdFederalTaxDetailsResponseFromJSON(
   jsonString: string,

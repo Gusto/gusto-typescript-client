@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -71,21 +71,25 @@ export type ContractorOnboardingStatus = {
 
 /** @internal */
 export const ContractorOnboardingStatusOnboardingStatus$inboundSchema:
-  z.ZodNativeEnum<typeof ContractorOnboardingStatusOnboardingStatus> = z
-    .nativeEnum(ContractorOnboardingStatusOnboardingStatus);
+  z.ZodNativeEnum<typeof ContractorOnboardingStatusOnboardingStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ContractorOnboardingStatusOnboardingStatus)
+    );
 
 /** @internal */
 export const ContractorOnboardingStatusOnboardingStep$inboundSchema: z.ZodType<
   ContractorOnboardingStatusOnboardingStep,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  title: z.string().optional(),
-  id: z.string().optional(),
-  required: z.boolean().optional(),
-  completed: z.boolean().optional(),
-  requirements: z.array(z.string()).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string().optional(),
+    id: z.string().optional(),
+    required: z.boolean().optional(),
+    completed: z.boolean().optional(),
+    requirements: z.array(z.string()).optional(),
+  })
+);
 
 export function contractorOnboardingStatusOnboardingStepFromJSON(
   jsonString: string,
@@ -108,19 +112,21 @@ export const ContractorOnboardingStatus$inboundSchema: z.ZodType<
   ContractorOnboardingStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  onboarding_status: ContractorOnboardingStatusOnboardingStatus$inboundSchema
-    .optional(),
-  onboarding_steps: z.array(
-    z.lazy(() => ContractorOnboardingStatusOnboardingStep$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "onboarding_status": "onboardingStatus",
-    "onboarding_steps": "onboardingSteps",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    onboarding_status: ContractorOnboardingStatusOnboardingStatus$inboundSchema
+      .optional(),
+    onboarding_steps: z.array(
+      z.lazy(() => ContractorOnboardingStatusOnboardingStep$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "onboarding_status": "onboardingStatus",
+      "onboarding_steps": "onboardingSteps",
+    });
+  })
+);
 
 export function contractorOnboardingStatusFromJSON(
   jsonString: string,

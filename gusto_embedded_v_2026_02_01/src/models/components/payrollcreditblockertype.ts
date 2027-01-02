@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -85,12 +85,14 @@ export const PayrollCreditBlockerTypeUnblockOptions$inboundSchema: z.ZodType<
   PayrollCreditBlockerTypeUnblockOptions,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  PayrollCreditBlockerUnblockOptionSubmitWire$inboundSchema,
-  PayrollCreditBlockerUnblockOptionSubmitBankScreenshot$inboundSchema,
-  PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi$inboundSchema,
-  PayrollCreditBlockerUnblockOptionWaitForReverseWire$inboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    PayrollCreditBlockerUnblockOptionSubmitWire$inboundSchema,
+    PayrollCreditBlockerUnblockOptionSubmitBankScreenshot$inboundSchema,
+    PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi$inboundSchema,
+    PayrollCreditBlockerUnblockOptionWaitForReverseWire$inboundSchema,
+  ])
+);
 
 export function payrollCreditBlockerTypeUnblockOptionsFromJSON(
   jsonString: string,
@@ -106,34 +108,38 @@ export function payrollCreditBlockerTypeUnblockOptionsFromJSON(
 /** @internal */
 export const PayrollCreditBlockerTypeStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollCreditBlockerTypeStatus
-> = z.nativeEnum(PayrollCreditBlockerTypeStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollCreditBlockerTypeStatus)
+);
 
 /** @internal */
 export const PayrollCreditBlockerType$inboundSchema: z.ZodType<
   PayrollCreditBlockerType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  blocker_type: z.string().optional(),
-  blocker_name: z.string().optional(),
-  unblock_options: z.array(
-    z.union([
-      PayrollCreditBlockerUnblockOptionSubmitWire$inboundSchema,
-      PayrollCreditBlockerUnblockOptionSubmitBankScreenshot$inboundSchema,
-      PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi$inboundSchema,
-      PayrollCreditBlockerUnblockOptionWaitForReverseWire$inboundSchema,
-    ]),
-  ).optional(),
-  selected_option: z.nullable(z.string()).optional(),
-  status: PayrollCreditBlockerTypeStatus$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "blocker_type": "blockerType",
-    "blocker_name": "blockerName",
-    "unblock_options": "unblockOptions",
-    "selected_option": "selectedOption",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    blocker_type: z.string().optional(),
+    blocker_name: z.string().optional(),
+    unblock_options: z.array(
+      z.union([
+        PayrollCreditBlockerUnblockOptionSubmitWire$inboundSchema,
+        PayrollCreditBlockerUnblockOptionSubmitBankScreenshot$inboundSchema,
+        PayrollCreditBlockerUnblockOptionRespondToHighRiskFraudRfi$inboundSchema,
+        PayrollCreditBlockerUnblockOptionWaitForReverseWire$inboundSchema,
+      ]),
+    ).optional(),
+    selected_option: z.nullable(z.string()).optional(),
+    status: PayrollCreditBlockerTypeStatus$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "blocker_type": "blockerType",
+      "blocker_name": "blockerName",
+      "unblock_options": "unblockOptions",
+      "selected_option": "selectedOption",
+    });
+  })
+);
 
 export function payrollCreditBlockerTypeFromJSON(
   jsonString: string,

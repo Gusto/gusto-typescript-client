@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -73,8 +73,10 @@ export type PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageResponse = {
 export const PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -90,15 +92,17 @@ export const PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBody$o
     PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBody
-  > = z.object({
-    startYear: z.number().int(),
-    endYear: z.number().int(),
-  }).transform((v) => {
-    return remap$(v, {
-      startYear: "start_year",
-      endYear: "end_year",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      startYear: z.number().int(),
+      endYear: z.number().int(),
+    }).transform((v) => {
+      return remap$(v, {
+        startYear: "start_year",
+        endYear: "end_year",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBodyToJSON(
   postV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBody:
@@ -125,21 +129,23 @@ export const PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequest$outbo
     PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequestToJSON(
   postV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageRequest:
@@ -157,17 +163,19 @@ export const PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageResponse$inbo
     PostV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employees-Annual-Fica-Wage-Report-Acceptance":
-      EmployeesAnnualFicaWageReportAcceptance$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
       "Employees-Annual-Fica-Wage-Report-Acceptance":
-        "employeesAnnualFicaWageReportAcceptance",
-    });
-  });
+        EmployeesAnnualFicaWageReportAcceptance$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employees-Annual-Fica-Wage-Report-Acceptance":
+          "employeesAnnualFicaWageReportAcceptance",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdReportsEmployeesAnnualFicaWageResponseFromJSON(
   jsonString: string,

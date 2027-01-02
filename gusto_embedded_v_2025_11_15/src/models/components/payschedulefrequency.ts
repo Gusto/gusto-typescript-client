@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -14,7 +15,7 @@ import { ClosedEnum } from "../../types/enums.js";
  *
  * - `Every week`: Employees are paid weekly.
  * - `Every other week`: Employees are paid bi-weekly (every two weeks).
- * - `Twice per month`: Employees are paid on two fixed days each month (e.g. 1st and 15th); use day_1 and day_2.
+ * - `Twice per month`: Employees are paid twice per month. The explicit pay-day fields always represent pay days; explicit period-end fields are populated only for flexible schedules. Legacy day_1/day_2 retain their historical values.
  * - `Monthly`: Employees are paid once per month; use day_1 for the pay day.
  * - `Quarterly`: Employees are paid every three months.
  * - `Annually`: Employees are paid once per year.
@@ -36,7 +37,7 @@ export const PayScheduleFrequency = {
  *
  * - `Every week`: Employees are paid weekly.
  * - `Every other week`: Employees are paid bi-weekly (every two weeks).
- * - `Twice per month`: Employees are paid on two fixed days each month (e.g. 1st and 15th); use day_1 and day_2.
+ * - `Twice per month`: Employees are paid twice per month. The explicit pay-day fields always represent pay days; explicit period-end fields are populated only for flexible schedules. Legacy day_1/day_2 retain their historical values.
  * - `Monthly`: Employees are paid once per month; use day_1 for the pay day.
  * - `Quarterly`: Employees are paid every three months.
  * - `Annually`: Employees are paid once per year.
@@ -46,4 +47,4 @@ export type PayScheduleFrequency = ClosedEnum<typeof PayScheduleFrequency>;
 /** @internal */
 export const PayScheduleFrequency$inboundSchema: z.ZodNativeEnum<
   typeof PayScheduleFrequency
-> = z.nativeEnum(PayScheduleFrequency);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayScheduleFrequency));

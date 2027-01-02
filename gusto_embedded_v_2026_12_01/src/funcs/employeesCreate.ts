@@ -43,6 +43,8 @@ import { Result } from "../types/fp.js";
  * @remarks
  * Create an employee.
  *
+ *         Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+ *
  * scope: `employees:manage`
  *
  * If set, this operation will use {@link Security.companyAccessAuth} from the global security.

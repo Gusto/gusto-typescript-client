@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -56,28 +56,30 @@ export type ExternalPayrollBasic = {
 /** @internal */
 export const ExternalPayrollBasicStatus$inboundSchema: z.ZodNativeEnum<
   typeof ExternalPayrollBasicStatus
-> = z.nativeEnum(ExternalPayrollBasicStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ExternalPayrollBasicStatus));
 
 /** @internal */
 export const ExternalPayrollBasic$inboundSchema: z.ZodType<
   ExternalPayrollBasic,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string().optional(),
-  check_date: z.string().optional(),
-  payment_period_start_date: z.string().optional(),
-  payment_period_end_date: z.string().optional(),
-  status: ExternalPayrollBasicStatus$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "check_date": "checkDate",
-    "payment_period_start_date": "paymentPeriodStartDate",
-    "payment_period_end_date": "paymentPeriodEndDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string().optional(),
+    check_date: z.string().optional(),
+    payment_period_start_date: z.string().optional(),
+    payment_period_end_date: z.string().optional(),
+    status: ExternalPayrollBasicStatus$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "check_date": "checkDate",
+      "payment_period_start_date": "paymentPeriodStartDate",
+      "payment_period_end_date": "paymentPeriodEndDate",
+    });
+  })
+);
 
 export function externalPayrollBasicFromJSON(
   jsonString: string,

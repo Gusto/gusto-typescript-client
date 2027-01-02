@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -44,21 +44,23 @@ export const RecurringReimbursement$inboundSchema: z.ZodType<
   RecurringReimbursement,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  employee_uuid: z.string(),
-  description: z.string(),
-  amount: z.string(),
-  version: z.string(),
-  created_at: z.string().optional(),
-  updated_at: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "created_at": "createdAt",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    employee_uuid: z.string(),
+    description: z.string(),
+    amount: z.string(),
+    version: z.string(),
+    created_at: z.string().optional(),
+    updated_at: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "created_at": "createdAt",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function recurringReimbursementFromJSON(
   jsonString: string,

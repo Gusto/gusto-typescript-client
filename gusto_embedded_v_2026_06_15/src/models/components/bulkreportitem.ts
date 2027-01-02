@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   BulkReportCustomReportItem,
   BulkReportCustomReportItem$Outbound,
@@ -31,10 +32,12 @@ export const BulkReportItem$outboundSchema: z.ZodType<
   BulkReportItem$Outbound,
   z.ZodTypeDef,
   BulkReportItem
-> = z.union([
-  BulkReportCustomReportItem$outboundSchema,
-  BulkReportGeneralLedgerItem$outboundSchema,
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    BulkReportCustomReportItem$outboundSchema,
+    BulkReportGeneralLedgerItem$outboundSchema,
+  ])
+);
 
 export function bulkReportItemToJSON(bulkReportItem: BulkReportItem): string {
   return JSON.stringify(BulkReportItem$outboundSchema.parse(bulkReportItem));

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,17 +32,19 @@ export const ReportTemplate$inboundSchema: z.ZodType<
   ReportTemplate,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  columns: z.array(z.string()).optional(),
-  groupings: z.array(z.string()).optional(),
-  company_uuid: z.string().optional(),
-  report_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "report_type": "reportType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    columns: z.array(z.string()).optional(),
+    groupings: z.array(z.string()).optional(),
+    company_uuid: z.string().optional(),
+    report_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "report_type": "reportType",
+    });
+  })
+);
 
 export function reportTemplateFromJSON(
   jsonString: string,

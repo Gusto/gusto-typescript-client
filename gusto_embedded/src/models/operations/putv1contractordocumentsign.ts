@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -84,8 +84,10 @@ export type PutV1ContractorDocumentSignResponse = {
 
 /** @internal */
 export const PutV1ContractorDocumentSignHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1ContractorDocumentSignHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1ContractorDocumentSignHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1ContractorDocumentSignHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1ContractorDocumentSignHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type Fields$Outbound = {
@@ -98,10 +100,12 @@ export const Fields$outboundSchema: z.ZodType<
   Fields$Outbound,
   z.ZodTypeDef,
   Fields
-> = z.object({
-  key: z.string().optional(),
-  value: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string().optional(),
+    value: z.string().optional(),
+  })
+);
 
 export function fieldsToJSON(fields: Fields): string {
   return JSON.stringify(Fields$outboundSchema.parse(fields));
@@ -119,15 +123,17 @@ export const PutV1ContractorDocumentSignRequestBody$outboundSchema: z.ZodType<
   PutV1ContractorDocumentSignRequestBody$Outbound,
   z.ZodTypeDef,
   PutV1ContractorDocumentSignRequestBody
-> = z.object({
-  fields: z.array(z.lazy(() => Fields$outboundSchema)),
-  agree: z.boolean(),
-  signedByIpAddress: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    signedByIpAddress: "signed_by_ip_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fields: z.array(z.lazy(() => Fields$outboundSchema)),
+    agree: z.boolean(),
+    signedByIpAddress: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      signedByIpAddress: "signed_by_ip_address",
+    });
+  })
+);
 
 export function putV1ContractorDocumentSignRequestBodyToJSON(
   putV1ContractorDocumentSignRequestBody:
@@ -153,24 +159,26 @@ export const PutV1ContractorDocumentSignRequest$outboundSchema: z.ZodType<
   PutV1ContractorDocumentSignRequest$Outbound,
   z.ZodTypeDef,
   PutV1ContractorDocumentSignRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1ContractorDocumentSignHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-06-15",
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1ContractorDocumentSignHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    documentUuid: z.string(),
+    xGustoClientIp: z.string().optional(),
+    requestBody: z.lazy(() =>
+      PutV1ContractorDocumentSignRequestBody$outboundSchema
     ),
-  documentUuid: z.string(),
-  xGustoClientIp: z.string().optional(),
-  requestBody: z.lazy(() =>
-    PutV1ContractorDocumentSignRequestBody$outboundSchema
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    documentUuid: "document_uuid",
-    xGustoClientIp: "x-gusto-client-ip",
-    requestBody: "RequestBody",
-  });
-});
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      documentUuid: "document_uuid",
+      xGustoClientIp: "x-gusto-client-ip",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1ContractorDocumentSignRequestToJSON(
   putV1ContractorDocumentSignRequest: PutV1ContractorDocumentSignRequest,
@@ -187,15 +195,17 @@ export const PutV1ContractorDocumentSignResponse$inboundSchema: z.ZodType<
   PutV1ContractorDocumentSignResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Document-Signed": DocumentSigned$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Document-Signed": "documentSigned",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Document-Signed": DocumentSigned$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Document-Signed": "documentSigned",
+    });
+  })
+);
 
 export function putV1ContractorDocumentSignResponseFromJSON(
   jsonString: string,

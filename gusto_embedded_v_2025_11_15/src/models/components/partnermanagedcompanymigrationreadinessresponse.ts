@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -77,9 +77,11 @@ export const PartnerManagedCompanyMigrationReadinessResponseMetadata$inboundSche
     PartnerManagedCompanyMigrationReadinessResponseMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    key: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      key: z.string().optional(),
+    })
+  );
 
 export function partnerManagedCompanyMigrationReadinessResponseMetadataFromJSON(
   jsonString: string,
@@ -97,19 +99,21 @@ export function partnerManagedCompanyMigrationReadinessResponseMetadataFromJSON(
 }
 
 /** @internal */
-export const Errors$inboundSchema: z.ZodType<Errors, z.ZodTypeDef, unknown> = z
-  .object({
-    error_key: z.string().optional(),
-    category: z.string().optional(),
-    message: z.string().optional(),
-    metadata: z.lazy(() =>
-      PartnerManagedCompanyMigrationReadinessResponseMetadata$inboundSchema
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "error_key": "errorKey",
-    });
-  });
+export const Errors$inboundSchema: z.ZodType<Errors, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      error_key: z.string().optional(),
+      category: z.string().optional(),
+      message: z.string().optional(),
+      metadata: z.lazy(() =>
+        PartnerManagedCompanyMigrationReadinessResponseMetadata$inboundSchema
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "error_key": "errorKey",
+      });
+    })
+  );
 
 export function errorsFromJSON(
   jsonString: string,
@@ -127,9 +131,11 @@ export const PartnerManagedCompanyMigrationReadinessResponseWarningsMetadata$inb
     PartnerManagedCompanyMigrationReadinessResponseWarningsMetadata,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    key: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      key: z.string().optional(),
+    })
+  );
 
 export function partnerManagedCompanyMigrationReadinessResponseWarningsMetadataFromJSON(
   jsonString: string,
@@ -151,18 +157,20 @@ export const Warnings$inboundSchema: z.ZodType<
   Warnings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: z.string().optional(),
-  message: z.string().optional(),
-  metadata: z.lazy(() =>
-    PartnerManagedCompanyMigrationReadinessResponseWarningsMetadata$inboundSchema
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: z.string().optional(),
+    message: z.string().optional(),
+    metadata: z.lazy(() =>
+      PartnerManagedCompanyMigrationReadinessResponseWarningsMetadata$inboundSchema
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function warningsFromJSON(
   jsonString: string,
@@ -180,17 +188,19 @@ export const PartnerManagedCompanyMigrationReadinessResponse$inboundSchema:
     PartnerManagedCompanyMigrationReadinessResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    ready_to_migrate: z.boolean().optional(),
-    company_uuid: z.string().optional(),
-    errors: z.array(z.lazy(() => Errors$inboundSchema)).optional(),
-    warnings: z.array(z.lazy(() => Warnings$inboundSchema)).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "ready_to_migrate": "readyToMigrate",
-      "company_uuid": "companyUuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      ready_to_migrate: z.boolean().optional(),
+      company_uuid: z.string().optional(),
+      errors: z.array(z.lazy(() => Errors$inboundSchema)).optional(),
+      warnings: z.array(z.lazy(() => Warnings$inboundSchema)).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "ready_to_migrate": "readyToMigrate",
+        "company_uuid": "companyUuid",
+      });
+    })
+  );
 
 export function partnerManagedCompanyMigrationReadinessResponseFromJSON(
   jsonString: string,

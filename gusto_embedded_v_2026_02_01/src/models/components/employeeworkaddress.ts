@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -46,28 +46,30 @@ export const EmployeeWorkAddress$inboundSchema: z.ZodType<
   EmployeeWorkAddress,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  effective_date: z.string().optional(),
-  active: z.boolean().optional(),
-  location_uuid: z.string().optional(),
-  employee_uuid: z.string().optional(),
-  version: z.string(),
-  street_1: z.string().optional(),
-  street_2: z.nullable(z.string()).optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().default("USA"),
-}).transform((v) => {
-  return remap$(v, {
-    "effective_date": "effectiveDate",
-    "location_uuid": "locationUuid",
-    "employee_uuid": "employeeUuid",
-    "street_1": "street1",
-    "street_2": "street2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    effective_date: z.string().optional(),
+    active: z.boolean().optional(),
+    location_uuid: z.string().optional(),
+    employee_uuid: z.string().optional(),
+    version: z.string(),
+    street_1: z.string().optional(),
+    street_2: z.nullable(z.string()).optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().default("USA"),
+  }).transform((v) => {
+    return remap$(v, {
+      "effective_date": "effectiveDate",
+      "location_uuid": "locationUuid",
+      "employee_uuid": "employeeUuid",
+      "street_1": "street1",
+      "street_2": "street2",
+    });
+  })
+);
 
 export function employeeWorkAddressFromJSON(
   jsonString: string,

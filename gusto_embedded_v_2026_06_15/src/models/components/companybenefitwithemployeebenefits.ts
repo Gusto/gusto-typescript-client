@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -204,13 +204,17 @@ export type CompanyBenefitWithEmployeeBenefits = {
 
 /** @internal */
 export const CompanyBenefitWithEmployeeBenefitsSource$inboundSchema:
-  z.ZodNativeEnum<typeof CompanyBenefitWithEmployeeBenefitsSource> = z
-    .nativeEnum(CompanyBenefitWithEmployeeBenefitsSource);
+  z.ZodNativeEnum<typeof CompanyBenefitWithEmployeeBenefitsSource> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompanyBenefitWithEmployeeBenefitsSource)
+    );
 
 /** @internal */
 export const CompanyBenefitWithEmployeeBenefitsCatchUpType$inboundSchema:
-  z.ZodNativeEnum<typeof CompanyBenefitWithEmployeeBenefitsCatchUpType> = z
-    .nativeEnum(CompanyBenefitWithEmployeeBenefitsCatchUpType);
+  z.ZodNativeEnum<typeof CompanyBenefitWithEmployeeBenefitsCatchUpType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompanyBenefitWithEmployeeBenefitsCatchUpType)
+    );
 
 /** @internal */
 export const CompanyBenefitWithEmployeeBenefitsValueTiers$inboundSchema:
@@ -218,15 +222,17 @@ export const CompanyBenefitWithEmployeeBenefitsValueTiers$inboundSchema:
     CompanyBenefitWithEmployeeBenefitsValueTiers,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    rate: z.string().optional(),
-    threshold: z.string().optional(),
-    threshold_delta: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "threshold_delta": "thresholdDelta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      rate: z.string().optional(),
+      threshold: z.string().optional(),
+      threshold_delta: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "threshold_delta": "thresholdDelta",
+      });
+    })
+  );
 
 export function companyBenefitWithEmployeeBenefitsValueTiersFromJSON(
   jsonString: string,
@@ -249,11 +255,13 @@ export const CompanyBenefitWithEmployeeBenefitsValue2$inboundSchema: z.ZodType<
   CompanyBenefitWithEmployeeBenefitsValue2,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  tiers: z.array(
-    z.lazy(() => CompanyBenefitWithEmployeeBenefitsValueTiers$inboundSchema),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    tiers: z.array(
+      z.lazy(() => CompanyBenefitWithEmployeeBenefitsValueTiers$inboundSchema),
+    ).optional(),
+  })
+);
 
 export function companyBenefitWithEmployeeBenefitsValue2FromJSON(
   jsonString: string,
@@ -276,10 +284,12 @@ export const CompanyBenefitWithEmployeeBenefitsValue$inboundSchema: z.ZodType<
   CompanyBenefitWithEmployeeBenefitsValue,
   z.ZodTypeDef,
   unknown
-> = z.union([
-  z.string(),
-  z.lazy(() => CompanyBenefitWithEmployeeBenefitsValue2$inboundSchema),
-]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.string(),
+    z.lazy(() => CompanyBenefitWithEmployeeBenefitsValue2$inboundSchema),
+  ])
+);
 
 export function companyBenefitWithEmployeeBenefitsValueFromJSON(
   jsonString: string,
@@ -303,13 +313,15 @@ export const CompanyBenefitWithEmployeeBenefitsContribution$inboundSchema:
     CompanyBenefitWithEmployeeBenefitsContribution,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    type: z.string().optional(),
-    value: z.union([
-      z.string(),
-      z.lazy(() => CompanyBenefitWithEmployeeBenefitsValue2$inboundSchema),
-    ]).optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: z.string().optional(),
+      value: z.union([
+        z.string(),
+        z.lazy(() => CompanyBenefitWithEmployeeBenefitsValue2$inboundSchema),
+      ]).optional(),
+    })
+  );
 
 export function companyBenefitWithEmployeeBenefitsContributionFromJSON(
   jsonString: string,
@@ -332,29 +344,31 @@ export const EmployeeBenefits$inboundSchema: z.ZodType<
   EmployeeBenefits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  company_benefit_uuid: z.string().optional(),
-  active: z.boolean().default(true),
-  deduct_as_percentage: z.boolean().default(false),
-  employee_deduction: z.string().default("0.00"),
-  company_contribution: z.string().optional(),
-  effective_date: z.string().optional(),
-  expiration_date: z.string().optional(),
-  contribution: z.lazy(() =>
-    CompanyBenefitWithEmployeeBenefitsContribution$inboundSchema
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "company_benefit_uuid": "companyBenefitUuid",
-    "deduct_as_percentage": "deductAsPercentage",
-    "employee_deduction": "employeeDeduction",
-    "company_contribution": "companyContribution",
-    "effective_date": "effectiveDate",
-    "expiration_date": "expirationDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    company_benefit_uuid: z.string().optional(),
+    active: z.boolean().default(true),
+    deduct_as_percentage: z.boolean().default(false),
+    employee_deduction: z.string().default("0.00"),
+    company_contribution: z.string().optional(),
+    effective_date: z.string().optional(),
+    expiration_date: z.string().optional(),
+    contribution: z.lazy(() =>
+      CompanyBenefitWithEmployeeBenefitsContribution$inboundSchema
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "company_benefit_uuid": "companyBenefitUuid",
+      "deduct_as_percentage": "deductAsPercentage",
+      "employee_deduction": "employeeDeduction",
+      "company_contribution": "companyContribution",
+      "effective_date": "effectiveDate",
+      "expiration_date": "expirationDate",
+    });
+  })
+);
 
 export function employeeBenefitsFromJSON(
   jsonString: string,
@@ -371,36 +385,38 @@ export const CompanyBenefitWithEmployeeBenefits$inboundSchema: z.ZodType<
   CompanyBenefitWithEmployeeBenefits,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string().optional(),
-  company_uuid: z.string().optional(),
-  uuid: z.string(),
-  benefit_type: z.number().int().optional(),
-  active: z.boolean().default(true),
-  description: z.string().optional(),
-  source: CompanyBenefitWithEmployeeBenefitsSource$inboundSchema.optional(),
-  partner_name: z.nullable(z.string()).optional(),
-  deletable: z.boolean().optional(),
-  supports_percentage_amounts: z.boolean().optional(),
-  responsible_for_employer_taxes: z.boolean().optional(),
-  responsible_for_employee_w2: z.boolean().optional(),
-  catch_up_type: z.nullable(
-    CompanyBenefitWithEmployeeBenefitsCatchUpType$inboundSchema,
-  ).optional(),
-  employee_benefits: z.array(z.lazy(() => EmployeeBenefits$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "benefit_type": "benefitType",
-    "partner_name": "partnerName",
-    "supports_percentage_amounts": "supportsPercentageAmounts",
-    "responsible_for_employer_taxes": "responsibleForEmployerTaxes",
-    "responsible_for_employee_w2": "responsibleForEmployeeW2",
-    "catch_up_type": "catchUpType",
-    "employee_benefits": "employeeBenefits",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string().optional(),
+    company_uuid: z.string().optional(),
+    uuid: z.string(),
+    benefit_type: z.number().int().optional(),
+    active: z.boolean().default(true),
+    description: z.string().optional(),
+    source: CompanyBenefitWithEmployeeBenefitsSource$inboundSchema.optional(),
+    partner_name: z.nullable(z.string()).optional(),
+    deletable: z.boolean().optional(),
+    supports_percentage_amounts: z.boolean().optional(),
+    responsible_for_employer_taxes: z.boolean().optional(),
+    responsible_for_employee_w2: z.boolean().optional(),
+    catch_up_type: z.nullable(
+      CompanyBenefitWithEmployeeBenefitsCatchUpType$inboundSchema,
+    ).optional(),
+    employee_benefits: z.array(z.lazy(() => EmployeeBenefits$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "benefit_type": "benefitType",
+      "partner_name": "partnerName",
+      "supports_percentage_amounts": "supportsPercentageAmounts",
+      "responsible_for_employer_taxes": "responsibleForEmployerTaxes",
+      "responsible_for_employee_w2": "responsibleForEmployeeW2",
+      "catch_up_type": "catchUpType",
+      "employee_benefits": "employeeBenefits",
+    });
+  })
+);
 
 export function companyBenefitWithEmployeeBenefitsFromJSON(
   jsonString: string,

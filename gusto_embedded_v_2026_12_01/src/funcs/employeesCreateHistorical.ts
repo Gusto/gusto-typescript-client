@@ -43,6 +43,8 @@ import { Result } from "../types/fp.js";
  * @remarks
  * Create a historical employee, an employee that was previously dismissed from the company in the current year.
  *
+ * Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+ *
  * scope: `employees:manage`
  *
  * If set, this operation will use {@link Security.companyAccessAuth} from the global security.

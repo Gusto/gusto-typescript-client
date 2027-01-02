@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   ContributionExclusion,
   ContributionExclusion$Outbound,
@@ -27,13 +28,15 @@ export const ContributionExclusionUpdateRequest$outboundSchema: z.ZodType<
   ContributionExclusionUpdateRequest$Outbound,
   z.ZodTypeDef,
   ContributionExclusionUpdateRequest
-> = z.object({
-  contributionExclusions: z.array(ContributionExclusion$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    contributionExclusions: "contribution_exclusions",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contributionExclusions: z.array(ContributionExclusion$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      contributionExclusions: "contribution_exclusions",
+    });
+  })
+);
 
 export function contributionExclusionUpdateRequestToJSON(
   contributionExclusionUpdateRequest: ContributionExclusionUpdateRequest,

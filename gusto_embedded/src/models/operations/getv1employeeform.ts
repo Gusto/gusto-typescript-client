@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form, Form$inboundSchema } from "../components/form.js";
@@ -52,8 +52,10 @@ export type GetV1EmployeeFormResponse = {
 
 /** @internal */
 export const GetV1EmployeeFormHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1EmployeeFormHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1EmployeeFormHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1EmployeeFormHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1EmployeeFormHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1EmployeeFormRequest$Outbound = {
@@ -67,18 +69,20 @@ export const GetV1EmployeeFormRequest$outboundSchema: z.ZodType<
   GetV1EmployeeFormRequest$Outbound,
   z.ZodTypeDef,
   GetV1EmployeeFormRequest
-> = z.object({
-  xGustoAPIVersion: GetV1EmployeeFormHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  employeeId: z.string(),
-  formId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    employeeId: "employee_id",
-    formId: "form_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1EmployeeFormHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    employeeId: z.string(),
+    formId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      employeeId: "employee_id",
+      formId: "form_id",
+    });
+  })
+);
 
 export function getV1EmployeeFormRequestToJSON(
   getV1EmployeeFormRequest: GetV1EmployeeFormRequest,
@@ -93,15 +97,17 @@ export const GetV1EmployeeFormResponse$inboundSchema: z.ZodType<
   GetV1EmployeeFormResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Form: Form$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form": "form",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Form: Form$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form": "form",
+    });
+  })
+);
 
 export function getV1EmployeeFormResponseFromJSON(
   jsonString: string,

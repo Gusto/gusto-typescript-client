@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -43,9 +43,10 @@ export type DeleteV1EmployeeResponse = {
 
 /** @internal */
 export const DeleteV1EmployeeHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof DeleteV1EmployeeHeaderXGustoAPIVersion> = z.nativeEnum(
-    DeleteV1EmployeeHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof DeleteV1EmployeeHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(DeleteV1EmployeeHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type DeleteV1EmployeeRequest$Outbound = {
@@ -58,16 +59,18 @@ export const DeleteV1EmployeeRequest$outboundSchema: z.ZodType<
   DeleteV1EmployeeRequest$Outbound,
   z.ZodTypeDef,
   DeleteV1EmployeeRequest
-> = z.object({
-  xGustoAPIVersion: DeleteV1EmployeeHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  employeeId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    employeeId: "employee_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: DeleteV1EmployeeHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-11-15"),
+    employeeId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      employeeId: "employee_id",
+    });
+  })
+);
 
 export function deleteV1EmployeeRequestToJSON(
   deleteV1EmployeeRequest: DeleteV1EmployeeRequest,
@@ -82,13 +85,15 @@ export const DeleteV1EmployeeResponse$inboundSchema: z.ZodType<
   DeleteV1EmployeeResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function deleteV1EmployeeResponseFromJSON(
   jsonString: string,

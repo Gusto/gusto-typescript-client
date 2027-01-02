@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponse = {
 export const DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -71,19 +73,21 @@ export const DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest$outbou
     DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    earningTypeUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      earningTypeUuid: "earning_type_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      earningTypeUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        earningTypeUuid: "earning_type_uuid",
+      });
+    })
+  );
 
 export function deleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequestToJSON(
   deleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidRequest:
@@ -101,13 +105,15 @@ export const DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponse$inbou
     DeleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1CompaniesCompanyIdEarningTypesEarningTypeUuidResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,8 @@ export type GetV1CompaniesPayrollBlockersCompanyUuidResponse = {
 export const GetV1CompaniesPayrollBlockersCompanyUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesPayrollBlockersCompanyUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesPayrollBlockersCompanyUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesPayrollBlockersCompanyUuidHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -72,17 +72,19 @@ export const GetV1CompaniesPayrollBlockersCompanyUuidRequest$outboundSchema:
     GetV1CompaniesPayrollBlockersCompanyUuidRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesPayrollBlockersCompanyUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesPayrollBlockersCompanyUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesPayrollBlockersCompanyUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getV1CompaniesPayrollBlockersCompanyUuidRequestToJSON(
   getV1CompaniesPayrollBlockersCompanyUuidRequest:
@@ -101,15 +103,17 @@ export const GetV1CompaniesPayrollBlockersCompanyUuidResponse$inboundSchema:
     GetV1CompaniesPayrollBlockersCompanyUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Payroll-Blockers": z.array(PayrollBlocker$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Payroll-Blockers": "payrollBlockers",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Payroll-Blockers": z.array(PayrollBlocker$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Payroll-Blockers": "payrollBlockers",
+      });
+    })
+  );
 
 export function getV1CompaniesPayrollBlockersCompanyUuidResponseFromJSON(
   jsonString: string,

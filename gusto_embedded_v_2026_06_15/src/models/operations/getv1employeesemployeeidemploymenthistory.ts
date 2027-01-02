@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,8 +56,10 @@ export type GetV1EmployeesEmployeeIdEmploymentHistoryResponse = {
 export const GetV1EmployeesEmployeeIdEmploymentHistoryHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeIdEmploymentHistoryHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1EmployeesEmployeeIdEmploymentHistoryHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1EmployeesEmployeeIdEmploymentHistoryHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -72,17 +74,19 @@ export const GetV1EmployeesEmployeeIdEmploymentHistoryRequest$outboundSchema:
     GetV1EmployeesEmployeeIdEmploymentHistoryRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeIdEmploymentHistoryRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeIdEmploymentHistoryHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeIdEmploymentHistoryHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdEmploymentHistoryRequestToJSON(
   getV1EmployeesEmployeeIdEmploymentHistoryRequest:
@@ -101,16 +105,18 @@ export const GetV1EmployeesEmployeeIdEmploymentHistoryResponse$inboundSchema:
     GetV1EmployeesEmployeeIdEmploymentHistoryResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employment-History-List": z.array(EmploymentHistoryList$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employment-History-List": "employmentHistoryList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employment-History-List": z.array(EmploymentHistoryList$inboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employment-History-List": "employmentHistoryList",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdEmploymentHistoryResponseFromJSON(
   jsonString: string,

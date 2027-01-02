@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type Security = {
   companyAccessAuth?: string | undefined;
@@ -19,13 +20,15 @@ export const Security$outboundSchema: z.ZodType<
   Security$Outbound,
   z.ZodTypeDef,
   Security
-> = z.object({
-  companyAccessAuth: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    companyAccessAuth: "CompanyAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    companyAccessAuth: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      companyAccessAuth: "CompanyAccessAuth",
+    });
+  })
+);
 
 export function securityToJSON(security: Security): string {
   return JSON.stringify(Security$outboundSchema.parse(security));

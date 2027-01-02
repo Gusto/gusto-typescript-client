@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type PutV1EmployeesEmployeeIdOnboardingDocumentsConfigResponse = {
 export const PutV1EmployeesEmployeeIdOnboardingDocumentsConfigHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1EmployeesEmployeeIdOnboardingDocumentsConfigHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1EmployeesEmployeeIdOnboardingDocumentsConfigHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1EmployeesEmployeeIdOnboardingDocumentsConfigHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -85,21 +87,23 @@ export const PutV1EmployeesEmployeeIdOnboardingDocumentsConfigRequest$outboundSc
     PutV1EmployeesEmployeeIdOnboardingDocumentsConfigRequest$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdOnboardingDocumentsConfigRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1EmployeesEmployeeIdOnboardingDocumentsConfigHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    employeeId: z.string(),
-    employeeOnboardingDocumentsConfigRequest:
-      EmployeeOnboardingDocumentsConfigRequest$outboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1EmployeesEmployeeIdOnboardingDocumentsConfigHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      employeeId: z.string(),
       employeeOnboardingDocumentsConfigRequest:
-        "Employee-Onboarding-Documents-Config-Request",
-    });
-  });
+        EmployeeOnboardingDocumentsConfigRequest$outboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+        employeeOnboardingDocumentsConfigRequest:
+          "Employee-Onboarding-Documents-Config-Request",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdOnboardingDocumentsConfigRequestToJSON(
   putV1EmployeesEmployeeIdOnboardingDocumentsConfigRequest:
@@ -117,16 +121,18 @@ export const PutV1EmployeesEmployeeIdOnboardingDocumentsConfigResponse$inboundSc
     PutV1EmployeesEmployeeIdOnboardingDocumentsConfigResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Onboarding-Document": EmployeeOnboardingDocument$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Onboarding-Document": "employeeOnboardingDocument",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Onboarding-Document": EmployeeOnboardingDocument$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Onboarding-Document": "employeeOnboardingDocument",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdOnboardingDocumentsConfigResponseFromJSON(
   jsonString: string,

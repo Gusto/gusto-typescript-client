@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,13 +57,15 @@ export const DeleteV1WebhookSubscriptionUuidSecurity$outboundSchema: z.ZodType<
   DeleteV1WebhookSubscriptionUuidSecurity$Outbound,
   z.ZodTypeDef,
   DeleteV1WebhookSubscriptionUuidSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function deleteV1WebhookSubscriptionUuidSecurityToJSON(
   deleteV1WebhookSubscriptionUuidSecurity:
@@ -80,7 +82,9 @@ export function deleteV1WebhookSubscriptionUuidSecurityToJSON(
 export const DeleteV1WebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1WebhookSubscriptionUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(DeleteV1WebhookSubscriptionUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1WebhookSubscriptionUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type DeleteV1WebhookSubscriptionUuidRequest$Outbound = {
@@ -93,17 +97,19 @@ export const DeleteV1WebhookSubscriptionUuidRequest$outboundSchema: z.ZodType<
   DeleteV1WebhookSubscriptionUuidRequest$Outbound,
   z.ZodTypeDef,
   DeleteV1WebhookSubscriptionUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    DeleteV1WebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-06-15"),
-  webhookSubscriptionUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    webhookSubscriptionUuid: "webhook_subscription_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      DeleteV1WebhookSubscriptionUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-06-15"),
+    webhookSubscriptionUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      webhookSubscriptionUuid: "webhook_subscription_uuid",
+    });
+  })
+);
 
 export function deleteV1WebhookSubscriptionUuidRequestToJSON(
   deleteV1WebhookSubscriptionUuidRequest:
@@ -121,13 +127,15 @@ export const DeleteV1WebhookSubscriptionUuidResponse$inboundSchema: z.ZodType<
   DeleteV1WebhookSubscriptionUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function deleteV1WebhookSubscriptionUuidResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -69,8 +69,10 @@ export type PutV1TimeOffRequestsTimeOffRequestUuidDeclineResponse = {
 export const PutV1TimeOffRequestsTimeOffRequestUuidDeclineHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1TimeOffRequestsTimeOffRequestUuidDeclineHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1TimeOffRequestsTimeOffRequestUuidDeclineHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1TimeOffRequestsTimeOffRequestUuidDeclineHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -86,15 +88,17 @@ export const PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBody$outboundSc
     PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBody
-  > = z.object({
-    employerNote: z.string(),
-    approverUuid: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      employerNote: "employer_note",
-      approverUuid: "approver_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employerNote: z.string(),
+      approverUuid: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        employerNote: "employer_note",
+        approverUuid: "approver_uuid",
+      });
+    })
+  );
 
 export function putV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBodyToJSON(
   putV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBody:
@@ -120,21 +124,23 @@ export const PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequest$outboundSchema
     PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequest$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1TimeOffRequestsTimeOffRequestUuidDeclineHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    timeOffRequestUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      timeOffRequestUuid: "time_off_request_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1TimeOffRequestsTimeOffRequestUuidDeclineHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      timeOffRequestUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1TimeOffRequestsTimeOffRequestUuidDeclineRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        timeOffRequestUuid: "time_off_request_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1TimeOffRequestsTimeOffRequestUuidDeclineRequestToJSON(
   putV1TimeOffRequestsTimeOffRequestUuidDeclineRequest:
@@ -153,16 +159,18 @@ export const PutV1TimeOffRequestsTimeOffRequestUuidDeclineResponse$inboundSchema
     PutV1TimeOffRequestsTimeOffRequestUuidDeclineResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Embedded-Time-Off-Request": EmbeddedTimeOffRequest$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Embedded-Time-Off-Request": "embeddedTimeOffRequest",
+      });
+    })
+  );
 
 export function putV1TimeOffRequestsTimeOffRequestUuidDeclineResponseFromJSON(
   jsonString: string,

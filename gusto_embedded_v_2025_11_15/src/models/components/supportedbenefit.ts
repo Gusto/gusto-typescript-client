@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -60,25 +60,27 @@ export const SupportedBenefit$inboundSchema: z.ZodType<
   SupportedBenefit,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  benefit_type: z.number().int().optional(),
-  name: z.string().optional(),
-  description: z.string().optional(),
-  pretax: z.boolean().optional(),
-  posttax: z.boolean().optional(),
-  imputed: z.boolean().optional(),
-  healthcare: z.boolean().optional(),
-  retirement: z.boolean().optional(),
-  yearly_limit: z.boolean().optional(),
-  category: z.string().optional(),
-  writable_by_application: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "benefit_type": "benefitType",
-    "yearly_limit": "yearlyLimit",
-    "writable_by_application": "writableByApplication",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    benefit_type: z.number().int().optional(),
+    name: z.string().optional(),
+    description: z.string().optional(),
+    pretax: z.boolean().optional(),
+    posttax: z.boolean().optional(),
+    imputed: z.boolean().optional(),
+    healthcare: z.boolean().optional(),
+    retirement: z.boolean().optional(),
+    yearly_limit: z.boolean().optional(),
+    category: z.string().optional(),
+    writable_by_application: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "benefit_type": "benefitType",
+      "yearly_limit": "yearlyLimit",
+      "writable_by_application": "writableByApplication",
+    });
+  })
+);
 
 export function supportedBenefitFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Information for the user who will be the primary payroll administrator for the new company.
@@ -64,17 +65,19 @@ export type User$Outbound = {
 
 /** @internal */
 export const User$outboundSchema: z.ZodType<User$Outbound, z.ZodTypeDef, User> =
-  z.object({
-    firstName: z.string(),
-    lastName: z.string(),
-    email: z.string(),
-    phone: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      firstName: "first_name",
-      lastName: "last_name",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      firstName: z.string(),
+      lastName: z.string(),
+      email: z.string(),
+      phone: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        firstName: "first_name",
+        lastName: "last_name",
+      });
+    })
+  );
 
 export function userToJSON(user: User): string {
   return JSON.stringify(User$outboundSchema.parse(user));
@@ -94,17 +97,19 @@ export const PartnerManagedCompanyCreateRequestCompany$outboundSchema:
     PartnerManagedCompanyCreateRequestCompany$Outbound,
     z.ZodTypeDef,
     PartnerManagedCompanyCreateRequestCompany
-  > = z.object({
-    name: z.string(),
-    tradeName: z.string().optional(),
-    ein: z.string().optional(),
-    contractorOnly: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      tradeName: "trade_name",
-      contractorOnly: "contractor_only",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      name: z.string(),
+      tradeName: z.string().optional(),
+      ein: z.string().optional(),
+      contractorOnly: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        tradeName: "trade_name",
+        contractorOnly: "contractor_only",
+      });
+    })
+  );
 
 export function partnerManagedCompanyCreateRequestCompanyToJSON(
   partnerManagedCompanyCreateRequestCompany:
@@ -128,12 +133,14 @@ export const PartnerManagedCompanyCreateRequest$outboundSchema: z.ZodType<
   PartnerManagedCompanyCreateRequest$Outbound,
   z.ZodTypeDef,
   PartnerManagedCompanyCreateRequest
-> = z.object({
-  user: z.lazy(() => User$outboundSchema),
-  company: z.lazy(() =>
-    PartnerManagedCompanyCreateRequestCompany$outboundSchema
-  ),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    user: z.lazy(() => User$outboundSchema),
+    company: z.lazy(() =>
+      PartnerManagedCompanyCreateRequestCompany$outboundSchema
+    ),
+  })
+);
 
 export function partnerManagedCompanyCreateRequestToJSON(
   partnerManagedCompanyCreateRequest: PartnerManagedCompanyCreateRequest,

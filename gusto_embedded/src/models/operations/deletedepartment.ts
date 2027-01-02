@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -43,9 +43,10 @@ export type DeleteDepartmentResponse = {
 
 /** @internal */
 export const DeleteDepartmentHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof DeleteDepartmentHeaderXGustoAPIVersion> = z.nativeEnum(
-    DeleteDepartmentHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof DeleteDepartmentHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(DeleteDepartmentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type DeleteDepartmentRequest$Outbound = {
@@ -58,16 +59,18 @@ export const DeleteDepartmentRequest$outboundSchema: z.ZodType<
   DeleteDepartmentRequest$Outbound,
   z.ZodTypeDef,
   DeleteDepartmentRequest
-> = z.object({
-  xGustoAPIVersion: DeleteDepartmentHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  departmentUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    departmentUuid: "department_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: DeleteDepartmentHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    departmentUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      departmentUuid: "department_uuid",
+    });
+  })
+);
 
 export function deleteDepartmentRequestToJSON(
   deleteDepartmentRequest: DeleteDepartmentRequest,
@@ -82,13 +85,15 @@ export const DeleteDepartmentResponse$inboundSchema: z.ZodType<
   DeleteDepartmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function deleteDepartmentResponseFromJSON(
   jsonString: string,

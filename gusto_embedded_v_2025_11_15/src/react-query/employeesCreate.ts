@@ -56,6 +56,8 @@ export type EmployeesCreateMutationError =
  * @remarks
  * Create an employee.
  *
+ *         Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+ *
  * scope: `employees:manage`
  */
 export function useEmployeesCreateMutation(

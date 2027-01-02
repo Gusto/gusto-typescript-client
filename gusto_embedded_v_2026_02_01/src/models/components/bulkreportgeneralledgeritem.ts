@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -47,8 +48,8 @@ export type BulkReportGeneralLedgerItem = {
 };
 
 /** @internal */
-export const Aggregation$outboundSchema: z.ZodNativeEnum<typeof Aggregation> = z
-  .nativeEnum(Aggregation);
+export const Aggregation$outboundSchema: z.ZodNativeEnum<typeof Aggregation> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Aggregation));
 
 /** @internal */
 export type BulkReportGeneralLedgerItem$Outbound = {
@@ -64,20 +65,22 @@ export const BulkReportGeneralLedgerItem$outboundSchema: z.ZodType<
   BulkReportGeneralLedgerItem$Outbound,
   z.ZodTypeDef,
   BulkReportGeneralLedgerItem
-> = z.object({
-  companyUuid: z.string(),
-  reportType: z.literal("general_ledger"),
-  payrollUuid: z.string(),
-  aggregation: Aggregation$outboundSchema,
-  integrationType: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    companyUuid: "company_uuid",
-    reportType: "report_type",
-    payrollUuid: "payroll_uuid",
-    integrationType: "integration_type",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    companyUuid: z.string(),
+    reportType: z.literal("general_ledger"),
+    payrollUuid: z.string(),
+    aggregation: Aggregation$outboundSchema,
+    integrationType: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      companyUuid: "company_uuid",
+      reportType: "report_type",
+      payrollUuid: "payroll_uuid",
+      integrationType: "integration_type",
+    });
+  })
+);
 
 export function bulkReportGeneralLedgerItemToJSON(
   bulkReportGeneralLedgerItem: BulkReportGeneralLedgerItem,

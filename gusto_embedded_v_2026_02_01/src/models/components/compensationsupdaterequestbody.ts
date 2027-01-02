@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import {
   FlsaStatusType,
@@ -71,8 +72,10 @@ export type CompensationsUpdateRequestBody = {
 
 /** @internal */
 export const CompensationsUpdateRequestBodyPaymentUnit$outboundSchema:
-  z.ZodNativeEnum<typeof CompensationsUpdateRequestBodyPaymentUnit> = z
-    .nativeEnum(CompensationsUpdateRequestBodyPaymentUnit);
+  z.ZodNativeEnum<typeof CompensationsUpdateRequestBodyPaymentUnit> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CompensationsUpdateRequestBodyPaymentUnit)
+    );
 
 /** @internal */
 export type CompensationsUpdateRequestBodyMinimumWages$Outbound = {
@@ -85,9 +88,11 @@ export const CompensationsUpdateRequestBodyMinimumWages$outboundSchema:
     CompensationsUpdateRequestBodyMinimumWages$Outbound,
     z.ZodTypeDef,
     CompensationsUpdateRequestBodyMinimumWages
-  > = z.object({
-    uuid: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string().optional(),
+    })
+  );
 
 export function compensationsUpdateRequestBodyMinimumWagesToJSON(
   compensationsUpdateRequestBodyMinimumWages:
@@ -119,27 +124,29 @@ export const CompensationsUpdateRequestBody$outboundSchema: z.ZodType<
   CompensationsUpdateRequestBody$Outbound,
   z.ZodTypeDef,
   CompensationsUpdateRequestBody
-> = z.object({
-  version: z.string(),
-  rate: z.string().optional(),
-  paymentUnit: CompensationsUpdateRequestBodyPaymentUnit$outboundSchema
-    .optional(),
-  flsaStatus: FlsaStatusType$outboundSchema.optional(),
-  effectiveDate: z.string().optional(),
-  title: z.string().optional(),
-  adjustForMinimumWage: z.boolean().optional(),
-  minimumWages: z.array(
-    z.lazy(() => CompensationsUpdateRequestBodyMinimumWages$outboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    paymentUnit: "payment_unit",
-    flsaStatus: "flsa_status",
-    effectiveDate: "effective_date",
-    adjustForMinimumWage: "adjust_for_minimum_wage",
-    minimumWages: "minimum_wages",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    rate: z.string().optional(),
+    paymentUnit: CompensationsUpdateRequestBodyPaymentUnit$outboundSchema
+      .optional(),
+    flsaStatus: FlsaStatusType$outboundSchema.optional(),
+    effectiveDate: z.string().optional(),
+    title: z.string().optional(),
+    adjustForMinimumWage: z.boolean().optional(),
+    minimumWages: z.array(
+      z.lazy(() => CompensationsUpdateRequestBodyMinimumWages$outboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      paymentUnit: "payment_unit",
+      flsaStatus: "flsa_status",
+      effectiveDate: "effective_date",
+      adjustForMinimumWage: "adjust_for_minimum_wage",
+      minimumWages: "minimum_wages",
+    });
+  })
+);
 
 export function compensationsUpdateRequestBodyToJSON(
   compensationsUpdateRequestBody: CompensationsUpdateRequestBody,

@@ -8,9 +8,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import { GustoEmbeddedError } from "../models/errors/gustoembeddederror.js";
 import {
   ConnectionError,
@@ -120,9 +119,14 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/v1/companies/{company_id}/pay_schedules/preview")(
+  const pathResult = encodePath(
+    "/v1/companies/{company_id}/pay_schedules/preview",
     pathParams,
   );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const query = encodeFormQuery({
     "anchor_end_of_pay_period": payload.anchor_end_of_pay_period,
@@ -130,8 +134,12 @@ async function $do(
     "day_1": payload.day_1,
     "day_2": payload.day_2,
     "end_date": payload.end_date,
+    "first_pay_period_end_day": payload.first_pay_period_end_day,
+    "first_pay_period_pay_day": payload.first_pay_period_pay_day,
     "frequency": payload.frequency,
     "pay_schedule_uuid": payload.pay_schedule_uuid,
+    "second_pay_period_end_day": payload.second_pay_period_end_day,
+    "second_pay_period_pay_day": payload.second_pay_period_pay_day,
   });
 
   const headers = new Headers(compactMap({

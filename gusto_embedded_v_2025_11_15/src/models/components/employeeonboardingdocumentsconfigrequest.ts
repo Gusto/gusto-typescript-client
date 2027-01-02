@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for updating an employee's onboarding documents configuration.
@@ -28,13 +29,15 @@ export const EmployeeOnboardingDocumentsConfigRequest$outboundSchema: z.ZodType<
   EmployeeOnboardingDocumentsConfigRequest$Outbound,
   z.ZodTypeDef,
   EmployeeOnboardingDocumentsConfigRequest
-> = z.object({
-  i9Document: z.boolean().default(false),
-}).transform((v) => {
-  return remap$(v, {
-    i9Document: "i9_document",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    i9Document: z.boolean().default(false),
+  }).transform((v) => {
+    return remap$(v, {
+      i9Document: "i9_document",
+    });
+  })
+);
 
 export function employeeOnboardingDocumentsConfigRequestToJSON(
   employeeOnboardingDocumentsConfigRequest:

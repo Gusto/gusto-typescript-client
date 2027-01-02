@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1ContractorsContractorUuidBankAccountsResponse = {
 export const GetV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -73,17 +75,19 @@ export const GetV1ContractorsContractorUuidBankAccountsRequest$outboundSchema:
     GetV1ContractorsContractorUuidBankAccountsRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorsContractorUuidBankAccountsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    contractorUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorsContractorUuidBankAccountsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      contractorUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidBankAccountsRequestToJSON(
   getV1ContractorsContractorUuidBankAccountsRequest:
@@ -102,16 +106,19 @@ export const GetV1ContractorsContractorUuidBankAccountsResponse$inboundSchema:
     GetV1ContractorsContractorUuidBankAccountsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Bank-Account-List": z.array(ContractorBankAccount$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Bank-Account-List": "contractorBankAccountList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Bank-Account-List": z.array(
+        ContractorBankAccount$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Bank-Account-List": "contractorBankAccountList",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidBankAccountsResponseFromJSON(
   jsonString: string,

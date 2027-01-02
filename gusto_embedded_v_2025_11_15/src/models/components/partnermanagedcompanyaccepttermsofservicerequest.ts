@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type PartnerManagedCompanyAcceptTermsOfServiceRequest = {
   /**
@@ -33,16 +34,18 @@ export const PartnerManagedCompanyAcceptTermsOfServiceRequest$outboundSchema:
     PartnerManagedCompanyAcceptTermsOfServiceRequest$Outbound,
     z.ZodTypeDef,
     PartnerManagedCompanyAcceptTermsOfServiceRequest
-  > = z.object({
-    email: z.string(),
-    ipAddress: z.string(),
-    externalUserId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      ipAddress: "ip_address",
-      externalUserId: "external_user_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      email: z.string(),
+      ipAddress: z.string(),
+      externalUserId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        ipAddress: "ip_address",
+        externalUserId: "external_user_id",
+      });
+    })
+  );
 
 export function partnerManagedCompanyAcceptTermsOfServiceRequestToJSON(
   partnerManagedCompanyAcceptTermsOfServiceRequest:

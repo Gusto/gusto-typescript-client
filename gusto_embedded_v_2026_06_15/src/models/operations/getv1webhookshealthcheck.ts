@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,13 +59,15 @@ export const GetV1WebhooksHealthCheckSecurity$outboundSchema: z.ZodType<
   GetV1WebhooksHealthCheckSecurity$Outbound,
   z.ZodTypeDef,
   GetV1WebhooksHealthCheckSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function getV1WebhooksHealthCheckSecurityToJSON(
   getV1WebhooksHealthCheckSecurity: GetV1WebhooksHealthCheckSecurity,
@@ -79,8 +81,10 @@ export function getV1WebhooksHealthCheckSecurityToJSON(
 
 /** @internal */
 export const GetV1WebhooksHealthCheckHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1WebhooksHealthCheckHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1WebhooksHealthCheckHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1WebhooksHealthCheckHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1WebhooksHealthCheckHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1WebhooksHealthCheckRequest$Outbound = {
@@ -92,16 +96,18 @@ export const GetV1WebhooksHealthCheckRequest$outboundSchema: z.ZodType<
   GetV1WebhooksHealthCheckRequest$Outbound,
   z.ZodTypeDef,
   GetV1WebhooksHealthCheckRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1WebhooksHealthCheckHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1WebhooksHealthCheckHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+    });
+  })
+);
 
 export function getV1WebhooksHealthCheckRequestToJSON(
   getV1WebhooksHealthCheckRequest: GetV1WebhooksHealthCheckRequest,
@@ -118,16 +124,18 @@ export const GetV1WebhooksHealthCheckResponse$inboundSchema: z.ZodType<
   GetV1WebhooksHealthCheckResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Webhooks-Health-Check-Status": WebhooksHealthCheckStatus$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Webhooks-Health-Check-Status": "webhooksHealthCheckStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Webhooks-Health-Check-Status": WebhooksHealthCheckStatus$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Webhooks-Health-Check-Status": "webhooksHealthCheckStatus",
+    });
+  })
+);
 
 export function getV1WebhooksHealthCheckResponseFromJSON(
   jsonString: string,

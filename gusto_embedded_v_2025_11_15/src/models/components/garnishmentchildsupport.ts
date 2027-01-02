@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -56,7 +56,7 @@ export type GarnishmentChildSupport = {
 /** @internal */
 export const PaymentPeriod$inboundSchema: z.ZodNativeEnum<
   typeof PaymentPeriod
-> = z.nativeEnum(PaymentPeriod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentPeriod));
 /** @internal */
 export const PaymentPeriod$outboundSchema: z.ZodNativeEnum<
   typeof PaymentPeriod
@@ -67,22 +67,24 @@ export const GarnishmentChildSupport$inboundSchema: z.ZodType<
   GarnishmentChildSupport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  state: z.string().optional(),
-  payment_period: PaymentPeriod$inboundSchema.optional(),
-  fips_code: z.string().optional(),
-  case_number: z.nullable(z.string()).optional(),
-  order_number: z.nullable(z.string()).optional(),
-  remittance_number: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payment_period": "paymentPeriod",
-    "fips_code": "fipsCode",
-    "case_number": "caseNumber",
-    "order_number": "orderNumber",
-    "remittance_number": "remittanceNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: z.string().optional(),
+    payment_period: PaymentPeriod$inboundSchema.optional(),
+    fips_code: z.string().optional(),
+    case_number: z.nullable(z.string()).optional(),
+    order_number: z.nullable(z.string()).optional(),
+    remittance_number: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payment_period": "paymentPeriod",
+      "fips_code": "fipsCode",
+      "case_number": "caseNumber",
+      "order_number": "orderNumber",
+      "remittance_number": "remittanceNumber",
+    });
+  })
+);
 /** @internal */
 export type GarnishmentChildSupport$Outbound = {
   state?: string | undefined;
@@ -98,22 +100,24 @@ export const GarnishmentChildSupport$outboundSchema: z.ZodType<
   GarnishmentChildSupport$Outbound,
   z.ZodTypeDef,
   GarnishmentChildSupport
-> = z.object({
-  state: z.string().optional(),
-  paymentPeriod: PaymentPeriod$outboundSchema.optional(),
-  fipsCode: z.string().optional(),
-  caseNumber: z.nullable(z.string()).optional(),
-  orderNumber: z.nullable(z.string()).optional(),
-  remittanceNumber: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    paymentPeriod: "payment_period",
-    fipsCode: "fips_code",
-    caseNumber: "case_number",
-    orderNumber: "order_number",
-    remittanceNumber: "remittance_number",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    state: z.string().optional(),
+    paymentPeriod: PaymentPeriod$outboundSchema.optional(),
+    fipsCode: z.string().optional(),
+    caseNumber: z.nullable(z.string()).optional(),
+    orderNumber: z.nullable(z.string()).optional(),
+    remittanceNumber: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      paymentPeriod: "payment_period",
+      fipsCode: "fips_code",
+      caseNumber: "case_number",
+      orderNumber: "order_number",
+      remittanceNumber: "remittance_number",
+    });
+  })
+);
 
 export function garnishmentChildSupportToJSON(
   garnishmentChildSupport: GarnishmentChildSupport,

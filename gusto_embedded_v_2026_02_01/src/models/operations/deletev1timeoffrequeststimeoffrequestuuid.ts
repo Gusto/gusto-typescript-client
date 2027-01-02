@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -48,8 +48,10 @@ export type DeleteV1TimeOffRequestsTimeOffRequestUuidResponse = {
 export const DeleteV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      DeleteV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -64,17 +66,19 @@ export const DeleteV1TimeOffRequestsTimeOffRequestUuidRequest$outboundSchema:
     DeleteV1TimeOffRequestsTimeOffRequestUuidRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1TimeOffRequestsTimeOffRequestUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    timeOffRequestUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      timeOffRequestUuid: "time_off_request_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1TimeOffRequestsTimeOffRequestUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      timeOffRequestUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        timeOffRequestUuid: "time_off_request_uuid",
+      });
+    })
+  );
 
 export function deleteV1TimeOffRequestsTimeOffRequestUuidRequestToJSON(
   deleteV1TimeOffRequestsTimeOffRequestUuidRequest:
@@ -93,13 +97,15 @@ export const DeleteV1TimeOffRequestsTimeOffRequestUuidResponse$inboundSchema:
     DeleteV1TimeOffRequestsTimeOffRequestUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1TimeOffRequestsTimeOffRequestUuidResponseFromJSON(
   jsonString: string,

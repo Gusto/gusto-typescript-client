@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -51,7 +51,9 @@ export type FixedCompensations = {
    * Per-workweek amounts for this compensation, one entry per workweek
    *
    * @remarks
-   * overlapping the pay period.
+   * overlapping the pay period. Empty when the compensation isn't split
+   * across workweeks, including when only a single breakdown spanning
+   * the whole pay period was submitted.
    */
   breakdowns?: Array<Breakdowns> | undefined;
 };
@@ -100,7 +102,9 @@ export type HourlyCompensations = {
    * Per-workweek hours for this compensation, one entry per workweek
    *
    * @remarks
-   * overlapping the pay period.
+   * overlapping the pay period. Empty when the compensation isn't split
+   * across workweeks, including when only a single breakdown spanning
+   * the whole pay period was submitted.
    */
   breakdowns?: Array<PayrollEmployeeCompensationsTypeBreakdowns> | undefined;
 };
@@ -370,24 +374,28 @@ export type PayrollEmployeeCompensationsType = {
 
 /** @internal */
 export const PayrollEmployeeCompensationsTypePaymentMethod$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollEmployeeCompensationsTypePaymentMethod> = z
-    .nativeEnum(PayrollEmployeeCompensationsTypePaymentMethod);
+  z.ZodNativeEnum<typeof PayrollEmployeeCompensationsTypePaymentMethod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollEmployeeCompensationsTypePaymentMethod)
+    );
 
 /** @internal */
 export const Breakdowns$inboundSchema: z.ZodType<
   Breakdowns,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  start_date: z.string().transform(v => new RFCDate(v)).optional(),
-  end_date: z.string().transform(v => new RFCDate(v)).optional(),
-  amount: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "start_date": "startDate",
-    "end_date": "endDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    start_date: z.string().transform(v => new RFCDate(v)).optional(),
+    end_date: z.string().transform(v => new RFCDate(v)).optional(),
+    amount: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "start_date": "startDate",
+      "end_date": "endDate",
+    });
+  })
+);
 
 export function breakdownsFromJSON(
   jsonString: string,
@@ -404,16 +412,18 @@ export const FixedCompensations$inboundSchema: z.ZodType<
   FixedCompensations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  amount: z.string().optional(),
-  job_uuid: z.string().optional(),
-  breakdowns: z.array(z.lazy(() => Breakdowns$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "job_uuid": "jobUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    amount: z.string().optional(),
+    job_uuid: z.string().optional(),
+    breakdowns: z.array(z.lazy(() => Breakdowns$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "job_uuid": "jobUuid",
+    });
+  })
+);
 
 export function fixedCompensationsFromJSON(
   jsonString: string,
@@ -428,16 +438,18 @@ export function fixedCompensationsFromJSON(
 /** @internal */
 export const PayrollEmployeeCompensationsTypeBreakdowns$inboundSchema:
   z.ZodType<PayrollEmployeeCompensationsTypeBreakdowns, z.ZodTypeDef, unknown> =
-    z.object({
-      start_date: z.string().transform(v => new RFCDate(v)).optional(),
-      end_date: z.string().transform(v => new RFCDate(v)).optional(),
-      hours: z.string().optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "start_date": "startDate",
-        "end_date": "endDate",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        start_date: z.string().transform(v => new RFCDate(v)).optional(),
+        end_date: z.string().transform(v => new RFCDate(v)).optional(),
+        hours: z.string().optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "start_date": "startDate",
+          "end_date": "endDate",
+        });
+      })
+    );
 
 export function payrollEmployeeCompensationsTypeBreakdownsFromJSON(
   jsonString: string,
@@ -460,23 +472,25 @@ export const HourlyCompensations$inboundSchema: z.ZodType<
   HourlyCompensations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  hours: z.string().optional(),
-  amount: z.string().optional(),
-  job_uuid: z.string().optional(),
-  compensation_multiplier: z.number().optional(),
-  flsa_status: z.string().optional(),
-  breakdowns: z.array(
-    z.lazy(() => PayrollEmployeeCompensationsTypeBreakdowns$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "job_uuid": "jobUuid",
-    "compensation_multiplier": "compensationMultiplier",
-    "flsa_status": "flsaStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    hours: z.string().optional(),
+    amount: z.string().optional(),
+    job_uuid: z.string().optional(),
+    compensation_multiplier: z.number().optional(),
+    flsa_status: z.string().optional(),
+    breakdowns: z.array(
+      z.lazy(() => PayrollEmployeeCompensationsTypeBreakdowns$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "job_uuid": "jobUuid",
+      "compensation_multiplier": "compensationMultiplier",
+      "flsa_status": "flsaStatus",
+    });
+  })
+);
 
 export function hourlyCompensationsFromJSON(
   jsonString: string,
@@ -494,17 +508,19 @@ export const PayrollEmployeeCompensationsTypePaidTimeOff$inboundSchema:
     PayrollEmployeeCompensationsTypePaidTimeOff,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    name: z.string().optional(),
-    hours: z.string().optional(),
-    final_payout_unused_hours_input: z.nullable(z.string()).optional(),
-    approved_request_hours: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "final_payout_unused_hours_input": "finalPayoutUnusedHoursInput",
-      "approved_request_hours": "approvedRequestHours",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      name: z.string().optional(),
+      hours: z.string().optional(),
+      final_payout_unused_hours_input: z.nullable(z.string()).optional(),
+      approved_request_hours: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "final_payout_unused_hours_input": "finalPayoutUnusedHoursInput",
+        "approved_request_hours": "approvedRequestHours",
+      });
+    })
+  );
 
 export function payrollEmployeeCompensationsTypePaidTimeOffFromJSON(
   jsonString: string,
@@ -527,12 +543,14 @@ export const Reimbursements$inboundSchema: z.ZodType<
   Reimbursements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  amount: z.string(),
-  description: z.nullable(z.string()),
-  uuid: z.nullable(z.string()).optional(),
-  recurring: z.boolean().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    amount: z.string(),
+    description: z.nullable(z.string()),
+    uuid: z.nullable(z.string()).optional(),
+    recurring: z.boolean().optional(),
+  })
+);
 
 export function reimbursementsFromJSON(
   jsonString: string,
@@ -546,26 +564,30 @@ export function reimbursementsFromJSON(
 
 /** @internal */
 export const OverrideType$inboundSchema: z.ZodNativeEnum<typeof OverrideType> =
-  z.nativeEnum(OverrideType);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(OverrideType));
 
 /** @internal */
 export const PayrollEmployeeCompensationsTypeAmountType$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollEmployeeCompensationsTypeAmountType> = z
-    .nativeEnum(PayrollEmployeeCompensationsTypeAmountType);
+  z.ZodNativeEnum<typeof PayrollEmployeeCompensationsTypeAmountType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollEmployeeCompensationsTypeAmountType)
+    );
 
 /** @internal */
 export const Federal$inboundSchema: z.ZodType<Federal, z.ZodTypeDef, unknown> =
-  z.object({
-    override_type: OverrideType$inboundSchema.optional(),
-    amount: z.string().optional(),
-    amount_type: PayrollEmployeeCompensationsTypeAmountType$inboundSchema
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "override_type": "overrideType",
-      "amount_type": "amountType",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      override_type: OverrideType$inboundSchema.optional(),
+      amount: z.string().optional(),
+      amount_type: PayrollEmployeeCompensationsTypeAmountType$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "override_type": "overrideType",
+        "amount_type": "amountType",
+      });
+    })
+  );
 
 export function federalFromJSON(
   jsonString: string,
@@ -579,34 +601,38 @@ export function federalFromJSON(
 
 /** @internal */
 export const PayrollEmployeeCompensationsTypeOverrideType$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollEmployeeCompensationsTypeOverrideType> = z
-    .nativeEnum(PayrollEmployeeCompensationsTypeOverrideType);
+  z.ZodNativeEnum<typeof PayrollEmployeeCompensationsTypeOverrideType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollEmployeeCompensationsTypeOverrideType)
+    );
 
 /** @internal */
 export const PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType$inboundSchema:
   z.ZodNativeEnum<
     typeof PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType
-  > = z.nativeEnum(
-    PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType)
   );
 
 /** @internal */
-export const State$inboundSchema: z.ZodType<State, z.ZodTypeDef, unknown> = z
-  .object({
-    employee_state_field_uuid: z.string().optional(),
-    override_type: PayrollEmployeeCompensationsTypeOverrideType$inboundSchema
-      .optional(),
-    amount: z.string().optional(),
-    amount_type:
-      PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType$inboundSchema
+export const State$inboundSchema: z.ZodType<State, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employee_state_field_uuid: z.string().optional(),
+      override_type: PayrollEmployeeCompensationsTypeOverrideType$inboundSchema
         .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "employee_state_field_uuid": "employeeStateFieldUuid",
-      "override_type": "overrideType",
-      "amount_type": "amountType",
-    });
-  });
+      amount: z.string().optional(),
+      amount_type:
+        PayrollEmployeeCompensationsTypeCustomWithholdingsAmountType$inboundSchema
+          .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "employee_state_field_uuid": "employeeStateFieldUuid",
+        "override_type": "overrideType",
+        "amount_type": "amountType",
+      });
+    })
+  );
 
 export function stateFromJSON(
   jsonString: string,
@@ -623,10 +649,12 @@ export const CustomWithholdings$inboundSchema: z.ZodType<
   CustomWithholdings,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  federal: z.nullable(z.lazy(() => Federal$inboundSchema)).optional(),
-  state: z.array(z.lazy(() => State$inboundSchema)).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    federal: z.nullable(z.lazy(() => Federal$inboundSchema)).optional(),
+    state: z.array(z.lazy(() => State$inboundSchema)).optional(),
+  })
+);
 
 export function customWithholdingsFromJSON(
   jsonString: string,
@@ -639,26 +667,28 @@ export function customWithholdingsFromJSON(
 }
 
 /** @internal */
-export const AmountType$inboundSchema: z.ZodNativeEnum<typeof AmountType> = z
-  .nativeEnum(AmountType);
+export const AmountType$inboundSchema: z.ZodNativeEnum<typeof AmountType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AmountType));
 
 /** @internal */
 export const Deductions$inboundSchema: z.ZodType<
   Deductions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  amount: z.number().optional(),
-  amount_type: AmountType$inboundSchema.optional(),
-  uuid: z.string().optional(),
-  updatable_via_payroll: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "amount_type": "amountType",
-    "updatable_via_payroll": "updatableViaPayroll",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    amount: z.number().optional(),
+    amount_type: AmountType$inboundSchema.optional(),
+    uuid: z.string().optional(),
+    updatable_via_payroll: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "amount_type": "amountType",
+      "updatable_via_payroll": "updatableViaPayroll",
+    });
+  })
+);
 
 export function deductionsFromJSON(
   jsonString: string,
@@ -675,48 +705,51 @@ export const PayrollEmployeeCompensationsType$inboundSchema: z.ZodType<
   PayrollEmployeeCompensationsType,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  excluded: z.boolean().optional(),
-  first_name: z.nullable(z.string()).optional(),
-  preferred_first_name: z.nullable(z.string()).optional(),
-  last_name: z.nullable(z.string()).optional(),
-  gross_pay: z.nullable(z.number()).optional(),
-  net_pay: z.nullable(z.number()).optional(),
-  check_amount: z.nullable(z.number()).optional(),
-  payment_method: z.nullable(
-    PayrollEmployeeCompensationsTypePaymentMethod$inboundSchema,
-  ).optional(),
-  memo: z.nullable(z.string()).optional(),
-  fixed_compensations: z.array(z.lazy(() => FixedCompensations$inboundSchema))
-    .optional(),
-  hourly_compensations: z.array(z.lazy(() => HourlyCompensations$inboundSchema))
-    .optional(),
-  paid_time_off: z.array(
-    z.lazy(() => PayrollEmployeeCompensationsTypePaidTimeOff$inboundSchema),
-  ).optional(),
-  reimbursements: z.array(z.lazy(() => Reimbursements$inboundSchema))
-    .optional(),
-  custom_withholdings: z.lazy(() => CustomWithholdings$inboundSchema)
-    .optional(),
-  version: z.any().optional(),
-  deductions: z.array(z.lazy(() => Deductions$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "first_name": "firstName",
-    "preferred_first_name": "preferredFirstName",
-    "last_name": "lastName",
-    "gross_pay": "grossPay",
-    "net_pay": "netPay",
-    "check_amount": "checkAmount",
-    "payment_method": "paymentMethod",
-    "fixed_compensations": "fixedCompensations",
-    "hourly_compensations": "hourlyCompensations",
-    "paid_time_off": "paidTimeOff",
-    "custom_withholdings": "customWithholdings",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    excluded: z.boolean().optional(),
+    first_name: z.nullable(z.string()).optional(),
+    preferred_first_name: z.nullable(z.string()).optional(),
+    last_name: z.nullable(z.string()).optional(),
+    gross_pay: z.nullable(z.number()).optional(),
+    net_pay: z.nullable(z.number()).optional(),
+    check_amount: z.nullable(z.number()).optional(),
+    payment_method: z.nullable(
+      PayrollEmployeeCompensationsTypePaymentMethod$inboundSchema,
+    ).optional(),
+    memo: z.nullable(z.string()).optional(),
+    fixed_compensations: z.array(z.lazy(() => FixedCompensations$inboundSchema))
+      .optional(),
+    hourly_compensations: z.array(
+      z.lazy(() => HourlyCompensations$inboundSchema),
+    ).optional(),
+    paid_time_off: z.array(
+      z.lazy(() => PayrollEmployeeCompensationsTypePaidTimeOff$inboundSchema),
+    ).optional(),
+    reimbursements: z.array(z.lazy(() => Reimbursements$inboundSchema))
+      .optional(),
+    custom_withholdings: z.lazy(() => CustomWithholdings$inboundSchema)
+      .optional(),
+    version: z.any().optional(),
+    deductions: z.array(z.lazy(() => Deductions$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "first_name": "firstName",
+      "preferred_first_name": "preferredFirstName",
+      "last_name": "lastName",
+      "gross_pay": "grossPay",
+      "net_pay": "netPay",
+      "check_amount": "checkAmount",
+      "payment_method": "paymentMethod",
+      "fixed_compensations": "fixedCompensations",
+      "hourly_compensations": "hourlyCompensations",
+      "paid_time_off": "paidTimeOff",
+      "custom_withholdings": "customWithholdings",
+    });
+  })
+);
 
 export function payrollEmployeeCompensationsTypeFromJSON(
   jsonString: string,

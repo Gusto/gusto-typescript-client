@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
   TaxRequirementsValue,
   TaxRequirementsValue$Outbound,
@@ -48,10 +49,12 @@ export const Requirements$outboundSchema: z.ZodType<
   Requirements$Outbound,
   z.ZodTypeDef,
   Requirements
-> = z.object({
-  key: z.string(),
-  value: z.nullable(TaxRequirementsValue$outboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string(),
+    value: z.nullable(TaxRequirementsValue$outboundSchema).optional(),
+  })
+);
 
 export function requirementsToJSON(requirements: Requirements): string {
   return JSON.stringify(Requirements$outboundSchema.parse(requirements));
@@ -70,16 +73,18 @@ export const TaxRequirementSetUpdate$outboundSchema: z.ZodType<
   TaxRequirementSetUpdate$Outbound,
   z.ZodTypeDef,
   TaxRequirementSetUpdate
-> = z.object({
-  key: z.string(),
-  state: z.string(),
-  effectiveFrom: z.nullable(z.string()).optional(),
-  requirements: z.array(z.lazy(() => Requirements$outboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    effectiveFrom: "effective_from",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.string(),
+    state: z.string(),
+    effectiveFrom: z.nullable(z.string()).optional(),
+    requirements: z.array(z.lazy(() => Requirements$outboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      effectiveFrom: "effective_from",
+    });
+  })
+);
 
 export function taxRequirementSetUpdateToJSON(
   taxRequirementSetUpdate: TaxRequirementSetUpdate,

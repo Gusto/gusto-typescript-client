@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,7 +62,9 @@ export type PostV1CompaniesCompanyUuidContractorsResponse = {
 export const PostV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostV1CompaniesCompanyUuidContractorsRequest$Outbound = {
@@ -77,19 +79,21 @@ export const PostV1CompaniesCompanyUuidContractorsRequest$outboundSchema:
     PostV1CompaniesCompanyUuidContractorsRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidContractorsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-    contractorCreateRequestBody: ContractorCreateRequestBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      contractorCreateRequestBody: "Contractor-Create-Request-Body",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyUuidContractorsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+      contractorCreateRequestBody: ContractorCreateRequestBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        contractorCreateRequestBody: "Contractor-Create-Request-Body",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidContractorsRequestToJSON(
   postV1CompaniesCompanyUuidContractorsRequest:
@@ -108,15 +112,17 @@ export const PostV1CompaniesCompanyUuidContractorsResponse$inboundSchema:
     PostV1CompaniesCompanyUuidContractorsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    Contractor: Contractor$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor": "contractor",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      Contractor: Contractor$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor": "contractor",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidContractorsResponseFromJSON(
   jsonString: string,

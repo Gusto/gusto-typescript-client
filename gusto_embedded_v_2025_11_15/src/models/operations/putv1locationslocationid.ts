@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -71,8 +71,10 @@ export type PutV1LocationsLocationIdResponse = {
 
 /** @internal */
 export const PutV1LocationsLocationIdHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1LocationsLocationIdHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1LocationsLocationIdHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1LocationsLocationIdHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1LocationsLocationIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1LocationsLocationIdRequestBody$Outbound = {
@@ -93,26 +95,28 @@ export const PutV1LocationsLocationIdRequestBody$outboundSchema: z.ZodType<
   PutV1LocationsLocationIdRequestBody$Outbound,
   z.ZodTypeDef,
   PutV1LocationsLocationIdRequestBody
-> = z.object({
-  version: z.string(),
-  phoneNumber: z.string().optional(),
-  street1: z.string().optional(),
-  street2: z.nullable(z.string()).optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().optional(),
-  mailingAddress: z.boolean().optional(),
-  filingAddress: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    phoneNumber: "phone_number",
-    street1: "street_1",
-    street2: "street_2",
-    mailingAddress: "mailing_address",
-    filingAddress: "filing_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    phoneNumber: z.string().optional(),
+    street1: z.string().optional(),
+    street2: z.nullable(z.string()).optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().optional(),
+    mailingAddress: z.boolean().optional(),
+    filingAddress: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      phoneNumber: "phone_number",
+      street1: "street_1",
+      street2: "street_2",
+      mailingAddress: "mailing_address",
+      filingAddress: "filing_address",
+    });
+  })
+);
 
 export function putV1LocationsLocationIdRequestBodyToJSON(
   putV1LocationsLocationIdRequestBody: PutV1LocationsLocationIdRequestBody,
@@ -136,20 +140,24 @@ export const PutV1LocationsLocationIdRequest$outboundSchema: z.ZodType<
   PutV1LocationsLocationIdRequest$Outbound,
   z.ZodTypeDef,
   PutV1LocationsLocationIdRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1LocationsLocationIdHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1LocationsLocationIdHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    locationId: z.string(),
+    requestBody: z.lazy(() =>
+      PutV1LocationsLocationIdRequestBody$outboundSchema
     ),
-  locationId: z.string(),
-  requestBody: z.lazy(() => PutV1LocationsLocationIdRequestBody$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    locationId: "location_id",
-    requestBody: "RequestBody",
-  });
-});
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      locationId: "location_id",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1LocationsLocationIdRequestToJSON(
   putV1LocationsLocationIdRequest: PutV1LocationsLocationIdRequest,
@@ -166,15 +174,17 @@ export const PutV1LocationsLocationIdResponse$inboundSchema: z.ZodType<
   PutV1LocationsLocationIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Location: Location$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Location": "location",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Location: Location$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Location": "location",
+    });
+  })
+);
 
 export function putV1LocationsLocationIdResponseFromJSON(
   jsonString: string,

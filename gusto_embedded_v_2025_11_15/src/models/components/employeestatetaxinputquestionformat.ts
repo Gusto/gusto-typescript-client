@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -42,7 +42,9 @@ export const EmployeeStateTaxInputQuestionFormatValue$inboundSchema: z.ZodType<
   EmployeeStateTaxInputQuestionFormatValue,
   z.ZodTypeDef,
   unknown
-> = z.union([z.string(), z.boolean(), z.number()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.string(), z.boolean(), z.number()])
+);
 
 export function employeeStateTaxInputQuestionFormatValueFromJSON(
   jsonString: string,
@@ -63,10 +65,12 @@ export function employeeStateTaxInputQuestionFormatValueFromJSON(
 /** @internal */
 export const EmployeeStateTaxInputQuestionFormatOptions$inboundSchema:
   z.ZodType<EmployeeStateTaxInputQuestionFormatOptions, z.ZodTypeDef, unknown> =
-    z.object({
-      value: z.union([z.string(), z.boolean(), z.number()]).optional(),
-      label: z.string(),
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        value: z.union([z.string(), z.boolean(), z.number()]).optional(),
+        label: z.string(),
+      })
+    );
 
 export function employeeStateTaxInputQuestionFormatOptionsFromJSON(
   jsonString: string,
@@ -89,12 +93,14 @@ export const EmployeeStateTaxInputQuestionFormat$inboundSchema: z.ZodType<
   EmployeeStateTaxInputQuestionFormat,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.string(),
-  options: z.array(
-    z.lazy(() => EmployeeStateTaxInputQuestionFormatOptions$inboundSchema),
-  ).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    options: z.array(
+      z.lazy(() => EmployeeStateTaxInputQuestionFormatOptions$inboundSchema),
+    ).optional(),
+  })
+);
 
 export function employeeStateTaxInputQuestionFormatFromJSON(
   jsonString: string,

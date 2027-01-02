@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -39,20 +39,22 @@ export const I9AuthorizationDocument$inboundSchema: z.ZodType<
   I9AuthorizationDocument,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  document_type: z.string(),
-  document_title: z.string(),
-  expiration_date: z.nullable(z.string()).optional(),
-  issuing_authority: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "document_type": "documentType",
-    "document_title": "documentTitle",
-    "expiration_date": "expirationDate",
-    "issuing_authority": "issuingAuthority",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    document_type: z.string(),
+    document_title: z.string(),
+    expiration_date: z.nullable(z.string()).optional(),
+    issuing_authority: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "document_type": "documentType",
+      "document_title": "documentTitle",
+      "expiration_date": "expirationDate",
+      "issuing_authority": "issuingAuthority",
+    });
+  })
+);
 
 export function i9AuthorizationDocumentFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -32,18 +32,20 @@ export const Industry$inboundSchema: z.ZodType<
   Industry,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string().optional(),
-  title: z.nullable(z.string()).optional(),
-  naics_code: z.nullable(z.string()).optional(),
-  sic_codes: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "naics_code": "naicsCode",
-    "sic_codes": "sicCodes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string().optional(),
+    title: z.nullable(z.string()).optional(),
+    naics_code: z.nullable(z.string()).optional(),
+    sic_codes: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "naics_code": "naicsCode",
+      "sic_codes": "sicCodes",
+    });
+  })
+);
 
 export function industryFromJSON(
   jsonString: string,

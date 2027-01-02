@@ -8,9 +8,8 @@ import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import { GustoEmbeddedError } from "../models/errors/gustoembeddederror.js";
 import {
   ConnectionError,
@@ -25,6 +24,10 @@ import {
 } from "../models/errors/notfounderrorobject.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
+import {
+  ServiceUnavailableErrorObject,
+  ServiceUnavailableErrorObject$inboundSchema,
+} from "../models/errors/serviceunavailableerrorobject.js";
 import {
   UnprocessableEntityError,
   UnprocessableEntityError$inboundSchema,
@@ -63,6 +66,7 @@ export function industrySelectionUpdate(
     PutV1CompanyIndustryResponse,
     | NotFoundErrorObject
     | UnprocessableEntityError
+    | ServiceUnavailableErrorObject
     | GustoEmbeddedError
     | ResponseValidationError
     | ConnectionError
@@ -90,6 +94,7 @@ async function $do(
       PutV1CompanyIndustryResponse,
       | NotFoundErrorObject
       | UnprocessableEntityError
+      | ServiceUnavailableErrorObject
       | GustoEmbeddedError
       | ResponseValidationError
       | ConnectionError
@@ -123,9 +128,14 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/v1/companies/{company_id}/industry_selection")(
+  const pathResult = encodePath(
+    "/v1/companies/{company_id}/industry_selection",
     pathParams,
   );
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
 
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
@@ -193,6 +203,7 @@ async function $do(
     PutV1CompanyIndustryResponse,
     | NotFoundErrorObject
     | UnprocessableEntityError
+    | ServiceUnavailableErrorObject
     | GustoEmbeddedError
     | ResponseValidationError
     | ConnectionError
@@ -207,6 +218,7 @@ async function $do(
     }),
     M.jsonErr(404, NotFoundErrorObject$inboundSchema),
     M.jsonErr(422, UnprocessableEntityError$inboundSchema),
+    M.jsonErr(503, ServiceUnavailableErrorObject$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

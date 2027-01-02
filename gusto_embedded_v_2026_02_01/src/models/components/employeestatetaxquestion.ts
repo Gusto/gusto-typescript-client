@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -39,19 +39,21 @@ export const EmployeeStateTaxQuestion$inboundSchema: z.ZodType<
   EmployeeStateTaxQuestion,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  label: z.string(),
-  description: z.nullable(z.string()),
-  key: z.string(),
-  is_question_for_admin_only: z.boolean(),
-  input_question_format: EmployeeStateTaxInputQuestionFormat$inboundSchema,
-  answers: z.array(EmployeeStateTaxAnswer$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "is_question_for_admin_only": "isQuestionForAdminOnly",
-    "input_question_format": "inputQuestionFormat",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    label: z.string(),
+    description: z.nullable(z.string()),
+    key: z.string(),
+    is_question_for_admin_only: z.boolean(),
+    input_question_format: EmployeeStateTaxInputQuestionFormat$inboundSchema,
+    answers: z.array(EmployeeStateTaxAnswer$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "is_question_for_admin_only": "isQuestionForAdminOnly",
+      "input_question_format": "inputQuestionFormat",
+    });
+  })
+);
 
 export function employeeStateTaxQuestionFromJSON(
   jsonString: string,

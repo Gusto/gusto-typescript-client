@@ -12,8 +12,8 @@ let value: SalaryEstimate = {
   employeeUuid: "<id>",
   annualNetRevenue: "<value>",
   zipCode: "65281-1598",
-  createdAt: new Date("2024-12-17T14:52:38.765Z"),
-  updatedAt: new Date("2026-01-15T06:58:43.715Z"),
+  createdAt: new Date("2025-12-18T07:10:39.825Z"),
+  updatedAt: new Date("2027-01-15T14:39:30.865Z"),
   occupations: [
     {
       code: "<value>",

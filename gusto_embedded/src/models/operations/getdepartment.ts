@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -51,9 +51,10 @@ export type GetDepartmentResponse = {
 
 /** @internal */
 export const GetDepartmentHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetDepartmentHeaderXGustoAPIVersion> = z.nativeEnum(
-    GetDepartmentHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof GetDepartmentHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetDepartmentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetDepartmentRequest$Outbound = {
@@ -66,17 +67,18 @@ export const GetDepartmentRequest$outboundSchema: z.ZodType<
   GetDepartmentRequest$Outbound,
   z.ZodTypeDef,
   GetDepartmentRequest
-> = z.object({
-  xGustoAPIVersion: GetDepartmentHeaderXGustoAPIVersion$outboundSchema.default(
-    "2025-06-15",
-  ),
-  departmentUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    departmentUuid: "department_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetDepartmentHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    departmentUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      departmentUuid: "department_uuid",
+    });
+  })
+);
 
 export function getDepartmentRequestToJSON(
   getDepartmentRequest: GetDepartmentRequest,
@@ -91,15 +93,17 @@ export const GetDepartmentResponse$inboundSchema: z.ZodType<
   GetDepartmentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Department: Department$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Department": "department",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Department: Department$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Department": "department",
+    });
+  })
+);
 
 export function getDepartmentResponseFromJSON(
   jsonString: string,

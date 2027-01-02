@@ -14,6 +14,7 @@ let value: PutV1CompaniesCompanyIdFederalTaxDetailsRequest = {
     taxPayerType: "LLP",
     filingForm: "944",
     taxableAsScorp: false,
+    ssaEmployerPin: "S-123456-7",
   },
 };
 ```

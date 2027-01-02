@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -48,9 +48,11 @@ export const DepartmentEmployees$inboundSchema: z.ZodType<
   DepartmentEmployees,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function departmentEmployeesFromJSON(
   jsonString: string,
@@ -67,9 +69,11 @@ export const Contractors$inboundSchema: z.ZodType<
   Contractors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function contractorsFromJSON(
   jsonString: string,
@@ -86,19 +90,21 @@ export const Department$inboundSchema: z.ZodType<
   Department,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string().optional(),
-  uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  title: z.string().optional(),
-  employees: z.array(z.lazy(() => DepartmentEmployees$inboundSchema))
-    .optional(),
-  contractors: z.array(z.lazy(() => Contractors$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string().optional(),
+    uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    title: z.string().optional(),
+    employees: z.array(z.lazy(() => DepartmentEmployees$inboundSchema))
+      .optional(),
+    contractors: z.array(z.lazy(() => Contractors$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+    });
+  })
+);
 
 export function departmentFromJSON(
   jsonString: string,

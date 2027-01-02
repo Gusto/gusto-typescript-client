@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type WireInRequestUpdateRequestBody = {
   /**
@@ -37,19 +38,21 @@ export const WireInRequestUpdateRequestBody$outboundSchema: z.ZodType<
   WireInRequestUpdateRequestBody$Outbound,
   z.ZodTypeDef,
   WireInRequestUpdateRequestBody
-> = z.object({
-  dateSent: z.string(),
-  bankName: z.string(),
-  amountSent: z.string(),
-  additionalNotes: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    dateSent: "date_sent",
-    bankName: "bank_name",
-    amountSent: "amount_sent",
-    additionalNotes: "additional_notes",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    dateSent: z.string(),
+    bankName: z.string(),
+    amountSent: z.string(),
+    additionalNotes: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      dateSent: "date_sent",
+      bankName: "bank_name",
+      amountSent: "amount_sent",
+      additionalNotes: "additional_notes",
+    });
+  })
+);
 
 export function wireInRequestUpdateRequestBodyToJSON(
   wireInRequestUpdateRequestBody: WireInRequestUpdateRequestBody,

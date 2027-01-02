@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -39,18 +39,20 @@ export const PaymentMethodBankAccount$inboundSchema: z.ZodType<
   PaymentMethodBankAccount,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  name: z.string().optional(),
-  hidden_account_number: z.string().optional(),
-  priority: z.number().int().optional(),
-  split_amount: z.nullable(z.number().int()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "hidden_account_number": "hiddenAccountNumber",
-    "split_amount": "splitAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    name: z.string().optional(),
+    hidden_account_number: z.string().optional(),
+    priority: z.number().int().optional(),
+    split_amount: z.nullable(z.number().int()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "hidden_account_number": "hiddenAccountNumber",
+      "split_amount": "splitAmount",
+    });
+  })
+);
 
 export function paymentMethodBankAccountFromJSON(
   jsonString: string,

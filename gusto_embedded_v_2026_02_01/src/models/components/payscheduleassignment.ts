@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -60,30 +60,32 @@ export type PayScheduleAssignment = {
 /** @internal */
 export const PayScheduleAssignmentType$inboundSchema: z.ZodNativeEnum<
   typeof PayScheduleAssignmentType
-> = z.nativeEnum(PayScheduleAssignmentType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayScheduleAssignmentType));
 
 /** @internal */
 export const PayScheduleAssignment$inboundSchema: z.ZodType<
   PayScheduleAssignment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.nullable(PayScheduleAssignmentType$inboundSchema).optional(),
-  hourly_pay_schedule_uuid: z.nullable(z.string()).optional(),
-  salaried_pay_schedule_uuid: z.nullable(z.string()).optional(),
-  default_pay_schedule_uuid: z.nullable(z.string()).optional(),
-  employees: z.nullable(z.array(PayScheduleAssignmentEmployee$inboundSchema))
-    .optional(),
-  departments: z.nullable(
-    z.array(PayScheduleAssignmentDepartment$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "hourly_pay_schedule_uuid": "hourlyPayScheduleUuid",
-    "salaried_pay_schedule_uuid": "salariedPayScheduleUuid",
-    "default_pay_schedule_uuid": "defaultPayScheduleUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(PayScheduleAssignmentType$inboundSchema).optional(),
+    hourly_pay_schedule_uuid: z.nullable(z.string()).optional(),
+    salaried_pay_schedule_uuid: z.nullable(z.string()).optional(),
+    default_pay_schedule_uuid: z.nullable(z.string()).optional(),
+    employees: z.nullable(z.array(PayScheduleAssignmentEmployee$inboundSchema))
+      .optional(),
+    departments: z.nullable(
+      z.array(PayScheduleAssignmentDepartment$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "hourly_pay_schedule_uuid": "hourlyPayScheduleUuid",
+      "salaried_pay_schedule_uuid": "salariedPayScheduleUuid",
+      "default_pay_schedule_uuid": "defaultPayScheduleUuid",
+    });
+  })
+);
 
 export function payScheduleAssignmentFromJSON(
   jsonString: string,

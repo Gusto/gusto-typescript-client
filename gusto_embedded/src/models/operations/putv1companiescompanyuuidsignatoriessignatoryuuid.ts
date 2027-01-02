@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -64,8 +64,10 @@ export type PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponse = {
 export const PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -83,21 +85,23 @@ export const PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest$outboundSc
     PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyUuid: z.string(),
-    signatoryUuid: z.string(),
-    signatoryUpdateRequest: SignatoryUpdateRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      signatoryUuid: "signatory_uuid",
-      signatoryUpdateRequest: "Signatory-Update-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyUuid: z.string(),
+      signatoryUuid: z.string(),
+      signatoryUpdateRequest: SignatoryUpdateRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        signatoryUuid: "signatory_uuid",
+        signatoryUpdateRequest: "Signatory-Update-Request",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequestToJSON(
   putV1CompaniesCompanyUuidSignatoriesSignatoryUuidRequest:
@@ -115,15 +119,17 @@ export const PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponse$inboundSc
     PutV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    Signatory: Signatory$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Signatory": "signatory",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      Signatory: Signatory$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Signatory": "signatory",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidSignatoriesSignatoryUuidResponseFromJSON(
   jsonString: string,

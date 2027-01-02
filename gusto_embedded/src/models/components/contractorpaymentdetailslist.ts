@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -60,34 +60,38 @@ export type ContractorPaymentDetailsList = {
 
 /** @internal */
 export const ContractorPaymentDetailsListPaymentMethod$inboundSchema:
-  z.ZodNativeEnum<typeof ContractorPaymentDetailsListPaymentMethod> = z
-    .nativeEnum(ContractorPaymentDetailsListPaymentMethod);
+  z.ZodNativeEnum<typeof ContractorPaymentDetailsListPaymentMethod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ContractorPaymentDetailsListPaymentMethod)
+    );
 
 /** @internal */
-export const SplitBy$inboundSchema: z.ZodNativeEnum<typeof SplitBy> = z
-  .nativeEnum(SplitBy);
+export const SplitBy$inboundSchema: z.ZodNativeEnum<typeof SplitBy> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SplitBy));
 
 /** @internal */
-export const Splits$inboundSchema: z.ZodType<Splits, z.ZodTypeDef, unknown> = z
-  .object({
-    bank_account_uuid: z.string().optional(),
-    name: z.string().optional(),
-    hidden_account_number: z.string().optional(),
-    encrypted_account_number: z.nullable(z.string()).optional(),
-    routing_number: z.string().optional(),
-    priority: z.number().int().optional(),
-    split_amount: z.nullable(z.number()).optional(),
-    account_type: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "bank_account_uuid": "bankAccountUuid",
-      "hidden_account_number": "hiddenAccountNumber",
-      "encrypted_account_number": "encryptedAccountNumber",
-      "routing_number": "routingNumber",
-      "split_amount": "splitAmount",
-      "account_type": "accountType",
-    });
-  });
+export const Splits$inboundSchema: z.ZodType<Splits, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      bank_account_uuid: z.string().optional(),
+      name: z.string().optional(),
+      hidden_account_number: z.string().optional(),
+      encrypted_account_number: z.nullable(z.string()).optional(),
+      routing_number: z.string().optional(),
+      priority: z.number().int().optional(),
+      split_amount: z.nullable(z.number()).optional(),
+      account_type: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "bank_account_uuid": "bankAccountUuid",
+        "hidden_account_number": "hiddenAccountNumber",
+        "encrypted_account_number": "encryptedAccountNumber",
+        "routing_number": "routingNumber",
+        "split_amount": "splitAmount",
+        "account_type": "accountType",
+      });
+    })
+  );
 
 export function splitsFromJSON(
   jsonString: string,
@@ -104,23 +108,25 @@ export const ContractorPaymentDetailsList$inboundSchema: z.ZodType<
   ContractorPaymentDetailsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  contractor_uuid: z.string().optional(),
-  payment_method: ContractorPaymentDetailsListPaymentMethod$inboundSchema
-    .optional(),
-  first_name: z.string().optional(),
-  last_name: z.string().optional(),
-  split_by: z.nullable(SplitBy$inboundSchema).optional(),
-  splits: z.nullable(z.array(z.lazy(() => Splits$inboundSchema))).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "contractor_uuid": "contractorUuid",
-    "payment_method": "paymentMethod",
-    "first_name": "firstName",
-    "last_name": "lastName",
-    "split_by": "splitBy",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    contractor_uuid: z.string().optional(),
+    payment_method: ContractorPaymentDetailsListPaymentMethod$inboundSchema
+      .optional(),
+    first_name: z.string().optional(),
+    last_name: z.string().optional(),
+    split_by: z.nullable(SplitBy$inboundSchema).optional(),
+    splits: z.nullable(z.array(z.lazy(() => Splits$inboundSchema))).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "contractor_uuid": "contractorUuid",
+      "payment_method": "paymentMethod",
+      "first_name": "firstName",
+      "last_name": "lastName",
+      "split_by": "splitBy",
+    });
+  })
+);
 
 export function contractorPaymentDetailsListFromJSON(
   jsonString: string,

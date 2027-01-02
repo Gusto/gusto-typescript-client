@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -70,37 +70,39 @@ export type BulkReport = {
 /** @internal */
 export const BulkReportStatus$inboundSchema: z.ZodNativeEnum<
   typeof BulkReportStatus
-> = z.nativeEnum(BulkReportStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BulkReportStatus));
 
 /** @internal */
 export const BulkReport$inboundSchema: z.ZodType<
   BulkReport,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  status: BulkReportStatus$inboundSchema,
-  submitted_at: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  completed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ),
-  submitted_items: z.number().int(),
-  partner_uuid: z.string().optional(),
-  processed_items: z.number().int().optional(),
-  report_url: z.nullable(z.string()).optional(),
-  companies: z.array(BulkReportCompany$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "submitted_at": "submittedAt",
-    "completed_at": "completedAt",
-    "submitted_items": "submittedItems",
-    "partner_uuid": "partnerUuid",
-    "processed_items": "processedItems",
-    "report_url": "reportUrl",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    status: BulkReportStatus$inboundSchema,
+    submitted_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    completed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ),
+    submitted_items: z.number().int(),
+    partner_uuid: z.string().optional(),
+    processed_items: z.number().int().optional(),
+    report_url: z.nullable(z.string()).optional(),
+    companies: z.array(BulkReportCompany$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "submitted_at": "submittedAt",
+      "completed_at": "completedAt",
+      "submitted_items": "submittedItems",
+      "partner_uuid": "partnerUuid",
+      "processed_items": "processedItems",
+      "report_url": "reportUrl",
+    });
+  })
+);
 
 export function bulkReportFromJSON(
   jsonString: string,

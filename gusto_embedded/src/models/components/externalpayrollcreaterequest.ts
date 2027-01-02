@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
 /**
@@ -36,17 +37,19 @@ export const ExternalPayrollCreateRequest$outboundSchema: z.ZodType<
   ExternalPayrollCreateRequest$Outbound,
   z.ZodTypeDef,
   ExternalPayrollCreateRequest
-> = z.object({
-  checkDate: z.instanceof(RFCDate).transform(v => v.toString()),
-  paymentPeriodStartDate: z.instanceof(RFCDate).transform(v => v.toString()),
-  paymentPeriodEndDate: z.instanceof(RFCDate).transform(v => v.toString()),
-}).transform((v) => {
-  return remap$(v, {
-    checkDate: "check_date",
-    paymentPeriodStartDate: "payment_period_start_date",
-    paymentPeriodEndDate: "payment_period_end_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    checkDate: z.instanceof(RFCDate).transform(v => v.toString()),
+    paymentPeriodStartDate: z.instanceof(RFCDate).transform(v => v.toString()),
+    paymentPeriodEndDate: z.instanceof(RFCDate).transform(v => v.toString()),
+  }).transform((v) => {
+    return remap$(v, {
+      checkDate: "check_date",
+      paymentPeriodStartDate: "payment_period_start_date",
+      paymentPeriodEndDate: "payment_period_end_date",
+    });
+  })
+);
 
 export function externalPayrollCreateRequestToJSON(
   externalPayrollCreateRequest: ExternalPayrollCreateRequest,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -75,13 +75,15 @@ export const GetInvoicesInvoicePeriodSecurity$outboundSchema: z.ZodType<
   GetInvoicesInvoicePeriodSecurity$Outbound,
   z.ZodTypeDef,
   GetInvoicesInvoicePeriodSecurity
-> = z.object({
-  systemAccessAuth: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    systemAccessAuth: "SystemAccessAuth",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    systemAccessAuth: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      systemAccessAuth: "SystemAccessAuth",
+    });
+  })
+);
 
 export function getInvoicesInvoicePeriodSecurityToJSON(
   getInvoicesInvoicePeriodSecurity: GetInvoicesInvoicePeriodSecurity,
@@ -95,8 +97,10 @@ export function getInvoicesInvoicePeriodSecurityToJSON(
 
 /** @internal */
 export const GetInvoicesInvoicePeriodHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetInvoicesInvoicePeriodHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetInvoicesInvoicePeriodHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetInvoicesInvoicePeriodHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetInvoicesInvoicePeriodHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetInvoicesInvoicePeriodRequest$Outbound = {
@@ -112,22 +116,24 @@ export const GetInvoicesInvoicePeriodRequest$outboundSchema: z.ZodType<
   GetInvoicesInvoicePeriodRequest$Outbound,
   z.ZodTypeDef,
   GetInvoicesInvoicePeriodRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetInvoicesInvoicePeriodHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
-    ),
-  invoicePeriod: z.string(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-  companyUuids: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    invoicePeriod: "invoice_period",
-    companyUuids: "company_uuids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetInvoicesInvoicePeriodHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    invoicePeriod: z.string(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+    companyUuids: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      invoicePeriod: "invoice_period",
+      companyUuids: "company_uuids",
+    });
+  })
+);
 
 export function getInvoicesInvoicePeriodRequestToJSON(
   getInvoicesInvoicePeriodRequest: GetInvoicesInvoicePeriodRequest,
@@ -144,15 +150,17 @@ export const GetInvoicesInvoicePeriodResponse$inboundSchema: z.ZodType<
   GetInvoicesInvoicePeriodResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Invoice-Data": InvoiceData$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Invoice-Data": "invoiceData",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Invoice-Data": InvoiceData$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Invoice-Data": "invoiceData",
+    });
+  })
+);
 
 export function getInvoicesInvoicePeriodResponseFromJSON(
   jsonString: string,
