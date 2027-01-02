@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -36,19 +36,21 @@ export const PaySchedulePreviewPayPeriod$inboundSchema: z.ZodType<
   PaySchedulePreviewPayPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  check_date: z.string().transform(v => new RFCDate(v)),
-  start_date: z.string().transform(v => new RFCDate(v)),
-  run_payroll_by: z.string().transform(v => new RFCDate(v)),
-  end_date: z.string().transform(v => new RFCDate(v)),
-}).transform((v) => {
-  return remap$(v, {
-    "check_date": "checkDate",
-    "start_date": "startDate",
-    "run_payroll_by": "runPayrollBy",
-    "end_date": "endDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    check_date: z.string().transform(v => new RFCDate(v)),
+    start_date: z.string().transform(v => new RFCDate(v)),
+    run_payroll_by: z.string().transform(v => new RFCDate(v)),
+    end_date: z.string().transform(v => new RFCDate(v)),
+  }).transform((v) => {
+    return remap$(v, {
+      "check_date": "checkDate",
+      "start_date": "startDate",
+      "run_payroll_by": "runPayrollBy",
+      "end_date": "endDate",
+    });
+  })
+);
 
 export function paySchedulePreviewPayPeriodFromJSON(
   jsonString: string,

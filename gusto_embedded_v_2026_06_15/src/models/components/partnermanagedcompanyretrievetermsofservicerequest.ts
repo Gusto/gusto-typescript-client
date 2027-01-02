@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type PartnerManagedCompanyRetrieveTermsOfServiceRequest = {
   /**
@@ -22,9 +23,11 @@ export const PartnerManagedCompanyRetrieveTermsOfServiceRequest$outboundSchema:
     PartnerManagedCompanyRetrieveTermsOfServiceRequest$Outbound,
     z.ZodTypeDef,
     PartnerManagedCompanyRetrieveTermsOfServiceRequest
-  > = z.object({
-    email: z.string(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      email: z.string(),
+    })
+  );
 
 export function partnerManagedCompanyRetrieveTermsOfServiceRequestToJSON(
   partnerManagedCompanyRetrieveTermsOfServiceRequest:

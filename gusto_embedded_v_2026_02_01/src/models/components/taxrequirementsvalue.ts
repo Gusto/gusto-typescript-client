@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -17,7 +17,9 @@ export const TaxRequirementsValue$inboundSchema: z.ZodType<
   TaxRequirementsValue,
   z.ZodTypeDef,
   unknown
-> = z.union([z.boolean(), z.string(), z.number()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), z.string(), z.number()])
+);
 /** @internal */
 export type TaxRequirementsValue$Outbound = boolean | string | number;
 
@@ -26,7 +28,9 @@ export const TaxRequirementsValue$outboundSchema: z.ZodType<
   TaxRequirementsValue$Outbound,
   z.ZodTypeDef,
   TaxRequirementsValue
-> = z.union([z.boolean(), z.string(), z.number()]);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([z.boolean(), z.string(), z.number()])
+);
 
 export function taxRequirementsValueToJSON(
   taxRequirementsValue: TaxRequirementsValue,

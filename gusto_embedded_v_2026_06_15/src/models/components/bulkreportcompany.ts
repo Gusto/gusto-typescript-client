@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -65,22 +65,24 @@ export type BulkReportCompany = {
 /** @internal */
 export const BulkReportCompanyStatus$inboundSchema: z.ZodNativeEnum<
   typeof BulkReportCompanyStatus
-> = z.nativeEnum(BulkReportCompanyStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(BulkReportCompanyStatus));
 
 /** @internal */
 export const BulkReportCompany$inboundSchema: z.ZodType<
   BulkReportCompany,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string(),
-  status: BulkReportCompanyStatus$inboundSchema,
-  reports: z.array(BulkReportItemResult$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string(),
+    status: BulkReportCompanyStatus$inboundSchema,
+    reports: z.array(BulkReportItemResult$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+    });
+  })
+);
 
 export function bulkReportCompanyFromJSON(
   jsonString: string,

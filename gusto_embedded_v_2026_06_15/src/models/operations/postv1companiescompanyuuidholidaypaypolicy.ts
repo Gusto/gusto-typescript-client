@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -63,8 +63,10 @@ export type PostV1CompaniesCompanyUuidHolidayPayPolicyResponse = {
 export const PostV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -80,19 +82,22 @@ export const PostV1CompaniesCompanyUuidHolidayPayPolicyRequest$outboundSchema:
     PostV1CompaniesCompanyUuidHolidayPayPolicyRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyUuidHolidayPayPolicyRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    companyUuid: z.string(),
-    holidayPayPolicyRequest: HolidayPayPolicyRequest$outboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      holidayPayPolicyRequest: "Holiday-Pay-Policy-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyUuidHolidayPayPolicyHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      companyUuid: z.string(),
+      holidayPayPolicyRequest: HolidayPayPolicyRequest$outboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        holidayPayPolicyRequest: "Holiday-Pay-Policy-Request",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidHolidayPayPolicyRequestToJSON(
   postV1CompaniesCompanyUuidHolidayPayPolicyRequest:
@@ -111,15 +116,17 @@ export const PostV1CompaniesCompanyUuidHolidayPayPolicyResponse$inboundSchema:
     PostV1CompaniesCompanyUuidHolidayPayPolicyResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Holiday-Pay-Policy": HolidayPayPolicy$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Holiday-Pay-Policy": "holidayPayPolicy",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Holiday-Pay-Policy": HolidayPayPolicy$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Holiday-Pay-Policy": "holidayPayPolicy",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyUuidHolidayPayPolicyResponseFromJSON(
   jsonString: string,

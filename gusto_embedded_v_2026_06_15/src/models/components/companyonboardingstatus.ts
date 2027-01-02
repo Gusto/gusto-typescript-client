@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -95,32 +95,37 @@ export type CompanyOnboardingStatus = {
 };
 
 /** @internal */
-export const Id$inboundSchema: z.ZodNativeEnum<typeof Id> = z.nativeEnum(Id);
+export const Id$inboundSchema: z.ZodNativeEnum<typeof Id> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Id));
 
 /** @internal */
 export const CompanyOnboardingStatusRequirements$inboundSchema: z.ZodNativeEnum<
   typeof CompanyOnboardingStatusRequirements
-> = z.nativeEnum(CompanyOnboardingStatusRequirements);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CompanyOnboardingStatusRequirements)
+);
 
 /** @internal */
 export const OnboardingStep$inboundSchema: z.ZodType<
   OnboardingStep,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  title: z.string().optional(),
-  id: Id$inboundSchema.optional(),
-  required: z.boolean().optional(),
-  completed: z.boolean().optional(),
-  completed_at: z.nullable(z.string()).optional(),
-  skippable: z.boolean().optional(),
-  requirements: z.array(CompanyOnboardingStatusRequirements$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "completed_at": "completedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    title: z.string().optional(),
+    id: Id$inboundSchema.optional(),
+    required: z.boolean().optional(),
+    completed: z.boolean().optional(),
+    completed_at: z.nullable(z.string()).optional(),
+    skippable: z.boolean().optional(),
+    requirements: z.array(CompanyOnboardingStatusRequirements$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "completed_at": "completedAt",
+    });
+  })
+);
 
 export function onboardingStepFromJSON(
   jsonString: string,
@@ -137,17 +142,19 @@ export const CompanyOnboardingStatus$inboundSchema: z.ZodType<
   CompanyOnboardingStatus,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  onboarding_completed: z.boolean().optional(),
-  onboarding_steps: z.array(z.lazy(() => OnboardingStep$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "onboarding_completed": "onboardingCompleted",
-    "onboarding_steps": "onboardingSteps",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    onboarding_completed: z.boolean().optional(),
+    onboarding_steps: z.array(z.lazy(() => OnboardingStep$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "onboarding_completed": "onboardingCompleted",
+      "onboarding_steps": "onboardingSteps",
+    });
+  })
+);
 
 export function companyOnboardingStatusFromJSON(
   jsonString: string,

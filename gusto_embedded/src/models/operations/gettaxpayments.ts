@@ -3,8 +3,11 @@
  */
 
 import * as z from "zod/v3";
-import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import {
+  matchesPattern as matchesPattern$,
+  remap as remap$,
+} from "../../lib/primitives.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -89,7 +92,7 @@ export type GetTaxPaymentsRequest = {
    */
   amountMax?: number | undefined;
   /**
-   * Sort by one or more fields. Options: amount, due_date, payment_sent_on, period_end, period_start. Append `:asc` or `:desc` to specify direction (e.g., `amount:asc`). Defaults to ascending.
+   * Sort by a field. Options: amount, due_date, payment_sent_on, period_end, period_start. This endpoint accepts one field only. A comma-separated list of fields returns a 422 error. Append `:asc` or `:desc` to set the direction, for example `due_date:desc`. A field without a direction sorts ascending. If you omit sort_by, results sort by `due_date:desc`.
    */
   sortBy?: string | undefined;
   /**
@@ -112,9 +115,10 @@ export type GetTaxPaymentsResponse = {
 
 /** @internal */
 export const GetTaxPaymentsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetTaxPaymentsHeaderXGustoAPIVersion> = z.nativeEnum(
-    GetTaxPaymentsHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof GetTaxPaymentsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetTaxPaymentsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetTaxPaymentsRequest$Outbound = {
@@ -142,47 +146,58 @@ export const GetTaxPaymentsRequest$outboundSchema: z.ZodType<
   GetTaxPaymentsRequest$Outbound,
   z.ZodTypeDef,
   GetTaxPaymentsRequest
-> = z.object({
-  xGustoAPIVersion: GetTaxPaymentsHeaderXGustoAPIVersion$outboundSchema.default(
-    "2025-06-15",
-  ),
-  companyUuid: z.string(),
-  jurisdiction: z.array(z.string()).optional(),
-  payrollUuids: z.array(z.string()).optional(),
-  dueDateFrom: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  dueDateTo: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  paymentSentOnFrom: z.instanceof(RFCDate).transform(v => v.toString())
-    .optional(),
-  paymentSentOnTo: z.instanceof(RFCDate).transform(v => v.toString())
-    .optional(),
-  periodStartFrom: z.instanceof(RFCDate).transform(v => v.toString())
-    .optional(),
-  periodStartTo: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  periodEndFrom: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  periodEndTo: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  amountMin: z.number().optional(),
-  amountMax: z.number().optional(),
-  sortBy: z.string().optional(),
-  page: z.number().int().optional(),
-  per: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    payrollUuids: "payroll_uuids",
-    dueDateFrom: "due_date_from",
-    dueDateTo: "due_date_to",
-    paymentSentOnFrom: "payment_sent_on_from",
-    paymentSentOnTo: "payment_sent_on_to",
-    periodStartFrom: "period_start_from",
-    periodStartTo: "period_start_to",
-    periodEndFrom: "period_end_from",
-    periodEndTo: "period_end_to",
-    amountMin: "amount_min",
-    amountMax: "amount_max",
-    sortBy: "sort_by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetTaxPaymentsHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    companyUuid: z.string(),
+    jurisdiction: z.array(z.string()).optional(),
+    payrollUuids: z.array(z.string()).optional(),
+    dueDateFrom: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    dueDateTo: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    paymentSentOnFrom: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    paymentSentOnTo: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    periodStartFrom: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    periodStartTo: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    periodEndFrom: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    periodEndTo: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    amountMin: z.number().optional(),
+    amountMax: z.number().optional(),
+    sortBy: z.string().refine(
+      matchesPattern$(
+        "^(amount|due_date|payment_sent_on|period_end|period_start)(:(asc|desc))?$",
+      ),
+      {
+        message:
+          "Value must match pattern ^(amount|due_date|payment_sent_on|period_end|period_start)(:(asc|desc))?$",
+      },
+    ).optional(),
+    page: z.number().int().optional(),
+    per: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      payrollUuids: "payroll_uuids",
+      dueDateFrom: "due_date_from",
+      dueDateTo: "due_date_to",
+      paymentSentOnFrom: "payment_sent_on_from",
+      paymentSentOnTo: "payment_sent_on_to",
+      periodStartFrom: "period_start_from",
+      periodStartTo: "period_start_to",
+      periodEndFrom: "period_end_from",
+      periodEndTo: "period_end_to",
+      amountMin: "amount_min",
+      amountMax: "amount_max",
+      sortBy: "sort_by",
+    });
+  })
+);
 
 export function getTaxPaymentsRequestToJSON(
   getTaxPaymentsRequest: GetTaxPaymentsRequest,
@@ -197,15 +212,17 @@ export const GetTaxPaymentsResponse$inboundSchema: z.ZodType<
   GetTaxPaymentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Tax-Payment-List": z.array(TaxPayment$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Tax-Payment-List": "taxPaymentList",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Tax-Payment-List": z.array(TaxPayment$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Tax-Payment-List": "taxPaymentList",
+    });
+  })
+);
 
 export function getTaxPaymentsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { GustoEmbeddedError } from "./gustoembeddederror.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
@@ -68,13 +68,15 @@ export const Metadata$inboundSchema: z.ZodType<
   Metadata,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  request_uuid: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "request_uuid": "requestUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    request_uuid: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "request_uuid": "requestUuid",
+    });
+  })
+);
 
 export function metadataFromJSON(
   jsonString: string,
@@ -91,16 +93,18 @@ export const PayrollBatchConflictErrorErrors$inboundSchema: z.ZodType<
   PayrollBatchConflictErrorErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: z.string().optional(),
-  message: z.string().optional(),
-  metadata: z.lazy(() => Metadata$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: z.string().optional(),
+    message: z.string().optional(),
+    metadata: z.lazy(() => Metadata$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function payrollBatchConflictErrorErrorsFromJSON(
   jsonString: string,
@@ -117,17 +121,21 @@ export const PayrollBatchConflictError$inboundSchema: z.ZodType<
   PayrollBatchConflictError,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  errors: z.array(z.lazy(() => PayrollBatchConflictErrorErrors$inboundSchema))
-    .optional(),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new PayrollBatchConflictError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    errors: z.array(z.lazy(() => PayrollBatchConflictErrorErrors$inboundSchema))
+      .optional(),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new PayrollBatchConflictError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

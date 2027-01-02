@@ -153,6 +153,14 @@ export type FederalTaxDetails = {
    *   - Monthly
    */
   depositSchedule?: string | undefined;
+  /**
+   * Whether the company has an SSA Employer Signature PIN on file. The PIN itself is never returned.
+   */
+  hasSsaEmployerPin?: boolean | undefined;
+  /**
+   * Whether the company can currently provide an SSA Employer Signature PIN. When false, PUT requests that include ssa_employer_pin are rejected.
+   */
+  ssaEmployerPinCollectable?: boolean | undefined;
 };
 
 /** @internal */
@@ -206,6 +214,8 @@ export const FederalTaxDetails$inboundSchema: z.ZodType<
     legal_name: z.string().optional(),
     effective_date: z.string().optional(),
     deposit_schedule: z.string().optional(),
+    has_ssa_employer_pin: z.boolean().optional(),
+    ssa_employer_pin_collectable: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "tax_payer_type": "taxPayerType",
@@ -217,6 +227,8 @@ export const FederalTaxDetails$inboundSchema: z.ZodType<
       "legal_name": "legalName",
       "effective_date": "effectiveDate",
       "deposit_schedule": "depositSchedule",
+      "has_ssa_employer_pin": "hasSsaEmployerPin",
+      "ssa_employer_pin_collectable": "ssaEmployerPinCollectable",
     });
   })
 );

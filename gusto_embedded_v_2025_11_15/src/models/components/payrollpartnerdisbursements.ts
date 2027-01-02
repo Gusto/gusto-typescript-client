@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -70,32 +70,38 @@ export type PayrollPartnerDisbursements = {
 
 /** @internal */
 export const PayrollPartnerDisbursementsPaymentMethod$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollPartnerDisbursementsPaymentMethod> = z
-    .nativeEnum(PayrollPartnerDisbursementsPaymentMethod);
+  z.ZodNativeEnum<typeof PayrollPartnerDisbursementsPaymentMethod> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollPartnerDisbursementsPaymentMethod)
+    );
 
 /** @internal */
 export const PayrollPartnerDisbursementsPaymentStatus$inboundSchema:
-  z.ZodNativeEnum<typeof PayrollPartnerDisbursementsPaymentStatus> = z
-    .nativeEnum(PayrollPartnerDisbursementsPaymentStatus);
+  z.ZodNativeEnum<typeof PayrollPartnerDisbursementsPaymentStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PayrollPartnerDisbursementsPaymentStatus)
+    );
 
 /** @internal */
 export const PayrollPartnerDisbursementsDisbursements$inboundSchema: z.ZodType<
   PayrollPartnerDisbursementsDisbursements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  payment_method: PayrollPartnerDisbursementsPaymentMethod$inboundSchema
-    .optional(),
-  payment_status: PayrollPartnerDisbursementsPaymentStatus$inboundSchema
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "payment_method": "paymentMethod",
-    "payment_status": "paymentStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    payment_method: PayrollPartnerDisbursementsPaymentMethod$inboundSchema
+      .optional(),
+    payment_status: PayrollPartnerDisbursementsPaymentStatus$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "payment_method": "paymentMethod",
+      "payment_status": "paymentStatus",
+    });
+  })
+);
 
 export function payrollPartnerDisbursementsDisbursementsFromJSON(
   jsonString: string,
@@ -118,16 +124,18 @@ export const PayrollPartnerDisbursements$inboundSchema: z.ZodType<
   PayrollPartnerDisbursements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string().optional(),
-  disbursements: z.array(
-    z.lazy(() => PayrollPartnerDisbursementsDisbursements$inboundSchema),
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string().optional(),
+    disbursements: z.array(
+      z.lazy(() => PayrollPartnerDisbursementsDisbursements$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+    });
+  })
+);
 
 export function payrollPartnerDisbursementsFromJSON(
   jsonString: string,

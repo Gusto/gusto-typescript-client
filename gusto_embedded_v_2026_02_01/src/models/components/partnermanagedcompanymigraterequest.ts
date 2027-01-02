@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body is optional in API version 2026-02-01 and later. The Terms of Service signer is resolved from the authenticated payroll-admin user; the previously required `email`, `ip_address`, and `external_user_id` parameters are no longer accepted.
@@ -19,7 +20,7 @@ export const PartnerManagedCompanyMigrateRequest$outboundSchema: z.ZodType<
   PartnerManagedCompanyMigrateRequest$Outbound,
   z.ZodTypeDef,
   PartnerManagedCompanyMigrateRequest
-> = z.object({});
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function partnerManagedCompanyMigrateRequestToJSON(
   partnerManagedCompanyMigrateRequest: PartnerManagedCompanyMigrateRequest,

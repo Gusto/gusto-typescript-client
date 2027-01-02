@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,9 +57,10 @@ export type PostDepartmentsResponse = {
 
 /** @internal */
 export const PostDepartmentsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PostDepartmentsHeaderXGustoAPIVersion> = z.nativeEnum(
-    PostDepartmentsHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof PostDepartmentsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PostDepartmentsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PostDepartmentsRequest$Outbound = {
@@ -73,18 +74,20 @@ export const PostDepartmentsRequest$outboundSchema: z.ZodType<
   PostDepartmentsRequest$Outbound,
   z.ZodTypeDef,
   PostDepartmentsRequest
-> = z.object({
-  xGustoAPIVersion: PostDepartmentsHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  companyUuid: z.string(),
-  departmentCreateRequestBody: DepartmentCreateRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    departmentCreateRequestBody: "Department-Create-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PostDepartmentsHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-06-15"),
+    companyUuid: z.string(),
+    departmentCreateRequestBody: DepartmentCreateRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      departmentCreateRequestBody: "Department-Create-Request-Body",
+    });
+  })
+);
 
 export function postDepartmentsRequestToJSON(
   postDepartmentsRequest: PostDepartmentsRequest,
@@ -99,15 +102,17 @@ export const PostDepartmentsResponse$inboundSchema: z.ZodType<
   PostDepartmentsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Department: Department$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Department": "department",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Department: Department$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Department": "department",
+    });
+  })
+);
 
 export function postDepartmentsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -69,8 +69,10 @@ export type PutV1TerminationsEmployeeIdResponse = {
 
 /** @internal */
 export const PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1TerminationsEmployeeIdRequestBody$Outbound = {
@@ -84,16 +86,18 @@ export const PutV1TerminationsEmployeeIdRequestBody$outboundSchema: z.ZodType<
   PutV1TerminationsEmployeeIdRequestBody$Outbound,
   z.ZodTypeDef,
   PutV1TerminationsEmployeeIdRequestBody
-> = z.object({
-  version: z.string(),
-  effectiveDate: z.string(),
-  runTerminationPayroll: z.boolean().default(false),
-}).transform((v) => {
-  return remap$(v, {
-    effectiveDate: "effective_date",
-    runTerminationPayroll: "run_termination_payroll",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    effectiveDate: z.string(),
+    runTerminationPayroll: z.boolean().default(false),
+  }).transform((v) => {
+    return remap$(v, {
+      effectiveDate: "effective_date",
+      runTerminationPayroll: "run_termination_payroll",
+    });
+  })
+);
 
 export function putV1TerminationsEmployeeIdRequestBodyToJSON(
   putV1TerminationsEmployeeIdRequestBody:
@@ -118,22 +122,24 @@ export const PutV1TerminationsEmployeeIdRequest$outboundSchema: z.ZodType<
   PutV1TerminationsEmployeeIdRequest$Outbound,
   z.ZodTypeDef,
   PutV1TerminationsEmployeeIdRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-06-15",
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1TerminationsEmployeeIdHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    employeeId: z.string(),
+    requestBody: z.lazy(() =>
+      PutV1TerminationsEmployeeIdRequestBody$outboundSchema
     ),
-  employeeId: z.string(),
-  requestBody: z.lazy(() =>
-    PutV1TerminationsEmployeeIdRequestBody$outboundSchema
-  ),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    employeeId: "employee_id",
-    requestBody: "RequestBody",
-  });
-});
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      employeeId: "employee_id",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1TerminationsEmployeeIdRequestToJSON(
   putV1TerminationsEmployeeIdRequest: PutV1TerminationsEmployeeIdRequest,
@@ -150,15 +156,17 @@ export const PutV1TerminationsEmployeeIdResponse$inboundSchema: z.ZodType<
   PutV1TerminationsEmployeeIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Termination: Termination$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Termination": "termination",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Termination: Termination$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Termination": "termination",
+    });
+  })
+);
 
 export function putV1TerminationsEmployeeIdResponseFromJSON(
   jsonString: string,

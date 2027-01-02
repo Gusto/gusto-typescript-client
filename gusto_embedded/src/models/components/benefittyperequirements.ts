@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -186,10 +186,12 @@ export const DefaultValue$inboundSchema: z.ZodType<
   DefaultValue,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  value: z.string().optional(),
-  type: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    value: z.string().optional(),
+    type: z.string().optional(),
+  })
+);
 
 export function defaultValueFromJSON(
   jsonString: string,
@@ -206,17 +208,19 @@ export const EmployeeDeduction$inboundSchema: z.ZodType<
   EmployeeDeduction,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(z.lazy(() => DefaultValue$inboundSchema))
-    .optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(z.lazy(() => DefaultValue$inboundSchema))
+      .optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function employeeDeductionFromJSON(
   jsonString: string,
@@ -233,10 +237,12 @@ export const BenefitTypeRequirementsDefaultValue$inboundSchema: z.ZodType<
   BenefitTypeRequirementsDefaultValue,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  value: z.string().optional(),
-  type: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    value: z.string().optional(),
+    type: z.string().optional(),
+  })
+);
 
 export function benefitTypeRequirementsDefaultValueFromJSON(
   jsonString: string,
@@ -254,18 +260,20 @@ export const Contribution$inboundSchema: z.ZodType<
   Contribution,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(
-    z.lazy(() => BenefitTypeRequirementsDefaultValue$inboundSchema),
-  ).optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(
+      z.lazy(() => BenefitTypeRequirementsDefaultValue$inboundSchema),
+    ).optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function contributionFromJSON(
   jsonString: string,
@@ -283,10 +291,12 @@ export const BenefitTypeRequirementsDeductAsPercentageDefaultValue$inboundSchema
     BenefitTypeRequirementsDeductAsPercentageDefaultValue,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    value: z.string().optional(),
-    type: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      value: z.string().optional(),
+      type: z.string().optional(),
+    })
+  );
 
 export function benefitTypeRequirementsDeductAsPercentageDefaultValueFromJSON(
   jsonString: string,
@@ -309,20 +319,20 @@ export const DeductAsPercentage$inboundSchema: z.ZodType<
   DeductAsPercentage,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(z.lazy(() =>
       BenefitTypeRequirementsDeductAsPercentageDefaultValue$inboundSchema
-    ),
-  ).optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+    )).optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function deductAsPercentageFromJSON(
   jsonString: string,
@@ -337,10 +347,12 @@ export function deductAsPercentageFromJSON(
 /** @internal */
 export const BenefitTypeRequirementsCatchUpDefaultValue$inboundSchema:
   z.ZodType<BenefitTypeRequirementsCatchUpDefaultValue, z.ZodTypeDef, unknown> =
-    z.object({
-      value: z.string().optional(),
-      type: z.string().optional(),
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        value: z.string().optional(),
+        type: z.string().optional(),
+      })
+    );
 
 export function benefitTypeRequirementsCatchUpDefaultValueFromJSON(
   jsonString: string,
@@ -360,18 +372,20 @@ export function benefitTypeRequirementsCatchUpDefaultValueFromJSON(
 
 /** @internal */
 export const CatchUp$inboundSchema: z.ZodType<CatchUp, z.ZodTypeDef, unknown> =
-  z.object({
-    required: z.boolean().optional(),
-    editable: z.boolean().optional(),
-    default_value: z.nullable(
-      z.lazy(() => BenefitTypeRequirementsCatchUpDefaultValue$inboundSchema),
-    ).optional(),
-    choices: z.nullable(z.array(z.string())).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "default_value": "defaultValue",
-    });
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      required: z.boolean().optional(),
+      editable: z.boolean().optional(),
+      default_value: z.nullable(
+        z.lazy(() => BenefitTypeRequirementsCatchUpDefaultValue$inboundSchema),
+      ).optional(),
+      choices: z.nullable(z.array(z.string())).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "default_value": "defaultValue",
+      });
+    })
+  );
 
 export function catchUpFromJSON(
   jsonString: string,
@@ -389,10 +403,12 @@ export const BenefitTypeRequirementsLimitOptionDefaultValue$inboundSchema:
     BenefitTypeRequirementsLimitOptionDefaultValue,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    value: z.string().optional(),
-    type: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      value: z.string().optional(),
+      type: z.string().optional(),
+    })
+  );
 
 export function benefitTypeRequirementsLimitOptionDefaultValueFromJSON(
   jsonString: string,
@@ -415,18 +431,22 @@ export const LimitOption$inboundSchema: z.ZodType<
   LimitOption,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(
-    z.lazy(() => BenefitTypeRequirementsLimitOptionDefaultValue$inboundSchema),
-  ).optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(
+      z.lazy(() =>
+        BenefitTypeRequirementsLimitOptionDefaultValue$inboundSchema
+      ),
+    ).optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function limitOptionFromJSON(
   jsonString: string,
@@ -444,10 +464,12 @@ export const BenefitTypeRequirementsCompanyContributionAnnualMaximumDefaultValue
     BenefitTypeRequirementsCompanyContributionAnnualMaximumDefaultValue,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    value: z.string().optional(),
-    type: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      value: z.string().optional(),
+      type: z.string().optional(),
+    })
+  );
 
 export function benefitTypeRequirementsCompanyContributionAnnualMaximumDefaultValueFromJSON(
   jsonString: string,
@@ -469,20 +491,20 @@ export const CompanyContributionAnnualMaximum$inboundSchema: z.ZodType<
   CompanyContributionAnnualMaximum,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(z.lazy(() =>
       BenefitTypeRequirementsCompanyContributionAnnualMaximumDefaultValue$inboundSchema
-    ),
-  ).optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+    )).optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function companyContributionAnnualMaximumFromJSON(
   jsonString: string,
@@ -500,10 +522,12 @@ export const BenefitTypeRequirementsCoverageSalaryMultiplierDefaultValue$inbound
     BenefitTypeRequirementsCoverageSalaryMultiplierDefaultValue,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    value: z.string().optional(),
-    type: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      value: z.string().optional(),
+      type: z.string().optional(),
+    })
+  );
 
 export function benefitTypeRequirementsCoverageSalaryMultiplierDefaultValueFromJSON(
   jsonString: string,
@@ -525,20 +549,20 @@ export const CoverageSalaryMultiplier$inboundSchema: z.ZodType<
   CoverageSalaryMultiplier,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(z.lazy(() =>
       BenefitTypeRequirementsCoverageSalaryMultiplierDefaultValue$inboundSchema
-    ),
-  ).optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+    )).optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function coverageSalaryMultiplierFromJSON(
   jsonString: string,
@@ -556,10 +580,12 @@ export const BenefitTypeRequirementsCoverageAmountDefaultValue$inboundSchema:
     BenefitTypeRequirementsCoverageAmountDefaultValue,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    value: z.string().optional(),
-    type: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      value: z.string().optional(),
+      type: z.string().optional(),
+    })
+  );
 
 export function benefitTypeRequirementsCoverageAmountDefaultValueFromJSON(
   jsonString: string,
@@ -582,20 +608,20 @@ export const CoverageAmount$inboundSchema: z.ZodType<
   CoverageAmount,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  required: z.boolean().optional(),
-  editable: z.boolean().optional(),
-  default_value: z.nullable(
-    z.lazy(() =>
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    required: z.boolean().optional(),
+    editable: z.boolean().optional(),
+    default_value: z.nullable(z.lazy(() =>
       BenefitTypeRequirementsCoverageAmountDefaultValue$inboundSchema
-    ),
-  ).optional(),
-  choices: z.nullable(z.array(z.string())).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "default_value": "defaultValue",
-  });
-});
+    )).optional(),
+    choices: z.nullable(z.array(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "default_value": "defaultValue",
+    });
+  })
+);
 
 export function coverageAmountFromJSON(
   jsonString: string,
@@ -612,31 +638,34 @@ export const BenefitTypeRequirements$inboundSchema: z.ZodType<
   BenefitTypeRequirements,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_deduction: z.lazy(() => EmployeeDeduction$inboundSchema).optional(),
-  contribution: z.lazy(() => Contribution$inboundSchema).optional(),
-  deduct_as_percentage: z.lazy(() => DeductAsPercentage$inboundSchema)
-    .optional(),
-  catch_up: z.lazy(() => CatchUp$inboundSchema).optional(),
-  limit_option: z.lazy(() => LimitOption$inboundSchema).optional(),
-  company_contribution_annual_maximum: z.lazy(() =>
-    CompanyContributionAnnualMaximum$inboundSchema
-  ).optional(),
-  coverage_salary_multiplier: z.lazy(() =>
-    CoverageSalaryMultiplier$inboundSchema
-  ).optional(),
-  coverage_amount: z.lazy(() => CoverageAmount$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_deduction": "employeeDeduction",
-    "deduct_as_percentage": "deductAsPercentage",
-    "catch_up": "catchUp",
-    "limit_option": "limitOption",
-    "company_contribution_annual_maximum": "companyContributionAnnualMaximum",
-    "coverage_salary_multiplier": "coverageSalaryMultiplier",
-    "coverage_amount": "coverageAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_deduction: z.lazy(() => EmployeeDeduction$inboundSchema)
+      .optional(),
+    contribution: z.lazy(() => Contribution$inboundSchema).optional(),
+    deduct_as_percentage: z.lazy(() => DeductAsPercentage$inboundSchema)
+      .optional(),
+    catch_up: z.lazy(() => CatchUp$inboundSchema).optional(),
+    limit_option: z.lazy(() => LimitOption$inboundSchema).optional(),
+    company_contribution_annual_maximum: z.lazy(() =>
+      CompanyContributionAnnualMaximum$inboundSchema
+    ).optional(),
+    coverage_salary_multiplier: z.lazy(() =>
+      CoverageSalaryMultiplier$inboundSchema
+    ).optional(),
+    coverage_amount: z.lazy(() => CoverageAmount$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_deduction": "employeeDeduction",
+      "deduct_as_percentage": "deductAsPercentage",
+      "catch_up": "catchUp",
+      "limit_option": "limitOption",
+      "company_contribution_annual_maximum": "companyContributionAnnualMaximum",
+      "coverage_salary_multiplier": "coverageSalaryMultiplier",
+      "coverage_amount": "coverageAmount",
+    });
+  })
+);
 
 export function benefitTypeRequirementsFromJSON(
   jsonString: string,

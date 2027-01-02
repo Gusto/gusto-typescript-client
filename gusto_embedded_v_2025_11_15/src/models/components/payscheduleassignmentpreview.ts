@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -40,22 +40,26 @@ export type PayScheduleAssignmentPreview = {
 /** @internal */
 export const PayScheduleAssignmentPreviewType$inboundSchema: z.ZodNativeEnum<
   typeof PayScheduleAssignmentPreviewType
-> = z.nativeEnum(PayScheduleAssignmentPreviewType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayScheduleAssignmentPreviewType)
+);
 
 /** @internal */
 export const PayScheduleAssignmentPreview$inboundSchema: z.ZodType<
   PayScheduleAssignmentPreview,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  type: z.nullable(PayScheduleAssignmentPreviewType$inboundSchema).optional(),
-  employee_changes: z.array(PayScheduleAssignmentEmployeeChange$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_changes": "employeeChanges",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.nullable(PayScheduleAssignmentPreviewType$inboundSchema).optional(),
+    employee_changes: z.array(PayScheduleAssignmentEmployeeChange$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_changes": "employeeChanges",
+    });
+  })
+);
 
 export function payScheduleAssignmentPreviewFromJSON(
   jsonString: string,

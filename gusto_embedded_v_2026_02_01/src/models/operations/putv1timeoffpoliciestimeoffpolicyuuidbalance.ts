@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -73,8 +73,10 @@ export type PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceResponse = {
 export const PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -89,10 +91,12 @@ export const PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceEmployees$outboundSchem
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceEmployees$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceEmployees
-  > = z.object({
-    uuid: z.string(),
-    balance: z.string(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string(),
+      balance: z.string(),
+    })
+  );
 
 export function putV1TimeOffPoliciesTimeOffPolicyUuidBalanceEmployeesToJSON(
   putV1TimeOffPoliciesTimeOffPolicyUuidBalanceEmployees:
@@ -118,13 +122,13 @@ export const PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBody$outboundSch
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBody
-  > = z.object({
-    employees: z.array(
-      z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      employees: z.array(z.lazy(() =>
         PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceEmployees$outboundSchema
-      ),
-    ),
-  });
+      )),
+    })
+  );
 
 export function putV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBodyToJSON(
   putV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBody:
@@ -149,21 +153,23 @@ export const PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequest$outboundSchema:
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequest$Outbound,
     z.ZodTypeDef,
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    timeOffPolicyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      timeOffPolicyUuid: "time_off_policy_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      timeOffPolicyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        timeOffPolicyUuid: "time_off_policy_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequestToJSON(
   putV1TimeOffPoliciesTimeOffPolicyUuidBalanceRequest:
@@ -182,15 +188,17 @@ export const PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceResponse$inboundSchema:
     PutV1TimeOffPoliciesTimeOffPolicyUuidBalanceResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Time-Off-Policy": TimeOffPolicy$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Time-Off-Policy": "timeOffPolicy",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Time-Off-Policy": TimeOffPolicy$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Time-Off-Policy": "timeOffPolicy",
+      });
+    })
+  );
 
 export function putV1TimeOffPoliciesTimeOffPolicyUuidBalanceResponseFromJSON(
   jsonString: string,

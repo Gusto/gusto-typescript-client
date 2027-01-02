@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -48,29 +48,36 @@ export type ContractorPaymentMethod = {
 /** @internal */
 export const ContractorPaymentMethodType$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentMethodType
-> = z.nativeEnum(ContractorPaymentMethodType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorPaymentMethodType)
+);
 
 /** @internal */
 export const ContractorPaymentMethodSplitBy$inboundSchema: z.ZodNativeEnum<
   typeof ContractorPaymentMethodSplitBy
-> = z.nativeEnum(ContractorPaymentMethodSplitBy);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ContractorPaymentMethodSplitBy)
+);
 
 /** @internal */
 export const ContractorPaymentMethod$inboundSchema: z.ZodType<
   ContractorPaymentMethod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string().optional(),
-  type: z.nullable(ContractorPaymentMethodType$inboundSchema).optional(),
-  split_by: z.nullable(ContractorPaymentMethodSplitBy$inboundSchema).optional(),
-  splits: z.nullable(z.array(PaymentMethodBankAccount$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "split_by": "splitBy",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string().optional(),
+    type: z.nullable(ContractorPaymentMethodType$inboundSchema).optional(),
+    split_by: z.nullable(ContractorPaymentMethodSplitBy$inboundSchema)
+      .optional(),
+    splits: z.nullable(z.array(PaymentMethodBankAccount$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "split_by": "splitBy",
+    });
+  })
+);
 
 export function contractorPaymentMethodFromJSON(
   jsonString: string,

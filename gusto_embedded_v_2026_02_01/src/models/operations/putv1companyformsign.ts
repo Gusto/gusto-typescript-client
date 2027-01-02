@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form, Form$inboundSchema } from "../components/form.js";
@@ -68,8 +68,10 @@ export type PutV1CompanyFormSignResponse = {
 
 /** @internal */
 export const PutV1CompanyFormSignHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1CompanyFormSignHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1CompanyFormSignHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1CompanyFormSignHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1CompanyFormSignHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1CompanyFormSignRequestBody$Outbound = {
@@ -83,16 +85,18 @@ export const PutV1CompanyFormSignRequestBody$outboundSchema: z.ZodType<
   PutV1CompanyFormSignRequestBody$Outbound,
   z.ZodTypeDef,
   PutV1CompanyFormSignRequestBody
-> = z.object({
-  signatureText: z.string(),
-  agree: z.boolean(),
-  signedByIpAddress: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    signatureText: "signature_text",
-    signedByIpAddress: "signed_by_ip_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    signatureText: z.string(),
+    agree: z.boolean(),
+    signedByIpAddress: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      signatureText: "signature_text",
+      signedByIpAddress: "signed_by_ip_address",
+    });
+  })
+);
 
 export function putV1CompanyFormSignRequestBodyToJSON(
   putV1CompanyFormSignRequestBody: PutV1CompanyFormSignRequestBody,
@@ -117,20 +121,22 @@ export const PutV1CompanyFormSignRequest$outboundSchema: z.ZodType<
   PutV1CompanyFormSignRequest$Outbound,
   z.ZodTypeDef,
   PutV1CompanyFormSignRequest
-> = z.object({
-  xGustoAPIVersion: PutV1CompanyFormSignHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-02-01"),
-  formId: z.string(),
-  xGustoClientIp: z.string().optional(),
-  requestBody: z.lazy(() => PutV1CompanyFormSignRequestBody$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    formId: "form_id",
-    xGustoClientIp: "x-gusto-client-ip",
-    requestBody: "RequestBody",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PutV1CompanyFormSignHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-02-01"),
+    formId: z.string(),
+    xGustoClientIp: z.string().optional(),
+    requestBody: z.lazy(() => PutV1CompanyFormSignRequestBody$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      formId: "form_id",
+      xGustoClientIp: "x-gusto-client-ip",
+      requestBody: "RequestBody",
+    });
+  })
+);
 
 export function putV1CompanyFormSignRequestToJSON(
   putV1CompanyFormSignRequest: PutV1CompanyFormSignRequest,
@@ -147,15 +153,17 @@ export const PutV1CompanyFormSignResponse$inboundSchema: z.ZodType<
   PutV1CompanyFormSignResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Form: Form$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form": "form",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Form: Form$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form": "form",
+    });
+  })
+);
 
 export function putV1CompanyFormSignResponseFromJSON(
   jsonString: string,

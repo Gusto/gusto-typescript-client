@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for calculating accruing time off hours
@@ -46,21 +47,23 @@ export const PayrollCalculateAccruingTimeOffHoursRequest$outboundSchema:
     PayrollCalculateAccruingTimeOffHoursRequest$Outbound,
     z.ZodTypeDef,
     PayrollCalculateAccruingTimeOffHoursRequest
-  > = z.object({
-    regularHoursWorked: z.nullable(z.string()).optional(),
-    overtimeHoursWorked: z.nullable(z.string()).optional(),
-    doubleOvertimeHoursWorked: z.nullable(z.string()).optional(),
-    ptoHoursUsed: z.nullable(z.string()).optional(),
-    sickHoursUsed: z.nullable(z.string()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      regularHoursWorked: "regular_hours_worked",
-      overtimeHoursWorked: "overtime_hours_worked",
-      doubleOvertimeHoursWorked: "double_overtime_hours_worked",
-      ptoHoursUsed: "pto_hours_used",
-      sickHoursUsed: "sick_hours_used",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      regularHoursWorked: z.nullable(z.string()).optional(),
+      overtimeHoursWorked: z.nullable(z.string()).optional(),
+      doubleOvertimeHoursWorked: z.nullable(z.string()).optional(),
+      ptoHoursUsed: z.nullable(z.string()).optional(),
+      sickHoursUsed: z.nullable(z.string()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        regularHoursWorked: "regular_hours_worked",
+        overtimeHoursWorked: "overtime_hours_worked",
+        doubleOvertimeHoursWorked: "double_overtime_hours_worked",
+        ptoHoursUsed: "pto_hours_used",
+        sickHoursUsed: "sick_hours_used",
+      });
+    })
+  );
 
 export function payrollCalculateAccruingTimeOffHoursRequestToJSON(
   payrollCalculateAccruingTimeOffHoursRequest:

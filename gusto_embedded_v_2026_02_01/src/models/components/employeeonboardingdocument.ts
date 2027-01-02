@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -30,14 +30,16 @@ export const EmployeeOnboardingDocument$inboundSchema: z.ZodType<
   EmployeeOnboardingDocument,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.nullable(z.string()).optional(),
-  i9_document: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "i9_document": "i9Document",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.nullable(z.string()).optional(),
+    i9_document: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "i9_document": "i9Document",
+    });
+  })
+);
 
 export function employeeOnboardingDocumentFromJSON(
   jsonString: string,

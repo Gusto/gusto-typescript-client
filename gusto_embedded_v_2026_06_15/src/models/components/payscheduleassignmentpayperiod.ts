@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -35,19 +35,21 @@ export const PayScheduleAssignmentPayPeriod$inboundSchema: z.ZodType<
   PayScheduleAssignmentPayPeriod,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  pay_schedule_uuid: z.string().optional(),
-  start_date: z.string().optional(),
-  end_date: z.string().optional(),
-  check_date: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "pay_schedule_uuid": "payScheduleUuid",
-    "start_date": "startDate",
-    "end_date": "endDate",
-    "check_date": "checkDate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    pay_schedule_uuid: z.string().optional(),
+    start_date: z.string().optional(),
+    end_date: z.string().optional(),
+    check_date: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "pay_schedule_uuid": "payScheduleUuid",
+      "start_date": "startDate",
+      "end_date": "endDate",
+      "check_date": "checkDate",
+    });
+  })
+);
 
 export function payScheduleAssignmentPayPeriodFromJSON(
   jsonString: string,

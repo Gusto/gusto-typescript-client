@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -123,15 +123,17 @@ export type PutV1EmployeesEmployeeIdFederalTaxesResponse = {
 export const PutV1EmployeesEmployeeIdFederalTaxesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1EmployeesEmployeeIdFederalTaxesHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1EmployeesEmployeeIdFederalTaxesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1EmployeesEmployeeIdFederalTaxesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
-export const W4DataType$outboundSchema: z.ZodNativeEnum<typeof W4DataType> = z
-  .nativeEnum(W4DataType);
+export const W4DataType$outboundSchema: z.ZodNativeEnum<typeof W4DataType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(W4DataType));
 
 /** @internal */
 export const FilingStatus$outboundSchema: z.ZodNativeEnum<typeof FilingStatus> =
-  z.nativeEnum(FilingStatus);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FilingStatus));
 
 /** @internal */
 export type PutV1EmployeesEmployeeIdFederalTaxesRequestBody$Outbound = {
@@ -153,29 +155,31 @@ export const PutV1EmployeesEmployeeIdFederalTaxesRequestBody$outboundSchema:
     PutV1EmployeesEmployeeIdFederalTaxesRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdFederalTaxesRequestBody
-  > = z.object({
-    version: z.string(),
-    w4DataType: W4DataType$outboundSchema,
-    filingStatus: FilingStatus$outboundSchema,
-    twoJobs: z.boolean().optional(),
-    dependentsAmount: z.number().optional(),
-    otherIncome: z.number().optional(),
-    deductions: z.number().optional(),
-    extraWithholding: z.number().optional(),
-    federalWithholdingAllowance: z.number().int().optional(),
-    additionalWithholding: z.number().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      w4DataType: "w4_data_type",
-      filingStatus: "filing_status",
-      twoJobs: "two_jobs",
-      dependentsAmount: "dependents_amount",
-      otherIncome: "other_income",
-      extraWithholding: "extra_withholding",
-      federalWithholdingAllowance: "federal_withholding_allowance",
-      additionalWithholding: "additional_withholding",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string(),
+      w4DataType: W4DataType$outboundSchema,
+      filingStatus: FilingStatus$outboundSchema,
+      twoJobs: z.boolean().optional(),
+      dependentsAmount: z.number().optional(),
+      otherIncome: z.number().optional(),
+      deductions: z.number().optional(),
+      extraWithholding: z.number().optional(),
+      federalWithholdingAllowance: z.number().int().optional(),
+      additionalWithholding: z.number().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        w4DataType: "w4_data_type",
+        filingStatus: "filing_status",
+        twoJobs: "two_jobs",
+        dependentsAmount: "dependents_amount",
+        otherIncome: "other_income",
+        extraWithholding: "extra_withholding",
+        federalWithholdingAllowance: "federal_withholding_allowance",
+        additionalWithholding: "additional_withholding",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdFederalTaxesRequestBodyToJSON(
   putV1EmployeesEmployeeIdFederalTaxesRequestBody:
@@ -201,21 +205,23 @@ export const PutV1EmployeesEmployeeIdFederalTaxesRequest$outboundSchema:
     PutV1EmployeesEmployeeIdFederalTaxesRequest$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdFederalTaxesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1EmployeesEmployeeIdFederalTaxesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1EmployeesEmployeeIdFederalTaxesRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeUuid: "employee_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1EmployeesEmployeeIdFederalTaxesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1EmployeesEmployeeIdFederalTaxesRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeUuid: "employee_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdFederalTaxesRequestToJSON(
   putV1EmployeesEmployeeIdFederalTaxesRequest:
@@ -234,15 +240,17 @@ export const PutV1EmployeesEmployeeIdFederalTaxesResponse$inboundSchema:
     PutV1EmployeesEmployeeIdFederalTaxesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Employee-Federal-Tax": EmployeeFederalTax$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Employee-Federal-Tax": "employeeFederalTax",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Employee-Federal-Tax": EmployeeFederalTax$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Employee-Federal-Tax": "employeeFederalTax",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdFederalTaxesResponseFromJSON(
   jsonString: string,

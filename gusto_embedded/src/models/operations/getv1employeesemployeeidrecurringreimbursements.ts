@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -65,8 +65,10 @@ export type GetV1EmployeesEmployeeIdRecurringReimbursementsResponse = {
 export const GetV1EmployeesEmployeeIdRecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeIdRecurringReimbursementsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1EmployeesEmployeeIdRecurringReimbursementsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1EmployeesEmployeeIdRecurringReimbursementsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -83,19 +85,21 @@ export const GetV1EmployeesEmployeeIdRecurringReimbursementsRequest$outboundSche
     GetV1EmployeesEmployeeIdRecurringReimbursementsRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeIdRecurringReimbursementsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeIdRecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    employeeId: z.string(),
-    page: z.number().int().optional(),
-    per: z.number().int().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeIdRecurringReimbursementsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      employeeId: z.string(),
+      page: z.number().int().optional(),
+      per: z.number().int().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdRecurringReimbursementsRequestToJSON(
   getV1EmployeesEmployeeIdRecurringReimbursementsRequest:
@@ -114,17 +118,19 @@ export const GetV1EmployeesEmployeeIdRecurringReimbursementsResponse$inboundSche
     GetV1EmployeesEmployeeIdRecurringReimbursementsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Recurring-Reimbursement-List": z.array(
-      RecurringReimbursement$inboundSchema,
-    ).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Recurring-Reimbursement-List": "recurringReimbursementList",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Recurring-Reimbursement-List": z.array(
+        RecurringReimbursement$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Recurring-Reimbursement-List": "recurringReimbursementList",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdRecurringReimbursementsResponseFromJSON(
   jsonString: string,

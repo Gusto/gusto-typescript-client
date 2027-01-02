@@ -6,6 +6,7 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import {
   collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
@@ -35,25 +36,27 @@ export const MetadataWithOneEntity$inboundSchema: z.ZodType<
   MetadataWithOneEntity,
   z.ZodTypeDef,
   unknown
-> = collectExtraKeys$(
-  z.object({
-    entity_type: z.string().optional(),
-    entity_uuid: z.string().optional(),
-    valid_from: z.nullable(z.string()).optional(),
-    valid_up_to: z.nullable(z.string()).optional(),
-    key: z.nullable(z.string()).optional(),
-    state: z.nullable(z.string()).optional(),
-  }).catchall(z.any()),
-  "additionalProperties",
-  true,
-).transform((v) => {
-  return remap$(v, {
-    "entity_type": "entityType",
-    "entity_uuid": "entityUuid",
-    "valid_from": "validFrom",
-    "valid_up_to": "validUpTo",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      entity_type: z.string().optional(),
+      entity_uuid: z.string().optional(),
+      valid_from: z.nullable(z.string()).optional(),
+      valid_up_to: z.nullable(z.string()).optional(),
+      key: z.nullable(z.string()).optional(),
+      state: z.nullable(z.string()).optional(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  ).transform((v) => {
+    return remap$(v, {
+      "entity_type": "entityType",
+      "entity_uuid": "entityUuid",
+      "valid_from": "validFrom",
+      "valid_up_to": "validUpTo",
+    });
+  })
+);
 
 export function metadataWithOneEntityFromJSON(
   jsonString: string,

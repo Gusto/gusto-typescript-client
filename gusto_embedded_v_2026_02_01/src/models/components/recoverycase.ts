@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -73,36 +73,38 @@ export type RecoveryCase = {
 /** @internal */
 export const RecoveryCaseStatus$inboundSchema: z.ZodNativeEnum<
   typeof RecoveryCaseStatus
-> = z.nativeEnum(RecoveryCaseStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RecoveryCaseStatus));
 
 /** @internal */
 export const RecoveryCase$inboundSchema: z.ZodType<
   RecoveryCase,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  company_uuid: z.string().optional(),
-  status: RecoveryCaseStatus$inboundSchema.optional(),
-  latest_error_code: z.nullable(z.string()).optional(),
-  original_debit_date: z.nullable(z.string()).optional(),
-  check_date: z.string().optional(),
-  payroll_uuid: z.nullable(z.string()).optional(),
-  contractor_payment_uuids: z.nullable(z.array(z.string())).optional(),
-  amount_outstanding: z.string().optional(),
-  event_total_amount: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "latest_error_code": "latestErrorCode",
-    "original_debit_date": "originalDebitDate",
-    "check_date": "checkDate",
-    "payroll_uuid": "payrollUuid",
-    "contractor_payment_uuids": "contractorPaymentUuids",
-    "amount_outstanding": "amountOutstanding",
-    "event_total_amount": "eventTotalAmount",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    company_uuid: z.string().optional(),
+    status: RecoveryCaseStatus$inboundSchema.optional(),
+    latest_error_code: z.nullable(z.string()).optional(),
+    original_debit_date: z.nullable(z.string()).optional(),
+    check_date: z.string().optional(),
+    payroll_uuid: z.nullable(z.string()).optional(),
+    contractor_payment_uuids: z.nullable(z.array(z.string())).optional(),
+    amount_outstanding: z.string().optional(),
+    event_total_amount: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "latest_error_code": "latestErrorCode",
+      "original_debit_date": "originalDebitDate",
+      "check_date": "checkDate",
+      "payroll_uuid": "payrollUuid",
+      "contractor_payment_uuids": "contractorPaymentUuids",
+      "amount_outstanding": "amountOutstanding",
+      "event_total_amount": "eventTotalAmount",
+    });
+  })
+);
 
 export function recoveryCaseFromJSON(
   jsonString: string,

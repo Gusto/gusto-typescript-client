@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Year-to-date benefit amounts contributed at a different company for the specified employee.
@@ -41,19 +42,21 @@ export const YtdBenefitAmountsFromDifferentCompanyBody$outboundSchema:
     YtdBenefitAmountsFromDifferentCompanyBody$Outbound,
     z.ZodTypeDef,
     YtdBenefitAmountsFromDifferentCompanyBody
-  > = z.object({
-    benefitType: z.number().int(),
-    taxYear: z.number(),
-    ytdEmployeeDeductionAmount: z.string().default("0.00"),
-    ytdCompanyContributionAmount: z.string().default("0.00"),
-  }).transform((v) => {
-    return remap$(v, {
-      benefitType: "benefit_type",
-      taxYear: "tax_year",
-      ytdEmployeeDeductionAmount: "ytd_employee_deduction_amount",
-      ytdCompanyContributionAmount: "ytd_company_contribution_amount",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      benefitType: z.number().int(),
+      taxYear: z.number(),
+      ytdEmployeeDeductionAmount: z.string().default("0.00"),
+      ytdCompanyContributionAmount: z.string().default("0.00"),
+    }).transform((v) => {
+      return remap$(v, {
+        benefitType: "benefit_type",
+        taxYear: "tax_year",
+        ytdEmployeeDeductionAmount: "ytd_employee_deduction_amount",
+        ytdCompanyContributionAmount: "ytd_company_contribution_amount",
+      });
+    })
+  );
 
 export function ytdBenefitAmountsFromDifferentCompanyBodyToJSON(
   ytdBenefitAmountsFromDifferentCompanyBody:

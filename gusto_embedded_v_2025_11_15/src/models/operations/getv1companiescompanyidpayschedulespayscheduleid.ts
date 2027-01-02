@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -61,8 +61,10 @@ export type GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdResponse = {
 export const GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -78,19 +80,21 @@ export const GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdRequest$outboundSch
     GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    payScheduleId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payScheduleId: "pay_schedule_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      payScheduleId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payScheduleId: "pay_schedule_id",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPaySchedulesPayScheduleIdRequestToJSON(
   getV1CompaniesCompanyIdPaySchedulesPayScheduleIdRequest:
@@ -108,15 +112,17 @@ export const GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdResponse$inboundSch
     GetV1CompaniesCompanyIdPaySchedulesPayScheduleIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Pay-Schedule-Show": PayScheduleShow$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Pay-Schedule-Show": "payScheduleShow",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Pay-Schedule-Show": PayScheduleShow$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Pay-Schedule-Show": "payScheduleShow",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPaySchedulesPayScheduleIdResponseFromJSON(
   jsonString: string,

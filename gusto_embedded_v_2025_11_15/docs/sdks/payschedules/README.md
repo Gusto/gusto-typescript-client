@@ -493,6 +493,10 @@ async function run() {
     anchorEndOfPayPeriod: new RFCDate("2020-05-08"),
     day1: 15,
     day2: 31,
+    firstPayPeriodPayDay: 20,
+    secondPayPeriodPayDay: 5,
+    firstPayPeriodEndDay: 15,
+    secondPayPeriodEndDay: 31,
   });
 
   console.log(result);
@@ -524,6 +528,10 @@ async function run() {
     anchorEndOfPayPeriod: new RFCDate("2020-05-08"),
     day1: 15,
     day2: 31,
+    firstPayPeriodPayDay: 20,
+    secondPayPeriodPayDay: 5,
+    firstPayPeriodEndDay: 15,
+    secondPayPeriodEndDay: 31,
   });
   if (res.ok) {
     const { value: result } = res;

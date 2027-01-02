@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -243,32 +243,38 @@ export type PayrollBatchResults = {
 /** @internal */
 export const PayrollBatchResultsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollBatchResultsStatus
-> = z.nativeEnum(PayrollBatchResultsStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollBatchResultsStatus));
 
 /** @internal */
 export const PayrollBatchResultsResultsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollBatchResultsResultsStatus
-> = z.nativeEnum(PayrollBatchResultsResultsStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollBatchResultsResultsStatus)
+);
 
 /** @internal */
 export const PayrollBatchResultsResultsCategory$inboundSchema: z.ZodNativeEnum<
   typeof PayrollBatchResultsResultsCategory
-> = z.nativeEnum(PayrollBatchResultsResultsCategory);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollBatchResultsResultsCategory)
+);
 
 /** @internal */
 export const PayrollBatchResultsErrors$inboundSchema: z.ZodType<
   PayrollBatchResultsErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: PayrollBatchResultsResultsCategory$inboundSchema.optional(),
-  message: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: PayrollBatchResultsResultsCategory$inboundSchema.optional(),
+    message: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function payrollBatchResultsErrorsFromJSON(
   jsonString: string,
@@ -282,13 +288,15 @@ export function payrollBatchResultsErrorsFromJSON(
 
 /** @internal */
 export const Results$inboundSchema: z.ZodType<Results, z.ZodTypeDef, unknown> =
-  z.object({
-    idx: z.number().int().optional(),
-    uuid: z.string().optional(),
-    status: PayrollBatchResultsResultsStatus$inboundSchema.optional(),
-    errors: z.array(z.lazy(() => PayrollBatchResultsErrors$inboundSchema))
-      .optional(),
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      idx: z.number().int().optional(),
+      uuid: z.string().optional(),
+      status: PayrollBatchResultsResultsStatus$inboundSchema.optional(),
+      errors: z.array(z.lazy(() => PayrollBatchResultsErrors$inboundSchema))
+        .optional(),
+    })
+  );
 
 export function resultsFromJSON(
   jsonString: string,
@@ -303,37 +311,45 @@ export function resultsFromJSON(
 /** @internal */
 export const PayrollBatchResultsEntityType$inboundSchema: z.ZodNativeEnum<
   typeof PayrollBatchResultsEntityType
-> = z.nativeEnum(PayrollBatchResultsEntityType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollBatchResultsEntityType)
+);
 
 /** @internal */
 export const PayrollBatchResultsExclusionsStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollBatchResultsExclusionsStatus
-> = z.nativeEnum(PayrollBatchResultsExclusionsStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollBatchResultsExclusionsStatus)
+);
 
 /** @internal */
 export const PayrollBatchResultsCategory$inboundSchema: z.ZodNativeEnum<
   typeof PayrollBatchResultsCategory
-> = z.nativeEnum(PayrollBatchResultsCategory);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollBatchResultsCategory)
+);
 
 /** @internal */
 export const Exclusions$inboundSchema: z.ZodType<
   Exclusions,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  idx: z.number().int().optional(),
-  entity_type: PayrollBatchResultsEntityType$inboundSchema.optional(),
-  uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  status: PayrollBatchResultsExclusionsStatus$inboundSchema.optional(),
-  category: PayrollBatchResultsCategory$inboundSchema.optional(),
-  message: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "entity_type": "entityType",
-    "company_uuid": "companyUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    idx: z.number().int().optional(),
+    entity_type: PayrollBatchResultsEntityType$inboundSchema.optional(),
+    uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    status: PayrollBatchResultsExclusionsStatus$inboundSchema.optional(),
+    category: PayrollBatchResultsCategory$inboundSchema.optional(),
+    message: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "entity_type": "entityType",
+      "company_uuid": "companyUuid",
+    });
+  })
+);
 
 export function exclusionsFromJSON(
   jsonString: string,
@@ -350,31 +366,33 @@ export const PayrollBatchResults$inboundSchema: z.ZodType<
   PayrollBatchResults,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  idempotency_key: z.string(),
-  status: PayrollBatchResultsStatus$inboundSchema,
-  submitted_at: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  completed_at: z.nullable(
-    z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  ).optional(),
-  submitted_items: z.nullable(z.number().int()).optional(),
-  processed_items: z.number().int().optional(),
-  excluded_items: z.number().int().optional(),
-  results: z.array(z.lazy(() => Results$inboundSchema)).optional(),
-  exclusions: z.array(z.lazy(() => Exclusions$inboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "idempotency_key": "idempotencyKey",
-    "submitted_at": "submittedAt",
-    "completed_at": "completedAt",
-    "submitted_items": "submittedItems",
-    "processed_items": "processedItems",
-    "excluded_items": "excludedItems",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    idempotency_key: z.string(),
+    status: PayrollBatchResultsStatus$inboundSchema,
+    submitted_at: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    completed_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ).optional(),
+    submitted_items: z.nullable(z.number().int()).optional(),
+    processed_items: z.number().int().optional(),
+    excluded_items: z.number().int().optional(),
+    results: z.array(z.lazy(() => Results$inboundSchema)).optional(),
+    exclusions: z.array(z.lazy(() => Exclusions$inboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "idempotency_key": "idempotencyKey",
+      "submitted_at": "submittedAt",
+      "completed_at": "completedAt",
+      "submitted_items": "submittedItems",
+      "processed_items": "processedItems",
+      "excluded_items": "excludedItems",
+    });
+  })
+);
 
 export function payrollBatchResultsFromJSON(
   jsonString: string,

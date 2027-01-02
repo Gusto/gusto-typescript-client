@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -71,13 +71,33 @@ export type GetV1CompaniesCompanyIdPaySchedulesPreviewRequest = {
    */
   anchorEndOfPayPeriod: RFCDate;
   /**
-   * An integer between 1 and 31 indicating the first day of the month that employees are paid. This field is only relevant for pay schedules with the "Twice per month" and "Monthly" frequencies. It will be null for pay schedules with other frequencies.
+   * Legacy field, retained unchanged for compatibility. The first pay day for Monthly and regular Twice per month schedules, or the first pay-period end day for flexible Twice per month schedules. Prefer the explicit pay-period fields. Do not combine day_1/day_2 with explicit fields in a request.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   day1?: number | undefined;
   /**
-   * An integer between 1 and 31 indicating the second day of the month that employees are paid. This field is the second pay date for pay schedules with the "Twice per month" frequency. For semi-monthly pay schedules, set this field to 31. For months shorter than 31 days, the second pay date is set to the last day of the month. It will be null for pay schedules with other frequencies.
+   * Legacy field, retained unchanged for compatibility. The second pay day for regular Twice per month schedules, or the second pay-period end day for flexible Twice per month schedules. A value of 31 means the last day of the month. Prefer the explicit pay-period fields. Do not combine day_1/day_2 with explicit fields in a request.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   day2?: number | undefined;
+  /**
+   * The first pay day (1-31) for Monthly or Twice per month. For Twice per month, provide both pay-day fields together. Pay days alone configure a regular schedule; adding both explicit period-end days configures a flexible schedule. Omitted fields preserve existing values on update or persisted preview. Pay days on an existing flexible schedule cannot both be cleared. Do not mix explicit fields with day_1/day_2.
+   */
+  firstPayPeriodPayDay?: number | undefined;
+  /**
+   * The second pay day (1-31) for Twice per month. Provide both pay-day fields together. Pay days alone configure a regular schedule; adding both explicit period-end days configures a flexible schedule. Omitted fields preserve existing values on update or persisted preview. Pay days on an existing flexible schedule cannot both be cleared. A pay day may fall in the following month. Do not mix explicit fields with day_1/day_2.
+   */
+  secondPayPeriodPayDay?: number | undefined;
+  /**
+   * The last day (1-31) of the first pay period for a flexible Twice per month schedule. On create or conversion, both explicit period-end days are required. On an existing flexible schedule, omitted values are preserved and changing them requires a matching anchor_end_of_pay_period and anchor_pay_date. Do not mix explicit fields with day_1/day_2.
+   */
+  firstPayPeriodEndDay?: number | undefined;
+  /**
+   * The last day (1-31) of the second pay period for a flexible Twice per month schedule. A value of 31 means the last day of the month. On create or conversion, both explicit period-end days are required. On an existing flexible schedule, omitted values are preserved and changing them requires a matching anchor_end_of_pay_period and anchor_pay_date. Do not mix explicit fields with day_1/day_2.
+   */
+  secondPayPeriodEndDay?: number | undefined;
   /**
    * End date for the preview range. If given, this date must be in the future. When unspecified, defaults to 18 months from today.
    */
@@ -100,13 +120,15 @@ export type GetV1CompaniesCompanyIdPaySchedulesPreviewResponse = {
 export const GetV1CompaniesCompanyIdPaySchedulesPreviewHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPaySchedulesPreviewHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1CompaniesCompanyIdPaySchedulesPreviewHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1CompaniesCompanyIdPaySchedulesPreviewHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
-export const Frequency$outboundSchema: z.ZodNativeEnum<typeof Frequency> = z
-  .nativeEnum(Frequency);
+export const Frequency$outboundSchema: z.ZodNativeEnum<typeof Frequency> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Frequency));
 
 /** @internal */
 export type GetV1CompaniesCompanyIdPaySchedulesPreviewRequest$Outbound = {
@@ -117,6 +139,10 @@ export type GetV1CompaniesCompanyIdPaySchedulesPreviewRequest$Outbound = {
   anchor_end_of_pay_period: string;
   day_1?: number | undefined;
   day_2?: number | undefined;
+  first_pay_period_pay_day?: number | undefined;
+  second_pay_period_pay_day?: number | undefined;
+  first_pay_period_end_day?: number | undefined;
+  second_pay_period_end_day?: number | undefined;
   end_date?: string | undefined;
   pay_schedule_uuid?: string | undefined;
 };
@@ -127,30 +153,40 @@ export const GetV1CompaniesCompanyIdPaySchedulesPreviewRequest$outboundSchema:
     GetV1CompaniesCompanyIdPaySchedulesPreviewRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyIdPaySchedulesPreviewRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyIdPaySchedulesPreviewHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyId: z.string(),
-    frequency: Frequency$outboundSchema,
-    anchorPayDate: z.instanceof(RFCDate).transform(v => v.toString()),
-    anchorEndOfPayPeriod: z.instanceof(RFCDate).transform(v => v.toString()),
-    day1: z.number().int().optional(),
-    day2: z.number().int().optional(),
-    endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-    payScheduleUuid: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      anchorPayDate: "anchor_pay_date",
-      anchorEndOfPayPeriod: "anchor_end_of_pay_period",
-      day1: "day_1",
-      day2: "day_2",
-      endDate: "end_date",
-      payScheduleUuid: "pay_schedule_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyIdPaySchedulesPreviewHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyId: z.string(),
+      frequency: Frequency$outboundSchema,
+      anchorPayDate: z.instanceof(RFCDate).transform(v => v.toString()),
+      anchorEndOfPayPeriod: z.instanceof(RFCDate).transform(v => v.toString()),
+      day1: z.number().int().optional(),
+      day2: z.number().int().optional(),
+      firstPayPeriodPayDay: z.number().int().optional(),
+      secondPayPeriodPayDay: z.number().int().optional(),
+      firstPayPeriodEndDay: z.number().int().optional(),
+      secondPayPeriodEndDay: z.number().int().optional(),
+      endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+      payScheduleUuid: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        anchorPayDate: "anchor_pay_date",
+        anchorEndOfPayPeriod: "anchor_end_of_pay_period",
+        day1: "day_1",
+        day2: "day_2",
+        firstPayPeriodPayDay: "first_pay_period_pay_day",
+        secondPayPeriodPayDay: "second_pay_period_pay_day",
+        firstPayPeriodEndDay: "first_pay_period_end_day",
+        secondPayPeriodEndDay: "second_pay_period_end_day",
+        endDate: "end_date",
+        payScheduleUuid: "pay_schedule_uuid",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPaySchedulesPreviewRequestToJSON(
   getV1CompaniesCompanyIdPaySchedulesPreviewRequest:
@@ -169,15 +205,17 @@ export const GetV1CompaniesCompanyIdPaySchedulesPreviewResponse$inboundSchema:
     GetV1CompaniesCompanyIdPaySchedulesPreviewResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Pay-Schedule-Preview": PaySchedulePreview$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Pay-Schedule-Preview": "paySchedulePreview",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Pay-Schedule-Preview": PaySchedulePreview$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Pay-Schedule-Preview": "paySchedulePreview",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyIdPaySchedulesPreviewResponseFromJSON(
   jsonString: string,

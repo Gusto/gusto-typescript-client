@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -54,17 +54,19 @@ export const PossibleLiabilities$inboundSchema: z.ZodType<
   PossibleLiabilities,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  liability_amount: z.string().optional(),
-  payroll_check_date: z.nullable(z.string()).optional(),
-  external_payroll_uuid: z.nullable(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "liability_amount": "liabilityAmount",
-    "payroll_check_date": "payrollCheckDate",
-    "external_payroll_uuid": "externalPayrollUuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    liability_amount: z.string().optional(),
+    payroll_check_date: z.nullable(z.string()).optional(),
+    external_payroll_uuid: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "liability_amount": "liabilityAmount",
+      "payroll_check_date": "payrollCheckDate",
+      "external_payroll_uuid": "externalPayrollUuid",
+    });
+  })
+);
 
 export function possibleLiabilitiesFromJSON(
   jsonString: string,
@@ -81,21 +83,24 @@ export const TaxLiabilitiesSelections$inboundSchema: z.ZodType<
   TaxLiabilitiesSelections,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  tax_id: z.number().int().optional(),
-  tax_name: z.string().optional(),
-  description: z.nullable(z.string()).optional(),
-  last_unpaid_external_payroll_uuid: z.nullable(z.string()).optional(),
-  possible_liabilities: z.array(z.lazy(() => PossibleLiabilities$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "tax_id": "taxId",
-    "tax_name": "taxName",
-    "last_unpaid_external_payroll_uuid": "lastUnpaidExternalPayrollUuid",
-    "possible_liabilities": "possibleLiabilities",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    tax_id: z.number().int().optional(),
+    tax_name: z.string().optional(),
+    description: z.nullable(z.string()).optional(),
+    last_unpaid_external_payroll_uuid: z.nullable(z.string()).optional(),
+    possible_liabilities: z.array(
+      z.lazy(() => PossibleLiabilities$inboundSchema),
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "tax_id": "taxId",
+      "tax_name": "taxName",
+      "last_unpaid_external_payroll_uuid": "lastUnpaidExternalPayrollUuid",
+      "possible_liabilities": "possibleLiabilities",
+    });
+  })
+);
 
 export function taxLiabilitiesSelectionsFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PutV1EmployeesEmployeeIdStateTaxesResponse = {
 export const PutV1EmployeesEmployeeIdStateTaxesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1EmployeesEmployeeIdStateTaxesHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutV1EmployeesEmployeeIdStateTaxesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1EmployeesEmployeeIdStateTaxesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PutV1EmployeesEmployeeIdStateTaxesRequest$Outbound = {
@@ -75,19 +77,21 @@ export const PutV1EmployeesEmployeeIdStateTaxesRequest$outboundSchema:
     PutV1EmployeesEmployeeIdStateTaxesRequest$Outbound,
     z.ZodTypeDef,
     PutV1EmployeesEmployeeIdStateTaxesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1EmployeesEmployeeIdStateTaxesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeUuid: z.string(),
-    employeeStateTaxesRequest: EmployeeStateTaxesRequest$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeUuid: "employee_uuid",
-      employeeStateTaxesRequest: "Employee-State-Taxes-Request",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1EmployeesEmployeeIdStateTaxesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeUuid: z.string(),
+      employeeStateTaxesRequest: EmployeeStateTaxesRequest$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeUuid: "employee_uuid",
+        employeeStateTaxesRequest: "Employee-State-Taxes-Request",
+      });
+    })
+  );
 
 export function putV1EmployeesEmployeeIdStateTaxesRequestToJSON(
   putV1EmployeesEmployeeIdStateTaxesRequest:
@@ -103,16 +107,19 @@ export function putV1EmployeesEmployeeIdStateTaxesRequestToJSON(
 /** @internal */
 export const PutV1EmployeesEmployeeIdStateTaxesResponse$inboundSchema:
   z.ZodType<PutV1EmployeesEmployeeIdStateTaxesResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "Employee-State-Taxes-List": z.array(EmployeeStateTaxesList$inboundSchema)
-        .optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "Employee-State-Taxes-List": "employeeStateTaxesList",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "Employee-State-Taxes-List": z.array(
+          EmployeeStateTaxesList$inboundSchema,
+        ).optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "Employee-State-Taxes-List": "employeeStateTaxesList",
+        });
+      })
+    );
 
 export function putV1EmployeesEmployeeIdStateTaxesResponseFromJSON(
   jsonString: string,

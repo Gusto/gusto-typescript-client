@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -54,7 +54,9 @@ export type GetV1GarnishmentsGarnishmentIdResponse = {
 /** @internal */
 export const GetV1GarnishmentsGarnishmentIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof GetV1GarnishmentsGarnishmentIdHeaderXGustoAPIVersion> =
-    z.nativeEnum(GetV1GarnishmentsGarnishmentIdHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1GarnishmentsGarnishmentIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1GarnishmentsGarnishmentIdRequest$Outbound = {
@@ -67,18 +69,19 @@ export const GetV1GarnishmentsGarnishmentIdRequest$outboundSchema: z.ZodType<
   GetV1GarnishmentsGarnishmentIdRequest$Outbound,
   z.ZodTypeDef,
   GetV1GarnishmentsGarnishmentIdRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1GarnishmentsGarnishmentIdHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
-    ),
-  garnishmentId: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    garnishmentId: "garnishment_id",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1GarnishmentsGarnishmentIdHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    garnishmentId: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      garnishmentId: "garnishment_id",
+    });
+  })
+);
 
 export function getV1GarnishmentsGarnishmentIdRequestToJSON(
   getV1GarnishmentsGarnishmentIdRequest: GetV1GarnishmentsGarnishmentIdRequest,
@@ -95,15 +98,17 @@ export const GetV1GarnishmentsGarnishmentIdResponse$inboundSchema: z.ZodType<
   GetV1GarnishmentsGarnishmentIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Garnishment: Garnishment$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Garnishment": "garnishment",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Garnishment: Garnishment$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Garnishment": "garnishment",
+    });
+  })
+);
 
 export function getV1GarnishmentsGarnishmentIdResponseFromJSON(
   jsonString: string,

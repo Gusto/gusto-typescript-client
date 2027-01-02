@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -60,31 +60,35 @@ export type EmployeePayStubsList = {
 /** @internal */
 export const EmployeePayStubsListPaymentMethod$inboundSchema: z.ZodNativeEnum<
   typeof EmployeePayStubsListPaymentMethod
-> = z.nativeEnum(EmployeePayStubsListPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(EmployeePayStubsListPaymentMethod)
+);
 
 /** @internal */
 export const EmployeePayStubsList$inboundSchema: z.ZodType<
   EmployeePayStubsList,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  check_date: z.string().optional(),
-  gross_pay: z.string().optional(),
-  net_pay: z.string().optional(),
-  payroll_uuid: z.string().optional(),
-  check_amount: z.string().optional(),
-  payment_method: EmployeePayStubsListPaymentMethod$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "check_date": "checkDate",
-    "gross_pay": "grossPay",
-    "net_pay": "netPay",
-    "payroll_uuid": "payrollUuid",
-    "check_amount": "checkAmount",
-    "payment_method": "paymentMethod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    check_date: z.string().optional(),
+    gross_pay: z.string().optional(),
+    net_pay: z.string().optional(),
+    payroll_uuid: z.string().optional(),
+    check_amount: z.string().optional(),
+    payment_method: EmployeePayStubsListPaymentMethod$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "check_date": "checkDate",
+      "gross_pay": "grossPay",
+      "net_pay": "netPay",
+      "payroll_uuid": "payrollUuid",
+      "check_amount": "checkAmount",
+      "payment_method": "paymentMethod",
+    });
+  })
+);
 
 export function employeePayStubsListFromJSON(
   jsonString: string,

@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request object for resolving a submission blocker. Each submission_blocker should include a selected unblock option.
@@ -30,15 +31,17 @@ export const PayrollSubmissionBlockerRequestType$outboundSchema: z.ZodType<
   PayrollSubmissionBlockerRequestType$Outbound,
   z.ZodTypeDef,
   PayrollSubmissionBlockerRequestType
-> = z.object({
-  blockerType: z.string(),
-  selectedOption: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    blockerType: "blocker_type",
-    selectedOption: "selected_option",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    blockerType: z.string(),
+    selectedOption: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      blockerType: "blocker_type",
+      selectedOption: "selected_option",
+    });
+  })
+);
 
 export function payrollSubmissionBlockerRequestTypeToJSON(
   payrollSubmissionBlockerRequestType: PayrollSubmissionBlockerRequestType,

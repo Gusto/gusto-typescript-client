@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -51,7 +51,9 @@ export type GetV1CompaniesCompanyUuidSignatoriesResponse = {
 export const GetV1CompaniesCompanyUuidSignatoriesHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyUuidSignatoriesHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1CompaniesCompanyUuidSignatoriesHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyUuidSignatoriesHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1CompaniesCompanyUuidSignatoriesRequest$Outbound = {
@@ -65,17 +67,19 @@ export const GetV1CompaniesCompanyUuidSignatoriesRequest$outboundSchema:
     GetV1CompaniesCompanyUuidSignatoriesRequest$Outbound,
     z.ZodTypeDef,
     GetV1CompaniesCompanyUuidSignatoriesRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1CompaniesCompanyUuidSignatoriesHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1CompaniesCompanyUuidSignatoriesHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidSignatoriesRequestToJSON(
   getV1CompaniesCompanyUuidSignatoriesRequest:
@@ -94,15 +98,17 @@ export const GetV1CompaniesCompanyUuidSignatoriesResponse$inboundSchema:
     GetV1CompaniesCompanyUuidSignatoriesResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    Signatories: z.array(Signatory$inboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Signatories": "signatories",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      Signatories: z.array(Signatory$inboundSchema).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Signatories": "signatories",
+      });
+    })
+  );
 
 export function getV1CompaniesCompanyUuidSignatoriesResponseFromJSON(
   jsonString: string,

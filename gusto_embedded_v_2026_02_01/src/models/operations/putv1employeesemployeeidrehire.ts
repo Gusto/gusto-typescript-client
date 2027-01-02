@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,7 +57,9 @@ export type PutV1EmployeesEmployeeIdRehireResponse = {
 /** @internal */
 export const PutV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof PutV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion> =
-    z.nativeEnum(PutV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1EmployeesEmployeeIdRehireRequest$Outbound = {
@@ -71,20 +73,21 @@ export const PutV1EmployeesEmployeeIdRehireRequest$outboundSchema: z.ZodType<
   PutV1EmployeesEmployeeIdRehireRequest$Outbound,
   z.ZodTypeDef,
   PutV1EmployeesEmployeeIdRehireRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-  employeeId: z.string(),
-  rehireUpdateRequestBody: RehireUpdateRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    employeeId: "employee_id",
-    rehireUpdateRequestBody: "Rehire-Update-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1EmployeesEmployeeIdRehireHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-02-01"),
+    employeeId: z.string(),
+    rehireUpdateRequestBody: RehireUpdateRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      employeeId: "employee_id",
+      rehireUpdateRequestBody: "Rehire-Update-Request-Body",
+    });
+  })
+);
 
 export function putV1EmployeesEmployeeIdRehireRequestToJSON(
   putV1EmployeesEmployeeIdRehireRequest: PutV1EmployeesEmployeeIdRehireRequest,
@@ -101,15 +104,17 @@ export const PutV1EmployeesEmployeeIdRehireResponse$inboundSchema: z.ZodType<
   PutV1EmployeesEmployeeIdRehireResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Rehire: Rehire$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Rehire": "rehire",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Rehire: Rehire$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Rehire": "rehire",
+    });
+  })
+);
 
 export function putV1EmployeesEmployeeIdRehireResponseFromJSON(
   jsonString: string,

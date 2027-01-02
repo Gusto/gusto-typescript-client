@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type GetV1CompanyFinishOnboardingResponse = {
 
 /** @internal */
 export const GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompanyFinishOnboardingRequest$Outbound = {
@@ -67,18 +69,20 @@ export const GetV1CompanyFinishOnboardingRequest$outboundSchema: z.ZodType<
   GetV1CompanyFinishOnboardingRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompanyFinishOnboardingRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  companyUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompanyFinishOnboardingHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-06-15",
+      ),
+    companyUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+    });
+  })
+);
 
 export function getV1CompanyFinishOnboardingRequestToJSON(
   getV1CompanyFinishOnboardingRequest: GetV1CompanyFinishOnboardingRequest,
@@ -95,15 +99,18 @@ export const GetV1CompanyFinishOnboardingResponse$inboundSchema: z.ZodType<
   GetV1CompanyFinishOnboardingResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Company-Onboarding-Status": CompanyOnboardingStatus$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Company-Onboarding-Status": "companyOnboardingStatus",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Company-Onboarding-Status": CompanyOnboardingStatus$inboundSchema
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Company-Onboarding-Status": "companyOnboardingStatus",
+    });
+  })
+);
 
 export function getV1CompanyFinishOnboardingResponseFromJSON(
   jsonString: string,

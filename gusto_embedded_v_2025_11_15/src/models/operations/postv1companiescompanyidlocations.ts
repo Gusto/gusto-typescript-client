@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,7 +57,9 @@ export type PostV1CompaniesCompanyIdLocationsResponse = {
 export const PostV1CompaniesCompanyIdLocationsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdLocationsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostV1CompaniesCompanyIdLocationsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyIdLocationsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PostV1CompaniesCompanyIdLocationsRequest$Outbound = {
@@ -71,19 +73,21 @@ export const PostV1CompaniesCompanyIdLocationsRequest$outboundSchema: z.ZodType<
   PostV1CompaniesCompanyIdLocationsRequest$Outbound,
   z.ZodTypeDef,
   PostV1CompaniesCompanyIdLocationsRequest
-> = z.object({
-  xGustoAPIVersion:
-    PostV1CompaniesCompanyIdLocationsHeaderXGustoAPIVersion$outboundSchema
-      .default("2025-11-15"),
-  companyId: z.string(),
-  companyLocationRequest: CompanyLocationRequest$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    companyLocationRequest: "Company-Location-Request",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PostV1CompaniesCompanyIdLocationsHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    companyId: z.string(),
+    companyLocationRequest: CompanyLocationRequest$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      companyLocationRequest: "Company-Location-Request",
+    });
+  })
+);
 
 export function postV1CompaniesCompanyIdLocationsRequestToJSON(
   postV1CompaniesCompanyIdLocationsRequest:
@@ -101,15 +105,17 @@ export const PostV1CompaniesCompanyIdLocationsResponse$inboundSchema: z.ZodType<
   PostV1CompaniesCompanyIdLocationsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Location: Location$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Location": "location",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Location: Location$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Location": "location",
+    });
+  })
+);
 
 export function postV1CompaniesCompanyIdLocationsResponseFromJSON(
   jsonString: string,

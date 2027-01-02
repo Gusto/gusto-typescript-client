@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -144,8 +144,10 @@ export type PostV1CompaniesCompanyIdContractorPaymentGroupsResponse = {
 export const PostV1CompaniesCompanyIdContractorPaymentGroupsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdContractorPaymentGroupsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyIdContractorPaymentGroupsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyIdContractorPaymentGroupsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -159,10 +161,12 @@ export const Options$outboundSchema: z.ZodType<
   Options$Outbound,
   z.ZodTypeDef,
   Options
-> = z.object({
-  type: z.string().optional(),
-  message: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string().optional(),
+    message: z.string().optional(),
+  })
+);
 
 export function optionsToJSON(options: Options): string {
   return JSON.stringify(Options$outboundSchema.parse(options));
@@ -181,17 +185,19 @@ export const SubmissionBlockers$outboundSchema: z.ZodType<
   SubmissionBlockers$Outbound,
   z.ZodTypeDef,
   SubmissionBlockers
-> = z.object({
-  blockerType: z.string().optional(),
-  selectedOption: z.nullable(z.string()).optional(),
-  message: z.string().optional(),
-  options: z.array(z.lazy(() => Options$outboundSchema)).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    blockerType: "blocker_type",
-    selectedOption: "selected_option",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    blockerType: z.string().optional(),
+    selectedOption: z.nullable(z.string()).optional(),
+    message: z.string().optional(),
+    options: z.array(z.lazy(() => Options$outboundSchema)).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      blockerType: "blocker_type",
+      selectedOption: "selected_option",
+    });
+  })
+);
 
 export function submissionBlockersToJSON(
   submissionBlockers: SubmissionBlockers,
@@ -205,8 +211,8 @@ export function submissionBlockersToJSON(
 export const PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod)
   );
 
 /** @internal */
@@ -226,21 +232,23 @@ export const PostV1CompaniesCompanyIdContractorPaymentGroupsContractorPayments$o
     PostV1CompaniesCompanyIdContractorPaymentGroupsContractorPayments$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdContractorPaymentGroupsContractorPayments
-  > = z.object({
-    contractorUuid: z.string().optional(),
-    paymentMethod:
-      PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod$outboundSchema
-        .default("Direct Deposit"),
-    wage: z.string().optional(),
-    hours: z.string().optional(),
-    bonus: z.string().optional(),
-    reimbursement: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      contractorUuid: "contractor_uuid",
-      paymentMethod: "payment_method",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      contractorUuid: z.string().optional(),
+      paymentMethod:
+        PostV1CompaniesCompanyIdContractorPaymentGroupsPaymentMethod$outboundSchema
+          .default("Direct Deposit"),
+      wage: z.string().optional(),
+      hours: z.string().optional(),
+      bonus: z.string().optional(),
+      reimbursement: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        contractorUuid: "contractor_uuid",
+        paymentMethod: "payment_method",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdContractorPaymentGroupsContractorPaymentsToJSON(
   postV1CompaniesCompanyIdContractorPaymentGroupsContractorPayments:
@@ -269,24 +277,27 @@ export const PostV1CompaniesCompanyIdContractorPaymentGroupsRequestBody$outbound
     PostV1CompaniesCompanyIdContractorPaymentGroupsRequestBody$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdContractorPaymentGroupsRequestBody
-  > = z.object({
-    checkDate: z.instanceof(RFCDate).transform(v => v.toString()),
-    creationToken: z.string(),
-    submissionBlockers: z.array(z.lazy(() => SubmissionBlockers$outboundSchema))
-      .optional(),
-    contractorPayments: z.array(
-      z.lazy(() =>
-        PostV1CompaniesCompanyIdContractorPaymentGroupsContractorPayments$outboundSchema
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      checkDate: z.instanceof(RFCDate).transform(v => v.toString()),
+      creationToken: z.string(),
+      submissionBlockers: z.array(
+        z.lazy(() => SubmissionBlockers$outboundSchema),
+      ).optional(),
+      contractorPayments: z.array(
+        z.lazy(() =>
+          PostV1CompaniesCompanyIdContractorPaymentGroupsContractorPayments$outboundSchema
+        ),
       ),
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      checkDate: "check_date",
-      creationToken: "creation_token",
-      submissionBlockers: "submission_blockers",
-      contractorPayments: "contractor_payments",
-    });
-  });
+    }).transform((v) => {
+      return remap$(v, {
+        checkDate: "check_date",
+        creationToken: "creation_token",
+        submissionBlockers: "submission_blockers",
+        contractorPayments: "contractor_payments",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdContractorPaymentGroupsRequestBodyToJSON(
   postV1CompaniesCompanyIdContractorPaymentGroupsRequestBody:
@@ -312,21 +323,23 @@ export const PostV1CompaniesCompanyIdContractorPaymentGroupsRequest$outboundSche
     PostV1CompaniesCompanyIdContractorPaymentGroupsRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdContractorPaymentGroupsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyIdContractorPaymentGroupsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    requestBody: z.lazy(() =>
-      PostV1CompaniesCompanyIdContractorPaymentGroupsRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyIdContractorPaymentGroupsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      requestBody: z.lazy(() =>
+        PostV1CompaniesCompanyIdContractorPaymentGroupsRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdContractorPaymentGroupsRequestToJSON(
   postV1CompaniesCompanyIdContractorPaymentGroupsRequest:
@@ -345,15 +358,18 @@ export const PostV1CompaniesCompanyIdContractorPaymentGroupsResponse$inboundSche
     PostV1CompaniesCompanyIdContractorPaymentGroupsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Payment-Group": ContractorPaymentGroup$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Payment-Group": "contractorPaymentGroup",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Payment-Group": ContractorPaymentGroup$inboundSchema
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Payment-Group": "contractorPaymentGroup",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdContractorPaymentGroupsResponseFromJSON(
   jsonString: string,

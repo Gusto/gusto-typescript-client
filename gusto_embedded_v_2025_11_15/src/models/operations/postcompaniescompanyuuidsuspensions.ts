@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -88,6 +88,7 @@ export const LeavingFor = {
   IntuitOrQuickbooks: "intuit_or_quickbooks",
   Justworks: "justworks",
   Manual: "manual",
+  Mercury: "mercury",
   Namely: "namely",
   Onpay: "onpay",
   Other: "other",
@@ -99,6 +100,8 @@ export const LeavingFor = {
   Paylocity: "paylocity",
   Remote: "remote",
   Rippling: "rippling",
+  RipplingPeo: "rippling_peo",
+  SequoiaOne: "sequoia_one",
   Square: "square",
   Surepayroll: "surepayroll",
   Toast: "toast",
@@ -179,20 +182,22 @@ export type PostCompaniesCompanyUuidSuspensionsResponse = {
 export const PostCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion
-  > = z.nativeEnum(PostCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PostCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const ReconcileTaxMethod$outboundSchema: z.ZodNativeEnum<
   typeof ReconcileTaxMethod
-> = z.nativeEnum(ReconcileTaxMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ReconcileTaxMethod));
 
 /** @internal */
-export const Reason$outboundSchema: z.ZodNativeEnum<typeof Reason> = z
-  .nativeEnum(Reason);
+export const Reason$outboundSchema: z.ZodNativeEnum<typeof Reason> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Reason));
 
 /** @internal */
-export const LeavingFor$outboundSchema: z.ZodNativeEnum<typeof LeavingFor> = z
-  .nativeEnum(LeavingFor);
+export const LeavingFor$outboundSchema: z.ZodNativeEnum<typeof LeavingFor> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(LeavingFor));
 
 /** @internal */
 export type PostCompaniesCompanyUuidSuspensionsRequestBody$Outbound = {
@@ -210,21 +215,23 @@ export const PostCompaniesCompanyUuidSuspensionsRequestBody$outboundSchema:
     PostCompaniesCompanyUuidSuspensionsRequestBody$Outbound,
     z.ZodTypeDef,
     PostCompaniesCompanyUuidSuspensionsRequestBody
-  > = z.object({
-    fileQuarterlyForms: z.boolean(),
-    fileYearlyForms: z.boolean(),
-    reconcileTaxMethod: ReconcileTaxMethod$outboundSchema,
-    comments: z.string().optional(),
-    reason: Reason$outboundSchema,
-    leavingFor: LeavingFor$outboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      fileQuarterlyForms: "file_quarterly_forms",
-      fileYearlyForms: "file_yearly_forms",
-      reconcileTaxMethod: "reconcile_tax_method",
-      leavingFor: "leaving_for",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      fileQuarterlyForms: z.boolean(),
+      fileYearlyForms: z.boolean(),
+      reconcileTaxMethod: ReconcileTaxMethod$outboundSchema,
+      comments: z.string().optional(),
+      reason: Reason$outboundSchema,
+      leavingFor: LeavingFor$outboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        fileQuarterlyForms: "file_quarterly_forms",
+        fileYearlyForms: "file_yearly_forms",
+        reconcileTaxMethod: "reconcile_tax_method",
+        leavingFor: "leaving_for",
+      });
+    })
+  );
 
 export function postCompaniesCompanyUuidSuspensionsRequestBodyToJSON(
   postCompaniesCompanyUuidSuspensionsRequestBody:
@@ -250,21 +257,23 @@ export const PostCompaniesCompanyUuidSuspensionsRequest$outboundSchema:
     PostCompaniesCompanyUuidSuspensionsRequest$Outbound,
     z.ZodTypeDef,
     PostCompaniesCompanyUuidSuspensionsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PostCompaniesCompanyUuidSuspensionsRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostCompaniesCompanyUuidSuspensionsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PostCompaniesCompanyUuidSuspensionsRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function postCompaniesCompanyUuidSuspensionsRequestToJSON(
   postCompaniesCompanyUuidSuspensionsRequest:
@@ -283,15 +292,17 @@ export const PostCompaniesCompanyUuidSuspensionsResponse$inboundSchema:
     PostCompaniesCompanyUuidSuspensionsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Company-Suspension": CompanySuspension$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Company-Suspension": "companySuspension",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Company-Suspension": CompanySuspension$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Company-Suspension": "companySuspension",
+      });
+    })
+  );
 
 export function postCompaniesCompanyUuidSuspensionsResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -51,8 +51,10 @@ export type GetV1SalaryEstimatesIdResponse = {
 
 /** @internal */
 export const GetV1SalaryEstimatesIdHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1SalaryEstimatesIdHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1SalaryEstimatesIdHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1SalaryEstimatesIdHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1SalaryEstimatesIdHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1SalaryEstimatesIdRequest$Outbound = {
@@ -65,15 +67,19 @@ export const GetV1SalaryEstimatesIdRequest$outboundSchema: z.ZodType<
   GetV1SalaryEstimatesIdRequest$Outbound,
   z.ZodTypeDef,
   GetV1SalaryEstimatesIdRequest
-> = z.object({
-  xGustoAPIVersion: GetV1SalaryEstimatesIdHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  uuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1SalaryEstimatesIdHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-06-15",
+      ),
+    uuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+    });
+  })
+);
 
 export function getV1SalaryEstimatesIdRequestToJSON(
   getV1SalaryEstimatesIdRequest: GetV1SalaryEstimatesIdRequest,
@@ -90,15 +96,17 @@ export const GetV1SalaryEstimatesIdResponse$inboundSchema: z.ZodType<
   GetV1SalaryEstimatesIdResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Salary-Estimate": SalaryEstimate$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Salary-Estimate": "salaryEstimate",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Salary-Estimate": SalaryEstimate$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Salary-Estimate": "salaryEstimate",
+    });
+  })
+);
 
 export function getV1SalaryEstimatesIdResponseFromJSON(
   jsonString: string,

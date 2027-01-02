@@ -13,7 +13,7 @@ let value: PostV1CompanySignatoriesRequest = {
     lastName: "Parker",
     title: "<value>",
     phone: "(477) 342-4434 x6800",
-    birthday: new RFCDate("2026-01-20"),
+    birthday: new RFCDate("2027-01-20"),
     email: "Hayley44@gmail.com",
     ssn: "<value>",
     homeAddress: {

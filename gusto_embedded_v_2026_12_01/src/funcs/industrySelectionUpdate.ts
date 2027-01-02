@@ -25,6 +25,10 @@ import {
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import {
+  ServiceUnavailableErrorObject,
+  ServiceUnavailableErrorObject$inboundSchema,
+} from "../models/errors/serviceunavailableerrorobject.js";
+import {
   UnprocessableEntityError,
   UnprocessableEntityError$inboundSchema,
 } from "../models/errors/unprocessableentityerror.js";
@@ -62,6 +66,7 @@ export function industrySelectionUpdate(
     PutV1CompanyIndustryResponse,
     | NotFoundErrorObject
     | UnprocessableEntityError
+    | ServiceUnavailableErrorObject
     | GustoEmbeddedError
     | ResponseValidationError
     | ConnectionError
@@ -89,6 +94,7 @@ async function $do(
       PutV1CompanyIndustryResponse,
       | NotFoundErrorObject
       | UnprocessableEntityError
+      | ServiceUnavailableErrorObject
       | GustoEmbeddedError
       | ResponseValidationError
       | ConnectionError
@@ -197,6 +203,7 @@ async function $do(
     PutV1CompanyIndustryResponse,
     | NotFoundErrorObject
     | UnprocessableEntityError
+    | ServiceUnavailableErrorObject
     | GustoEmbeddedError
     | ResponseValidationError
     | ConnectionError
@@ -211,6 +218,7 @@ async function $do(
     }),
     M.jsonErr(404, NotFoundErrorObject$inboundSchema),
     M.jsonErr(422, UnprocessableEntityError$inboundSchema),
+    M.jsonErr(503, ServiceUnavailableErrorObject$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

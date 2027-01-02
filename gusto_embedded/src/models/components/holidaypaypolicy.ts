@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -122,11 +122,13 @@ export const NewYearsDay$inboundSchema: z.ZodType<
   NewYearsDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function newYearsDayFromJSON(
   jsonString: string,
@@ -139,12 +141,14 @@ export function newYearsDayFromJSON(
 }
 
 /** @internal */
-export const MlkDay$inboundSchema: z.ZodType<MlkDay, z.ZodTypeDef, unknown> = z
-  .object({
-    selected: z.boolean().optional(),
-    name: z.string().optional(),
-    date: z.string().optional(),
-  });
+export const MlkDay$inboundSchema: z.ZodType<MlkDay, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      selected: z.boolean().optional(),
+      name: z.string().optional(),
+      date: z.string().optional(),
+    })
+  );
 
 export function mlkDayFromJSON(
   jsonString: string,
@@ -161,11 +165,13 @@ export const PresidentsDay$inboundSchema: z.ZodType<
   PresidentsDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function presidentsDayFromJSON(
   jsonString: string,
@@ -182,11 +188,13 @@ export const MemorialDay$inboundSchema: z.ZodType<
   MemorialDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function memorialDayFromJSON(
   jsonString: string,
@@ -203,11 +211,13 @@ export const Juneteenth$inboundSchema: z.ZodType<
   Juneteenth,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function juneteenthFromJSON(
   jsonString: string,
@@ -224,11 +234,13 @@ export const IndependenceDay$inboundSchema: z.ZodType<
   IndependenceDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function independenceDayFromJSON(
   jsonString: string,
@@ -245,11 +257,13 @@ export const LaborDay$inboundSchema: z.ZodType<
   LaborDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function laborDayFromJSON(
   jsonString: string,
@@ -266,11 +280,13 @@ export const ColumbusDay$inboundSchema: z.ZodType<
   ColumbusDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function columbusDayFromJSON(
   jsonString: string,
@@ -287,11 +303,13 @@ export const VeteransDay$inboundSchema: z.ZodType<
   VeteransDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function veteransDayFromJSON(
   jsonString: string,
@@ -308,11 +326,13 @@ export const Thanksgiving$inboundSchema: z.ZodType<
   Thanksgiving,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function thanksgivingFromJSON(
   jsonString: string,
@@ -329,11 +349,13 @@ export const ChristmasDay$inboundSchema: z.ZodType<
   ChristmasDay,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  selected: z.boolean().optional(),
-  name: z.string().optional(),
-  date: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    selected: z.boolean().optional(),
+    name: z.string().optional(),
+    date: z.string().optional(),
+  })
+);
 
 export function christmasDayFromJSON(
   jsonString: string,
@@ -350,31 +372,33 @@ export const FederalHolidays$inboundSchema: z.ZodType<
   FederalHolidays,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  new_years_day: z.lazy(() => NewYearsDay$inboundSchema).optional(),
-  mlk_day: z.lazy(() => MlkDay$inboundSchema).optional(),
-  presidents_day: z.lazy(() => PresidentsDay$inboundSchema).optional(),
-  memorial_day: z.lazy(() => MemorialDay$inboundSchema).optional(),
-  juneteenth: z.lazy(() => Juneteenth$inboundSchema).optional(),
-  independence_day: z.lazy(() => IndependenceDay$inboundSchema).optional(),
-  labor_day: z.lazy(() => LaborDay$inboundSchema).optional(),
-  columbus_day: z.lazy(() => ColumbusDay$inboundSchema).optional(),
-  veterans_day: z.lazy(() => VeteransDay$inboundSchema).optional(),
-  thanksgiving: z.lazy(() => Thanksgiving$inboundSchema).optional(),
-  christmas_day: z.lazy(() => ChristmasDay$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "new_years_day": "newYearsDay",
-    "mlk_day": "mlkDay",
-    "presidents_day": "presidentsDay",
-    "memorial_day": "memorialDay",
-    "independence_day": "independenceDay",
-    "labor_day": "laborDay",
-    "columbus_day": "columbusDay",
-    "veterans_day": "veteransDay",
-    "christmas_day": "christmasDay",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    new_years_day: z.lazy(() => NewYearsDay$inboundSchema).optional(),
+    mlk_day: z.lazy(() => MlkDay$inboundSchema).optional(),
+    presidents_day: z.lazy(() => PresidentsDay$inboundSchema).optional(),
+    memorial_day: z.lazy(() => MemorialDay$inboundSchema).optional(),
+    juneteenth: z.lazy(() => Juneteenth$inboundSchema).optional(),
+    independence_day: z.lazy(() => IndependenceDay$inboundSchema).optional(),
+    labor_day: z.lazy(() => LaborDay$inboundSchema).optional(),
+    columbus_day: z.lazy(() => ColumbusDay$inboundSchema).optional(),
+    veterans_day: z.lazy(() => VeteransDay$inboundSchema).optional(),
+    thanksgiving: z.lazy(() => Thanksgiving$inboundSchema).optional(),
+    christmas_day: z.lazy(() => ChristmasDay$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "new_years_day": "newYearsDay",
+      "mlk_day": "mlkDay",
+      "presidents_day": "presidentsDay",
+      "memorial_day": "memorialDay",
+      "independence_day": "independenceDay",
+      "labor_day": "laborDay",
+      "columbus_day": "columbusDay",
+      "veterans_day": "veteransDay",
+      "christmas_day": "christmasDay",
+    });
+  })
+);
 
 export function federalHolidaysFromJSON(
   jsonString: string,
@@ -391,9 +415,11 @@ export const HolidayPayPolicyEmployees$inboundSchema: z.ZodType<
   HolidayPayPolicyEmployees,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+  })
+);
 
 export function holidayPayPolicyEmployeesFromJSON(
   jsonString: string,
@@ -410,17 +436,19 @@ export const HolidayPayPolicy$inboundSchema: z.ZodType<
   HolidayPayPolicy,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  version: z.string(),
-  company_uuid: z.string(),
-  federal_holidays: z.lazy(() => FederalHolidays$inboundSchema),
-  employees: z.array(z.lazy(() => HolidayPayPolicyEmployees$inboundSchema)),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "federal_holidays": "federalHolidays",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string(),
+    company_uuid: z.string(),
+    federal_holidays: z.lazy(() => FederalHolidays$inboundSchema),
+    employees: z.array(z.lazy(() => HolidayPayPolicyEmployees$inboundSchema)),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "federal_holidays": "federalHolidays",
+    });
+  })
+);
 
 export function holidayPayPolicyFromJSON(
   jsonString: string,

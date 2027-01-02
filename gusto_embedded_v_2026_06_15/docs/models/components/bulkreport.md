@@ -8,8 +8,8 @@ import { BulkReport } from "@gusto/embedded-api-v-2026-06-15/models/components/b
 let value: BulkReport = {
   uuid: "24212514-3504-42d4-9978-a37e64ce2ec4",
   status: "success",
-  submittedAt: new Date("2025-05-25T04:08:47.815Z"),
-  completedAt: new Date("2024-08-22T20:04:03.992Z"),
+  submittedAt: new Date("2026-05-25T16:58:29.815Z"),
+  completedAt: new Date("2025-08-23T14:55:31.361Z"),
   submittedItems: 781619,
 };
 ```

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { GustoEmbeddedError } from "./gustoembeddederror.js";
 import { SDKValidationError } from "./sdkvalidationerror.js";
@@ -72,15 +72,17 @@ export const PeopleBatchConflictErrorMetadata$inboundSchema: z.ZodType<
   PeopleBatchConflictErrorMetadata,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  entity_uuid: z.string().optional(),
-  entity_type: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "entity_uuid": "entityUuid",
-    "entity_type": "entityType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    entity_uuid: z.string().optional(),
+    entity_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "entity_uuid": "entityUuid",
+      "entity_type": "entityType",
+    });
+  })
+);
 
 export function peopleBatchConflictErrorMetadataFromJSON(
   jsonString: string,
@@ -97,17 +99,19 @@ export const PeopleBatchConflictErrorErrors$inboundSchema: z.ZodType<
   PeopleBatchConflictErrorErrors,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  error_key: z.string().optional(),
-  category: z.string().optional(),
-  message: z.string().optional(),
-  metadata: z.lazy(() => PeopleBatchConflictErrorMetadata$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "error_key": "errorKey",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    error_key: z.string().optional(),
+    category: z.string().optional(),
+    message: z.string().optional(),
+    metadata: z.lazy(() => PeopleBatchConflictErrorMetadata$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "error_key": "errorKey",
+    });
+  })
+);
 
 export function peopleBatchConflictErrorErrorsFromJSON(
   jsonString: string,
@@ -124,17 +128,21 @@ export const PeopleBatchConflictError$inboundSchema: z.ZodType<
   PeopleBatchConflictError,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  errors: z.array(z.lazy(() => PeopleBatchConflictErrorErrors$inboundSchema))
-    .optional(),
-  request$: z.instanceof(Request),
-  response$: z.instanceof(Response),
-  body$: z.string(),
-})
-  .transform((v) => {
-    return new PeopleBatchConflictError(v, {
-      request: v.request$,
-      response: v.response$,
-      body: v.body$,
-    });
-  });
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    errors: z.array(z.lazy(() => PeopleBatchConflictErrorErrors$inboundSchema))
+      .optional(),
+    request$: z.instanceof(Request),
+    response$: z.instanceof(Response),
+    body$: z.string(),
+  })
+    .transform((v) => {
+      const { request$, response$, body$, ...data } = v;
+
+      return new PeopleBatchConflictError(data, {
+        request: request$,
+        response: response$,
+        body: body$,
+      });
+    })
+);

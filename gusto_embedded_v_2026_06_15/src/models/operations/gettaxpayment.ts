@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -55,9 +55,10 @@ export type GetTaxPaymentResponse = {
 
 /** @internal */
 export const GetTaxPaymentHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetTaxPaymentHeaderXGustoAPIVersion> = z.nativeEnum(
-    GetTaxPaymentHeaderXGustoAPIVersion,
-  );
+  z.ZodNativeEnum<typeof GetTaxPaymentHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetTaxPaymentHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetTaxPaymentRequest$Outbound = {
@@ -71,18 +72,19 @@ export const GetTaxPaymentRequest$outboundSchema: z.ZodType<
   GetTaxPaymentRequest$Outbound,
   z.ZodTypeDef,
   GetTaxPaymentRequest
-> = z.object({
-  xGustoAPIVersion: GetTaxPaymentHeaderXGustoAPIVersion$outboundSchema.default(
-    "2026-06-15",
-  ),
-  companyUuid: z.string(),
-  uuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetTaxPaymentHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-06-15"),
+    companyUuid: z.string(),
+    uuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+    });
+  })
+);
 
 export function getTaxPaymentRequestToJSON(
   getTaxPaymentRequest: GetTaxPaymentRequest,
@@ -97,15 +99,17 @@ export const GetTaxPaymentResponse$inboundSchema: z.ZodType<
   GetTaxPaymentResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Tax-Payment": TaxPayment$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Tax-Payment": "taxPayment",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Tax-Payment": TaxPayment$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Tax-Payment": "taxPayment",
+    });
+  })
+);
 
 export function getTaxPaymentResponseFromJSON(
   jsonString: string,

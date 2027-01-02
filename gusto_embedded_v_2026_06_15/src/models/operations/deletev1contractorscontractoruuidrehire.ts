@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -48,8 +48,8 @@ export type DeleteV1ContractorsContractorUuidRehireResponse = {
 export const DeleteV1ContractorsContractorUuidRehireHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1ContractorsContractorUuidRehireHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1ContractorsContractorUuidRehireHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1ContractorsContractorUuidRehireHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -64,17 +64,19 @@ export const DeleteV1ContractorsContractorUuidRehireRequest$outboundSchema:
     DeleteV1ContractorsContractorUuidRehireRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1ContractorsContractorUuidRehireRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1ContractorsContractorUuidRehireHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-06-15"),
-    contractorUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1ContractorsContractorUuidRehireHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-06-15"),
+      contractorUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+      });
+    })
+  );
 
 export function deleteV1ContractorsContractorUuidRehireRequestToJSON(
   deleteV1ContractorsContractorUuidRehireRequest:
@@ -93,13 +95,15 @@ export const DeleteV1ContractorsContractorUuidRehireResponse$inboundSchema:
     DeleteV1ContractorsContractorUuidRehireResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1ContractorsContractorUuidRehireResponseFromJSON(
   jsonString: string,

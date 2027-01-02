@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -117,14 +118,17 @@ export type I9AuthorizationRequestBody = {
 
 /** @internal */
 export const I9AuthorizationRequestBodyAuthorizationStatus$outboundSchema:
-  z.ZodNativeEnum<typeof I9AuthorizationRequestBodyAuthorizationStatus> = z
-    .nativeEnum(I9AuthorizationRequestBodyAuthorizationStatus);
+  z.ZodNativeEnum<typeof I9AuthorizationRequestBodyAuthorizationStatus> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(I9AuthorizationRequestBodyAuthorizationStatus)
+    );
 
 /** @internal */
 export const I9AuthorizationRequestBodyDocumentType$outboundSchema:
-  z.ZodNativeEnum<typeof I9AuthorizationRequestBodyDocumentType> = z.nativeEnum(
-    I9AuthorizationRequestBodyDocumentType,
-  );
+  z.ZodNativeEnum<typeof I9AuthorizationRequestBodyDocumentType> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(I9AuthorizationRequestBodyDocumentType)
+    );
 
 /** @internal */
 export type I9AuthorizationRequestBody$Outbound = {
@@ -141,23 +145,25 @@ export const I9AuthorizationRequestBody$outboundSchema: z.ZodType<
   I9AuthorizationRequestBody$Outbound,
   z.ZodTypeDef,
   I9AuthorizationRequestBody
-> = z.object({
-  version: z.string().optional(),
-  authorizationStatus:
-    I9AuthorizationRequestBodyAuthorizationStatus$outboundSchema,
-  documentType: I9AuthorizationRequestBodyDocumentType$outboundSchema
-    .optional(),
-  documentNumber: z.string().optional(),
-  country: z.string().optional(),
-  expirationDate: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    authorizationStatus: "authorization_status",
-    documentType: "document_type",
-    documentNumber: "document_number",
-    expirationDate: "expiration_date",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    version: z.string().optional(),
+    authorizationStatus:
+      I9AuthorizationRequestBodyAuthorizationStatus$outboundSchema,
+    documentType: I9AuthorizationRequestBodyDocumentType$outboundSchema
+      .optional(),
+    documentNumber: z.string().optional(),
+    country: z.string().optional(),
+    expirationDate: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      authorizationStatus: "authorization_status",
+      documentType: "document_type",
+      documentNumber: "document_number",
+      expirationDate: "expiration_date",
+    });
+  })
+);
 
 export function i9AuthorizationRequestBodyToJSON(
   i9AuthorizationRequestBody: I9AuthorizationRequestBody,

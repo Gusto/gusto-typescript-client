@@ -146,6 +146,7 @@ async function run() {
       taxPayerType: "LLP",
       filingForm: "944",
       taxableAsScorp: false,
+      ssaEmployerPin: "S-123456-7",
     },
   });
 
@@ -179,6 +180,7 @@ async function run() {
       taxPayerType: "LLP",
       filingForm: "944",
       taxableAsScorp: false,
+      ssaEmployerPin: "S-123456-7",
     },
   });
   if (res.ok) {

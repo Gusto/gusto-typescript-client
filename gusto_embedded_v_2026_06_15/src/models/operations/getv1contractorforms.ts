@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { Form1099, Form1099$inboundSchema } from "../components/form1099.js";
@@ -48,8 +48,10 @@ export type GetV1ContractorFormsResponse = {
 
 /** @internal */
 export const GetV1ContractorFormsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1ContractorFormsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1ContractorFormsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1ContractorFormsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1ContractorFormsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1ContractorFormsRequest$Outbound = {
@@ -62,16 +64,18 @@ export const GetV1ContractorFormsRequest$outboundSchema: z.ZodType<
   GetV1ContractorFormsRequest$Outbound,
   z.ZodTypeDef,
   GetV1ContractorFormsRequest
-> = z.object({
-  xGustoAPIVersion: GetV1ContractorFormsHeaderXGustoAPIVersion$outboundSchema
-    .default("2026-06-15"),
-  contractorUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    contractorUuid: "contractor_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetV1ContractorFormsHeaderXGustoAPIVersion$outboundSchema
+      .default("2026-06-15"),
+    contractorUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      contractorUuid: "contractor_uuid",
+    });
+  })
+);
 
 export function getV1ContractorFormsRequestToJSON(
   getV1ContractorFormsRequest: GetV1ContractorFormsRequest,
@@ -88,15 +92,17 @@ export const GetV1ContractorFormsResponse$inboundSchema: z.ZodType<
   GetV1ContractorFormsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Form_1099s: z.array(Form1099$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Form_1099s": "form1099s",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Form_1099s: z.array(Form1099$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Form_1099s": "form1099s",
+    });
+  })
+);
 
 export function getV1ContractorFormsResponseFromJSON(
   jsonString: string,

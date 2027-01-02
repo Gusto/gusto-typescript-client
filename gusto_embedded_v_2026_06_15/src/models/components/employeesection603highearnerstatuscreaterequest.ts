@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * Request body for creating an employee's Section 603 high earner status
@@ -31,15 +32,17 @@ export const EmployeeSection603HighEarnerStatusCreateRequest$outboundSchema:
     EmployeeSection603HighEarnerStatusCreateRequest$Outbound,
     z.ZodTypeDef,
     EmployeeSection603HighEarnerStatusCreateRequest
-  > = z.object({
-    effectiveYear: z.number().int(),
-    isHighEarner: z.boolean(),
-  }).transform((v) => {
-    return remap$(v, {
-      effectiveYear: "effective_year",
-      isHighEarner: "is_high_earner",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      effectiveYear: z.number().int(),
+      isHighEarner: z.boolean(),
+    }).transform((v) => {
+      return remap$(v, {
+        effectiveYear: "effective_year",
+        isHighEarner: "is_high_earner",
+      });
+    })
+  );
 
 export function employeeSection603HighEarnerStatusCreateRequestToJSON(
   employeeSection603HighEarnerStatusCreateRequest:

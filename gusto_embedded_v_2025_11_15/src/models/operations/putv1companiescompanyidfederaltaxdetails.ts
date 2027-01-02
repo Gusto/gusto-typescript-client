@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -62,8 +62,8 @@ export type PutV1CompaniesCompanyIdFederalTaxDetailsResponse = {
 export const PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -79,19 +79,21 @@ export const PutV1CompaniesCompanyIdFederalTaxDetailsRequest$outboundSchema:
     PutV1CompaniesCompanyIdFederalTaxDetailsRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyIdFederalTaxDetailsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    companyId: z.string(),
-    federalTaxDetailsUpdate: FederalTaxDetailsUpdate$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      federalTaxDetailsUpdate: "Federal-Tax-Details-Update",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyIdFederalTaxDetailsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      companyId: z.string(),
+      federalTaxDetailsUpdate: FederalTaxDetailsUpdate$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        federalTaxDetailsUpdate: "Federal-Tax-Details-Update",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdFederalTaxDetailsRequestToJSON(
   putV1CompaniesCompanyIdFederalTaxDetailsRequest:
@@ -110,15 +112,17 @@ export const PutV1CompaniesCompanyIdFederalTaxDetailsResponse$inboundSchema:
     PutV1CompaniesCompanyIdFederalTaxDetailsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Federal-Tax-Details": FederalTaxDetails$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Federal-Tax-Details": "federalTaxDetails",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Federal-Tax-Details": FederalTaxDetails$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Federal-Tax-Details": "federalTaxDetails",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyIdFederalTaxDetailsResponseFromJSON(
   jsonString: string,

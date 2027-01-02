@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
 /**
@@ -72,19 +73,21 @@ export const SignatoryInviteRequestHomeAddress$outboundSchema: z.ZodType<
   SignatoryInviteRequestHomeAddress$Outbound,
   z.ZodTypeDef,
   SignatoryInviteRequestHomeAddress
-> = z.object({
-  street1: z.string().optional(),
-  street2: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().default("USA"),
-}).transform((v) => {
-  return remap$(v, {
-    street1: "street_1",
-    street2: "street_2",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    street1: z.string().optional(),
+    street2: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().default("USA"),
+  }).transform((v) => {
+    return remap$(v, {
+      street1: "street_1",
+      street2: "street_2",
+    });
+  })
+);
 
 export function signatoryInviteRequestHomeAddressToJSON(
   signatoryInviteRequestHomeAddress: SignatoryInviteRequestHomeAddress,
@@ -114,25 +117,27 @@ export const SignatoryInviteRequest$outboundSchema: z.ZodType<
   SignatoryInviteRequest$Outbound,
   z.ZodTypeDef,
   SignatoryInviteRequest
-> = z.object({
-  firstName: z.string(),
-  middleInitial: z.string().optional(),
-  lastName: z.string(),
-  title: z.string().optional(),
-  phone: z.string().optional(),
-  birthday: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  email: z.string(),
-  ssn: z.string().optional(),
-  homeAddress: z.lazy(() => SignatoryInviteRequestHomeAddress$outboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    middleInitial: "middle_initial",
-    lastName: "last_name",
-    homeAddress: "home_address",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstName: z.string(),
+    middleInitial: z.string().optional(),
+    lastName: z.string(),
+    title: z.string().optional(),
+    phone: z.string().optional(),
+    birthday: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    email: z.string(),
+    ssn: z.string().optional(),
+    homeAddress: z.lazy(() => SignatoryInviteRequestHomeAddress$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      middleInitial: "middle_initial",
+      lastName: "last_name",
+      homeAddress: "home_address",
+    });
+  })
+);
 
 export function signatoryInviteRequestToJSON(
   signatoryInviteRequest: SignatoryInviteRequest,

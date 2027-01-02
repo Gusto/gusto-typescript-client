@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -45,8 +45,10 @@ export type PutV1TaxLiabilitiesFinishResponse = {
 
 /** @internal */
 export const PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1TaxLiabilitiesFinishRequest$Outbound = {
@@ -59,18 +61,20 @@ export const PutV1TaxLiabilitiesFinishRequest$outboundSchema: z.ZodType<
   PutV1TaxLiabilitiesFinishRequest$Outbound,
   z.ZodTypeDef,
   PutV1TaxLiabilitiesFinishRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
-    ),
-  companyUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1TaxLiabilitiesFinishHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    companyUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+    });
+  })
+);
 
 export function putV1TaxLiabilitiesFinishRequestToJSON(
   putV1TaxLiabilitiesFinishRequest: PutV1TaxLiabilitiesFinishRequest,
@@ -87,13 +91,15 @@ export const PutV1TaxLiabilitiesFinishResponse$inboundSchema: z.ZodType<
   PutV1TaxLiabilitiesFinishResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+    });
+  })
+);
 
 export function putV1TaxLiabilitiesFinishResponseFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PutWireInRequestsWireInRequestUuidResponse = {
 export const PutWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion
-  > = z.nativeEnum(PutWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(PutWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type PutWireInRequestsWireInRequestUuidRequest$Outbound = {
@@ -76,20 +78,22 @@ export const PutWireInRequestsWireInRequestUuidRequest$outboundSchema:
     PutWireInRequestsWireInRequestUuidRequest$Outbound,
     z.ZodTypeDef,
     PutWireInRequestsWireInRequestUuidRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    wireInRequestUuid: z.string(),
-    wireInRequestUpdateRequestBody:
-      WireInRequestUpdateRequestBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      wireInRequestUuid: "wire_in_request_uuid",
-      wireInRequestUpdateRequestBody: "Wire-In-Request-Update-Request-Body",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutWireInRequestsWireInRequestUuidHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      wireInRequestUuid: z.string(),
+      wireInRequestUpdateRequestBody:
+        WireInRequestUpdateRequestBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        wireInRequestUuid: "wire_in_request_uuid",
+        wireInRequestUpdateRequestBody: "Wire-In-Request-Update-Request-Body",
+      });
+    })
+  );
 
 export function putWireInRequestsWireInRequestUuidRequestToJSON(
   putWireInRequestsWireInRequestUuidRequest:
@@ -105,15 +109,17 @@ export function putWireInRequestsWireInRequestUuidRequestToJSON(
 /** @internal */
 export const PutWireInRequestsWireInRequestUuidResponse$inboundSchema:
   z.ZodType<PutWireInRequestsWireInRequestUuidResponse, z.ZodTypeDef, unknown> =
-    z.object({
-      HttpMeta: HTTPMetadata$inboundSchema,
-      "Wire-In-Request": WireInRequest$inboundSchema.optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        "HttpMeta": "httpMeta",
-        "Wire-In-Request": "wireInRequest",
-      });
-    });
+    /* @__PURE__ */ lazySchema$(() =>
+      z.object({
+        HttpMeta: HTTPMetadata$inboundSchema,
+        "Wire-In-Request": WireInRequest$inboundSchema.optional(),
+      }).transform((v) => {
+        return remap$(v, {
+          "HttpMeta": "httpMeta",
+          "Wire-In-Request": "wireInRequest",
+        });
+      })
+    );
 
 export function putWireInRequestsWireInRequestUuidResponseFromJSON(
   jsonString: string,

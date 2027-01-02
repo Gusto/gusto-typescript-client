@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -66,12 +66,16 @@ export type GetV1ContractorsContractorUuidResponse = {
 /** @internal */
 export const GetV1ContractorsContractorUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof GetV1ContractorsContractorUuidHeaderXGustoAPIVersion> =
-    z.nativeEnum(GetV1ContractorsContractorUuidHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1ContractorsContractorUuidHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export const GetV1ContractorsContractorUuidQueryParamInclude$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1ContractorsContractorUuidQueryParamInclude> = z
-    .nativeEnum(GetV1ContractorsContractorUuidQueryParamInclude);
+  z.ZodNativeEnum<typeof GetV1ContractorsContractorUuidQueryParamInclude> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1ContractorsContractorUuidQueryParamInclude)
+    );
 
 /** @internal */
 export type GetV1ContractorsContractorUuidRequest$Outbound = {
@@ -85,21 +89,22 @@ export const GetV1ContractorsContractorUuidRequest$outboundSchema: z.ZodType<
   GetV1ContractorsContractorUuidRequest$Outbound,
   z.ZodTypeDef,
   GetV1ContractorsContractorUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1ContractorsContractorUuidHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-06-15",
-    ),
-  contractorUuid: z.string(),
-  include: z.array(
-    GetV1ContractorsContractorUuidQueryParamInclude$outboundSchema,
-  ).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    contractorUuid: "contractor_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1ContractorsContractorUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-06-15"),
+    contractorUuid: z.string(),
+    include: z.array(
+      GetV1ContractorsContractorUuidQueryParamInclude$outboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      contractorUuid: "contractor_uuid",
+    });
+  })
+);
 
 export function getV1ContractorsContractorUuidRequestToJSON(
   getV1ContractorsContractorUuidRequest: GetV1ContractorsContractorUuidRequest,
@@ -116,15 +121,17 @@ export const GetV1ContractorsContractorUuidResponse$inboundSchema: z.ZodType<
   GetV1ContractorsContractorUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Contractor-Show": ContractorShow$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Contractor-Show": "contractorShow",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Contractor-Show": ContractorShow$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Contractor-Show": "contractorShow",
+    });
+  })
+);
 
 export function getV1ContractorsContractorUuidResponseFromJSON(
   jsonString: string,

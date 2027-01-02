@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -66,8 +66,10 @@ export type PutV1CompaniesCompanyUuidTaxRequirementsStateResponse = {
 export const PutV1CompaniesCompanyUuidTaxRequirementsStateHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyUuidTaxRequirementsStateHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyUuidTaxRequirementsStateHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyUuidTaxRequirementsStateHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -82,13 +84,16 @@ export const PutV1CompaniesCompanyUuidTaxRequirementsStateRequestBody$outboundSc
     PutV1CompaniesCompanyUuidTaxRequirementsStateRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidTaxRequirementsStateRequestBody
-  > = z.object({
-    requirementSets: z.array(TaxRequirementSetUpdate$outboundSchema).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      requirementSets: "requirement_sets",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      requirementSets: z.array(TaxRequirementSetUpdate$outboundSchema)
+        .optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        requirementSets: "requirement_sets",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidTaxRequirementsStateRequestBodyToJSON(
   putV1CompaniesCompanyUuidTaxRequirementsStateRequestBody:
@@ -115,22 +120,24 @@ export const PutV1CompaniesCompanyUuidTaxRequirementsStateRequest$outboundSchema
     PutV1CompaniesCompanyUuidTaxRequirementsStateRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidTaxRequirementsStateRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyUuidTaxRequirementsStateHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyUuid: z.string(),
-    state: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1CompaniesCompanyUuidTaxRequirementsStateRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyUuidTaxRequirementsStateHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyUuid: z.string(),
+      state: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1CompaniesCompanyUuidTaxRequirementsStateRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidTaxRequirementsStateRequestToJSON(
   putV1CompaniesCompanyUuidTaxRequirementsStateRequest:
@@ -149,13 +156,15 @@ export const PutV1CompaniesCompanyUuidTaxRequirementsStateResponse$inboundSchema
     PutV1CompaniesCompanyUuidTaxRequirementsStateResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidTaxRequirementsStateResponseFromJSON(
   jsonString: string,

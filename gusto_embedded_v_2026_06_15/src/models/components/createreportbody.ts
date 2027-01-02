@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
@@ -262,37 +263,45 @@ export type CreateReportBody = {
 /** @internal */
 export const CreateReportBodyColumns$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyColumns
-> = z.nativeEnum(CreateReportBodyColumns);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateReportBodyColumns));
 
 /** @internal */
 export const CreateReportBodyGroupings$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyGroupings
-> = z.nativeEnum(CreateReportBodyGroupings);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateReportBodyGroupings));
 
 /** @internal */
 export const CreateReportBodyFileType$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyFileType
-> = z.nativeEnum(CreateReportBodyFileType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateReportBodyFileType));
 
 /** @internal */
 export const CreateReportBodyDateFilterType$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyDateFilterType
-> = z.nativeEnum(CreateReportBodyDateFilterType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateReportBodyDateFilterType)
+);
 
 /** @internal */
 export const CreateReportBodyPaymentMethod$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyPaymentMethod
-> = z.nativeEnum(CreateReportBodyPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateReportBodyPaymentMethod)
+);
 
 /** @internal */
 export const CreateReportBodyEmploymentType$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyEmploymentType
-> = z.nativeEnum(CreateReportBodyEmploymentType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateReportBodyEmploymentType)
+);
 
 /** @internal */
 export const CreateReportBodyEmploymentStatus$outboundSchema: z.ZodNativeEnum<
   typeof CreateReportBodyEmploymentStatus
-> = z.nativeEnum(CreateReportBodyEmploymentStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateReportBodyEmploymentStatus)
+);
 
 /** @internal */
 export type CreateReportBody$Outbound = {
@@ -319,45 +328,48 @@ export const CreateReportBody$outboundSchema: z.ZodType<
   CreateReportBody$Outbound,
   z.ZodTypeDef,
   CreateReportBody
-> = z.object({
-  columns: z.array(CreateReportBodyColumns$outboundSchema),
-  groupings: z.array(CreateReportBodyGroupings$outboundSchema).optional(),
-  customName: z.string().optional(),
-  fileType: CreateReportBodyFileType$outboundSchema,
-  withTotals: z.boolean().default(false),
-  dateFilterType: CreateReportBodyDateFilterType$outboundSchema.default(
-    "period_end_date",
-  ),
-  startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  dismissedStartDate: z.instanceof(RFCDate).transform(v => v.toString())
-    .optional(),
-  dismissedEndDate: z.instanceof(RFCDate).transform(v => v.toString())
-    .optional(),
-  paymentMethod: CreateReportBodyPaymentMethod$outboundSchema.optional(),
-  employmentType: CreateReportBodyEmploymentType$outboundSchema.optional(),
-  employmentStatus: CreateReportBodyEmploymentStatus$outboundSchema.optional(),
-  employeeUuids: z.nullable(z.array(z.string())).optional(),
-  departmentUuids: z.array(z.string()).optional(),
-  workAddressUuids: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    customName: "custom_name",
-    fileType: "file_type",
-    withTotals: "with_totals",
-    dateFilterType: "date_filter_type",
-    startDate: "start_date",
-    endDate: "end_date",
-    dismissedStartDate: "dismissed_start_date",
-    dismissedEndDate: "dismissed_end_date",
-    paymentMethod: "payment_method",
-    employmentType: "employment_type",
-    employmentStatus: "employment_status",
-    employeeUuids: "employee_uuids",
-    departmentUuids: "department_uuids",
-    workAddressUuids: "work_address_uuids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    columns: z.array(CreateReportBodyColumns$outboundSchema),
+    groupings: z.array(CreateReportBodyGroupings$outboundSchema).optional(),
+    customName: z.string().optional(),
+    fileType: CreateReportBodyFileType$outboundSchema,
+    withTotals: z.boolean().default(false),
+    dateFilterType: CreateReportBodyDateFilterType$outboundSchema.default(
+      "period_end_date",
+    ),
+    startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    dismissedStartDate: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    dismissedEndDate: z.instanceof(RFCDate).transform(v => v.toString())
+      .optional(),
+    paymentMethod: CreateReportBodyPaymentMethod$outboundSchema.optional(),
+    employmentType: CreateReportBodyEmploymentType$outboundSchema.optional(),
+    employmentStatus: CreateReportBodyEmploymentStatus$outboundSchema
+      .optional(),
+    employeeUuids: z.nullable(z.array(z.string())).optional(),
+    departmentUuids: z.array(z.string()).optional(),
+    workAddressUuids: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      customName: "custom_name",
+      fileType: "file_type",
+      withTotals: "with_totals",
+      dateFilterType: "date_filter_type",
+      startDate: "start_date",
+      endDate: "end_date",
+      dismissedStartDate: "dismissed_start_date",
+      dismissedEndDate: "dismissed_end_date",
+      paymentMethod: "payment_method",
+      employmentType: "employment_type",
+      employmentStatus: "employment_status",
+      employeeUuids: "employee_uuids",
+      departmentUuids: "department_uuids",
+      workAddressUuids: "work_address_uuids",
+    });
+  })
+);
 
 export function createReportBodyToJSON(
   createReportBody: CreateReportBody,

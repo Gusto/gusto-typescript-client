@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -63,8 +63,10 @@ export type PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewResponse = {
 export const PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -81,19 +83,21 @@ export const PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewRequest$outbou
     PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewRequest$Outbound,
     z.ZodTypeDef,
     PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyId: z.string(),
-    payScheduleAssignmentBody: PayScheduleAssignmentBody$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyId: "company_id",
-      payScheduleAssignmentBody: "Pay-Schedule-Assignment-Body",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyId: z.string(),
+      payScheduleAssignmentBody: PayScheduleAssignmentBody$outboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyId: "company_id",
+        payScheduleAssignmentBody: "Pay-Schedule-Assignment-Body",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPaySchedulesAssignmentPreviewRequestToJSON(
   postV1CompaniesCompanyIdPaySchedulesAssignmentPreviewRequest:
@@ -111,16 +115,18 @@ export const PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewResponse$inbou
     PostV1CompaniesCompanyIdPaySchedulesAssignmentPreviewResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Pay-Schedule-Assignment-Preview":
-      PayScheduleAssignmentPreview$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Pay-Schedule-Assignment-Preview": "payScheduleAssignmentPreview",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Pay-Schedule-Assignment-Preview":
+        PayScheduleAssignmentPreview$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Pay-Schedule-Assignment-Preview": "payScheduleAssignmentPreview",
+      });
+    })
+  );
 
 export function postV1CompaniesCompanyIdPaySchedulesAssignmentPreviewResponseFromJSON(
   jsonString: string,

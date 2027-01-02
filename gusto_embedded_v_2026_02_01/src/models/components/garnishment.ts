@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -45,7 +45,7 @@ export type Garnishment = {
    */
   active: boolean;
   /**
-   * The amount of the garnishment. Either a percentage or a fixed dollar amount. Represented as a float, e.g. "8.00".
+   * The amount of the garnishment. Either a percentage or a fixed dollar amount. Represented as a float, e.g. "8.00". Child-support percentages cannot exceed 65; applicable federal or state rules may require a lower limit.
    */
   amount?: string | undefined;
   /**
@@ -53,11 +53,11 @@ export type Garnishment = {
    */
   description?: string | undefined;
   /**
-   * Whether the garnishment is court ordered.
+   * Whether the garnishment is court ordered. Must remain true for specific garnishment types other than other_garnishment.
    */
   courtOrdered?: boolean | undefined;
   /**
-   * The number of times to apply the garnishment. Ignored if recurring is true.
+   * The number of times to apply the garnishment. Must be a positive integer when creating or changing a non-recurring count. Updates may echo an unchanged legacy zero. Ignored if recurring is true; use recurring rather than a negative count for indefinite deductions.
    */
   times: number | null;
   /**
@@ -93,41 +93,43 @@ export type Garnishment = {
 /** @internal */
 export const GarnishmentType$inboundSchema: z.ZodNativeEnum<
   typeof GarnishmentType
-> = z.nativeEnum(GarnishmentType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GarnishmentType));
 
 /** @internal */
 export const Garnishment$inboundSchema: z.ZodType<
   Garnishment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  version: z.string().optional(),
-  employee_uuid: z.string().optional(),
-  active: z.boolean().default(true),
-  amount: z.string().optional(),
-  description: z.string().optional(),
-  court_ordered: z.boolean().optional(),
-  times: z.nullable(z.number().int()).default(null),
-  recurring: z.boolean().default(false),
-  annual_maximum: z.nullable(z.string()).default(null),
-  total_amount: z.nullable(z.string()).default(null),
-  pay_period_maximum: z.nullable(z.string()).default(null),
-  deduct_as_percentage: z.boolean().default(false),
-  garnishment_type: z.nullable(GarnishmentType$inboundSchema).optional(),
-  child_support: z.nullable(GarnishmentChildSupport$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "court_ordered": "courtOrdered",
-    "annual_maximum": "annualMaximum",
-    "total_amount": "totalAmount",
-    "pay_period_maximum": "payPeriodMaximum",
-    "deduct_as_percentage": "deductAsPercentage",
-    "garnishment_type": "garnishmentType",
-    "child_support": "childSupport",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    version: z.string().optional(),
+    employee_uuid: z.string().optional(),
+    active: z.boolean().default(true),
+    amount: z.string().optional(),
+    description: z.string().optional(),
+    court_ordered: z.boolean().optional(),
+    times: z.nullable(z.number().int()).default(null),
+    recurring: z.boolean().default(false),
+    annual_maximum: z.nullable(z.string()).default(null),
+    total_amount: z.nullable(z.string()).default(null),
+    pay_period_maximum: z.nullable(z.string()).default(null),
+    deduct_as_percentage: z.boolean().default(false),
+    garnishment_type: z.nullable(GarnishmentType$inboundSchema).optional(),
+    child_support: z.nullable(GarnishmentChildSupport$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "court_ordered": "courtOrdered",
+      "annual_maximum": "annualMaximum",
+      "total_amount": "totalAmount",
+      "pay_period_maximum": "payPeriodMaximum",
+      "deduct_as_percentage": "deductAsPercentage",
+      "garnishment_type": "garnishmentType",
+      "child_support": "childSupport",
+    });
+  })
+);
 
 export function garnishmentFromJSON(
   jsonString: string,

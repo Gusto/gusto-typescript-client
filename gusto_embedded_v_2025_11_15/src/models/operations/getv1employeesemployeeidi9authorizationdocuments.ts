@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type GetV1EmployeesEmployeeIdI9AuthorizationDocumentsResponse = {
 export const GetV1EmployeesEmployeeIdI9AuthorizationDocumentsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1EmployeesEmployeeIdI9AuthorizationDocumentsHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    GetV1EmployeesEmployeeIdI9AuthorizationDocumentsHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      GetV1EmployeesEmployeeIdI9AuthorizationDocumentsHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -73,17 +75,19 @@ export const GetV1EmployeesEmployeeIdI9AuthorizationDocumentsRequest$outboundSch
     GetV1EmployeesEmployeeIdI9AuthorizationDocumentsRequest$Outbound,
     z.ZodTypeDef,
     GetV1EmployeesEmployeeIdI9AuthorizationDocumentsRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1EmployeesEmployeeIdI9AuthorizationDocumentsHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    employeeId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      employeeId: "employee_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1EmployeesEmployeeIdI9AuthorizationDocumentsHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      employeeId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        employeeId: "employee_id",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdI9AuthorizationDocumentsRequestToJSON(
   getV1EmployeesEmployeeIdI9AuthorizationDocumentsRequest:
@@ -101,16 +105,19 @@ export const GetV1EmployeesEmployeeIdI9AuthorizationDocumentsResponse$inboundSch
     GetV1EmployeesEmployeeIdI9AuthorizationDocumentsResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "I9-Authorization-Documents": z.array(I9AuthorizationDocument$inboundSchema)
-      .optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "I9-Authorization-Documents": "i9AuthorizationDocuments",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "I9-Authorization-Documents": z.array(
+        I9AuthorizationDocument$inboundSchema,
+      ).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "I9-Authorization-Documents": "i9AuthorizationDocuments",
+      });
+    })
+  );
 
 export function getV1EmployeesEmployeeIdI9AuthorizationDocumentsResponseFromJSON(
   jsonString: string,

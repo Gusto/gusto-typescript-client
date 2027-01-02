@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -132,22 +132,26 @@ export type DocumentSigned = {
 /** @internal */
 export const DocumentSignedRecipientType$inboundSchema: z.ZodNativeEnum<
   typeof DocumentSignedRecipientType
-> = z.nativeEnum(DocumentSignedRecipientType);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(DocumentSignedRecipientType)
+);
 
 /** @internal */
 export const DocumentSignedPages$inboundSchema: z.ZodType<
   DocumentSignedPages,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  image_url: z.string().optional(),
-  page_number: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "image_url": "imageUrl",
-    "page_number": "pageNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    image_url: z.string().optional(),
+    page_number: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "image_url": "imageUrl",
+      "page_number": "pageNumber",
+    });
+  })
+);
 
 export function documentSignedPagesFromJSON(
   jsonString: string,
@@ -164,22 +168,24 @@ export const DocumentSignedFields$inboundSchema: z.ZodType<
   DocumentSignedFields,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  key: z.nullable(z.string()).optional(),
-  value: z.nullable(z.string()).optional(),
-  x: z.nullable(z.number().int()).optional(),
-  y: z.nullable(z.number().int()).optional(),
-  width: z.nullable(z.number().int()).optional(),
-  height: z.nullable(z.number().int()).optional(),
-  page_number: z.nullable(z.number().int()).optional(),
-  data_type: z.string().optional(),
-  required: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "page_number": "pageNumber",
-    "data_type": "dataType",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    key: z.nullable(z.string()).optional(),
+    value: z.nullable(z.string()).optional(),
+    x: z.nullable(z.number().int()).optional(),
+    y: z.nullable(z.number().int()).optional(),
+    width: z.nullable(z.number().int()).optional(),
+    height: z.nullable(z.number().int()).optional(),
+    page_number: z.nullable(z.number().int()).optional(),
+    data_type: z.string().optional(),
+    required: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "page_number": "pageNumber",
+      "data_type": "dataType",
+    });
+  })
+);
 
 export function documentSignedFieldsFromJSON(
   jsonString: string,
@@ -196,28 +202,31 @@ export const DocumentSigned$inboundSchema: z.ZodType<
   DocumentSigned,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string().optional(),
-  title: z.string().optional(),
-  name: z.string().optional(),
-  recipient_type: DocumentSignedRecipientType$inboundSchema.optional(),
-  recipient_uuid: z.string().optional(),
-  pages: z.array(z.lazy(() => DocumentSignedPages$inboundSchema)).optional(),
-  fields: z.array(z.lazy(() => DocumentSignedFields$inboundSchema)).optional(),
-  signed_at: z.nullable(z.string()).optional(),
-  description: z.string().optional(),
-  requires_signing: z.boolean().optional(),
-  draft: z.boolean().optional(),
-  year: z.nullable(z.number().int()).optional(),
-  quarter: z.nullable(z.number().int()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "recipient_type": "recipientType",
-    "recipient_uuid": "recipientUuid",
-    "signed_at": "signedAt",
-    "requires_signing": "requiresSigning",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string().optional(),
+    title: z.string().optional(),
+    name: z.string().optional(),
+    recipient_type: DocumentSignedRecipientType$inboundSchema.optional(),
+    recipient_uuid: z.string().optional(),
+    pages: z.array(z.lazy(() => DocumentSignedPages$inboundSchema)).optional(),
+    fields: z.array(z.lazy(() => DocumentSignedFields$inboundSchema))
+      .optional(),
+    signed_at: z.nullable(z.string()).optional(),
+    description: z.string().optional(),
+    requires_signing: z.boolean().optional(),
+    draft: z.boolean().optional(),
+    year: z.nullable(z.number().int()).optional(),
+    quarter: z.nullable(z.number().int()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "recipient_type": "recipientType",
+      "recipient_uuid": "recipientUuid",
+      "signed_at": "signedAt",
+      "requires_signing": "requiresSigning",
+    });
+  })
+);
 
 export function documentSignedFromJSON(
   jsonString: string,

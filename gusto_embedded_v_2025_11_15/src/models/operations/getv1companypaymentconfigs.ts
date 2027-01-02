@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -53,8 +53,10 @@ export type GetV1CompanyPaymentConfigsResponse = {
 
 /** @internal */
 export const GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetV1CompanyPaymentConfigsRequest$Outbound = {
@@ -67,18 +69,20 @@ export const GetV1CompanyPaymentConfigsRequest$outboundSchema: z.ZodType<
   GetV1CompanyPaymentConfigsRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompanyPaymentConfigsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
-    ),
-  companyUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompanyPaymentConfigsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2025-11-15",
+      ),
+    companyUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+    });
+  })
+);
 
 export function getV1CompanyPaymentConfigsRequestToJSON(
   getV1CompanyPaymentConfigsRequest: GetV1CompanyPaymentConfigsRequest,
@@ -95,15 +99,17 @@ export const GetV1CompanyPaymentConfigsResponse$inboundSchema: z.ZodType<
   GetV1CompanyPaymentConfigsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Payment-Configs": PaymentConfigs$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Payment-Configs": "paymentConfigs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Payment-Configs": PaymentConfigs$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Payment-Configs": "paymentConfigs",
+    });
+  })
+);
 
 export function getV1CompanyPaymentConfigsResponseFromJSON(
   jsonString: string,

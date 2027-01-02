@@ -7,11 +7,11 @@ The type of document being generated
 ```typescript
 import { DocumentType } from "@gusto/embedded-api-v-2025-11-15/models/operations/getv1generateddocumentsdocumenttyperequestuuid.js";
 
-let value: DocumentType = "printable_payroll_checks";
+let value: DocumentType = "printable_contractor_payment_checks";
 ```
 
 ## Values
 
 ```typescript
-"printable_payroll_checks"
+"printable_payroll_checks" | "printable_contractor_payment_checks"
 ```

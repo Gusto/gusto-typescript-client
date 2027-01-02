@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -60,7 +60,9 @@ export type PutV1ContractorsContractorUuidResponse = {
 /** @internal */
 export const PutV1ContractorsContractorUuidHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<typeof PutV1ContractorsContractorUuidHeaderXGustoAPIVersion> =
-    z.nativeEnum(PutV1ContractorsContractorUuidHeaderXGustoAPIVersion);
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1ContractorsContractorUuidHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1ContractorsContractorUuidRequest$Outbound = {
@@ -74,20 +76,21 @@ export const PutV1ContractorsContractorUuidRequest$outboundSchema: z.ZodType<
   PutV1ContractorsContractorUuidRequest$Outbound,
   z.ZodTypeDef,
   PutV1ContractorsContractorUuidRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1ContractorsContractorUuidHeaderXGustoAPIVersion$outboundSchema.default(
-      "2025-11-15",
-    ),
-  contractorUuid: z.string(),
-  contractorUpdateRequestBody: ContractorUpdateRequestBody$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    contractorUuid: "contractor_uuid",
-    contractorUpdateRequestBody: "Contractor-Update-Request-Body",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1ContractorsContractorUuidHeaderXGustoAPIVersion$outboundSchema
+        .default("2025-11-15"),
+    contractorUuid: z.string(),
+    contractorUpdateRequestBody: ContractorUpdateRequestBody$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      contractorUuid: "contractor_uuid",
+      contractorUpdateRequestBody: "Contractor-Update-Request-Body",
+    });
+  })
+);
 
 export function putV1ContractorsContractorUuidRequestToJSON(
   putV1ContractorsContractorUuidRequest: PutV1ContractorsContractorUuidRequest,
@@ -104,15 +107,17 @@ export const PutV1ContractorsContractorUuidResponse$inboundSchema: z.ZodType<
   PutV1ContractorsContractorUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Contractor: Contractor$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Contractor": "contractor",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Contractor: Contractor$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Contractor": "contractor",
+    });
+  })
+);
 
 export function putV1ContractorsContractorUuidResponseFromJSON(
   jsonString: string,

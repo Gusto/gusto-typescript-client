@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 /**
  * The request body for creating a company admin.
@@ -35,16 +36,18 @@ export const AdminCreateRequest$outboundSchema: z.ZodType<
   AdminCreateRequest$Outbound,
   z.ZodTypeDef,
   AdminCreateRequest
-> = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
-  email: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    firstName: "first_name",
-    lastName: "last_name",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    firstName: z.string(),
+    lastName: z.string(),
+    email: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      firstName: "first_name",
+      lastName: "last_name",
+    });
+  })
+);
 
 export function adminCreateRequestToJSON(
   adminCreateRequest: AdminCreateRequest,

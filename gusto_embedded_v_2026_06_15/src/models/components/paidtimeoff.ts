@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -63,39 +63,40 @@ export type PaidTimeOff = {
 };
 
 /** @internal */
-export const Name$inboundSchema: z.ZodNativeEnum<typeof Name> = z.nativeEnum(
-  Name,
-);
+export const Name$inboundSchema: z.ZodNativeEnum<typeof Name> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Name));
 
 /** @internal */
 export const PaidTimeOff$inboundSchema: z.ZodType<
   PaidTimeOff,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.nullable(Name$inboundSchema).optional(),
-  policy_name: z.nullable(z.string()).optional(),
-  policy_uuid: z.nullable(z.string()).optional(),
-  accrual_unit: z.nullable(z.string()).optional(),
-  accrual_rate: z.nullable(z.string()).optional(),
-  accrual_method: z.nullable(z.string()).optional(),
-  accrual_period: z.nullable(z.string()).optional(),
-  accrual_balance: z.nullable(z.string()).optional(),
-  maximum_accrual_balance: z.nullable(z.string()).optional(),
-  paid_at_termination: z.boolean().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "policy_name": "policyName",
-    "policy_uuid": "policyUuid",
-    "accrual_unit": "accrualUnit",
-    "accrual_rate": "accrualRate",
-    "accrual_method": "accrualMethod",
-    "accrual_period": "accrualPeriod",
-    "accrual_balance": "accrualBalance",
-    "maximum_accrual_balance": "maximumAccrualBalance",
-    "paid_at_termination": "paidAtTermination",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.nullable(Name$inboundSchema).optional(),
+    policy_name: z.nullable(z.string()).optional(),
+    policy_uuid: z.nullable(z.string()).optional(),
+    accrual_unit: z.nullable(z.string()).optional(),
+    accrual_rate: z.nullable(z.string()).optional(),
+    accrual_method: z.nullable(z.string()).optional(),
+    accrual_period: z.nullable(z.string()).optional(),
+    accrual_balance: z.nullable(z.string()).optional(),
+    maximum_accrual_balance: z.nullable(z.string()).optional(),
+    paid_at_termination: z.boolean().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "policy_name": "policyName",
+      "policy_uuid": "policyUuid",
+      "accrual_unit": "accrualUnit",
+      "accrual_rate": "accrualRate",
+      "accrual_method": "accrualMethod",
+      "accrual_period": "accrualPeriod",
+      "accrual_balance": "accrualBalance",
+      "maximum_accrual_balance": "maximumAccrualBalance",
+      "paid_at_termination": "paidAtTermination",
+    });
+  })
+);
 
 export function paidTimeOffFromJSON(
   jsonString: string,

@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -57,8 +57,10 @@ export type PutV1TaxLiabilitiesResponse = {
 
 /** @internal */
 export const PutV1TaxLiabilitiesHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1TaxLiabilitiesHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1TaxLiabilitiesHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1TaxLiabilitiesHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1TaxLiabilitiesHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1TaxLiabilitiesRequest$Outbound = {
@@ -72,18 +74,20 @@ export const PutV1TaxLiabilitiesRequest$outboundSchema: z.ZodType<
   PutV1TaxLiabilitiesRequest$Outbound,
   z.ZodTypeDef,
   PutV1TaxLiabilitiesRequest
-> = z.object({
-  xGustoAPIVersion: PutV1TaxLiabilitiesHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-11-15"),
-  companyUuid: z.string(),
-  taxLiabilitySelectionsRequest: TaxLiabilitySelectionsRequest$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    taxLiabilitySelectionsRequest: "Tax-Liability-Selections-Request",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: PutV1TaxLiabilitiesHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-11-15"),
+    companyUuid: z.string(),
+    taxLiabilitySelectionsRequest: TaxLiabilitySelectionsRequest$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      taxLiabilitySelectionsRequest: "Tax-Liability-Selections-Request",
+    });
+  })
+);
 
 export function putV1TaxLiabilitiesRequestToJSON(
   putV1TaxLiabilitiesRequest: PutV1TaxLiabilitiesRequest,
@@ -98,16 +102,19 @@ export const PutV1TaxLiabilitiesResponse$inboundSchema: z.ZodType<
   PutV1TaxLiabilitiesResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Tax-Liabilities-Selections": z.array(TaxLiabilitiesSelections$inboundSchema)
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Tax-Liabilities-Selections": "taxLiabilitiesSelections",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Tax-Liabilities-Selections": z.array(
+      TaxLiabilitiesSelections$inboundSchema,
+    ).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Tax-Liabilities-Selections": "taxLiabilitiesSelections",
+    });
+  })
+);
 
 export function putV1TaxLiabilitiesResponseFromJSON(
   jsonString: string,

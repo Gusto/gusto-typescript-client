@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -59,8 +59,10 @@ export type PutV1CompanyPaymentConfigsResponse = {
 
 /** @internal */
 export const PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion> = z
-    .nativeEnum(PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type PutV1CompanyPaymentConfigsRequest$Outbound = {
@@ -74,20 +76,22 @@ export const PutV1CompanyPaymentConfigsRequest$outboundSchema: z.ZodType<
   PutV1CompanyPaymentConfigsRequest$Outbound,
   z.ZodTypeDef,
   PutV1CompanyPaymentConfigsRequest
-> = z.object({
-  xGustoAPIVersion:
-    PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion$outboundSchema.default(
-      "2026-02-01",
-    ),
-  companyUuid: z.string(),
-  paymentConfigsUpdateRequest: PaymentConfigsUpdateRequest$outboundSchema,
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyUuid: "company_uuid",
-    paymentConfigsUpdateRequest: "Payment-Configs-Update-Request",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      PutV1CompanyPaymentConfigsHeaderXGustoAPIVersion$outboundSchema.default(
+        "2026-02-01",
+      ),
+    companyUuid: z.string(),
+    paymentConfigsUpdateRequest: PaymentConfigsUpdateRequest$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyUuid: "company_uuid",
+      paymentConfigsUpdateRequest: "Payment-Configs-Update-Request",
+    });
+  })
+);
 
 export function putV1CompanyPaymentConfigsRequestToJSON(
   putV1CompanyPaymentConfigsRequest: PutV1CompanyPaymentConfigsRequest,
@@ -104,15 +108,17 @@ export const PutV1CompanyPaymentConfigsResponse$inboundSchema: z.ZodType<
   PutV1CompanyPaymentConfigsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Payment-Configs": PaymentConfigs$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Payment-Configs": "paymentConfigs",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Payment-Configs": PaymentConfigs$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Payment-Configs": "paymentConfigs",
+    });
+  })
+);
 
 export function putV1CompanyPaymentConfigsResponseFromJSON(
   jsonString: string,

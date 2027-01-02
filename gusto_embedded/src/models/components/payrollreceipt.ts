@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -189,21 +189,23 @@ export const PayrollReceiptTotals$inboundSchema: z.ZodType<
   PayrollReceiptTotals,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_debit: z.string().optional(),
-  net_pay_debit: z.string().optional(),
-  child_support_debit: z.string().optional(),
-  reimbursement_debit: z.string().optional(),
-  tax_debit: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_debit": "companyDebit",
-    "net_pay_debit": "netPayDebit",
-    "child_support_debit": "childSupportDebit",
-    "reimbursement_debit": "reimbursementDebit",
-    "tax_debit": "taxDebit",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_debit: z.string().optional(),
+    net_pay_debit: z.string().optional(),
+    child_support_debit: z.string().optional(),
+    reimbursement_debit: z.string().optional(),
+    tax_debit: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_debit": "companyDebit",
+      "net_pay_debit": "netPayDebit",
+      "child_support_debit": "childSupportDebit",
+      "reimbursement_debit": "reimbursementDebit",
+      "tax_debit": "taxDebit",
+    });
+  })
+);
 
 export function payrollReceiptTotalsFromJSON(
   jsonString: string,
@@ -216,11 +218,13 @@ export function payrollReceiptTotalsFromJSON(
 }
 
 /** @internal */
-export const Taxes$inboundSchema: z.ZodType<Taxes, z.ZodTypeDef, unknown> = z
-  .object({
-    name: z.string().optional(),
-    amount: z.string().optional(),
-  });
+export const Taxes$inboundSchema: z.ZodType<Taxes, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      name: z.string().optional(),
+      amount: z.string().optional(),
+    })
+  );
 
 export function taxesFromJSON(
   jsonString: string,
@@ -235,36 +239,40 @@ export function taxesFromJSON(
 /** @internal */
 export const PayrollReceiptPaymentMethod$inboundSchema: z.ZodNativeEnum<
   typeof PayrollReceiptPaymentMethod
-> = z.nativeEnum(PayrollReceiptPaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollReceiptPaymentMethod)
+);
 
 /** @internal */
 export const PayrollReceiptEmployeeCompensations$inboundSchema: z.ZodType<
   PayrollReceiptEmployeeCompensations,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  employee_uuid: z.string().optional(),
-  employee_first_name: z.string().optional(),
-  employee_last_name: z.string().optional(),
-  payment_method: PayrollReceiptPaymentMethod$inboundSchema.optional(),
-  net_pay: z.string().optional(),
-  total_tax: z.string().optional(),
-  total_garnishments: z.string().optional(),
-  child_support_garnishment: z.string().optional(),
-  total_reimbursement: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "employee_uuid": "employeeUuid",
-    "employee_first_name": "employeeFirstName",
-    "employee_last_name": "employeeLastName",
-    "payment_method": "paymentMethod",
-    "net_pay": "netPay",
-    "total_tax": "totalTax",
-    "total_garnishments": "totalGarnishments",
-    "child_support_garnishment": "childSupportGarnishment",
-    "total_reimbursement": "totalReimbursement",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    employee_uuid: z.string().optional(),
+    employee_first_name: z.string().optional(),
+    employee_last_name: z.string().optional(),
+    payment_method: PayrollReceiptPaymentMethod$inboundSchema.optional(),
+    net_pay: z.string().optional(),
+    total_tax: z.string().optional(),
+    total_garnishments: z.string().optional(),
+    child_support_garnishment: z.string().optional(),
+    total_reimbursement: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "employee_uuid": "employeeUuid",
+      "employee_first_name": "employeeFirstName",
+      "employee_last_name": "employeeLastName",
+      "payment_method": "paymentMethod",
+      "net_pay": "netPay",
+      "total_tax": "totalTax",
+      "total_garnishments": "totalGarnishments",
+      "child_support_garnishment": "childSupportGarnishment",
+      "total_reimbursement": "totalReimbursement",
+    });
+  })
+);
 
 export function payrollReceiptEmployeeCompensationsFromJSON(
   jsonString: string,
@@ -282,19 +290,21 @@ export const PayrollReceiptLicensee$inboundSchema: z.ZodType<
   PayrollReceiptLicensee,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  name: z.string().optional(),
-  address: z.string().optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  postal_code: z.string().optional(),
-  phone_number: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "postal_code": "postalCode",
-    "phone_number": "phoneNumber",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    name: z.string().optional(),
+    address: z.string().optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    postal_code: z.string().optional(),
+    phone_number: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "postal_code": "postalCode",
+      "phone_number": "phoneNumber",
+    });
+  })
+);
 
 export function payrollReceiptLicenseeFromJSON(
   jsonString: string,
@@ -311,37 +321,39 @@ export const PayrollReceipt$inboundSchema: z.ZodType<
   PayrollReceipt,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  payroll_uuid: z.string().optional(),
-  company_uuid: z.string().optional(),
-  name_of_sender: z.string().optional(),
-  name_of_recipient: z.string().optional(),
-  recipient_notice: z.string().optional(),
-  debit_date: z.string().optional(),
-  license: z.string().optional(),
-  license_uri: z.string().optional(),
-  right_to_refund: z.string().optional(),
-  liability_of_licensee: z.string().optional(),
-  totals: z.lazy(() => PayrollReceiptTotals$inboundSchema).optional(),
-  taxes: z.array(z.lazy(() => Taxes$inboundSchema)).optional(),
-  employee_compensations: z.array(
-    z.lazy(() => PayrollReceiptEmployeeCompensations$inboundSchema),
-  ).optional(),
-  licensee: z.lazy(() => PayrollReceiptLicensee$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "payroll_uuid": "payrollUuid",
-    "company_uuid": "companyUuid",
-    "name_of_sender": "nameOfSender",
-    "name_of_recipient": "nameOfRecipient",
-    "recipient_notice": "recipientNotice",
-    "debit_date": "debitDate",
-    "license_uri": "licenseUri",
-    "right_to_refund": "rightToRefund",
-    "liability_of_licensee": "liabilityOfLicensee",
-    "employee_compensations": "employeeCompensations",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payroll_uuid: z.string().optional(),
+    company_uuid: z.string().optional(),
+    name_of_sender: z.string().optional(),
+    name_of_recipient: z.string().optional(),
+    recipient_notice: z.string().optional(),
+    debit_date: z.string().optional(),
+    license: z.string().optional(),
+    license_uri: z.string().optional(),
+    right_to_refund: z.string().optional(),
+    liability_of_licensee: z.string().optional(),
+    totals: z.lazy(() => PayrollReceiptTotals$inboundSchema).optional(),
+    taxes: z.array(z.lazy(() => Taxes$inboundSchema)).optional(),
+    employee_compensations: z.array(
+      z.lazy(() => PayrollReceiptEmployeeCompensations$inboundSchema),
+    ).optional(),
+    licensee: z.lazy(() => PayrollReceiptLicensee$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "payroll_uuid": "payrollUuid",
+      "company_uuid": "companyUuid",
+      "name_of_sender": "nameOfSender",
+      "name_of_recipient": "nameOfRecipient",
+      "recipient_notice": "recipientNotice",
+      "debit_date": "debitDate",
+      "license_uri": "licenseUri",
+      "right_to_refund": "rightToRefund",
+      "liability_of_licensee": "liabilityOfLicensee",
+      "employee_compensations": "employeeCompensations",
+    });
+  })
+);
 
 export function payrollReceiptFromJSON(
   jsonString: string,

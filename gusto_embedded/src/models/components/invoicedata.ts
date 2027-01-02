@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -42,19 +42,21 @@ export const ActiveCompanies$inboundSchema: z.ZodType<
   ActiveCompanies,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  company_uuid: z.string().optional(),
-  active_employees: z.number().int().optional(),
-  active_contractors: z.number().int().optional(),
-  initial_invoice_period: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "active_employees": "activeEmployees",
-    "active_contractors": "activeContractors",
-    "initial_invoice_period": "initialInvoicePeriod",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    company_uuid: z.string().optional(),
+    active_employees: z.number().int().optional(),
+    active_contractors: z.number().int().optional(),
+    initial_invoice_period: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "active_employees": "activeEmployees",
+      "active_contractors": "activeContractors",
+      "initial_invoice_period": "initialInvoicePeriod",
+    });
+  })
+);
 
 export function activeCompaniesFromJSON(
   jsonString: string,
@@ -71,14 +73,16 @@ export const InvoiceData$inboundSchema: z.ZodType<
   InvoiceData,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  active_companies: z.array(z.lazy(() => ActiveCompanies$inboundSchema))
-    .optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "active_companies": "activeCompanies",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    active_companies: z.array(z.lazy(() => ActiveCompanies$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "active_companies": "activeCompanies",
+    });
+  })
+);
 
 export function invoiceDataFromJSON(
   jsonString: string,

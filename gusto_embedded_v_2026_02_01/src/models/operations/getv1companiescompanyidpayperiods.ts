@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
@@ -77,11 +77,13 @@ export type GetV1CompaniesCompanyIdPayPeriodsResponse = {
 export const GetV1CompaniesCompanyIdPayPeriodsHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1CompaniesCompanyIdPayPeriodsHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1CompaniesCompanyIdPayPeriodsHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1CompaniesCompanyIdPayPeriodsHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export const PayrollTypes$outboundSchema: z.ZodNativeEnum<typeof PayrollTypes> =
-  z.nativeEnum(PayrollTypes);
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PayrollTypes));
 
 /** @internal */
 export type GetV1CompaniesCompanyIdPayPeriodsRequest$Outbound = {
@@ -97,23 +99,25 @@ export const GetV1CompaniesCompanyIdPayPeriodsRequest$outboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdPayPeriodsRequest$Outbound,
   z.ZodTypeDef,
   GetV1CompaniesCompanyIdPayPeriodsRequest
-> = z.object({
-  xGustoAPIVersion:
-    GetV1CompaniesCompanyIdPayPeriodsHeaderXGustoAPIVersion$outboundSchema
-      .default("2026-02-01"),
-  companyId: z.string(),
-  startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  payrollTypes: PayrollTypes$outboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    companyId: "company_id",
-    startDate: "start_date",
-    endDate: "end_date",
-    payrollTypes: "payroll_types",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion:
+      GetV1CompaniesCompanyIdPayPeriodsHeaderXGustoAPIVersion$outboundSchema
+        .default("2026-02-01"),
+    companyId: z.string(),
+    startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    payrollTypes: PayrollTypes$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      companyId: "company_id",
+      startDate: "start_date",
+      endDate: "end_date",
+      payrollTypes: "payroll_types",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdPayPeriodsRequestToJSON(
   getV1CompaniesCompanyIdPayPeriodsRequest:
@@ -131,15 +135,17 @@ export const GetV1CompaniesCompanyIdPayPeriodsResponse$inboundSchema: z.ZodType<
   GetV1CompaniesCompanyIdPayPeriodsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  "Pay-Periods": z.array(PayPeriod$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Pay-Periods": "payPeriods",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    "Pay-Periods": z.array(PayPeriod$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Pay-Periods": "payPeriods",
+    });
+  })
+);
 
 export function getV1CompaniesCompanyIdPayPeriodsResponseFromJSON(
   jsonString: string,

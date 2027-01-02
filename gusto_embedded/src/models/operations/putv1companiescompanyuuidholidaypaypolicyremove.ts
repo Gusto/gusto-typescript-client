@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -73,8 +73,10 @@ export type PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveResponse = {
 export const PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(
+      PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveHeaderXGustoAPIVersion,
+    )
   );
 
 /** @internal */
@@ -89,9 +91,11 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveEmployees$outboundSc
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveEmployees$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveEmployees
-  > = z.object({
-    uuid: z.string().optional(),
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      uuid: z.string().optional(),
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyRemoveEmployeesToJSON(
   putV1CompaniesCompanyUuidHolidayPayPolicyRemoveEmployees:
@@ -118,14 +122,14 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBody$outbound
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBody$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBody
-  > = z.object({
-    version: z.string(),
-    employees: z.array(
-      z.lazy(() =>
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string(),
+      employees: z.array(z.lazy(() =>
         PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveEmployees$outboundSchema
-      ),
-    ),
-  });
+      )),
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBodyToJSON(
   putV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBody:
@@ -151,21 +155,23 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequest$outboundSche
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequest$Outbound,
     z.ZodTypeDef,
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequest
-  > = z.object({
-    xGustoAPIVersion:
-      PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-06-15"),
-    companyUuid: z.string(),
-    requestBody: z.lazy(() =>
-      PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBody$outboundSchema
-    ),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyUuid: "company_uuid",
-      requestBody: "RequestBody",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-06-15"),
+      companyUuid: z.string(),
+      requestBody: z.lazy(() =>
+        PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestBody$outboundSchema
+      ),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyUuid: "company_uuid",
+        requestBody: "RequestBody",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequestToJSON(
   putV1CompaniesCompanyUuidHolidayPayPolicyRemoveRequest:
@@ -184,15 +190,17 @@ export const PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveResponse$inboundSche
     PutV1CompaniesCompanyUuidHolidayPayPolicyRemoveResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Holiday-Pay-Policy": HolidayPayPolicy$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Holiday-Pay-Policy": "holidayPayPolicy",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Holiday-Pay-Policy": HolidayPayPolicy$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Holiday-Pay-Policy": "holidayPayPolicy",
+      });
+    })
+  );
 
 export function putV1CompaniesCompanyUuidHolidayPayPolicyRemoveResponseFromJSON(
   jsonString: string,

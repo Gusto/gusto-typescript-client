@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -48,8 +48,8 @@ export type DeleteV1CompanyBenefitsCompanyBenefitIdResponse = {
 export const DeleteV1CompanyBenefitsCompanyBenefitIdHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof DeleteV1CompanyBenefitsCompanyBenefitIdHeaderXGustoAPIVersion
-  > = z.nativeEnum(
-    DeleteV1CompanyBenefitsCompanyBenefitIdHeaderXGustoAPIVersion,
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(DeleteV1CompanyBenefitsCompanyBenefitIdHeaderXGustoAPIVersion)
   );
 
 /** @internal */
@@ -64,17 +64,19 @@ export const DeleteV1CompanyBenefitsCompanyBenefitIdRequest$outboundSchema:
     DeleteV1CompanyBenefitsCompanyBenefitIdRequest$Outbound,
     z.ZodTypeDef,
     DeleteV1CompanyBenefitsCompanyBenefitIdRequest
-  > = z.object({
-    xGustoAPIVersion:
-      DeleteV1CompanyBenefitsCompanyBenefitIdHeaderXGustoAPIVersion$outboundSchema
-        .default("2026-02-01"),
-    companyBenefitId: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      companyBenefitId: "company_benefit_id",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        DeleteV1CompanyBenefitsCompanyBenefitIdHeaderXGustoAPIVersion$outboundSchema
+          .default("2026-02-01"),
+      companyBenefitId: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        companyBenefitId: "company_benefit_id",
+      });
+    })
+  );
 
 export function deleteV1CompanyBenefitsCompanyBenefitIdRequestToJSON(
   deleteV1CompanyBenefitsCompanyBenefitIdRequest:
@@ -93,13 +95,15 @@ export const DeleteV1CompanyBenefitsCompanyBenefitIdResponse$inboundSchema:
     DeleteV1CompanyBenefitsCompanyBenefitIdResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+      });
+    })
+  );
 
 export function deleteV1CompanyBenefitsCompanyBenefitIdResponseFromJSON(
   jsonString: string,

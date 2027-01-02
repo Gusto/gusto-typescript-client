@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { RFCDate } from "../../types/rfcdate.js";
 
@@ -246,36 +247,36 @@ export type BulkReportCustomReportItem = {
 };
 
 /** @internal */
-export const Columns$outboundSchema: z.ZodNativeEnum<typeof Columns> = z
-  .nativeEnum(Columns);
+export const Columns$outboundSchema: z.ZodNativeEnum<typeof Columns> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Columns));
 
 /** @internal */
-export const Groupings$outboundSchema: z.ZodNativeEnum<typeof Groupings> = z
-  .nativeEnum(Groupings);
+export const Groupings$outboundSchema: z.ZodNativeEnum<typeof Groupings> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Groupings));
 
 /** @internal */
-export const FileType$outboundSchema: z.ZodNativeEnum<typeof FileType> = z
-  .nativeEnum(FileType);
+export const FileType$outboundSchema: z.ZodNativeEnum<typeof FileType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(FileType));
 
 /** @internal */
 export const DateFilterType$outboundSchema: z.ZodNativeEnum<
   typeof DateFilterType
-> = z.nativeEnum(DateFilterType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DateFilterType));
 
 /** @internal */
 export const PaymentMethod$outboundSchema: z.ZodNativeEnum<
   typeof PaymentMethod
-> = z.nativeEnum(PaymentMethod);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PaymentMethod));
 
 /** @internal */
 export const EmploymentType$outboundSchema: z.ZodNativeEnum<
   typeof EmploymentType
-> = z.nativeEnum(EmploymentType);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EmploymentType));
 
 /** @internal */
 export const EmploymentStatus$outboundSchema: z.ZodNativeEnum<
   typeof EmploymentStatus
-> = z.nativeEnum(EmploymentStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(EmploymentStatus));
 
 /** @internal */
 export type BulkReportCustomReportItem$Outbound = {
@@ -302,41 +303,43 @@ export const BulkReportCustomReportItem$outboundSchema: z.ZodType<
   BulkReportCustomReportItem$Outbound,
   z.ZodTypeDef,
   BulkReportCustomReportItem
-> = z.object({
-  companyUuid: z.string(),
-  reportType: z.literal("custom_report"),
-  columns: z.array(Columns$outboundSchema),
-  groupings: z.array(Groupings$outboundSchema).optional(),
-  fileType: FileType$outboundSchema,
-  customName: z.string().optional(),
-  withTotals: z.boolean().default(false),
-  dateFilterType: DateFilterType$outboundSchema.default("period_end_date"),
-  startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
-  paymentMethod: PaymentMethod$outboundSchema.optional(),
-  employmentType: EmploymentType$outboundSchema.optional(),
-  employmentStatus: EmploymentStatus$outboundSchema.optional(),
-  employeeUuids: z.nullable(z.array(z.string())).optional(),
-  departmentUuids: z.array(z.string()).optional(),
-  workAddressUuids: z.array(z.string()).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    companyUuid: "company_uuid",
-    reportType: "report_type",
-    fileType: "file_type",
-    customName: "custom_name",
-    withTotals: "with_totals",
-    dateFilterType: "date_filter_type",
-    startDate: "start_date",
-    endDate: "end_date",
-    paymentMethod: "payment_method",
-    employmentType: "employment_type",
-    employmentStatus: "employment_status",
-    employeeUuids: "employee_uuids",
-    departmentUuids: "department_uuids",
-    workAddressUuids: "work_address_uuids",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    companyUuid: z.string(),
+    reportType: z.literal("custom_report"),
+    columns: z.array(Columns$outboundSchema),
+    groupings: z.array(Groupings$outboundSchema).optional(),
+    fileType: FileType$outboundSchema,
+    customName: z.string().optional(),
+    withTotals: z.boolean().default(false),
+    dateFilterType: DateFilterType$outboundSchema.default("period_end_date"),
+    startDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    endDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    paymentMethod: PaymentMethod$outboundSchema.optional(),
+    employmentType: EmploymentType$outboundSchema.optional(),
+    employmentStatus: EmploymentStatus$outboundSchema.optional(),
+    employeeUuids: z.nullable(z.array(z.string())).optional(),
+    departmentUuids: z.array(z.string()).optional(),
+    workAddressUuids: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      companyUuid: "company_uuid",
+      reportType: "report_type",
+      fileType: "file_type",
+      customName: "custom_name",
+      withTotals: "with_totals",
+      dateFilterType: "date_filter_type",
+      startDate: "start_date",
+      endDate: "end_date",
+      paymentMethod: "payment_method",
+      employmentType: "employment_type",
+      employmentStatus: "employment_status",
+      employeeUuids: "employee_uuids",
+      departmentUuids: "department_uuids",
+      workAddressUuids: "work_address_uuids",
+    });
+  })
+);
 
 export function bulkReportCustomReportItemToJSON(
   bulkReportCustomReportItem: BulkReportCustomReportItem,

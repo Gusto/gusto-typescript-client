@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import { WarningObject, WarningObject$inboundSchema } from "./warningobject.js";
@@ -70,36 +70,38 @@ export const Location$inboundSchema: z.ZodType<
   Location,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  version: z.string().optional(),
-  company_uuid: z.string().optional(),
-  phone_number: z.string().optional(),
-  street_1: z.string().optional(),
-  street_2: z.nullable(z.string()).optional(),
-  city: z.string().optional(),
-  state: z.string().optional(),
-  zip: z.string().optional(),
-  country: z.string().default("USA"),
-  mailing_address: z.boolean().optional(),
-  filing_address: z.boolean().optional(),
-  created_at: z.string().optional(),
-  updated_at: z.string().optional(),
-  active: z.boolean().optional(),
-  inactive: z.boolean().optional(),
-  warnings: z.array(WarningObject$inboundSchema).optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "company_uuid": "companyUuid",
-    "phone_number": "phoneNumber",
-    "street_1": "street1",
-    "street_2": "street2",
-    "mailing_address": "mailingAddress",
-    "filing_address": "filingAddress",
-    "created_at": "createdAt",
-    "updated_at": "updatedAt",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    version: z.string().optional(),
+    company_uuid: z.string().optional(),
+    phone_number: z.string().optional(),
+    street_1: z.string().optional(),
+    street_2: z.nullable(z.string()).optional(),
+    city: z.string().optional(),
+    state: z.string().optional(),
+    zip: z.string().optional(),
+    country: z.string().default("USA"),
+    mailing_address: z.boolean().optional(),
+    filing_address: z.boolean().optional(),
+    created_at: z.string().optional(),
+    updated_at: z.string().optional(),
+    active: z.boolean().optional(),
+    inactive: z.boolean().optional(),
+    warnings: z.array(WarningObject$inboundSchema).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "company_uuid": "companyUuid",
+      "phone_number": "phoneNumber",
+      "street_1": "street1",
+      "street_2": "street2",
+      "mailing_address": "mailingAddress",
+      "filing_address": "filingAddress",
+      "created_at": "createdAt",
+      "updated_at": "updatedAt",
+    });
+  })
+);
 
 export function locationFromJSON(
   jsonString: string,

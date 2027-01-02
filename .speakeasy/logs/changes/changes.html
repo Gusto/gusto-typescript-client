@@ -98,37 +98,79 @@
 <body><h2 id="typescript-sdk-changes">Typescript SDK Changes:</h2>
 
 <ul>
-<li><code>gustoembedded.paySchedules.getAll()</code>: <code>response.[]</code> <strong>Changed</strong> (Breaking ⚠️)
+<li><code>gustoembedded.contractorPaymentGroups.get()</code>:  <code>response.contractorPayments[].contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.contractorPayments.getReceipt()</code>: <code>response.contractorPayments[]</code> <strong>Changed</strong> (Breaking ⚠️)
 
 <ul>
-<li><code>autoPayrollEnablementBlockers</code> <strong>Removed</strong> (Breaking ⚠️)</li>
-<li><code>autoPayroll</code> <strong>Removed</strong> (Breaking ⚠️)</li>
+<li><code>contractorType</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
 </ul></li>
-<li><code>gustoembedded.contractors.get()</code>: <code>response</code> <strong>Changed</strong>
+<li><code>gustoembedded.historicalEmployees.update()</code>:  <code>response.jobs[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.employees.createHistorical()</code>:  <code>response.jobs[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.getCompensations()</code>:  <code>response.[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.createCompensation()</code>:  <code>response.title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.getCompensation()</code>:  <code>response.title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.updateCompensation()</code>:  <code>response.title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.getJob()</code>:  <code>response.compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.update()</code>:  <code>response.compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.getJobs()</code>:  <code>response.[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.jobsAndCompensations.createJob()</code>:
 
 <ul>
-<li><code>additionalProperties</code> <strong>Added</strong></li>
-<li><code>companyName</code> <strong>Added</strong></li>
-</ul></li>
-<li><code>gustoembedded.contractors.list()</code>: <code>response.[]</code> <strong>Changed</strong>
+<li><code>request.jobsCreateRequestBody</code> <strong>Changed</strong> (Breaking ⚠️)
 
 <ul>
-<li><code>additionalProperties</code> <strong>Added</strong></li>
-<li><code>companyName</code> <strong>Added</strong></li>
+<li><code>title</code> <strong>Changed</strong></li>
+<li><code>treasuryTippedOccupationCodes</code> <strong>Removed</strong> (Breaking ⚠️)</li>
 </ul></li>
-<li><code>gustoembedded.employees.get()</code>: <code>response</code> <strong>Changed</strong>
+<li><code>response.compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+</ul></li>
+<li><code>gustoembedded.contractorPaymentGroups.fund()</code>:  <code>response.contractorPayments[].contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.contractorPaymentGroups.create()</code>:  <code>response.contractorPayments[].contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.employees.create()</code>:  <code>response.jobs[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.contractorPayments.list()</code>: <code>response</code> <strong>Changed</strong> (Breaking ⚠️)
 
 <ul>
-<li><code>additionalProperties</code> <strong>Added</strong></li>
-<li><code>allHomeAddresses</code> <strong>Added</strong></li>
-<li><code>companyName</code> <strong>Added</strong></li>
-<li><code>currentHomeAddress</code> <strong>Added</strong></li>
+<li><code>union(Contractor-Payment-Summary).contractorPayments[].payments[].contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>union(Contractor-Payment-Summary-By-Dates).contractorPayments[].contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
 </ul></li>
-<li><code>gustoembedded.employees.list()</code>:  <code>response.[].companyName</code> <strong>Added</strong></li>
-<li><code>gustoembedded.payrolls.get()</code>:  <code>response.employeeCompensations[].paidTimeOff[].approvedRequestHours</code> <strong>Added</strong></li>
-<li><code>gustoembedded.payrolls.update()</code>:  <code>response.employeeCompensations[].paidTimeOff[].approvedRequestHours</code> <strong>Added</strong></li>
-<li><code>gustoembedded.payrolls.createOffCycle()</code>:  <code>response.employeeCompensations[].paidTimeOff[].approvedRequestHours</code> <strong>Added</strong></li>
-<li><code>gustoembedded.payrolls.prepare()</code>:  <code>response.employeeCompensations[].paidTimeOff[].approvedRequestHours</code> <strong>Added</strong></li>
+<li><code>gustoembedded.employees.list()</code>:
+
+<ul>
+<li><code>request.flsaStatus</code> <strong>Added</strong></li>
+<li><code>response.[].jobs[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+</ul></li>
+<li><code>gustoembedded.contractorPayments.create()</code>:  <code>response.contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.contractorPayments.get()</code>:  <code>response.contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.contractorPaymentGroups.postV1ContractorPaymentGroupsContractorPaymentGroupUuidGeneratedDocumentsPrintableContractorPaymentChecks()</code>:  <code>response.contractorCheckNumberMapping[].contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.contractorPayments.fund()</code>:  <code>response.contractorUuid</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.employees.get()</code>:  <code>response.jobs[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.employees.update()</code>:  <code>response.jobs[].compensations[].title</code> <strong>Changed</strong> (Breaking ⚠️)</li>
+<li><code>gustoembedded.achTransactions.getAll()</code>:  <code>response.[].achTraceIdentifier</code> <strong>Added</strong></li>
+<li><code>gustoembedded.industrySelection.update()</code>:  <code>error.status[503]</code> <strong>Added</strong></li>
+<li><code>gustoembedded.federalTaxDetails.update()</code>:
+
+<ul>
+<li><code>request.federalTaxDetailsUpdate.ssaEmployerPin</code> <strong>Added</strong></li>
+<li><code>response</code> <strong>Changed</strong>
+
+<ul>
+<li><code>hasSsaEmployerPin</code> <strong>Added</strong></li>
+<li><code>ssaEmployerPinCollectable</code> <strong>Added</strong></li>
+</ul></li>
+</ul></li>
+<li><code>gustoembedded.federalTaxDetails.get()</code>: <code>response</code> <strong>Changed</strong>
+
+<ul>
+<li><code>hasSsaEmployerPin</code> <strong>Added</strong></li>
+<li><code>ssaEmployerPinCollectable</code> <strong>Added</strong></li>
+</ul></li>
+<li><code>gustoembedded.peopleBatches.postV1CompaniesCompanyIdPeopleBatches()</code>:
+
+<ul>
+<li><code>request.requestBody.batch[].job.title</code> <strong>Changed</strong></li>
+</ul></li>
+<li><code>gustoembedded.timeOffRequests.postV1CompaniesCompanyUuidTimeOffRequestsPreview()</code>:  <code>response.negativeBalanceLimitHours</code> <strong>Added</strong></li>
 </ul>
 </body>
 </html>

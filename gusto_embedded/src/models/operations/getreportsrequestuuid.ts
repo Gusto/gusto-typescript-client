@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -48,8 +48,10 @@ export type GetReportsRequestUuidResponse = {
 
 /** @internal */
 export const GetReportsRequestUuidHeaderXGustoAPIVersion$outboundSchema:
-  z.ZodNativeEnum<typeof GetReportsRequestUuidHeaderXGustoAPIVersion> = z
-    .nativeEnum(GetReportsRequestUuidHeaderXGustoAPIVersion);
+  z.ZodNativeEnum<typeof GetReportsRequestUuidHeaderXGustoAPIVersion> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(GetReportsRequestUuidHeaderXGustoAPIVersion)
+    );
 
 /** @internal */
 export type GetReportsRequestUuidRequest$Outbound = {
@@ -62,16 +64,18 @@ export const GetReportsRequestUuidRequest$outboundSchema: z.ZodType<
   GetReportsRequestUuidRequest$Outbound,
   z.ZodTypeDef,
   GetReportsRequestUuidRequest
-> = z.object({
-  xGustoAPIVersion: GetReportsRequestUuidHeaderXGustoAPIVersion$outboundSchema
-    .default("2025-06-15"),
-  requestUuid: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    xGustoAPIVersion: "X-Gusto-API-Version",
-    requestUuid: "request_uuid",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    xGustoAPIVersion: GetReportsRequestUuidHeaderXGustoAPIVersion$outboundSchema
+      .default("2025-06-15"),
+    requestUuid: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      xGustoAPIVersion: "X-Gusto-API-Version",
+      requestUuid: "request_uuid",
+    });
+  })
+);
 
 export function getReportsRequestUuidRequestToJSON(
   getReportsRequestUuidRequest: GetReportsRequestUuidRequest,
@@ -88,15 +92,17 @@ export const GetReportsRequestUuidResponse$inboundSchema: z.ZodType<
   GetReportsRequestUuidResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: HTTPMetadata$inboundSchema,
-  Report: Report$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "Report": "report",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: HTTPMetadata$inboundSchema,
+    Report: Report$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "Report": "report",
+    });
+  })
+);
 
 export function getReportsRequestUuidResponseFromJSON(
   jsonString: string,

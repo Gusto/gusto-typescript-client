@@ -3,7 +3,7 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -43,17 +43,21 @@ export type PayrollProcessingRequest = {
 /** @internal */
 export const PayrollProcessingRequestStatus$inboundSchema: z.ZodNativeEnum<
   typeof PayrollProcessingRequestStatus
-> = z.nativeEnum(PayrollProcessingRequestStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(PayrollProcessingRequestStatus)
+);
 
 /** @internal */
 export const PayrollProcessingRequest$inboundSchema: z.ZodType<
   PayrollProcessingRequest,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  status: PayrollProcessingRequestStatus$inboundSchema.optional(),
-  errors: z.array(EntityErrorObject$inboundSchema).optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    status: PayrollProcessingRequestStatus$inboundSchema.optional(),
+    errors: z.array(EntityErrorObject$inboundSchema).optional(),
+  })
+);
 
 export function payrollProcessingRequestFromJSON(
   jsonString: string,

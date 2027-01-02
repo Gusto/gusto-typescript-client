@@ -9,8 +9,8 @@ import { RFCDate } from "@gusto/embedded-api-v-2026-02-01/types/rfcdate.js";
 let value: PostV1CompaniesCompanyIdPayrollsRequestBody = {
   offCycle: true,
   offCycleReason: "Correction",
-  startDate: new RFCDate("2026-11-30"),
-  endDate: new RFCDate("2024-08-21"),
+  startDate: new RFCDate("2027-11-30"),
+  endDate: new RFCDate("2025-08-22"),
 };
 ```
 

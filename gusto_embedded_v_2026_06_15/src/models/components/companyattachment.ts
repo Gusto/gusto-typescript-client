@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -60,24 +60,26 @@ export type CompanyAttachment = {
 };
 
 /** @internal */
-export const Category$inboundSchema: z.ZodNativeEnum<typeof Category> = z
-  .nativeEnum(Category);
+export const Category$inboundSchema: z.ZodNativeEnum<typeof Category> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Category));
 
 /** @internal */
 export const CompanyAttachment$inboundSchema: z.ZodType<
   CompanyAttachment,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  uuid: z.string(),
-  name: z.string(),
-  category: Category$inboundSchema,
-  upload_time: z.string(),
-}).transform((v) => {
-  return remap$(v, {
-    "upload_time": "uploadTime",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    uuid: z.string(),
+    name: z.string(),
+    category: Category$inboundSchema,
+    upload_time: z.string(),
+  }).transform((v) => {
+    return remap$(v, {
+      "upload_time": "uploadTime",
+    });
+  })
+);
 
 export function companyAttachmentFromJSON(
   jsonString: string,

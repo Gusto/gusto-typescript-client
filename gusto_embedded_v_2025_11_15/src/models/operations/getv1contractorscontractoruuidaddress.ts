@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import {
@@ -56,7 +56,9 @@ export type GetV1ContractorsContractorUuidAddressResponse = {
 export const GetV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion$outboundSchema:
   z.ZodNativeEnum<
     typeof GetV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion
-  > = z.nativeEnum(GetV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion);
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.nativeEnum(GetV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion)
+  );
 
 /** @internal */
 export type GetV1ContractorsContractorUuidAddressRequest$Outbound = {
@@ -70,17 +72,19 @@ export const GetV1ContractorsContractorUuidAddressRequest$outboundSchema:
     GetV1ContractorsContractorUuidAddressRequest$Outbound,
     z.ZodTypeDef,
     GetV1ContractorsContractorUuidAddressRequest
-  > = z.object({
-    xGustoAPIVersion:
-      GetV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion$outboundSchema
-        .default("2025-11-15"),
-    contractorUuid: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      xGustoAPIVersion: "X-Gusto-API-Version",
-      contractorUuid: "contractor_uuid",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      xGustoAPIVersion:
+        GetV1ContractorsContractorUuidAddressHeaderXGustoAPIVersion$outboundSchema
+          .default("2025-11-15"),
+      contractorUuid: z.string(),
+    }).transform((v) => {
+      return remap$(v, {
+        xGustoAPIVersion: "X-Gusto-API-Version",
+        contractorUuid: "contractor_uuid",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidAddressRequestToJSON(
   getV1ContractorsContractorUuidAddressRequest:
@@ -99,15 +103,17 @@ export const GetV1ContractorsContractorUuidAddressResponse$inboundSchema:
     GetV1ContractorsContractorUuidAddressResponse,
     z.ZodTypeDef,
     unknown
-  > = z.object({
-    HttpMeta: HTTPMetadata$inboundSchema,
-    "Contractor-Address": ContractorAddress$inboundSchema.optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "HttpMeta": "httpMeta",
-      "Contractor-Address": "contractorAddress",
-    });
-  });
+  > = /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      HttpMeta: HTTPMetadata$inboundSchema,
+      "Contractor-Address": ContractorAddress$inboundSchema.optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "HttpMeta": "httpMeta",
+        "Contractor-Address": "contractorAddress",
+      });
+    })
+  );
 
 export function getV1ContractorsContractorUuidAddressResponseFromJSON(
   jsonString: string,

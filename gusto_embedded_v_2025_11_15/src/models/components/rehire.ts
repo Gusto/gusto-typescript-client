@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -63,29 +63,31 @@ export type Rehire = {
 /** @internal */
 export const RehireEmploymentStatus$inboundSchema: z.ZodNativeEnum<
   typeof RehireEmploymentStatus
-> = z.nativeEnum(RehireEmploymentStatus);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RehireEmploymentStatus));
 
 /** @internal */
-export const Rehire$inboundSchema: z.ZodType<Rehire, z.ZodTypeDef, unknown> = z
-  .object({
-    version: z.string().optional(),
-    effective_date: z.string().optional(),
-    file_new_hire_report: z.boolean().optional(),
-    work_location_uuid: z.string().optional(),
-    employment_status: RehireEmploymentStatus$inboundSchema.optional(),
-    two_percent_shareholder: z.boolean().optional(),
-    employee_uuid: z.string().optional(),
-    active: z.boolean().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "effective_date": "effectiveDate",
-      "file_new_hire_report": "fileNewHireReport",
-      "work_location_uuid": "workLocationUuid",
-      "employment_status": "employmentStatus",
-      "two_percent_shareholder": "twoPercentShareholder",
-      "employee_uuid": "employeeUuid",
-    });
-  });
+export const Rehire$inboundSchema: z.ZodType<Rehire, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      version: z.string().optional(),
+      effective_date: z.string().optional(),
+      file_new_hire_report: z.boolean().optional(),
+      work_location_uuid: z.string().optional(),
+      employment_status: RehireEmploymentStatus$inboundSchema.optional(),
+      two_percent_shareholder: z.boolean().optional(),
+      employee_uuid: z.string().optional(),
+      active: z.boolean().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "effective_date": "effectiveDate",
+        "file_new_hire_report": "fileNewHireReport",
+        "work_location_uuid": "workLocationUuid",
+        "employment_status": "employmentStatus",
+        "two_percent_shareholder": "twoPercentShareholder",
+        "employee_uuid": "employeeUuid",
+      });
+    })
+  );
 
 export function rehireFromJSON(
   jsonString: string,

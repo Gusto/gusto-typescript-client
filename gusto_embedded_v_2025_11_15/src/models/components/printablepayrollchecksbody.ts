@@ -4,6 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
+import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
@@ -35,7 +36,7 @@ export type PrintablePayrollChecksBody = {
 /** @internal */
 export const PrintingFormat$outboundSchema: z.ZodNativeEnum<
   typeof PrintingFormat
-> = z.nativeEnum(PrintingFormat);
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PrintingFormat));
 
 /** @internal */
 export type PrintablePayrollChecksBody$Outbound = {
@@ -48,15 +49,17 @@ export const PrintablePayrollChecksBody$outboundSchema: z.ZodType<
   PrintablePayrollChecksBody$Outbound,
   z.ZodTypeDef,
   PrintablePayrollChecksBody
-> = z.object({
-  printingFormat: PrintingFormat$outboundSchema,
-  startingCheckNumber: z.number().int().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    printingFormat: "printing_format",
-    startingCheckNumber: "starting_check_number",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    printingFormat: PrintingFormat$outboundSchema,
+    startingCheckNumber: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      printingFormat: "printing_format",
+      startingCheckNumber: "starting_check_number",
+    });
+  })
+);
 
 export function printablePayrollChecksBodyToJSON(
   printablePayrollChecksBody: PrintablePayrollChecksBody,

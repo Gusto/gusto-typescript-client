@@ -10,6 +10,8 @@
 
 Update a historical employee, an employee that was previously dismissed from the company in the current year.
 
+Note: Garnishment data (`garnishments`, including child support) represents sensitive employee pay information. The `garnishments` field is only returned when the `garnishments:read` scope is included.
+
 scope: `employees:manage employees:write`
 
 ### Example Usage: Create Historical Employee Example
